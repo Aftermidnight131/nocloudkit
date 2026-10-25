@@ -2,12 +2,13 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-10-25 af Claude Code (stop efter fase 3)
+**Sidst opdateret:** 2026-10-25 af Claude Code (STOP i besked 009, punkt 2)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
 - **Suite i arbejde:** Web & Biz, weekend-version. Fase 3 er færdig (5 af 6 værktøjer live: QR, vCard, stregkoder, favicon, CSV-renser). Se `docs/rapporter/fase-3.md`.
-- **Næste:** fase 4 (e-mailsignatur), når Jakob skriver "fortsæt".
+- **Git og CI:** Projektet er under versionsstyring (branch `main`, første commit "Web & Biz: fase 1–3"). CI-workflow med alle browsere inkl. Firefox ligger i `.github/workflows/test.yml`, men er ikke kørt endnu.
+- **Venter på Jakob (STOP i besked 009):** opret et **privat** GitHub-repo og push (se `docs/rapporter/009-git-og-ci.md`). Derefter: punkt 3 (knaptekster i CSV-renseren) og fase 4 (e-mailsignatur).
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox er sat op i Playwright, men ikke testet. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -28,8 +29,8 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 3. Køb af `nocloudkit.dk` og `nocloudkit.com` (skal være på plads før fase 5).
 4. Kalibrering af trin 2 i scan-tjekket efter telefontesten (støjende på tætte koder, se `docs/rapporter/fase-2.md`).
 5. Test fase 3: åbn den eksporterede Excel-CSV i Excel (æøå, +45 og kolonner), og læg favicon-pakken på en testside (fane, iPhone, Android).
-6. Postnumre: hent "Postnumre" fra Datafordeleren/Dataforsyningen med din konto, og kør `node scripts/import-postnumre.mjs <fil> "Klimadatastyrelsen, DAGI, <dato>"` (data er CC BY 4.0; DAWA er lukket).
-7. Firefox: kan testene køre på en anden maskine eller i CI? (lokalt fejler start af Playwright-Firefox)
+6. Postnumre: ikke en del af lanceringen (besked 009). Tjekket forbliver skjult; importscriptet bevares til senere.
+7. Opret privat GitHub-repo og push (kommandoer i `docs/rapporter/009-git-og-ci.md`). Skal git-e-mailen (`din@mail.dk`) rettes før første push?
 8. Før v2: grænse mellem gratis og Pro i fakturaen; OK at OIOUBL venter?
 
 ## Åbne tekniske punkter (byg ikke nu)

@@ -8,7 +8,8 @@ export default defineConfig<TestOptions>({
   testDir: 'e2e',
   fullyParallel: true,
   retries: 0,
-  reporter: [['list']],
+  // I CI gemmes også en HTML-rapport, som workflowet uploader ved fejl.
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
   use: {
     baseURL: `http://localhost:${PORT}`,
     acceptDownloads: true,

@@ -54,3 +54,6 @@
 | 2026-10-25 | CSV: Excel-eksporten skriver værdier som `+45…` og `0…` som `="…"`, så Excel ikke fjerner + og foranstillede nuller; standard-CSV er uændret | Telefonnumre og postnumre som 0800 skal overleve åbning i Excel |
 | 2026-10-25 | Postnumre: Klimadatastyrelsens DAGI-data (CC BY 4.0, kommerciel brug tilladt mod kreditering) bruges, men listen er tom, til Jakob har hentet den officielle fil; tjekket er skjult imens | DAWA er lukket (HTTP 410); Datafordeleren kræver konto/nøgle |
 | 2026-10-25 | Playwright: `mobile`-indstilling pr. projekt (`e2e/fixtures.ts`) i stedet for `isMobile`; Firefox desktop + 390 px viewport tilføjet | `isMobile` virker ikke i Firefox |
+| 2026-10-25 | Versionsstyring med git (branch `main`); én commit pr. afsluttet besked/fase med kort dansk besked; ingen hemmeligheder i repoet (`.env*`, nøgler ignoreres) | Besked 009: fortrydelse og backup |
+| 2026-10-25 | CI i GitHub Actions på Linux (privat repo) kører typecheck, unit-tests, build og e2e i alle 6 projekter inkl. Firefox; HTML-rapport som artefakt ved fejl | Firefox kan ikke starte på udviklingsmaskinen |
+| 2026-10-25 | Postnummertjekket er ikke en del af lanceringen; forbliver skjult, importscriptet bevares | Besked 009 |

@@ -1,0 +1,50 @@
+# Kører alle tests ved hvert push – også i Firefox, som ikke kan starte på udviklingsmaskinen.
+name: Test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Installér afhængigheder
+        run: npm ci
+
+      - name: Installér browsere (Chromium, WebKit, Firefox) med systempakker
+        run: npx playwright install --with-deps
+
+      - name: Typecheck
+        run: npx astro check
+
+      - name: Unit-tests (Vitest)
+        run: npm test
+
+      - name: Licenstjek
+        run: npm run licenses || true
+        # Viser listen i loggen; de godkendte build-licenser (se docs/BESLUTNINGER.md) får ikke CI til at fejle.
+
+      - name: Byg
+        run: npx astro build
+
+      - name: E2E-tests (Playwright, alle projekter inkl. Firefox)
+        run: npm run test:e2e
+
+      - name: Gem Playwright-rapport ved fejl
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-rapport
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
