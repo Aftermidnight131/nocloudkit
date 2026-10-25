@@ -21,6 +21,6 @@ Workflowet kører nu kun ved push til `main` og manuelt. Commits, der kun rører
 vCard-felterne beholder deres autofyld-tokens (`given-name`, `email` …) i stedet for `autocomplete="off"`, fordi autofyld blev bevaret i besked 005. Nulstillingen ved opstart sørger for, at genskabte værdier ikke bliver stående.
 
 ## Til Jakob
-- Send resultatet af næste kørsel (udløst af commit `67d3140`) og tiden for hvert trin.
+- Send resultatet af næste kørsel (vises ved commit `e1c5268`; pushet 91197db..e1c5268 rører kode, så `paths-ignore` springer den ikke over) og tiden for hvert trin.
 - `docs/OVERDRAGELSE.md` har ændringer, som jeg ikke har committet (det er din fil).
 - **STOP.** Fase 4 starter, når CI er grøn, eller når tilbageværende fejl er forklaret og godkendt.
