@@ -32,8 +32,8 @@ jobs:
         run: npm ci
 
       - name: Licenstjek
-        run: npm run licenses || true
-        # Viser listen i loggen; de godkendte build-licenser (se docs/BESLUTNINGER.md) får ikke CI til at fejle.
+        # Fejler ved licenser uden for MIT, Apache-2.0, BSD og ISC; godkendte byggeværktøjer står i scriptet.
+        run: npm run licenses
 
       # Browserne caches efter Playwright-versionen i package-lock.json; systempakkerne installeres hver gang.
       - name: Find Playwright-version
