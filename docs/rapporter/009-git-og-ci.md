@@ -26,6 +26,14 @@
 3. Åbn fanen **Actions** i repoet, og se første kørsel. Skriv til mig, når repoet findes, og hvad kørslen viste.
 
 ## Bemærkninger
-- **Git-e-mail:** Commits er lavet med din globale git-opsætning: navn "Jakob", e-mail `din@mail.dk`, som ligner en pladsholder. Vil du bruge en rigtig e-mail eller GitHubs noreply-adresse, så sig til før første push. Så retter jeg forfatteren på de to commits, mens de kun findes lokalt.
+- **Git-e-mail:** Commits bruger den globale git-opsætning: navn "Jakob", e-mail `din@mail.dk`. Jakob har valgt at beholde den.
 - **Første CI-kørsel kan fejle i Firefox eller i WebKit på Linux.** Testene har aldrig kørt der. Det er netop formålet, og fejl rettes i næste omgang ud fra rapporten.
 - **Forbrug:** Private repos har et månedligt antal gratis Actions-minutter (Free-planen: 2.000). En kørsel med 6 browserprojekter tager skønsmæssigt 15–25 minutter.
+
+## Tillæg fra besked 010
+- **Firefox kun i CI:** `playwright.config.ts` tager kun `firefox-desktop` og `firefox-mobile` med, når `CI` er sat eller `FIREFOX=1`. Kontrolleret med `playwright test --list`: lokalt 4 projekter, med `CI=1` eller `FIREFOX=1` alle 6. Så fejler `npm run test:e2e` ikke længere lokalt på Windows-DLL'en, mens GitHub Actions stadig kører alle 6 (Actions sætter `CI`).
+- **Ikke lavet endnu (efter STOP):** knapteksterne under CSV-eksporten og præciseringerne til fase 4 (felter, sociale links, skriftstørrelse, "Hent som .html-fil", forklaring om `data:`-billeder). De indgår i punkt 3 og 4, når repoet er bekræftet.
+- **Manuel Firefox-kørsel** i PowerShell, hvor `$env:FIREFOX` sættes først:
+  ```
+  $env:FIREFOX = "1"; npm run test:e2e
+  ```

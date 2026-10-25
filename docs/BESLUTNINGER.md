@@ -57,3 +57,4 @@
 | 2026-10-25 | Versionsstyring med git (branch `main`); én commit pr. afsluttet besked/fase med kort dansk besked; ingen hemmeligheder i repoet (`.env*`, nøgler ignoreres) | Besked 009: fortrydelse og backup |
 | 2026-10-25 | CI i GitHub Actions på Linux (privat repo) kører typecheck, unit-tests, build og e2e i alle 6 projekter inkl. Firefox; HTML-rapport som artefakt ved fejl | Firefox kan ikke starte på udviklingsmaskinen |
 | 2026-10-25 | Postnummertjekket er ikke en del af lanceringen; forbliver skjult, importscriptet bevares | Besked 009 |
+| 2026-10-25 | Playwright: Firefox-projekterne kører kun, når `CI` er sat eller `FIREFOX=1`; lokalt kører de 4 Chromium/WebKit-projekter | Besked 010; Firefox kan ikke starte på udviklingsmaskinen |
