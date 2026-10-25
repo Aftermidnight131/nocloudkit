@@ -3,9 +3,9 @@
 Alt, en ny session skal vide, ligger i mappen. Intet vigtigt må kun stå i en chat.
 
 ## Hvor vi er (2026-10-25 aften)
-- Web & Biz: fase 1–3 færdige (5 af 6 værktøjer). CI kører og er næsten grøn (1 fejl i kørsel 2, se besked 013). Næste er CSV-knaptekster og fase 4 (e-mailsignatur).
+- Web & Biz: fase 1–4 færdige (alle 6 værktøjer), CI grøn. Domænet er ikke købt; sitet sættes gratis op på Cloudflare Pages (`pages.dev`, noindex), og fase 5 deles i 5a (indhold/SEO nu) og 5b (domæne, når det købes). Jakobs vejledning: `docs/vejledning-cloudflare-pages.md`.
 - Koden ligger i et privat GitHub-repo: `https://github.com/Aftermidnight131/nocloudkit`. CI kører alle browsere inkl. Firefox ved hvert push.
-- Næste instruktion til Claude Code: `docs/beskeder/013-ci-koersel-2-og-fase-4.md`.
+- Næste instruktion til Claude Code: `docs/beskeder/014-hosting-og-fase-5a.md`.
 
 ## Før et skift (tjekliste)
 - [ ] Claude Code har opdateret `docs/STATUS.md` ("Lige nu" og "Færdigt").
