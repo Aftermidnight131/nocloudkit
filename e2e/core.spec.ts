@@ -37,9 +37,11 @@ test.describe('fælles sider', () => {
   test('forsiden viser Web & Biz med værktøjer', async ({ page }) => {
     await page.goto('/da/');
     const main = page.locator('main');
-    await expect(main.getByRole('link', { name: da.tools.qr.name })).toBeVisible();
-    await expect(main.getByText(da.tools.vcard.name)).toBeVisible();
-    await expect(main.getByText(da.common.comingSoon).first()).toBeVisible();
+    // Alle 6 værktøjer er færdige og står som links; intet er "kommer snart".
+    for (const id of ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature'] as const) {
+      await expect(main.getByRole('link', { name: da.tools[id].name }).first()).toBeVisible();
+    }
+    await expect(main.getByText(da.common.comingSoon)).toHaveCount(0);
     // Fordelene gentager ikke "intet uploades" fra lead og mærke.
     for (const b of da.home.benefits) expect(b.toLowerCase()).not.toContain('upload');
     await expect(main.locator('.benefits li')).toHaveCount(da.home.benefits.length);

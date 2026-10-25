@@ -33,6 +33,15 @@ test.describe('CSV-renser', () => {
     await expect(page.locator('#csv-role-phone')).toHaveValue('3');
   });
 
+  test('hver eksportknap har en kort linje om, hvad filen er til', async ({ page }) => {
+    await page.goto(PATH);
+    await ready(page);
+    await expect(page.getByRole('button', { name: ui.downloadExcel })).toHaveAccessibleDescription(ui.excelHint);
+    await expect(page.getByRole('button', { name: ui.downloadStandard })).toHaveAccessibleDescription(ui.standardHint);
+    await expect(page.getByText(ui.excelHint)).toBeVisible();
+    await expect(page.getByText(ui.standardHint)).toBeVisible();
+  });
+
   test('Excel-eksport: UTF-8 med BOM, semikolon og +45 bevaret som tekst; standard-CSV med komma', async ({ page }) => {
     await page.goto(PATH);
     await ready(page);

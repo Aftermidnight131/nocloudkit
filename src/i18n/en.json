@@ -544,8 +544,10 @@
           "postal": "Unknown postcode"
         },
         "exportHeading": "Download the cleaned file",
-        "downloadExcel": "Download for Excel (UTF-8 with BOM + semicolon)",
-        "downloadStandard": "Download as standard CSV (comma)",
+        "downloadExcel": "Download for Excel",
+        "downloadStandard": "Download as standard CSV",
+        "excelHint": "For opening directly in Excel: special characters, semicolons and preserved leading zeros and +45.",
+        "standardHint": "Plain values with commas – for importing into accounting, webshops, newsletters or CRMs.",
         "previewHeading": "First {n} rows after cleaning",
         "showFlagged": "Show flagged rows ({n})",
         "hideFlagged": "Hide flagged rows",
@@ -563,7 +565,183 @@
     },
     "signature": {
       "name": "Email signature builder",
-      "short": "Clean signatures for Gmail, Outlook and Apple Mail."
+      "short": "Clean signatures for Gmail, Outlook and Apple Mail.",
+      "title": "Free email signature generator for Gmail, Outlook and Apple Mail | NoCloudKit",
+      "description": "Create a clean email signature with logo, phone and social links, and paste it straight into Gmail, Outlook or Apple Mail. Free, no account – nothing is uploaded.",
+      "h1": "Free email signature generator for Gmail, Outlook and Apple Mail",
+      "lead": "Fill in your details, pick a template and paste the signature straight into your email app.",
+      "notes": [
+        "The signature is built from tables with the formatting written directly on each element. That is the only thing every email app shows the same way – including Outlook on Windows. It uses the Arial font and no embedded images."
+      ],
+      "howTo": [
+        "Fill in your name, contact details and, if you like, the address of your logo. Empty fields are left out.",
+        "Choose a template, accent colour and font size under Design.",
+        "Click \"Copy signature\".",
+        "Paste the signature into your email app's signature field – the guide above shows where."
+      ],
+      "faq": [
+        {
+          "q": "Why does the logo have to be a web address?",
+          "a": "Gmail and Outlook block or strip images embedded directly in the email. A logo from a public https address is shown to the recipient – the same way as in a newsletter."
+        },
+        {
+          "q": "Does the signature look right in Outlook?",
+          "a": "Yes. It is built from tables with inline formatting, which Outlook on Windows also displays correctly, and the font is Arial, which every computer has."
+        },
+        {
+          "q": "Can I get icons for social media?",
+          "a": "Social links are shown as text. We do not load icons from other services, and many email apps hide images from unknown senders, so text links are the most reliable."
+        },
+        {
+          "q": "What is the difference between the two copy buttons?",
+          "a": "\"Copy signature\" copies the formatted signature, ready to paste into Gmail, Outlook or Apple Mail. \"Copy HTML code\" copies the code itself – for systems where you paste HTML."
+        },
+        {
+          "q": "Are my details stored anywhere?",
+          "a": "No. Everything happens in your browser, and nothing is sent to us or anyone else. \"Remember my design\" only stores the template, colour and font size on your own device."
+        }
+      ],
+      "fileBase": "email-signature",
+      "example": {
+        "firstName": "Emma",
+        "lastName": "Carter",
+        "title": "Owner",
+        "company": "Carter Flowers Ltd",
+        "phone": "+44 20 7946 0123",
+        "mobile": "+44 7700 900123",
+        "email": "emma@example.com",
+        "website": "https://example.com",
+        "address": "12 High Street, Bristol BS1 2AW",
+        "logoUrl": "",
+        "linkedin": "https://www.linkedin.com/company/example",
+        "facebook": "",
+        "instagram": "",
+        "x": "",
+        "github": ""
+      },
+      "ui": {
+        "clearAll": "Clear all fields",
+        "exampleCleared": "Example cleared",
+        "personLegend": "Name and company",
+        "contactLegend": "Contact",
+        "logoLegend": "Logo",
+        "socialLegend": "Social links",
+        "socialHint": "Only shown if filled in. Paste the full address of your profile.",
+        "fields": {
+          "firstName": "First name",
+          "lastName": "Last name",
+          "title": "Job title",
+          "company": "Company",
+          "phone": "Phone",
+          "mobile": "Mobile",
+          "email": "Email",
+          "website": "Website",
+          "address": "Address",
+          "logoUrl": "Logo URL",
+          "linkedin": "LinkedIn",
+          "facebook": "Facebook",
+          "instagram": "Instagram",
+          "x": "X",
+          "github": "GitHub"
+        },
+        "logoHelp": "Paste the address of a logo that is already on your website. Gmail and Outlook block or strip images embedded directly in the email (data: images), so the signature loads the logo from a public https address. Use PNG or JPG – SVG is not shown in Outlook.",
+        "warnings": {
+          "logoInvalid": "The logo URL does not look like a web address. Paste the full address, e.g. https://example.com/logo.png.",
+          "logoInsecure": "Use an https address for the logo. Many email apps do not show images from http.",
+          "logoData": "Embedded images (data:) are blocked by Gmail and Outlook. Put the logo on your website and paste its address.",
+          "logoLoad": "The logo could not be loaded from the address. Check that it is public and points directly to an image.",
+          "logoSvg": "SVG images are not shown in Outlook. Use a PNG or JPG logo.",
+          "badLink": "{field}: invalid address – the link is left out.",
+          "lowContrast": "The light accent colour may be hard to read on a white background. Choose a darker colour."
+        },
+        "previewHeading": "Preview",
+        "previewLabel": "Signature preview",
+        "exportHeading": "Use the signature",
+        "copySignature": "Copy signature",
+        "copyHtml": "Copy HTML code",
+        "downloadHtml": "Download as .html file",
+        "copyHint": "Copies the formatted signature, ready to paste into your email app's signature field.",
+        "htmlHeading": "HTML code",
+        "design": {
+          "summary": "Design",
+          "template": "Template",
+          "templates": {
+            "classic": "Classic",
+            "compact": "Compact",
+            "modern": "Modern"
+          },
+          "accent": "Accent colour",
+          "accentHex": "Hex code for accent colour",
+          "hexInvalid": "Invalid hex code – use e.g. #0b6b4e",
+          "fontSize": "Font size",
+          "fontSizes": {
+            "small": "Small",
+            "normal": "Normal",
+            "large": "Large"
+          },
+          "remember": "Remember my design on this device (template, colour and font size – never your details)"
+        },
+        "labels": {
+          "phone": "Tel.",
+          "mobile": "Mobile",
+          "email": "Email",
+          "website": "Web",
+          "social": {
+            "linkedin": "LinkedIn",
+            "facebook": "Facebook",
+            "instagram": "Instagram",
+            "x": "X",
+            "github": "GitHub"
+          }
+        },
+        "msg": {
+          "empty": "Fill in at least your name to create the signature.",
+          "ready": "The signature is ready.",
+          "copied": "Signature copied. Paste it into your email app.",
+          "htmlCopied": "HTML code copied.",
+          "copyError": "Could not copy automatically. Select the signature in the preview and copy with Ctrl+C (⌘+C on Mac).",
+          "htmlCopyError": "Could not copy automatically. Select the HTML code below and copy it with Ctrl+C (⌘+C on Mac)."
+        },
+        "guideHeading": "How to add the signature",
+        "guides": [
+          {
+            "title": "Gmail",
+            "steps": [
+              "Click \"Copy signature\".",
+              "Open Gmail, click the gear icon in the top right and choose \"See all settings\".",
+              "Find \"Signature\" on the \"General\" tab, click \"Create new\" and give the signature a name.",
+              "Paste the signature into the box (Ctrl+V or ⌘+V), set it as default and click \"Save changes\" at the bottom."
+            ]
+          },
+          {
+            "title": "Outlook on the web (outlook.com and Microsoft 365)",
+            "steps": [
+              "Click \"Copy signature\".",
+              "Click the gear icon in the top right and choose \"Accounts\", then \"Signatures\".",
+              "Click \"New signature\", give it a name and paste the signature into the box.",
+              "Set it as default for new messages and replies, and click \"Save\"."
+            ]
+          },
+          {
+            "title": "Outlook for Windows and Mac",
+            "steps": [
+              "Click \"Copy signature\".",
+              "Classic Outlook for Windows: \"File\" › \"Options\" › \"Mail\" › \"Signatures\". New Outlook: gear icon › \"Accounts\" › \"Signatures\". Mac: \"Outlook\" › \"Settings\" › \"Signatures\".",
+              "Create a new signature and paste it into the editing box.",
+              "Set it as default for your account and save."
+            ]
+          },
+          {
+            "title": "Apple Mail (Mac)",
+            "steps": [
+              "Click \"Copy signature\".",
+              "Open Mail and choose \"Mail\" › \"Settings\" › \"Signatures\".",
+              "Select the account, click +, delete the default text and paste the signature.",
+              "Untick \"Always match my default message font\" so colours and sizes are kept."
+            ]
+          }
+        ]
+      }
     }
   },
   "pages": {

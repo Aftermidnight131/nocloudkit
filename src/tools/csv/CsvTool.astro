@@ -115,8 +115,14 @@ const stats = Object.entries(ui.stats).filter(([key]) => hasPostal || key !== 'u
     <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.working}</p>
     <h2 class="export-heading">{ui.exportHeading}</h2>
     <div class="export">
-      <button type="button" class="btn" data-export="excel" disabled>{ui.downloadExcel}</button>
-      <button type="button" class="btn btn-secondary" data-export="standard" disabled>{ui.downloadStandard}</button>
+      <div class="export-option">
+        <button type="button" class="btn" data-export="excel" aria-describedby="csv-excel-hint" disabled>{ui.downloadExcel}</button>
+        <p class="field-hint" id="csv-excel-hint">{ui.excelHint}</p>
+      </div>
+      <div class="export-option">
+        <button type="button" class="btn btn-secondary" data-export="standard" aria-describedby="csv-standard-hint" disabled>{ui.downloadStandard}</button>
+        <p class="field-hint" id="csv-standard-hint">{ui.standardHint}</p>
+      </div>
     </div>
   </section>
 
@@ -186,6 +192,9 @@ const stats = Object.entries(ui.stats).filter(([key]) => hasPostal || key !== 'u
   }
   .export .btn {
     width: 100%;
+  }
+  .export-option .field-hint {
+    margin: var(--space-1) 0 0;
   }
   .settings-body {
     display: grid;

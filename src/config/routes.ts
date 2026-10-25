@@ -35,7 +35,7 @@ export const TOOLS: ToolDef[] = [
   { id: 'barcode', suite: 'web-biz', slug: { da: 'stregkode-generator', en: 'barcode-generator' }, ready: true, category: 'BusinessApplication' },
   { id: 'favicon', suite: 'web-biz', slug: { da: 'favicon-generator', en: 'favicon-generator' }, ready: true, category: 'DesignApplication' },
   { id: 'csv', suite: 'web-biz', slug: { da: 'csv-renser', en: 'csv-cleaner' }, ready: true, category: 'BusinessApplication' },
-  { id: 'signature', suite: 'web-biz', slug: { da: 'e-mailsignatur', en: 'email-signature-generator' }, ready: false, category: 'BusinessApplication' },
+  { id: 'signature', suite: 'web-biz', slug: { da: 'e-mailsignatur', en: 'email-signature-generator' }, ready: true, category: 'BusinessApplication' },
 ];
 
 export const STATIC_PAGES: StaticPageDef[] = [

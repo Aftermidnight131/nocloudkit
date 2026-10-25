@@ -2,13 +2,13 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-10-25 af Claude Code (STOP efter CI-rettelserne i besked 011/012)
+**Sidst opdateret:** 2026-10-25 af Claude Code (STOP efter fase 4, besked 013)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
-- **Suite i arbejde:** Web & Biz, weekend-version. Fase 3 er færdig (5 af 6 værktøjer live: QR, vCard, stregkoder, favicon, CSV-renser). Se `docs/rapporter/fase-3.md`.
-- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. Første Actions-kørsel var rød (4 fejl, 38 min). Rettelserne og et licenstjek, der kan fejle, er committet og pushet (se `docs/rapporter/012-ci-rettelser.md`). CI kører nu kun ved push til `main` (ikke ved rene docs-commits) og manuelt. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI eller med `FIREFOX=1`.
-- **Venter på Jakob (STOP efter besked 012):** resultatet af næste Actions-kørsel og tiderne for de enkelte trin. Fase 4 starter først, når CI er grøn, eller de tilbageværende fejl er forklaret og godkendt. Derefter: punkt 3 i besked 009 (knaptekster i CSV-renseren, tekster i besked 010) og fase 4 (e-mailsignatur).
+- **Suite i arbejde:** Web & Biz, weekend-version. Alle 6 værktøjer er bygget (fase 1–4): QR, vCard, stregkoder, favicon, CSV-renser og e-mailsignatur. Se `docs/rapporter/fase-4.md`.
+- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. Kørsel 2 havde 1 fejl (race i eksport, vCard WebKit mobil); rettet i `c35c4ac` "Eksport: intet klik må forsvinde". CI-resultatet af den og af "Fase 4" kendes ikke endnu. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI eller med `FIREFOX=1`.
+- **Venter på Jakob (STOP efter fase 4):** CI-resultatet af begge pushes, test af signaturen i Gmail (web) og Outlook (web) med en testmail, og "fortsæt". Fase 5 (tekster, SEO, lancering) kræver, at domænet er købt.
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -23,6 +23,8 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 | 2026-10-25 | Besked 007: navneskift til NoCloudKit, SVG-rensning (DOMPurify), gennemsigtig baggrund, "Husk mit design", trykstørrelse, stregkode-PDF i ægte målestok, offline-badge | Vitest 75/75, Playwright 361 ✓ |
 | 2026-10-25 | Fase 3 (besked 008): favicon-generator, CSV-renser (Web Worker, CVR, Excel-eksport), "Husk indstillinger" for stregkoder, Firefox-projekter i Playwright | Vitest 92/92, Playwright 441 ✓ (Chromium + WebKit; Firefox kan ikke starte) |
 | 2026-10-25 | Besked 011/012: CI-rettelser (Firefox-genskabte felter, race i gennemsigtig-test, frys-test måler hul), licenstjek der kan fejle, billigere workflow | Vitest 92/92, Playwright 449 ✓ (Chromium + WebKit); CI afventer |
+| 2026-10-25 | Besked 013: intet eksport-klik forsvinder (venter på tjekket eller viser besked), `data-settled` + fælles test-hjælpere | Vitest 92/92, Playwright 460 ✓ (1 enkeltstående WebKit-fejl, ikke genskabt i 48 gentagelser) |
+| 2026-10-25 | Fase 4: e-mailsignatur (3 skabeloner, kun tabeller/inline-styles, kopiér HTML+tekst, .html-fil, vejledninger) og CSV-knaptekster | Vitest 103/103, Playwright 527 ✓ (Chromium + WebKit); CI afventer |
 
 ## Åbne spørgsmål til Jakob
 1. Telefontest af QR, vCard (.vcf + QR) og stregkoder: importér `.vcf`, scan vCard-QR, scan EAN-13 og Code 128. Prøv også "Kopiér billede" i Safari på iPhone/Mac.
@@ -32,8 +34,9 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 5. Test fase 3: åbn den eksporterede Excel-CSV i Excel (æøå, +45 og kolonner), og læg favicon-pakken på en testside (fane, iPhone, Android).
 6. Postnumre: ikke en del af lanceringen (besked 009). Tjekket forbliver skjult; importscriptet bevares til senere.
 7. ~~Opret privat GitHub-repo og push.~~ Løst (besked 011).
-8. Næste Actions-kørsel: grøn eller rød, og tiderne for hvert trin (især "Installér systempakker til browserne"), så minutforbruget kan sammenlignes (`docs/rapporter/012-ci-rettelser.md`).
-9. Før v2: grænse mellem gratis og Pro i fakturaen; OK at OIOUBL venter?
+8. ~~Tider for CI-trin~~ Løst (besked 013: opsætning ca. 1 min). Nyt: CI-resultat af `c35c4ac` og "Fase 4: e-mailsignatur".
+9. Test af e-mailsignaturen: indsæt i Gmail (web) og Outlook (web), send en testmail, og tjek vejledningernes menunavne.
+10. Før v2: grænse mellem gratis og Pro i fakturaen; OK at OIOUBL venter?
 
 ## Åbne tekniske punkter (byg ikke nu)
 - **Workbox** precacher alle sider og al JS. Før suite nr. 2 skal HTML og værktøjsspecifik JS over på runtime-caching, så første besøg ikke henter hele sitet.

@@ -544,8 +544,10 @@
           "postal": "Ukendt postnummer"
         },
         "exportHeading": "Hent den rensede fil",
-        "downloadExcel": "Hent til dansk Excel (UTF-8 med BOM + semikolon)",
-        "downloadStandard": "Hent som standard-CSV (komma)",
+        "downloadExcel": "Hent til dansk Excel",
+        "downloadStandard": "Hent som standard-CSV",
+        "excelHint": "Til at åbne direkte i Excel: æøå, semikolon og bevarede nuller og +45.",
+        "standardHint": "Rene værdier med komma – til import i regnskab, webshop, nyhedsbrev eller CRM.",
         "previewHeading": "Første {n} rækker efter rensning",
         "showFlagged": "Vis markerede rækker ({n})",
         "hideFlagged": "Skjul markerede rækker",
@@ -563,7 +565,183 @@
     },
     "signature": {
       "name": "E-mailsignatur-bygger",
-      "short": "Pæn signatur til Gmail, Outlook og Apple Mail."
+      "short": "Pæn signatur til Gmail, Outlook og Apple Mail.",
+      "title": "Gratis e-mailsignatur til Gmail, Outlook og Apple Mail | NoCloudKit",
+      "description": "Lav en pæn e-mailsignatur med logo, telefon og sociale links, og kopiér den direkte ind i Gmail, Outlook eller Apple Mail. Gratis, uden konto – intet uploades.",
+      "h1": "Gratis e-mailsignatur til Gmail, Outlook og Apple Mail",
+      "lead": "Udfyld dine oplysninger, vælg en skabelon, og kopiér signaturen direkte ind i dit mailprogram.",
+      "notes": [
+        "Signaturen er bygget af tabeller med formateringen skrevet direkte på hvert element. Det er det eneste, alle mailprogrammer viser ens – også Outlook på Windows. Den bruger skrifttypen Arial og ingen indlejrede billeder."
+      ],
+      "howTo": [
+        "Udfyld navn, kontaktoplysninger og eventuelt adressen på dit logo. Tomme felter kommer ikke med.",
+        "Vælg skabelon, accentfarve og skriftstørrelse under Design.",
+        "Klik på \"Kopiér signatur\".",
+        "Sæt signaturen ind i mailprogrammets signaturfelt – vejledningen herover viser hvor."
+      ],
+      "faq": [
+        {
+          "q": "Hvorfor skal logoet være en webadresse?",
+          "a": "Gmail og Outlook blokerer eller fjerner billeder, der er lagt direkte ind i mailen. Et logo fra en offentlig https-adresse vises hos modtageren – på samme måde som i et nyhedsbrev."
+        },
+        {
+          "q": "Ser signaturen rigtig ud i Outlook?",
+          "a": "Ja. Den er bygget af tabeller med indbygget formatering, som også Outlook på Windows viser korrekt, og skrifttypen er Arial, der findes på alle computere."
+        },
+        {
+          "q": "Kan jeg få ikoner for de sociale medier?",
+          "a": "De sociale links vises som tekst. Vi henter ikke ikoner fra andre tjenester, og mange mailprogrammer skjuler billeder fra ukendte afsendere, så tekstlinks er det mest pålidelige."
+        },
+        {
+          "q": "Hvad er forskellen på de to kopiér-knapper?",
+          "a": "\"Kopiér signatur\" kopierer den formaterede signatur, som du sætter direkte ind i Gmail, Outlook eller Apple Mail. \"Kopiér HTML-kode\" kopierer selve koden – til systemer, hvor du indsætter HTML."
+        },
+        {
+          "q": "Bliver mine oplysninger gemt et sted?",
+          "a": "Nej. Alt sker i din browser, og intet sendes til os eller andre. \"Husk mit design\" gemmer kun skabelon, farve og skriftstørrelse på din egen enhed."
+        }
+      ],
+      "fileBase": "e-mailsignatur",
+      "example": {
+        "firstName": "Mette",
+        "lastName": "Sørensen",
+        "title": "Indehaver",
+        "company": "Sørensens Blomster ApS",
+        "phone": "+45 33 12 34 56",
+        "mobile": "+45 20 12 34 56",
+        "email": "mette@eksempel.dk",
+        "website": "https://eksempel.dk",
+        "address": "Nørregade 12, 8000 Aarhus C",
+        "logoUrl": "",
+        "linkedin": "https://www.linkedin.com/company/eksempel",
+        "facebook": "",
+        "instagram": "",
+        "x": "",
+        "github": ""
+      },
+      "ui": {
+        "clearAll": "Ryd alle felter",
+        "exampleCleared": "Eksemplet er ryddet",
+        "personLegend": "Navn og firma",
+        "contactLegend": "Kontakt",
+        "logoLegend": "Logo",
+        "socialLegend": "Sociale links",
+        "socialHint": "Vises kun, hvis de er udfyldt. Indsæt hele adressen til din profil.",
+        "fields": {
+          "firstName": "Fornavn",
+          "lastName": "Efternavn",
+          "title": "Titel",
+          "company": "Firma",
+          "phone": "Telefon",
+          "mobile": "Mobil",
+          "email": "E-mail",
+          "website": "Hjemmeside",
+          "address": "Adresse",
+          "logoUrl": "Logo-URL",
+          "linkedin": "LinkedIn",
+          "facebook": "Facebook",
+          "instagram": "Instagram",
+          "x": "X",
+          "github": "GitHub"
+        },
+        "logoHelp": "Indsæt adressen på et logo, der allerede ligger på din hjemmeside. Gmail og Outlook blokerer eller fjerner billeder, der er lagt direkte ind i mailen (data:-billeder), så signaturen henter logoet fra en offentlig https-adresse. Brug PNG eller JPG – SVG vises ikke i Outlook.",
+        "warnings": {
+          "logoInvalid": "Logo-URL'en ligner ikke en webadresse. Indsæt hele adressen, fx https://eksempel.dk/logo.png.",
+          "logoInsecure": "Brug en https-adresse til logoet. Mange mailprogrammer viser ikke billeder fra http.",
+          "logoData": "Indlejrede billeder (data:) blokeres af Gmail og Outlook. Læg logoet på din hjemmeside, og indsæt adressen.",
+          "logoLoad": "Logoet kunne ikke hentes fra adressen. Tjek, at den er offentlig og peger direkte på et billede.",
+          "logoSvg": "SVG-billeder vises ikke i Outlook. Brug et PNG- eller JPG-logo.",
+          "badLink": "{field}: ugyldig adresse – linket kommer ikke med.",
+          "lowContrast": "Den lyse accentfarve kan være svær at læse på hvid baggrund. Vælg en mørkere farve."
+        },
+        "previewHeading": "Forhåndsvisning",
+        "previewLabel": "Forhåndsvisning af signaturen",
+        "exportHeading": "Brug signaturen",
+        "copySignature": "Kopiér signatur",
+        "copyHtml": "Kopiér HTML-kode",
+        "downloadHtml": "Hent som .html-fil",
+        "copyHint": "Kopierer den formaterede signatur, klar til at sætte ind i mailprogrammets signaturfelt.",
+        "htmlHeading": "HTML-kode",
+        "design": {
+          "summary": "Design",
+          "template": "Skabelon",
+          "templates": {
+            "classic": "Klassisk",
+            "compact": "Kompakt",
+            "modern": "Moderne"
+          },
+          "accent": "Accentfarve",
+          "accentHex": "Hex-kode for accentfarve",
+          "hexInvalid": "Ugyldig hex-kode – brug fx #0b6b4e",
+          "fontSize": "Skriftstørrelse",
+          "fontSizes": {
+            "small": "Lille",
+            "normal": "Normal",
+            "large": "Stor"
+          },
+          "remember": "Husk mit design på denne enhed (skabelon, farve og skriftstørrelse – aldrig dine oplysninger)"
+        },
+        "labels": {
+          "phone": "Tlf.",
+          "mobile": "Mobil",
+          "email": "E-mail",
+          "website": "Web",
+          "social": {
+            "linkedin": "LinkedIn",
+            "facebook": "Facebook",
+            "instagram": "Instagram",
+            "x": "X",
+            "github": "GitHub"
+          }
+        },
+        "msg": {
+          "empty": "Udfyld mindst dit navn for at lave signaturen.",
+          "ready": "Signaturen er klar.",
+          "copied": "Signaturen er kopieret. Sæt den ind i dit mailprogram.",
+          "htmlCopied": "HTML-koden er kopieret.",
+          "copyError": "Kunne ikke kopiere automatisk. Markér signaturen i forhåndsvisningen, og kopiér med Ctrl+C (⌘+C på Mac).",
+          "htmlCopyError": "Kunne ikke kopiere automatisk. Markér HTML-koden nedenfor, og kopiér den med Ctrl+C (⌘+C på Mac)."
+        },
+        "guideHeading": "Sådan indsætter du signaturen",
+        "guides": [
+          {
+            "title": "Gmail",
+            "steps": [
+              "Klik på \"Kopiér signatur\".",
+              "Åbn Gmail, klik på tandhjulet øverst til højre, og vælg \"Se alle indstillinger\".",
+              "Find \"Signatur\" på fanen \"Generelt\", klik på \"Opret ny\", og giv signaturen et navn.",
+              "Sæt signaturen ind i feltet (Ctrl+V eller ⌘+V), vælg den som standard, og klik på \"Gem ændringer\" nederst."
+            ]
+          },
+          {
+            "title": "Outlook på nettet (outlook.com og Microsoft 365)",
+            "steps": [
+              "Klik på \"Kopiér signatur\".",
+              "Klik på tandhjulet øverst til højre, og vælg \"Konti\" og derefter \"Signaturer\".",
+              "Klik på \"Ny signatur\", giv den et navn, og sæt signaturen ind i feltet.",
+              "Vælg den som standard for nye meddelelser og svar, og klik på \"Gem\"."
+            ]
+          },
+          {
+            "title": "Outlook til Windows og Mac",
+            "steps": [
+              "Klik på \"Kopiér signatur\".",
+              "Klassisk Outlook til Windows: \"Filer\" › \"Indstillinger\" › \"E-mail\" › \"Signaturer\". Nyt Outlook: tandhjulet › \"Konti\" › \"Signaturer\". Mac: \"Outlook\" › \"Indstillinger\" › \"Signaturer\".",
+              "Opret en ny signatur, og sæt den ind i redigeringsfeltet.",
+              "Vælg den som standard for din konto, og gem."
+            ]
+          },
+          {
+            "title": "Apple Mail (Mac)",
+            "steps": [
+              "Klik på \"Kopiér signatur\".",
+              "Åbn Mail, og vælg \"Mail\" › \"Indstillinger\" › \"Signaturer\".",
+              "Vælg kontoen, klik på +, slet standardteksten, og sæt signaturen ind.",
+              "Fjern fluebenet ved \"Brug altid min standardskrift\", så farver og størrelser bevares."
+            ]
+          }
+        ]
+      }
     }
   },
   "pages": {

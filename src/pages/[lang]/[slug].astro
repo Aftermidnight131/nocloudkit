@@ -8,6 +8,7 @@ import VcardTool from '../../tools/vcard/VcardTool.astro';
 import BarcodeTool from '../../tools/barcode/BarcodeTool.astro';
 import FaviconTool from '../../tools/favicon/FaviconTool.astro';
 import CsvTool from '../../tools/csv/CsvTool.astro';
+import SignatureTool from '../../tools/signature/SignatureTool.astro';
 import { CREDITS } from '../../config/credits';
 import { SITE } from '../../config/site';
 import { alternatesFor, slugRoutes, type Lang, type PageRef } from '../../config/routes';
@@ -61,6 +62,14 @@ const page = ref.kind === 'page' ? dict.pages[ref.id] : null;
   ref.kind === 'tool' && ref.id === 'csv' && (
     <ToolPage lang={lang} toolId="csv">
       <CsvTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'signature' && (
+    <ToolPage lang={lang} toolId="signature">
+      <SignatureTool lang={lang} />
     </ToolPage>
   )
 }

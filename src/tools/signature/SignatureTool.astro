@@ -1,0 +1,308 @@
+---
+// E-mailsignatur: formular til venstre, forhåndsvisning og kopiering til højre, design under formularen.
+// Signaturen bygges af src/lib/signature.ts; alt sker i browseren.
+import ToolSettings from '../../components/ToolSettings.astro';
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+import { DEFAULT_DESIGN, FONT_SIZES, SOCIAL_KEYS, TEMPLATES } from '../../lib/signature';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = getDict(lang).tools.signature;
+const ui = text.ui;
+const f = ui.fields;
+const ex = text.example;
+const d = ui.design;
+const strings = { msg: ui.msg, warnings: ui.warnings, labels: ui.labels, fields: ui.fields, title: text.name };
+
+const textField = (key: keyof typeof ex, type: 'text' | 'tel' | 'email' | 'url' = 'text', extra: Record<string, string> = {}) => ({ key, type, extra });
+const person = [textField('firstName'), textField('lastName'), textField('title'), textField('company')];
+const contact = [
+  textField('phone', 'tel', { inputmode: 'tel' }),
+  textField('mobile', 'tel', { inputmode: 'tel' }),
+  textField('email', 'email', { inputmode: 'email', spellcheck: 'false' }),
+  textField('website', 'url', { inputmode: 'url', spellcheck: 'false' }),
+];
+---
+
+<div class="tool-grid" data-signature-tool data-lang={lang} data-file-base={text.fileBase} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form autocomplete="off">
+    <div class="example-bar">
+      <button type="button" class="btn btn-secondary" data-clear-all hidden>{ui.clearAll}</button>
+      <p class="example-note" data-example-note aria-live="polite" hidden>{ui.exampleCleared}</p>
+    </div>
+    <fieldset>
+      <legend>{ui.personLegend}</legend>
+      <div class="row">
+        {
+          person.map(({ key, type }) => (
+            <div class="field">
+              <label for={`sig-${key}`}>{f[key]}</label>
+              <input id={`sig-${key}`} name={key} type={type} autocomplete="off" value={ex[key]} />
+            </div>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{ui.contactLegend}</legend>
+      <div class="panel">
+        <div class="row">
+          {
+            contact.map(({ key, type, extra }) => (
+              <div class="field">
+                <label for={`sig-${key}`}>{f[key]}</label>
+                <input id={`sig-${key}`} name={key} type={type} autocomplete="off" value={ex[key]} {...extra} />
+              </div>
+            ))
+          }
+        </div>
+        <div class="field">
+          <label for="sig-address">{f.address}</label>
+          <input id="sig-address" name="address" type="text" autocomplete="off" value={ex.address} />
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{ui.logoLegend}</legend>
+      <div class="field">
+        <label for="sig-logoUrl">{f.logoUrl}</label>
+        <input
+          id="sig-logoUrl"
+          name="logoUrl"
+          type="url"
+          inputmode="url"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="https://"
+          value={ex.logoUrl}
+          aria-describedby="sig-logo-help"
+        />
+        <p class="field-hint" id="sig-logo-help">{ui.logoHelp}</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{ui.socialLegend}</legend>
+      <p class="field-hint social-hint">{ui.socialHint}</p>
+      <div class="row">
+        {
+          SOCIAL_KEYS.map((key) => (
+            <div class="field">
+              <label for={`sig-${key}`}>{f[key]}</label>
+              <input id={`sig-${key}`} name={key} type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://" value={ex[key]} />
+            </div>
+          ))
+        }
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="tool-preview" aria-labelledby="sig-preview-heading">
+    <h2 class="preview-heading" id="sig-preview-heading">{ui.previewHeading}</h2>
+    <!-- Mailen vises på hvidt hos de fleste; forhåndsvisningen gør det samme, også i mørkt tema. -->
+    <div class="signature-preview" data-preview role="region" aria-label={ui.previewLabel}></div>
+    <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.empty}</p>
+    <div data-warnings aria-live="polite"></div>
+
+    <h2 class="export-heading">{ui.exportHeading}</h2>
+    <div class="export">
+      <button type="button" class="btn" data-copy-signature aria-describedby="sig-copy-hint" disabled>{ui.copySignature}</button>
+      <p class="field-hint" id="sig-copy-hint">{ui.copyHint}</p>
+      <div class="export-row wrap">
+        <button type="button" class="btn btn-secondary" data-copy-html disabled>{ui.copyHtml}</button>
+        <button type="button" class="btn btn-secondary" data-download-html disabled>{ui.downloadHtml}</button>
+      </div>
+      <p class="copied" data-copied aria-live="polite" hidden></p>
+    </div>
+    <details class="html-details">
+      <summary>{ui.htmlHeading}</summary>
+      <pre class="html-code"><code data-html></code></pre>
+    </details>
+  </section>
+
+  <ToolSettings summary={d.summary} data-settings>
+    <div class="settings-body">
+      <fieldset>
+        <legend>{d.template}</legend>
+        <div class="seg">
+          {
+            TEMPLATES.map((t) => (
+              <label>
+                <input type="radio" name="template" value={t} checked={t === DEFAULT_DESIGN.template} autocomplete="off" />
+                <span>{d.templates[t]}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <div class="design-row">
+        <div class="field color">
+          <input id="sig-accent" name="accent" type="color" value={DEFAULT_DESIGN.accent} autocomplete="off" />
+          <label for="sig-accent">{d.accent}</label>
+          <label class="visually-hidden" for="sig-accent-hex">{d.accentHex}</label>
+          <input
+            id="sig-accent-hex"
+            class="hex"
+            type="text"
+            value={DEFAULT_DESIGN.accent}
+            maxlength="7"
+            size="7"
+            spellcheck="false"
+            autocomplete="off"
+            aria-invalid="false"
+            aria-describedby="sig-accent-hex-error"
+          />
+          <p class="hex-error" id="sig-accent-hex-error" hidden>{d.hexInvalid}</p>
+        </div>
+        <div class="field">
+          <label for="sig-font-size">{d.fontSize}</label>
+          <select id="sig-font-size" name="fontSize" autocomplete="off">
+            {
+              (Object.keys(FONT_SIZES) as (keyof typeof FONT_SIZES)[]).map((size) => (
+                <option value={size} selected={size === DEFAULT_DESIGN.fontSize}>
+                  {d.fontSizes[size]}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+      </div>
+      <label class="check remember">
+        <input id="sig-remember" type="checkbox" autocomplete="off" />
+        {d.remember}
+      </label>
+    </div>
+  </ToolSettings>
+</div>
+
+<section class="guides" aria-labelledby="sig-guide-heading">
+  <h2 id="sig-guide-heading">{ui.guideHeading}</h2>
+  {
+    ui.guides.map((g) => (
+      <details class="guide">
+        <summary>{g.title}</summary>
+        <ol>
+          {g.steps.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ol>
+      </details>
+    ))
+  }
+</section>
+
+<script>
+  import { initSignatureTool } from './signature-app';
+  document.querySelectorAll<HTMLElement>('[data-signature-tool]').forEach(initSignatureTool);
+</script>
+
+<style>
+  .example-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .example-bar:not(:has(:not([hidden]))) {
+    display: none;
+  }
+  .example-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .social-hint {
+    margin-bottom: var(--space-2);
+  }
+  .preview-heading {
+    font-size: 1rem;
+    margin: 0 0 var(--space-2);
+  }
+  /* Signaturen står på hvidt som i en mail; dens farver er faste og følger ikke sidens tema. */
+  .signature-preview {
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+    overflow-x: auto;
+    min-height: 4rem;
+  }
+  .export > .field-hint {
+    margin-top: calc(-1 * var(--space-1));
+  }
+  .html-details {
+    margin-top: var(--space-3);
+  }
+  .html-details > summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .html-code {
+    max-height: 14rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-size: 0.75rem;
+    padding: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .settings-body {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  .design-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: end;
+  }
+  .field.color {
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    column-gap: var(--space-2);
+  }
+  .hex {
+    width: 6.5rem;
+    font-family: var(--mono);
+    grid-column: 1 / -1;
+  }
+  .hex[aria-invalid='true'] {
+    border-color: var(--danger-text);
+  }
+  .hex-error {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--danger-text);
+  }
+  .remember {
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-3);
+  }
+  .guides {
+    margin-top: var(--space-6);
+    max-width: 46rem;
+  }
+  .guide {
+    border-top: 1px solid var(--border);
+    padding: var(--space-2) 0;
+  }
+  .guide:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+  .guide > summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding-block: 0.4rem;
+  }
+</style>
