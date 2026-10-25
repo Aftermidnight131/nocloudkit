@@ -17,10 +17,13 @@ interface Props {
   jsonLd?: Record<string, unknown>;
   /** hreflang x-default. Standard: den engelske udgave af samme side; forsiderne bruger `/` (sprogvalg). */
   xDefault?: string;
+  /** Open Graph-billede (1200 × 630, laves af scripts/make-og.mjs). Standard: sitets eget kort. */
+  ogImage?: { path: string; alt: string };
 }
 
 const { lang, title, description, alternates, noindex = false, jsonLd, xDefault } = Astro.props;
 const dict = getDict(lang);
+const ogImage = Astro.props.ogImage ?? { path: `/og/site-${lang}.png`, alt: dict.home.h1 };
 const canonical = alternates ? new URL(alternates[lang], SITE.url).href : undefined;
 
 const brandCss =
@@ -48,6 +51,11 @@ const brandCss =
     <meta property="og:locale" content={dict.meta.ogLocale} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(ogImage.path, SITE.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content={SITE.colors.light.themeColor} />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content={SITE.colors.dark.themeColor} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

@@ -46,6 +46,46 @@ test.describe('det byggede site', () => {
     expect(offenders).toEqual([]);
   });
 
+  test('sitemap.xml har alle sider (ikke 404) med samme hreflang som siderne selv', () => {
+    const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+    const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({
+      loc: /<loc>([^<]+)<\/loc>/.exec(m[1])![1],
+      alternates: [...m[1].matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((x) => `${x[1]} ${x[2]}`).sort(),
+    }));
+    const pages = files('dist')
+      .map((f) => relative('dist', f).replace(/\\/g, '/'))
+      .filter((f) => f.endsWith('index.html'))
+      .map((f) => '/' + f.replace(/index\.html$/, ''));
+    expect(entries.map((e) => new URL(e.loc).pathname).sort()).toEqual(pages.sort());
+    for (const e of entries) {
+      const html = readFileSync(join('dist', new URL(e.loc).pathname, 'index.html'), 'utf8');
+      expect(html, e.loc).toContain(`<link rel="canonical" href="${e.loc}">`);
+      const inHead = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((x) => `${x[1]} ${x[2]}`).sort();
+      expect(inHead, e.loc).toEqual(e.alternates);
+    }
+  });
+
+  test('hver side har et Open Graph-billede på 1200 × 630, og værktøjerne har hver sit', () => {
+    const seen = new Set<string>();
+    for (const file of files('dist').filter((f) => f.endsWith('.html'))) {
+      const html = readFileSync(file, 'utf8');
+      if (!html.includes('property="og:title"')) continue; // Roden (sprogvalg) har ingen delingskort.
+      const url = /<meta property="og:image" content="([^"]+)">/.exec(html)?.[1];
+      expect(url, file).toBeTruthy();
+      const png = readFileSync(join('dist', new URL(url!).pathname));
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)], url).toEqual([1200, 630]);
+      expect(html, file).toMatch(/<meta property="og:image:alt" content="[^"]+">/);
+      seen.add(new URL(url!).pathname);
+    }
+    for (const id of ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature']) for (const lang of ['da', 'en']) expect(seen).toContain(`/og/${id}-${lang}.png`);
+    // Delingsbillederne skal ikke ligge i offline-cachen.
+    expect(readFileSync('dist/sw.js', 'utf8')).not.toContain('og/');
+  });
+
+  test('robots.txt tillader alt og peger på sitemap.xml', () => {
+    expect(readFileSync('dist/robots.txt', 'utf8')).toBe(`User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', SITE.url).href}\n`);
+  });
+
   test('404-siden findes, så Cloudflare Pages bruger den', () => {
     const page = readFileSync('dist/404.html', 'utf8');
     expect(page).toContain('<meta name="robots" content="noindex">');

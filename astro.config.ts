@@ -34,6 +34,8 @@ export default defineConfig({
       workbox: {
         // Alle sider og filer precaches, så værktøjerne virker offline efter første besøg.
         globPatterns: ['**/*.{html,js,css,svg,png,ico,webmanifest}'],
+        // Delingsbilledet bruges kun af sociale medier, ikke offline.
+        globIgnores: ['og/**'],
         navigateFallback: null,
         directoryIndex: 'index.html',
         cleanupOutdatedCaches: true,

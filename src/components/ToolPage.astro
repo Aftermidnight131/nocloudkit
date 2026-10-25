@@ -35,7 +35,14 @@ const jsonLd = {
 };
 ---
 
-<Base lang={lang} title={text.title} description={text.description} alternates={alternates} jsonLd={jsonLd}>
+<Base
+  lang={lang}
+  title={text.title}
+  description={text.description}
+  alternates={alternates}
+  jsonLd={jsonLd}
+  ogImage={{ path: `/og/${toolId}-${lang}.png`, alt: text.name }}
+>
   <article class="tool-page">
     <header class="intro">
       <h1>{text.h1}</h1>
