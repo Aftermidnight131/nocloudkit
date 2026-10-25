@@ -2,7 +2,7 @@
 
 **Status:** bygget og testet i Chromium og WebKit (Firefox kun i CI). Venter på "fortsæt". Fase 5 kræver domænet.
 **Lokalt:** typecheck 0 fejl, Vitest 103/103, Playwright 527 ✓ / 37 sprunget over (bevidst, fx udklipsholder kun i Chromium).
-**Commits:** `c35c4ac` "Eksport: intet klik må forsvinde" (inkl. besked 013 og `docs/OVERDRAGELSE.md`), derefter "Fase 4: e-mailsignatur".
+**Commits:** `c35c4ac` "Eksport: intet klik må forsvinde" (inkl. besked 013 og `docs/OVERDRAGELSE.md`), derefter `793660a` "Fase 4: e-mailsignatur".
 
 ## 1. Racen fra kørsel 2 (vCard, WebKit mobil)
 - **Hvor klikket forsvandt:** i pausen på 150 ms efter en ændring stod knappen aktiv med den gamle status. Når tjekket startede, blev knappen slået fra, og et klik i det øjeblik ramte en slået-fra knap: ingen download, ingen besked. Desuden returnerede `onExport` stille, når koden blev ændret under eksporten, og `specOnScreen` kunne give null, hvis et nyere tjek overhalede det første.
@@ -25,7 +25,7 @@
 - Tests: 11 unit og 15 e2e pr. projekt (escaping, kun tabeller/inline, begge MIME-typer i Chromium, Ryd alle felter, skabelonskift, logo-advarsler, Husk mit design, genskabte felter, engelsk side).
 
 ## Til Jakob
-1. **CI:** Send resultatet af begge kørsler (`c35c4ac` og "Fase 4"). Jeg kan ikke se, om den første er grøn. Er den rød, retter jeg den først.
+1. **CI:** Send resultatet af kørslen for `793660a` ("Fase 4"). Den indeholder også `c35c4ac`, hvis kørsel sandsynligvis blev afbrudt af det nye push (`concurrency`). Er den rød, retter jeg det først.
 2. **Test (spec):** indsæt signaturen i Gmail (web) og Outlook (web), og send en testmail til dig selv. Prøv gerne et logo fra en rigtig https-adresse.
 3. Vejledningernes menunavne er skrevet efter, hvad jeg ved om de aktuelle versioner. Ret dem, hvis din Gmail/Outlook viser noget andet.
 4. **STOP.** Fase 5 (tekster, SEO, lancering) kræver, at domænet er købt.
