@@ -35,9 +35,9 @@
   },
   "home": {
     "title": "NoCloudKit – gratis værktøjer, der kører i din browser",
-    "description": "Lav QR-koder, visitkort, stregkoder og meget mere direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
+    "description": "Lav QR-koder, visitkort, stregkoder, favicons og e-mailsignaturer, og ryd op i CSV-filer – direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
     "h1": "Værktøjer, der bliver på din enhed",
-    "lead": "Lav QR-koder, visitkort, stregkoder og meget mere direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
+    "lead": "Lav QR-koder, visitkort, stregkoder, favicons og e-mailsignaturer, og ryd op i CSV-filer – direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
     "benefits": [
       "Virker uden internet, når du først har besøgt siden",
       "Ingen vandmærker på det, du laver",
@@ -221,11 +221,11 @@
         },
         {
           "q": "Virker æ, ø og å?",
-          "a": "Ja. Kortet gemmes som UTF-8, så danske bogstaver kommer korrekt med på både iPhone og Android."
+          "a": "Ja. Kortet gemmes som UTF-8, det tegnsæt moderne telefoner og mailprogrammer bruger, så danske bogstaver kommer med."
         },
         {
           "q": "Hvorfor bliver QR-koden så tæt?",
-          "a": "Jo mere tekst, jo flere felter i koden. Udelad noten eller adressen, hvis koden skal trykkes lille."
+          "a": "Jo mere tekst, jo flere moduler (de små firkanter) skal koden have. Udelad noten eller adressen, hvis koden skal trykkes lille."
         },
         {
           "q": "Bliver mine oplysninger gemt et sted?",
@@ -282,7 +282,7 @@
       "name": "Stregkode-generator",
       "short": "EAN-13, EAN-8, UPC-A, Code 128 og Code 39 med kontrolciffer.",
       "title": "Gratis stregkode-generator – EAN-13, Code 128 og flere | NoCloudKit",
-      "description": "Lav stregkoder i EAN-13, EAN-8, UPC-A, Code 128 og Code 39. Kontrolcifferet beregnes og tjekkes automatisk. Hent som SVG eller PNG – gratis og uden upload.",
+      "description": "Lav stregkoder i EAN-13, EAN-8, UPC-A, Code 128 og Code 39. Kontrolcifferet beregnes og tjekkes automatisk. Hent som PNG, SVG eller PDF i den rigtige trykstørrelse – gratis og uden upload.",
       "h1": "Gratis stregkode-generator – EAN, UPC og Code 128",
       "lead": "Lav stregkoder til varer, lager og etiketter. Kontrolcifferet beregnes og tjekkes for dig.",
       "notes": [
@@ -292,7 +292,7 @@
         "Vælg format: EAN-13 eller EAN-8 til varer, UPC-A til det nordamerikanske marked, Code 128 eller Code 39 til interne koder.",
         "Skriv nummeret. Til EAN og UPC kan du udelade kontrolcifferet – det beregnes. Skriver du det med, bliver det tjekket.",
         "Juster højde, stregbredde og tekst under Indstillinger.",
-        "Hent stregkoden som PNG eller SVG. Brug SVG til tryk, så stregerne står skarpt."
+        "Hent stregkoden som PNG, SVG eller PDF. PDF'en har den rigtige trykstørrelse og kan skaleres fra 80 til 200 %. Udskriv den i 100 %."
       ],
       "faq": [
         {
@@ -313,7 +313,7 @@
         },
         {
           "q": "Hvor stor skal stregkoden trykkes?",
-          "a": "En EAN-13 er normalt omkring 37 × 26 mm. Mindre kan virke, men test altid med den scanner, der skal bruges."
+          "a": "En EAN-13 i standardstørrelse er ca. 37 mm bred inklusive de hvide kanter – det er størrelsen i PDF'en ved 100 %. Mindre kan virke, men test altid med den scanner, der skal bruges."
         }
       ],
       "fileBase": "stregkode",
@@ -475,7 +475,7 @@
         },
         {
           "q": "Hvordan finder værktøjet dubletter?",
-          "a": "To rækker er dubletter, hvis de valgte kolonner er ens – uden forskel på store og små bogstaver og mellemrum. Den første række beholdes. Rækker uden værdi i kolonnerne regnes ikke som dubletter."
+          "a": "To rækker er dubletter, hvis de valgte kolonner er ens – uden forskel på store og små bogstaver og på mellemrum før og efter værdien. Den første række beholdes. Rækker uden værdi i kolonnerne regnes ikke som dubletter."
         },
         {
           "q": "Hvad sker der med telefonnumrene?",
@@ -753,19 +753,35 @@
         {
           "heading": "Kort fortalt",
           "paragraphs": [
-            "NoCloudKit indsamler ingen personoplysninger. Alt, hvad du skriver eller vælger i værktøjerne – tekster, filer og logoer – behandles i din egen browser og sendes ikke til os eller andre."
+            "NoCloudKit indsamler ingen personoplysninger. Alt, hvad du skriver eller vælger i værktøjerne – tekster, filer og logoer – behandles i din egen browser og sendes ikke til os.",
+            "Den eneste undtagelse er et logo i e-mailsignaturen: dét henter din browser fra den adresse, du selv skriver (se nedenfor)."
           ]
         },
         {
           "heading": "Ingen cookies",
           "paragraphs": [
-            "Vi bruger ingen cookies, ingen sporing på tværs af sider, ingen annoncer og ingen scripts fra tredjeparter."
+            "Vi bruger ingen cookies, ingen sporing på tværs af sider og ingen annoncer. Siden indlæser ingen scripts fra andre end os selv."
+          ]
+        },
+        {
+          "heading": "Det, der gemmes på din enhed",
+          "paragraphs": [
+            "Sætter du flueben ved en af \"Husk … på denne enhed\"-indstillingerne i værktøjerne, gemmer din browser dine valg i sit lokale lager (localStorage) på den enhed, du bruger. Intet gemmes, før du selv sætter fluebenet.",
+            "QR-koder og vCard: farver, former og gennemsigtig baggrund – ikke logoet. Stregkoder: format, højde, stregbredde, forstørrelse i PDF og om teksten vises – ikke indholdet. E-mailsignatur: skabelon, accentfarve og skriftstørrelse – aldrig dine oplysninger.",
+            "Valgene slettes, når du fjerner fluebenet, eller når du sletter webstedsdata i browseren. De sendes aldrig nogen steder hen."
+          ]
+        },
+        {
+          "heading": "Logo i e-mailsignaturen",
+          "paragraphs": [
+            "Skriver du adressen på et logo, henter din browser billedet fra den adresse for at vise det og tjekke, at det kan indlæses – præcis som når du åbner et billede i en fane. Den server, der har billedet, kan derfor se din IP-adresse. Det er den eneste netværkstrafik i værktøjerne, og intet uploades eller sendes til os."
           ]
         },
         {
           "heading": "Besøgsstatistik",
           "paragraphs": [
-            "Vi tæller besøg med Cloudflare Web Analytics. Det bruger ikke cookies og gemmer ikke oplysninger, der kan identificere dig. Vi ser kun samlede tal, fx hvor mange der besøger en side."
+            "Vi planlægger at tælle besøg med Cloudflare Web Analytics. Den bruger ikke cookies og gemmer ikke oplysninger, der kan identificere dig; vi ser kun samlede tal, fx hvor mange der besøger en side. Den indlæser et lille script fra Cloudflare.",
+            "Statistikken er ikke slået til endnu. Denne side bliver opdateret, før det sker."
           ]
         },
         {

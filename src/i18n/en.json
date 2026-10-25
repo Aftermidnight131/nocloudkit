@@ -35,9 +35,9 @@
   },
   "home": {
     "title": "NoCloudKit – free tools that run in your browser",
-    "description": "Create QR codes, business cards, barcodes and more right in your browser. Nothing is uploaded, no account and no cookies.",
+    "description": "Create QR codes, business cards, barcodes, favicons and email signatures, and clean up CSV files – right in your browser. Nothing is uploaded, no account and no cookies.",
     "h1": "Tools that stay on your device",
-    "lead": "Create QR codes, business cards, barcodes and more right in your browser. Nothing is uploaded, no account and no cookies.",
+    "lead": "Create QR codes, business cards, barcodes, favicons and email signatures, and clean up CSV files – right in your browser. Nothing is uploaded, no account and no cookies.",
     "benefits": [
       "Works offline once you have visited the site",
       "No watermarks on what you create",
@@ -221,7 +221,7 @@
         },
         {
           "q": "Do accented letters work?",
-          "a": "Yes. The card is saved as UTF-8, so letters like é, ü and ø come through correctly on both iPhone and Android."
+          "a": "Yes. The card is saved as UTF-8, the character set modern phones and email apps use, so letters like é, ü and ø come through."
         },
         {
           "q": "Why is the QR code so dense?",
@@ -282,7 +282,7 @@
       "name": "Barcode generator",
       "short": "EAN-13, EAN-8, UPC-A, Code 128 and Code 39 with check digit.",
       "title": "Free Barcode Generator – EAN-13, Code 128 and More | NoCloudKit",
-      "description": "Create EAN-13, EAN-8, UPC-A, Code 128 and Code 39 barcodes. The check digit is calculated and verified automatically. Download as SVG or PNG – free, no upload.",
+      "description": "Create EAN-13, EAN-8, UPC-A, Code 128 and Code 39 barcodes. The check digit is calculated and verified automatically. Download as PNG, SVG or a true-to-size PDF – free, no upload.",
       "h1": "Free Barcode Generator – EAN, UPC and Code 128",
       "lead": "Create barcodes for products, stock and labels. The check digit is calculated and verified for you.",
       "notes": [
@@ -292,7 +292,7 @@
         "Choose a format: EAN-13 or EAN-8 for products, UPC-A for North America, Code 128 or Code 39 for internal codes.",
         "Enter the number. For EAN and UPC you can leave out the check digit – it is calculated. If you include it, it is verified.",
         "Adjust height, bar width and text under Settings.",
-        "Download the barcode as PNG or SVG. Use SVG for print so the bars stay sharp."
+        "Download the barcode as PNG, SVG or PDF. The PDF is true to size and can be scaled from 80 to 200%. Print it at 100%."
       ],
       "faq": [
         {
@@ -308,12 +308,12 @@
           "a": "EAN-13 for products in Europe, UPC-A for the US and Canada, EAN-8 for very small packs. Code 128 is the most flexible for stock and logistics, and Code 39 is used in older systems."
         },
         {
-          "q": "Why can I not use accented letters?",
+          "q": "Why can't I use accented letters?",
           "a": "Code 128 and Code 39 can only encode basic ASCII characters. Write the letters without accents instead."
         },
         {
           "q": "How large should the barcode be printed?",
-          "a": "An EAN-13 is usually around 37 × 26 mm. Smaller can work, but always test with the scanner that will be used."
+          "a": "A standard-size EAN-13 is about 37 mm wide including the white margins – that is the size of the PDF at 100%. Smaller can work, but always test with the scanner that will be used."
         }
       ],
       "fileBase": "barcode",
@@ -475,7 +475,7 @@
         },
         {
           "q": "How are duplicates found?",
-          "a": "Two rows are duplicates if the chosen columns are equal – ignoring upper and lower case and spaces. The first row is kept. Rows without a value in those columns are not treated as duplicates."
+          "a": "Two rows are duplicates if the chosen columns are equal – ignoring upper and lower case and spaces before and after the value. The first row is kept. Rows without a value in those columns are not treated as duplicates."
         },
         {
           "q": "What happens to phone numbers?",
@@ -753,37 +753,53 @@
         {
           "heading": "In short",
           "paragraphs": [
-            "NoCloudKit collects no personal data. Everything you type or choose in the tools – text, files and logos – is processed in your own browser and is never sent to us or anyone else."
+            "NoCloudKit collects no personal data. Everything you type or choose in the tools – text, files and logos – is processed in your own browser and is not sent to us.",
+            "The only exception is a logo in the email signature: your browser loads it from the address you type yourself (see below)."
           ]
         },
         {
           "heading": "No cookies",
           "paragraphs": [
-            "We use no cookies, no cross-site tracking, no ads and no third-party scripts."
+            "We use no cookies, no cross-site tracking and no ads. The site loads no scripts from anyone but ourselves."
+          ]
+        },
+        {
+          "heading": "What is stored on your device",
+          "paragraphs": [
+            "If you tick one of the \"Remember … on this device\" options in the tools, your browser stores your choices in its local storage (localStorage) on the device you are using. Nothing is stored until you tick the box yourself.",
+            "QR codes and vCard: colours, shapes and transparent background – not the logo. Barcodes: format, height, bar width, PDF scale and whether the text is shown – not the content. Email signature: template, accent colour and font size – never your details.",
+            "Your choices are deleted when you untick the box or clear the site data in your browser. They are never sent anywhere."
+          ]
+        },
+        {
+          "heading": "Logo in the email signature",
+          "paragraphs": [
+            "If you enter the address of a logo, your browser loads the image from that address to show it and check that it loads – just like opening an image in a tab. The server hosting the image can therefore see your IP address. This is the only network traffic in the tools, and nothing is uploaded or sent to us."
           ]
         },
         {
           "heading": "Visitor statistics",
           "paragraphs": [
-            "We count visits with Cloudflare Web Analytics. It uses no cookies and stores nothing that can identify you. We only see totals, such as how many people visit a page."
+            "We plan to count visits with Cloudflare Web Analytics. It uses no cookies and stores nothing that can identify you; we only see totals, such as how many people visit a page. It loads a small script from Cloudflare.",
+            "Statistics are not switched on yet. This page will be updated before that happens."
           ]
         },
         {
           "heading": "Hosting",
           "paragraphs": [
-            "The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives your IP address when the page is loaded, in order to deliver it and protect against attacks. We do not use or store that information ourselves."
+            "The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives your IP address when the page is requested, in order to deliver it and protect against attacks. We do not use or store that information ourselves."
           ]
         },
         {
           "heading": "Offline use",
           "paragraphs": [
-            "When you visit the site, your browser stores a copy of the tools so they also work offline. It is only the tools themselves – nothing about you. You can remove the copy by clearing site data in your browser."
+            "When you visit the site, your browser stores a copy of the tools so they also work without internet. It is only the tools themselves – no information about you. You can remove the copy by clearing the site data in your browser."
           ]
         },
         {
           "heading": "Contact",
           "paragraphs": [
-            "Questions about privacy? Write to {email}."
+            "If you have questions about privacy, write to {email}."
           ]
         }
       ]
