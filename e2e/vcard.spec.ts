@@ -3,16 +3,12 @@ import { expect, test } from './fixtures';
 import { EMPTY_VCARD, buildVCard, type VCardInput } from '../src/lib/vcard';
 import da from '../src/i18n/da.json' with { type: 'json' };
 import en from '../src/i18n/en.json' with { type: 'json' };
-import { afterRecheck, decodePng, downloadPng, downloadVia, expectVerified, openDesign, readDownload } from './helpers';
+import { afterRecheck, clickOutcome, decodePng, downloadPng, downloadVia, expectState, expectVerified, openDesign, readDownload, settled } from './helpers';
 
 const PATH = { da: '/da/vcard-visitkort/', en: '/en/vcard-business-card/' } as const;
 const ui = da.tools.vcard.ui;
 const example = da.tools.vcard.example as VCardInput;
 const KEYS = Object.keys(EMPTY_VCARD) as (keyof VCardInput)[];
-
-async function settle(page: Page) {
-  await expect(page.locator('[data-status]')).not.toHaveAttribute('data-state', 'checking', { timeout: 15_000 });
-}
 
 const field = (page: Page, key: keyof VCardInput) => page.locator(`#vc-${key}`);
 
@@ -30,7 +26,7 @@ test.describe('vCard-visitkort', () => {
 
   test('første ændring rydder resten af eksemplet', async ({ page }) => {
     await page.goto(PATH.da);
-    await settle(page);
+    await settled(page);
     await field(page, 'firstName').fill('Anna');
     for (const key of KEYS.filter((k) => k !== 'firstName')) await expect(field(page, key), key).toHaveValue('');
     await expect(field(page, 'firstName')).toHaveValue('Anna');
@@ -38,25 +34,35 @@ test.describe('vCard-visitkort', () => {
     // "Ryd alle felter" bliver stående, så brugeren også kan tømme sine egne indtastninger.
     await expect(page.getByRole('button', { name: ui.clearAll })).toBeVisible();
     // Kortet indeholder kun det, brugeren har skrevet.
-    await settle(page);
+    await settled(page);
     expect(decodePng(await downloadPng(page, 1024))).toBe(buildVCard({ ...EMPTY_VCARD, firstName: 'Anna' }));
+  });
+
+  test('klik på "Hent PNG" straks efter første ændring (som rydder eksemplet) giver det nye kort eller en besked', async ({ page }) => {
+    await page.goto(PATH.da);
+    await settled(page);
+    await page.locator('#qr-png-size').selectOption('1024');
+    await field(page, 'firstName').fill('Anna');
+    const result = await clickOutcome(page, page.locator('[data-export="png"]'));
+    if (result.kind === 'download') expect(decodePng(result.file)).toBe(buildVCard({ ...EMPTY_VCARD, firstName: 'Anna' }));
+    else expect(result.text).not.toBe('');
   });
 
   test('"Ryd alle felter" tømmer formularen, også egne indtastninger', async ({ page }) => {
     await page.goto(PATH.da);
-    await settle(page);
+    await settled(page);
     await field(page, 'firstName').fill('Anna');
     await field(page, 'email').fill('anna@eksempel.dk');
     await page.getByRole('button', { name: ui.clearAll }).click();
     for (const key of KEYS) await expect(field(page, key), key).toHaveValue('');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'empty');
+    await expectState(page, 'empty');
     await expect(page.getByRole('button', { name: ui.downloadVcf })).toBeDisabled();
     await expect(field(page, 'firstName')).toBeFocused();
   });
 
   test('.vcf er vCard 3.0 i UTF-8 med escaping af ; , og linjeskift', async ({ page }) => {
     await page.goto(PATH.da);
-    await settle(page);
+    await settled(page);
     await field(page, 'firstName').fill(example.firstName);
     await field(page, 'lastName').fill(example.lastName);
     await field(page, 'note').fill('Åbent; man, tirs\nLukket i weekenden');
@@ -77,7 +83,7 @@ test.describe('vCard-visitkort', () => {
 
   test('QR-koden afkodes til præcis det kort, formularen viser', async ({ page }) => {
     await page.goto(PATH.da);
-    await settle(page);
+    await settled(page);
     const input: VCardInput = {
       ...EMPTY_VCARD,
       firstName: 'Åse',
@@ -93,17 +99,17 @@ test.describe('vCard-visitkort', () => {
 
   test('for lang note: QR-fejl, men .vcf kan stadig hentes', async ({ page }) => {
     await page.goto(PATH.da);
-    await settle(page);
+    await settled(page);
     await field(page, 'firstName').fill('Mette');
     await field(page, 'note').fill('æ'.repeat(1500));
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'too-long');
+    await expectState(page, 'too-long');
     await expect(page.locator('[data-status]')).toHaveText(ui.msg.tooLong);
     await expect(page.getByRole('button', { name: ui.downloadVcf })).toBeEnabled();
   });
 
   test('autofyld via change-event opdaterer koden', async ({ page }) => {
     await page.goto(PATH.da);
-    await settle(page);
+    await settled(page);
     await afterRecheck(page, async () => {
       // Autofyld sætter værdien og udløser kun "change" i nogle browsere.
       await field(page, 'firstName').evaluate((el: HTMLInputElement) => {
@@ -116,10 +122,10 @@ test.describe('vCard-visitkort', () => {
 
   test('QR-delen genbruger blokering og "Hent alligevel"', async ({ page }) => {
     await page.goto(PATH.da);
-    await settle(page);
+    await settled(page);
     await openDesign(page);
     await page.locator('#qr-fg').fill('#f4f4f4');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'unscannable', { timeout: 15_000 });
+    await expectState(page, 'unscannable');
     await expect(page.getByRole('button', { name: da.tools.qr.ui.exportPng })).toBeDisabled();
     await page.getByRole('button', { name: da.tools.qr.ui.downloadAnyway }).click();
     await expect(page.getByRole('button', { name: da.tools.qr.ui.exportPng })).toBeEnabled();

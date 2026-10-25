@@ -52,6 +52,8 @@ export function initVcardTool(root: HTMLElement): void {
 
   function onEdit(e: Event) {
     endExample(e.target);
+    // Med det samme, ikke først efter QR-tjekkets pause: et klik på .vcf må aldrig ramme en tom formular.
+    vcfButton.disabled = !buildVCard(read());
     studio.schedule();
   }
 
@@ -70,6 +72,7 @@ export function initVcardTool(root: HTMLElement): void {
   vcfButton.addEventListener('click', () => {
     const input = read();
     const text = buildVCard(input, { fold: true });
+    // Knappen er slået fra, når formularen er tom (onEdit/onUpdate), så her går intet klik tabt.
     if (!text) return;
     download(new Blob([text], { type: 'text/vcard;charset=utf-8' }), vcardFileName(input, fallbackName));
   });

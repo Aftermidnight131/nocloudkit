@@ -181,6 +181,7 @@
           "exportError": "Filen kunne ikke laves. Prøv igen.",
           "fragile": "Kan scannes, men kan være svær at læse i små tryk eller på afstand – gør logoet mindre eller øg kontrasten.",
           "exportUnscannable": "Den færdige fil kunne ikke scannes, så den er ikke hentet. Gør logoet mindre eller øg kontrasten.",
+          "exportChanged": "Koden blev ændret, mens filen blev lavet, så intet er hentet. Klik igen.",
           "copied": "Kopieret!",
           "copyError": "Billedet kunne ikke kopieres. Brug \"Hent PNG\" i stedet.",
           "printSize": "Anbefalet min. trykstørrelse: {n} × {n} mm (scanning på ca. 20–30 cm afstand)",

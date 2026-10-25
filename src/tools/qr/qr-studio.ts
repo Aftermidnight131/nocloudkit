@@ -22,6 +22,7 @@ export type QrMessages = {
   exportError: string;
   fragile: string;
   exportUnscannable: string;
+  exportChanged: string;
   copied: string;
   copyError: string;
   printSize: string;
@@ -97,6 +98,7 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
   const overrideButton = $<HTMLButtonElement>('[data-override]');
   const copyButton = $<HTMLButtonElement>('[data-copy]');
   const copiedEl = $<HTMLElement>('[data-copied]');
+  const exportNote = $<HTMLElement>('[data-export-note]');
   const testHint = $<HTMLElement>('[data-test-hint]');
   const printSizeEl = $<HTMLElement>('[data-print-size]');
   const transparentInput = $<HTMLInputElement>('#qr-transparent');
@@ -126,6 +128,10 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
   let scheduledKey = '';
   let renderedKey = '';
   let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Knappernes tilstand fra sidste færdige tjek; under et nyt tjek bevares den (se refreshExport). */
+  let exportOpen = false;
+  /** Afsluttes, når det seneste tjek er færdigt. */
+  let checkDone: Promise<void> = Promise.resolve();
 
   const designField = (name: string) => root.querySelector<HTMLInputElement>(`[name="${name}"]`)!;
 
@@ -164,6 +170,15 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
     statusEl.className = `notice notice-${kind}`;
     statusEl.textContent = text;
     statusEl.dataset.state = state;
+    markSettled();
+  }
+
+  /**
+   * `data-settled` er "true", når status gælder den kode, formularen viser lige nu (intet tjek kører eller venter).
+   * Statusteksten bliver stående i pausen efter et tastetryk; attributten fortæller, at den er forældet.
+   */
+  function markSettled() {
+    statusEl.dataset.settled = String(statusEl.dataset.state !== 'checking' && snapshot() === renderedKey);
   }
 
   /** Eksport er kun åben for koder, der har bestået scan-tjekket – eller som brugeren aktivt har valgt at hente alligevel. */
@@ -173,8 +188,10 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
 
   function refreshExport() {
     const spec = current;
-    const allowed = exportAllowed(spec);
-    for (const b of actionButtons) b.disabled = !allowed || exporting;
+    // Under et nyt tjek bevarer knapperne deres tilstand. Et klik venter så på tjekket (specOnScreen) i stedet for at
+    // ramme en knap, der netop er slået fra – det klik ville forsvinde uden download og uden besked.
+    if (!spec || spec.level !== 'pending') exportOpen = exportAllowed(spec);
+    for (const b of actionButtons) b.disabled = !exportOpen || exporting;
     overrideButton.hidden = !(spec && spec.level === 'fail' && !spec.override);
   }
 
@@ -217,7 +234,18 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
   async function update() {
     clearTimeout(timer);
     const key = snapshot();
-    if (key === renderedKey) return;
+    if (key === renderedKey) {
+      // Fx en ændring, der blev fortrudt i pausen: koden på skærmen er stadig den tjekkede.
+      markSettled();
+      return;
+    }
+    const run = check(key);
+    checkDone = run;
+    await run;
+  }
+
+  /** Tegner og tjekker koden for `key`. Afbrydes stille, hvis et nyere tjek er startet imens. */
+  async function check(key: string) {
     renderedKey = scheduledKey = key;
     const id = ++seq;
     syncLogoUi();
@@ -307,6 +335,7 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
       scheduledKey = key;
       edits++;
     }
+    if (key !== renderedKey) statusEl.dataset.settled = 'false';
     clearTimeout(timer);
     timer = setTimeout(() => void update(), 150);
   }
@@ -325,23 +354,42 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
     void update();
   }
 
-  /** Laver filen, afkoder den lokalt og henter den kun, hvis den kan scannes (eller brugeren har valgt "Hent alligevel"). */
   /**
-   * Koden, der skal eksporteres: er formularen ændret siden sidste tjek (fx klik på "Hent PNG" mindre end 150 ms
-   * efter et tastetryk), tjekkes den nye kode først. Ellers fik brugeren den gamle kode.
+   * Koden, der skal eksporteres: den, skærmen viser, når dens tjek er færdigt. Er formularen ændret siden sidste tjek
+   * (fx klik på "Hent PNG" mindre end 150 ms efter et tastetryk), tjekkes den nye kode først; kører et tjek, ventes der.
+   * `changed`: koden blev ved med at ændre sig. Ellers er `spec` null, når status allerede forklarer hvorfor
+   * (tom, for lang, kan ikke scannes eller fejl).
    */
-  async function specOnScreen(): Promise<Spec | null> {
-    if (snapshot() !== renderedKey) await update();
-    return exportAllowed(current) ? current : null;
+  async function specOnScreen(): Promise<{ spec: Spec | null; changed: boolean }> {
+    for (let i = 0; i < 5; i++) {
+      if (snapshot() !== renderedKey) await update();
+      else if (current?.level === 'pending') await checkDone;
+      else return { spec: exportAllowed(current) ? current : null, changed: false };
+    }
+    return { spec: null, changed: true };
   }
 
+  /** Besked under knapperne, når en eksport ikke blev til en fil, fordi koden ændrede sig. Bliver stående til næste klik. */
+  function showChanged() {
+    exportNote.textContent = msg.exportChanged;
+    exportNote.hidden = false;
+  }
+
+  /**
+   * Laver filen, afkoder den lokalt og henter den kun, hvis den kan scannes (eller brugeren har valgt "Hent alligevel").
+   * Et klik på en aktiv knap ender altid i en download eller en synlig besked.
+   */
   async function onExport(button: HTMLButtonElement) {
+    // Knapperne er slået fra i begge tilfælde, så her kan intet klik gå tabt.
     if (!current || exporting) return;
     const kind = button.dataset.export;
     exporting = true;
+    exportNote.hidden = true;
     refreshExport();
     try {
-      const spec = await specOnScreen();
+      const { spec, changed } = await specOnScreen();
+      if (changed) showChanged();
+      // Uden spec forklarer status, hvorfor intet hentes (tom, for lang, kan ikke scannes).
       if (!spec) return;
       const editsAtStart = edits;
       let file: Blob;
@@ -380,8 +428,11 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
         });
         file = new Blob([pdf as BlobPart], { type: 'application/pdf' });
       }
-      // Er koden ændret undervejs, hentes intet – brugeren skal ikke få den gamle kode.
-      if (spec !== current || edits !== editsAtStart) return;
+      // Er koden ændret undervejs, hentes intet – brugeren skal ikke få den gamle kode – men det siges.
+      if (spec !== current || edits !== editsAtStart) {
+        showChanged();
+        return;
+      }
       download(file, filename);
     } catch (err) {
       console.error(err);
@@ -400,10 +451,13 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
     if (!current || exporting) return;
     const size = Number(pngSize.value);
     exporting = true;
+    exportNote.hidden = true;
     refreshExport();
     const png = (async () => {
-      const spec = await specOnScreen();
-      if (!spec) throw new Error('stale');
+      const { spec, changed } = await specOnScreen();
+      if (changed) throw new Error('stale');
+      // Status forklarer allerede, hvorfor koden ikke kan kopieres.
+      if (!spec) throw new Error('blocked');
       const editsAtStart = edits;
       const file = await render(spec, size, 'png');
       const image = await blobToImageData(file, CHECK_BACKGROUND);
@@ -426,8 +480,9 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
           () => '',
           (e: Error) => e.message,
         );
-        if (reason === 'stale') return;
-        if (reason === 'unscannable') setStatus('danger', msg.exportUnscannable, 'export-unscannable');
+        if (reason === 'blocked') return;
+        if (reason === 'stale') showChanged();
+        else if (reason === 'unscannable') setStatus('danger', msg.exportUnscannable, 'export-unscannable');
         else {
           console.error(err);
           setStatus('danger', msg.copyError, 'copy-error');

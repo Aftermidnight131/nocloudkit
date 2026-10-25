@@ -32,10 +32,9 @@ export function decodePng(buffer: Buffer): string | null {
  * ellers kunne testen læse den gamle "verificeret" status, før den nye kode er tjekket.
  */
 export async function fillQr<T extends QrType>(page: Page, type: T, input: QrInput[T]) {
-  const status = page.locator('[data-status]');
-  await expect(status).not.toHaveAttribute('data-state', 'checking', { timeout: 15_000 });
+  await settled(page);
   await page.locator('#qr-url').fill('');
-  await expect(status).toHaveAttribute('data-state', 'empty');
+  await expectState(page, 'empty');
   await page.getByRole('radio', { name: ui.types[type], exact: true }).check();
   const v = input as Record<string, string | boolean>;
   switch (type) {
@@ -66,8 +65,23 @@ export async function fillQr<T extends QrType>(page: Page, type: T, input: QrInp
   }
 }
 
+/**
+ * Venter, til QR-status gælder koden på skærmen. Efter en ændring står den gamle status (fx "verificeret") i en
+ * kort pause, før det nye tjek starter; studiet markerer den som forældet med `data-settled="false"` imens.
+ * Alle tests, der læser QR-status eller eksporterer efter en ændring, skal gå gennem denne (eller expectState).
+ */
+export async function settled(page: Page) {
+  await expect(page.locator('[data-status]')).toHaveAttribute('data-settled', 'true', { timeout: 15_000 });
+}
+
+/** Venter på et færdigt tjek af koden på skærmen og forventer `state`. */
+export async function expectState(page: Page, state: string | RegExp) {
+  await settled(page);
+  await expect(page.locator('[data-status]')).toHaveAttribute('data-state', state);
+}
+
 export async function expectVerified(page: Page, text: string = ui.msg.verified) {
-  await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'verified', { timeout: 15_000 });
+  await expectState(page, 'verified');
   await expect(page.locator('[data-status]')).toHaveText(text);
 }
 
@@ -100,7 +114,7 @@ export async function afterRecheck(page: Page, action: () => Promise<void>) {
   await action();
   await page.waitForTimeout(250);
   await expect.poll(() => page.evaluate(() => (window as unknown as { __checks: number }).__checks), { timeout: 15_000 }).toBeGreaterThan(0);
-  await expect(page.locator('[data-status]')).not.toHaveAttribute('data-state', 'checking', { timeout: 15_000 });
+  await settled(page);
 }
 
 /**
@@ -119,6 +133,26 @@ export async function simulateRestoredFields(page: Page, values: Record<string, 
       }
     });
   }, values);
+}
+
+/**
+ * Klikker og venter på det første af: en download eller en synlig besked (eksport-note eller en fejlstatus).
+ * Bruges til at vise, at et klik aldrig forsvinder uden resultat.
+ */
+export async function clickOutcome(
+  page: Page,
+  button: ReturnType<Page['locator']>,
+): Promise<{ kind: 'download'; file: Buffer } | { kind: 'message'; text: string }> {
+  const message = page.locator('[data-export-note]:not([hidden]), [data-status][data-state^="export-"], [data-status][data-state="unscannable"]');
+  const download = page.waitForEvent('download', { timeout: 15_000 });
+  await button.click();
+  const first = await Promise.race([
+    download.then((d) => ({ kind: 'download' as const, d })),
+    message.first().waitFor({ state: 'visible', timeout: 15_000 }).then(() => ({ kind: 'message' as const })),
+  ]);
+  if (first.kind === 'download') return { kind: 'download', file: await readDownload(first.d) };
+  download.catch(() => {});
+  return { kind: 'message', text: (await message.first().textContent()) ?? '' };
 }
 
 export async function downloadVia(page: Page, button: ReturnType<Page['locator']>): Promise<Buffer> {

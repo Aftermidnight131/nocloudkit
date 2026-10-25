@@ -1,3 +1,4 @@
+import { type Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { QR_TYPES, buildPayload } from '../src/lib/qr/payload';
 import { QR_CASES } from '../tests/unit/fixtures';
@@ -6,7 +7,7 @@ import { SITE } from '../src/config/site';
 import { PNG } from 'pngjs';
 import { toUtf8ByteString } from '../src/lib/qr/payload';
 import { makeQr, minPrintSizeMm } from '../src/lib/qr/matrix';
-import { LOGO_SVG, afterRecheck, decodePng, downloadPng, downloadVia, expectVerified, fillQr, makeLogoPng, openDesign, simulateRestoredFields } from './helpers';
+import { LOGO_SVG, afterRecheck, clickOutcome, decodePng, downloadPng, downloadVia, expectState, expectVerified, fillQr, makeLogoPng, openDesign, readDownload, settled, simulateRestoredFields } from './helpers';
 
 const ui = da.tools.qr.ui;
 const QR_PATH = '/da/qr-kode-generator/';
@@ -76,7 +77,7 @@ test.describe('Evigheds-QR rundtur', () => {
       await page.locator('#qr-logo').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: makeLogoPng() });
       await expect(page.locator('[data-ec]')).toHaveText(ui.msg.ecAuto);
       // Med logo kan stresstesten med rette melde "svær at læse" (fx Wi-Fi, der giver en stor kode); eksport er tilladt i begge tilfælde.
-      await expect(page.locator('[data-status]')).toHaveAttribute('data-state', /^(verified|fragile)$/, { timeout: 15_000 });
+      await expectState(page, /^(verified|fragile)$/);
       const png = await downloadPng(page, 1024);
       expect(decodePng(png)).toBe(expected);
     });
@@ -118,7 +119,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     await openDesign(page);
     await page.locator('#qr-fg').fill('#f4f4f4');
     await expect(page.locator('[data-warning="contrast"]')).toBeVisible();
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'unscannable', { timeout: 15_000 });
+    await expectState(page, 'unscannable');
     await expect(page.locator('[data-status]')).toHaveText(ui.msg.unscannable);
   });
 
@@ -128,7 +129,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     await expect(anyway).toBeHidden();
     await openDesign(page);
     await page.locator('#qr-fg').fill('#f4f4f4');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'unscannable', { timeout: 15_000 });
+    await expectState(page, 'unscannable');
     for (const b of await page.locator('[data-export]').all()) await expect(b).toBeDisabled();
     await anyway.click();
     await expect(anyway).toBeHidden();
@@ -137,7 +138,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     expect(file.subarray(1, 4).toString('latin1')).toBe('PNG');
     // Ny ændring nulstiller valget.
     await page.locator('#qr-fg').fill('#f0f0f0');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'unscannable', { timeout: 15_000 });
+    await expectState(page, 'unscannable');
     await expect(png).toBeDisabled();
     await expect(anyway).toBeVisible();
   });
@@ -152,38 +153,50 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     });
     await page.locator('#qr-fg').fill('#9a9a9a');
     const status = page.locator('[data-status]');
-    await expect(status).toHaveAttribute('data-state', /^(fragile|unscannable)$/, { timeout: 15_000 });
+    await expectState(page, /^(fragile|unscannable)$/);
     if ((await status.getAttribute('data-state')) === 'fragile') {
       await expect(status).toHaveText(ui.msg.fragile);
       await expect(page.getByRole('button', { name: ui.exportPng })).toBeEnabled();
     }
   });
 
-  test('eksport er slået fra, mens scan-tjekket kører', async ({ page }) => {
+  /** Gør scan-tjekket langsomt, så et klik med sikkerhed lander, mens det kører. */
+  async function slowCheck(page: Page) {
     await page.evaluate(() => {
-      const status = document.querySelector('[data-status]') as HTMLElement;
-      const button = document.querySelector('[data-export]') as HTMLButtonElement;
-      const seen: { state?: string; disabled: boolean }[] = [];
-      // Observatøren gemmes på window, så den ikke bliver ryddet væk af garbage collection.
-      const obs = new MutationObserver(() => seen.push({ state: status.dataset.state, disabled: button.disabled }));
-      obs.observe(status, { attributes: true, attributeFilter: ['data-state'] });
-      Object.assign(window, { __seen: seen, __obs: obs });
+      const orig = window.createImageBitmap.bind(window);
+      window.createImageBitmap = (async (...args: Parameters<typeof createImageBitmap>) => {
+        await new Promise((r) => setTimeout(r, 600));
+        return orig(...args);
+      }) as typeof createImageBitmap;
     });
+  }
+
+  test('klik under scan-tjekket venter på tjekket og henter den nye kode', async ({ page }) => {
+    await slowCheck(page);
     await page.locator('#qr-url').fill('https://nocloudkit.example/ny');
-    type Seen = { state?: string; disabled: boolean }[];
-    const read = () => page.evaluate(() => (window as unknown as { __seen: Seen }).__seen);
-    // Status står allerede på "verified" fra før, så vent på et nyt resultat efter ændringen.
-    await expect.poll(async () => (await read()).some((s) => s.state === 'verified'), { timeout: 15_000 }).toBe(true);
-    const seen = await read();
-    const checking = seen.filter((s) => s.state === 'checking');
-    expect(checking.length).toBeGreaterThan(0);
-    expect(checking.every((s) => s.disabled)).toBe(true);
+    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'checking');
+    // Knappen bevarer sin tilstand under tjekket, så klikket ikke rammer en knap, der lige er slået fra.
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-export="png"]').click()]);
+    expect(decodePng(await readDownload(download))).toBe('https://nocloudkit.example/ny');
+  });
+
+  test('klik under scan-tjekket på en kode, der ikke kan scannes: ingen fil, men en synlig besked', async ({ page }) => {
+    let downloads = 0;
+    page.on('download', () => downloads++);
+    await openDesign(page);
+    await slowCheck(page);
+    await page.locator('#qr-fg-hex').fill('#f4f4f4');
+    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'checking');
+    const result = await clickOutcome(page, page.locator('[data-export="png"]'));
+    expect(result.kind).toBe('message');
+    await expectState(page, 'unscannable');
+    expect(downloads).toBe(0);
   });
 
   test('for langt indhold rydder forhåndsvisningen', async ({ page }) => {
     await expect(page.locator('[data-preview] canvas')).toHaveCount(1);
     await page.locator('#qr-url').fill(`https://nocloudkit.example/${'æ'.repeat(1500)}`);
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'too-long');
+    await expectState(page, 'too-long');
     await expect(page.locator('[data-preview] canvas, [data-preview] svg')).toHaveCount(0);
     await expect(page.getByRole('button', { name: ui.exportPng })).toBeDisabled();
   });
@@ -194,12 +207,12 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     await page.locator('#qr-bg').fill('#000000');
     await expect(page.locator('[data-warning="inverted"]')).toBeVisible();
     // jsQR kan læse den inverterede kode, men mange telefonscannere kan ikke: aldrig grønt flueben.
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'fragile', { timeout: 15_000 });
+    await expectState(page, 'fragile');
     await expect(page.locator('[data-status]')).toHaveText(ui.msg.fragile);
     await expect(page.getByRole('button', { name: ui.exportPng })).toBeEnabled();
   });
 
-  test('eksport-lås: ændres koden under eksporten, hentes intet', async ({ page }) => {
+  test('eksport-lås: ændres koden under eksporten, hentes intet, og det siges', async ({ page }) => {
     let downloads = 0;
     page.on('download', () => downloads++);
     await page.locator('#qr-png-size').selectOption('2048');
@@ -215,15 +228,30 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     // Alle knapper er låst, mens filen laves.
     await expect(page.getByRole('button', { name: ui.exportSvg, exact: true })).toBeDisabled();
     await afterRecheck(page, () => page.locator('#qr-url').fill('https://nocloudkit.example/ny'));
+    await expect(page.locator('[data-export-note]')).toHaveText(ui.msg.exportChanged, { timeout: 5_000 });
     await page.waitForTimeout(1000);
     expect(downloads).toBe(0);
-    // Næste eksport virker og indeholder den nye kode.
+    // Næste eksport virker, indeholder den nye kode, og beskeden forsvinder.
     expect(decodePng(await downloadPng(page, 512))).toBe('https://nocloudkit.example/ny');
+    await expect(page.locator('[data-export-note]')).toBeHidden();
+  });
+
+  test('klik på "Hent PNG" lige efter en ændring giver den nye kode eller en synlig besked – aldrig ingenting', async ({ page }) => {
+    // Straks (før pausen på 150 ms) og midt i det nye tjek: i begge tilfælde skal klikket give et resultat.
+    for (const [i, wait] of [0, 170, 0, 170].entries()) {
+      const url = `https://nocloudkit.example/straks-${i}`;
+      await page.locator('#qr-url').fill(url);
+      if (wait) await page.waitForTimeout(wait);
+      const result = await clickOutcome(page, page.locator('[data-export="png"]'));
+      if (result.kind === 'download') expect(decodePng(result.file)).toBe(url);
+      else expect(result.text).not.toBe('');
+      await settled(page);
+    }
   });
 
   test('blur efter skrivning afbryder ikke eksporten', async ({ page }) => {
     await page.locator('#qr-url').fill('https://nocloudkit.example/blur');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'verified', { timeout: 15_000 });
+    await expectState(page, 'verified');
     // Klik direkte fra feltet: blur udløser "change", men intet er ændret.
     expect(decodePng(await downloadVia(page, page.getByRole('button', { name: ui.exportPng })))).toBe('https://nocloudkit.example/blur');
   });
@@ -233,7 +261,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     const hex = page.locator('#qr-fg-hex');
     await hex.fill('#0b6b4e');
     await expect(page.locator('#qr-fg')).toHaveValue('#0b6b4e');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'verified', { timeout: 15_000 });
+    await expectState(page, 'verified');
     await hex.fill('123');
     await expect(page.locator('#qr-fg')).toHaveValue('#112233');
     await hex.fill('zz');
@@ -264,7 +292,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     for (const bad of ['<script', 'onload', 'onclick', 'foreignObject', 'javascript:', 'evil.example']) expect(logo, bad).not.toContain(bad);
     expect(logo).toContain('<circle');
     expect(logo).toContain('>LK<');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', /^(verified|fragile)$/, { timeout: 15_000 });
+    await expectState(page, /^(verified|fragile)$/);
     // SVG-eksporten indeholder logoet som renset vektor.
     const svg = (await downloadVia(page, page.getByRole('button', { name: ui.exportSvg, exact: true }))).toString('utf8');
     expect(svg).toContain('data:image/svg+xml;base64,');
@@ -281,7 +309,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     await expect(page.locator('#qr-bg')).toBeDisabled();
     await expect(page.locator('#qr-bg-hex')).toBeDisabled();
     await expect(page.getByText(ui.design.transparentNote)).toBeVisible();
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'verified', { timeout: 15_000 });
+    await expectState(page, 'verified');
     const file = await downloadPng(page, 512);
     const png = PNG.sync.read(file);
     expect(png.data[3]).toBe(0); // øverste venstre pixel (stillezonen) er gennemsigtig
@@ -327,7 +355,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
 
   test('tomt felt slår eksport fra', async ({ page }) => {
     await page.getByLabel(ui.fields.url).fill('');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'empty');
+    await expectState(page, 'empty');
     await expect(page.getByRole('button', { name: ui.exportPng })).toBeDisabled();
   });
 });
@@ -339,7 +367,7 @@ test.describe('Husk mit design', () => {
     await openDesign(page);
     await page.locator('#qr-fg-hex').fill('#0b6b4e');
     await page.locator('#qr-dots').selectOption('dots');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'verified', { timeout: 15_000 });
+    await expectState(page, 'verified');
     await page.getByLabel(ui.design.remember).check();
     await page.reload();
     await openDesign(page);
@@ -401,7 +429,7 @@ test.describe('Husk mit design', () => {
     await openDesign(page);
     await page.getByLabel(ui.design.remember).check();
     await page.locator('#qr-fg-hex').fill('#222222');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'verified', { timeout: 15_000 });
+    await expectState(page, 'verified');
     expect(errors).toEqual([]);
   });
 });

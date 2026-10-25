@@ -181,6 +181,7 @@
           "exportError": "The file could not be created. Please try again.",
           "fragile": "Scannable, but may be hard to read in small print or from a distance – make the logo smaller or increase the contrast.",
           "exportUnscannable": "The finished file could not be scanned, so it was not downloaded. Make the logo smaller or increase the contrast.",
+          "exportChanged": "The code changed while the file was being made, so nothing was downloaded. Click again.",
           "copied": "Copied!",
           "copyError": "The image could not be copied. Use \"Download PNG\" instead.",
           "printSize": "Recommended minimum print size: {n} × {n} mm (scanning at about 20–30 cm)",

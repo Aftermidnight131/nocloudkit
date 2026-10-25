@@ -2,6 +2,7 @@ import { expect, test } from './fixtures';
 import { LANGS, alternatesFor, slugRoutes, type PageRef } from '../src/config/routes';
 import { SITE } from '../src/config/site';
 import da from '../src/i18n/da.json' with { type: 'json' };
+import { expectState } from './helpers';
 
 // Det gamle navn sammensættes, så en søgning efter det i koden kun finder historik i docs/.
 const OLD_NAME = ['lokal', 'kit'].join('');
@@ -90,10 +91,10 @@ test.describe('fælles sider', () => {
     test.skip(browserName === 'webkit', 'Safari springer links over med Tab som standard');
     await page.goto('/da/qr-kode-generator/');
     await page.locator('#qr-url').fill('');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'empty');
+    await expectState(page, 'empty');
     await page.locator('#qr-url').focus();
     await page.keyboard.type('nocloudkit.example');
-    await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'verified', { timeout: 15_000 });
+    await expectState(page, 'verified');
     // Typevælgeren er en radiogruppe: pil skifter type.
     await page.getByRole('radio', { name: da.tools.qr.ui.types.url }).focus();
     await page.keyboard.press('ArrowRight');
