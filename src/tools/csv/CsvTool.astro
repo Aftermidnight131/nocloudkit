@@ -1,0 +1,230 @@
+---
+// CSV-renser: indlæsning, rensning og eksport sker i en Web Worker (csv-worker.ts), så store filer ikke fryser siden.
+import ToolSettings from '../../components/ToolSettings.astro';
+import type { Lang } from '../../config/routes';
+import { POSTNUMRE } from '../../data/postnumre';
+import { getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = getDict(lang).tools.csv;
+const ui = text.ui;
+const s = ui.settings;
+const hasPostal = POSTNUMRE.length > 0;
+const strings = {
+  msg: ui.msg,
+  exampleNote: ui.exampleNote,
+  fileLoaded: ui.fileLoaded,
+  detected: ui.detected,
+  roleNone: ui.roleNone,
+  issues: ui.issues,
+  issueColumn: ui.issueColumn,
+  previewHeading: ui.previewHeading,
+  showFlagged: ui.showFlagged,
+  hideFlagged: ui.hideFlagged,
+  flaggedMore: ui.flaggedMore,
+  sepNames: { ';': ui.sepSemicolon, ',': ui.sepComma, '\t': ui.sepTab },
+};
+const roles = [
+  { key: 'email', label: ui.roleEmail },
+  { key: 'phone', label: ui.rolePhone },
+  { key: 'cvr', label: ui.roleCvr },
+  ...(hasPostal ? [{ key: 'postal', label: ui.rolePostal }] : []),
+];
+const stats = Object.entries(ui.stats).filter(([key]) => hasPostal || key !== 'unknownPostal');
+---
+
+<div
+  class="tool-grid"
+  data-csv-tool
+  data-lang={lang}
+  data-file-base={text.fileBase}
+  data-strings={JSON.stringify(strings)}
+  data-example={text.exampleCsv}
+  data-example-name={text.exampleName}
+>
+  <form class="tool-content" data-form autocomplete="off">
+    <div class="field">
+      <input id="csv-file" class="visually-hidden file-input" type="file" accept=".csv,.txt,text/csv,text/plain" />
+      <label for="csv-file" class="dropzone" data-dropzone>
+        <span class="drop-text">
+          <span class="drop-main">{ui.drop}</span>
+          <span class="drop-hint">{ui.dropHint}</span>
+        </span>
+      </label>
+      <p class="field-hint" data-file-info aria-live="polite">{ui.exampleNote}</p>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="csv-encoding">{ui.encoding}</label>
+        <select id="csv-encoding" name="encoding">
+          <option value="auto">{ui.encAuto}</option>
+          <option value="utf-8">UTF-8</option>
+          <option value="windows-1252">Windows-1252</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="csv-separator">{ui.separator}</label>
+        <select id="csv-separator" name="separator">
+          <option value="auto">{ui.sepAuto}</option>
+          <option value=";">{ui.sepSemicolon}</option>
+          <option value=",">{ui.sepComma}</option>
+          <option value={'\t'}>{ui.sepTab}</option>
+        </select>
+      </div>
+    </div>
+    <p class="field-hint" data-detected aria-live="polite"></p>
+    <label class="check">
+      <input id="csv-header" name="hasHeader" type="checkbox" checked />
+      {ui.hasHeader}
+    </label>
+    <fieldset>
+      <legend>{ui.rolesLegend}</legend>
+      <div class="roles">
+        {
+          roles.map((r) => (
+            <div class="field">
+              <label for={`csv-role-${r.key}`}>{r.label}</label>
+              <select id={`csv-role-${r.key}`} data-role={r.key}></select>
+            </div>
+          ))
+        }
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>{ui.dedupeLegend}</legend>
+      <div class="dedupe" data-dedupe></div>
+    </fieldset>
+  </form>
+
+  <section class="tool-preview" aria-label={ui.previewLabel}>
+    <h2 class="stats-heading">{ui.statsHeading}</h2>
+    <dl class="stats">
+      {
+        stats.map(([key, label]) => (
+          <div class="stat" data-stat-row={key}>
+            <dt>{label}</dt>
+            <dd data-stat={key}>–</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.working}</p>
+    <h2 class="export-heading">{ui.exportHeading}</h2>
+    <div class="export">
+      <button type="button" class="btn" data-export="excel" disabled>{ui.downloadExcel}</button>
+      <button type="button" class="btn btn-secondary" data-export="standard" disabled>{ui.downloadStandard}</button>
+    </div>
+  </section>
+
+  <ToolSettings summary={s.summary} data-settings>
+    <div class="settings-body">
+      <label class="check"><input name="trim" type="checkbox" checked />{s.trim}</label>
+      <label class="check"><input name="removeEmpty" type="checkbox" checked />{s.removeEmpty}</label>
+      <label class="check"><input name="normalizeEmail" type="checkbox" checked />{s.normalizeEmail}</label>
+      <label class="check"><input name="normalizePhone" type="checkbox" checked />{s.normalizePhone}</label>
+      <label class="check"><input name="checkCvr" type="checkbox" checked />{s.checkCvr}</label>
+      {hasPostal && <label class="check"><input name="checkPostal" type="checkbox" checked />{s.checkPostal}</label>}
+      <label class="check"><input name="addIssueColumn" type="checkbox" checked />{s.addIssueColumn}</label>
+    </div>
+  </ToolSettings>
+</div>
+
+<section class="csv-tables" data-csv-tables hidden>
+  <h2 data-preview-heading></h2>
+  <div class="table-wrap" tabindex="0"><table data-preview-table></table></div>
+  <button type="button" class="btn btn-secondary" data-toggle-flagged hidden></button>
+  <div data-flagged hidden>
+    <p class="field-hint" data-flagged-more></p>
+    <div class="table-wrap" tabindex="0"><table data-flagged-table></table></div>
+  </div>
+</section>
+
+<script>
+  import { initCsvTool } from './csv-app';
+  document.querySelectorAll<HTMLElement>('[data-csv-tool]').forEach(initCsvTool);
+</script>
+
+<style>
+  .roles {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  }
+  .dedupe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+  }
+  .stats-heading {
+    font-size: 1rem;
+    margin: 0 0 var(--space-2);
+  }
+  .stats {
+    margin: 0 0 var(--space-3);
+    display: grid;
+    gap: var(--space-1);
+  }
+  .stat {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-1);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9375rem;
+  }
+  .stat dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat:global(.has-issues) dd {
+    color: var(--danger-text);
+  }
+  .export .btn {
+    width: 100%;
+  }
+  .settings-body {
+    display: grid;
+    gap: 0 var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    margin-top: var(--space-2);
+  }
+  .csv-tables {
+    margin-top: var(--space-5);
+  }
+  .csv-tables h2 {
+    font-size: 1.125rem;
+  }
+  .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: var(--space-3);
+  }
+  .table-wrap :global(table) {
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    min-width: 100%;
+  }
+  .table-wrap :global(th),
+  .table-wrap :global(td) {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .table-wrap :global(th) {
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+  }
+  .table-wrap :global(td.issue) {
+    color: var(--danger-text);
+    font-weight: 600;
+  }
+</style>

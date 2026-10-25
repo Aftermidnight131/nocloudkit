@@ -1,0 +1,29 @@
+# Afhængigheder og bygget output
+node_modules/
+dist/
+.astro/
+
+# Testresultater
+test-results/
+playwright-report/
+blob-report/
+
+# Pakke til ekstern gennemgang (genereres af scripts/gemini-pakke.mjs)
+gemini-pakke/
+
+# Lokal opsætning (maskinspecifik)
+.claude/
+.vscode/
+.idea/
+
+# Hemmeligheder må aldrig committes
+.env
+.env.*
+*.pem
+*.key
+
+# Systemfiler og logs
+.DS_Store
+Thumbs.db
+npm-debug.log*
+*.tmp.mjs

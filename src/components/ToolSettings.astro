@@ -1,0 +1,18 @@
+---
+// Indstillinger/Design under formularen: åben som standard på desktop (fra 900 px), lukket på mobil.
+interface Props {
+  summary: string;
+  [attr: `data-${string}`]: string | boolean | undefined;
+}
+
+const { summary, ...attrs } = Astro.props;
+---
+
+<details class="tool-settings" {...attrs}>
+  <summary>{summary}</summary>
+  <slot />
+</details>
+<script is:inline>
+  // Kører før første tegning, så intet hopper.
+  document.currentScript.previousElementSibling.open = matchMedia('(min-width: 900px)').matches;
+</script>

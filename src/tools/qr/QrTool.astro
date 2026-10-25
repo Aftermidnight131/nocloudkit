@@ -1,0 +1,117 @@
+---
+import type { Lang } from '../../config/routes';
+import { SITE } from '../../config/site';
+import { QR_TYPES } from '../../lib/qr/payload';
+import { getDict } from '../../i18n';
+import QrPreview from './QrPreview.astro';
+import QrDesign from './QrDesign.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = getDict(lang).tools.qr;
+const ui = text.ui;
+const f = ui.fields;
+---
+
+<div class="tool-grid" data-qr-tool data-lang={lang} data-file-base={text.fileBase} data-strings={JSON.stringify(ui.msg)}>
+  <form class="tool-content" data-form autocomplete="off">
+    <fieldset class="types">
+      <legend>{ui.typeLegend}</legend>
+      <div class="seg">
+        {
+          QR_TYPES.map((type, i) => (
+            <label>
+              <input type="radio" name="qr-type" value={type} checked={i === 0} />
+              <span>{ui.types[type]}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="panel" data-panel="url">
+      <label for="qr-url">{f.url}</label>
+      <input
+        id="qr-url"
+        name="url"
+        type="url"
+        inputmode="url"
+        placeholder={f.urlPlaceholder}
+        value={SITE.exampleUrl}
+        spellcheck="false"
+      />
+    </div>
+
+    <div class="panel" data-panel="text" hidden>
+      <label for="qr-text">{f.text}</label>
+      <textarea id="qr-text" name="text" rows="4"></textarea>
+    </div>
+
+    <div class="panel" data-panel="wifi" hidden>
+      <div class="field">
+        <label for="qr-ssid">{f.ssid}</label>
+        <input id="qr-ssid" name="ssid" type="text" spellcheck="false" />
+      </div>
+      <div class="field" data-wifi-password>
+        <label for="qr-password">{f.password}</label>
+        <input id="qr-password" name="password" type="text" spellcheck="false" />
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="qr-encryption">{f.encryption}</label>
+          <select id="qr-encryption" name="encryption">
+            <option value="WPA">{f.encWpa}</option>
+            <option value="WEP">{f.encWep}</option>
+            <option value="nopass">{f.encNone}</option>
+          </select>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="hidden" />
+          {f.hidden}
+        </label>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="email" hidden>
+      <div class="field">
+        <label for="qr-to">{f.emailTo}</label>
+        <input id="qr-to" name="to" type="email" inputmode="email" spellcheck="false" />
+      </div>
+      <div class="field">
+        <label for="qr-subject">{f.emailSubject}</label>
+        <input id="qr-subject" name="subject" type="text" />
+      </div>
+      <div class="field">
+        <label for="qr-body">{f.emailBody}</label>
+        <textarea id="qr-body" name="body" rows="3"></textarea>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="phone" hidden>
+      <label for="qr-phone">{f.phone}</label>
+      <input id="qr-phone" name="phone" type="tel" inputmode="tel" placeholder={f.phonePlaceholder} />
+    </div>
+
+    <div class="panel" data-panel="sms" hidden>
+      <div class="field">
+        <label for="qr-sms-phone">{f.smsNumber}</label>
+        <input id="qr-sms-phone" name="smsPhone" type="tel" inputmode="tel" placeholder={f.phonePlaceholder} />
+      </div>
+      <div class="field">
+        <label for="qr-sms-message">{f.smsMessage}</label>
+        <textarea id="qr-sms-message" name="message" rows="3"></textarea>
+      </div>
+    </div>
+  </form>
+
+  <QrPreview lang={lang} />
+  <QrDesign lang={lang} />
+</div>
+
+<script>
+  import { initQrTool } from './qr-app';
+  document.querySelectorAll<HTMLElement>('[data-qr-tool]').forEach(initQrTool);
+</script>

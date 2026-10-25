@@ -1,0 +1,91 @@
+---
+import { SITE } from '../config/site';
+import { SUITES, pathFor, toolsInSuite, type Lang } from '../config/routes';
+import { getDict, type ToolId } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const year = new Date().getFullYear();
+// Én kolonne pr. suite med links til de færdige værktøjer (intern linkning).
+const suites = SUITES.map((s) => ({
+  name: dict.suites[s.id as keyof typeof dict.suites].name,
+  href: pathFor({ kind: 'suite', id: s.id }, lang),
+  tools: toolsInSuite(s.id)
+    .filter((t) => t.ready)
+    .map((t) => ({ name: dict.tools[t.id as ToolId].name, href: pathFor({ kind: 'tool', id: t.id }, lang) })),
+}));
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="columns">
+      {
+        suites.map((s) => (
+          <div class="col">
+            <p class="col-heading">
+              <a href={s.href}>{s.name}</a>
+            </p>
+            <ul>
+              {s.tools.map((t) => (
+                <li>
+                  <a href={t.href}>{t.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <div class="col">
+        <p class="col-heading">{SITE.name}</p>
+        <ul>
+          <li><a href={pathFor({ kind: 'page', id: 'about' }, lang)}>{dict.common.navAbout}</a></li>
+          <li><a href={pathFor({ kind: 'page', id: 'privacy' }, lang)}>{dict.common.navPrivacy}</a></li>
+          <li>{dict.common.contact}: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        </ul>
+      </div>
+    </div>
+    <p>{dict.common.footerNote}</p>
+    <p class="copy">© {year} {SITE.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-7);
+    padding-block: var(--space-6) var(--space-5);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+  .col-heading {
+    margin-bottom: var(--space-2);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .col-heading a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    padding-block: var(--space-1);
+  }
+  .copy {
+    margin: 0;
+  }
+</style>

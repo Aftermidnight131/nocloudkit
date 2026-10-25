@@ -1,0 +1,285 @@
+/* Fælles layout for værktøjer: formular til venstre, resultat til højre, indstillinger under formularen. */
+.tool-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'content'
+    'preview'
+    'settings';
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+@media (min-width: 52rem) {
+  .tool-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'content preview'
+      'settings preview';
+    align-items: start;
+    padding: var(--space-5);
+  }
+}
+
+.tool-content {
+  grid-area: content;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.tool-preview {
+  grid-area: preview;
+}
+
+.tool-settings {
+  grid-area: settings;
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+}
+
+.tool-settings > summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: 0.6rem;
+}
+
+.tool-settings[open] {
+  align-self: start;
+}
+
+.tool-grid fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.tool-grid legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+/* Segmentvælger (radioknapper som piller) */
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.seg label {
+  position: relative;
+  font-weight: 600;
+}
+
+.seg input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.seg span {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.seg input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.seg input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.panel,
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.panel {
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.row .field {
+  flex: 1 1 12rem;
+}
+
+.row .field.narrow {
+  flex: 0 1 8rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.field-label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.link-button {
+  display: inline-block;
+  margin: 0 0 var(--space-2);
+  padding: var(--space-1) 0;
+  min-height: 2.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+/* Statuslinje: "Verificeret scanbar" / "Klar" får flueben og mere vægt. */
+/* Samme højde i alle tilstande, så siden ikke hopper, når tjekket skifter status. */
+[data-status] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3.25rem;
+  padding-block: var(--space-3);
+}
+
+[data-status][data-state='verified'],
+[data-status][data-state='ready'] {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+[data-status][data-state='verified']::before,
+[data-status][data-state='ready']::before {
+  content: '';
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm-1.4 15.4-4.3-4.3 1.4-1.4 2.9 2.9 6-6 1.4 1.4-7.4 7.4Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm-1.4 15.4-4.3-4.3 1.4-1.4 2.9 2.9 6-6 1.4 1.4-7.4 7.4Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Eksport: én primær knap, sekundære under. */
+.export {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.export-heading {
+  font-size: 1rem;
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+.export-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.export-row .btn {
+  flex: 1 1 0;
+}
+
+.export-row select {
+  width: auto;
+  flex: none;
+}
+
+.export-row.wrap {
+  flex-wrap: wrap;
+}
+
+.copied {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ok-text);
+}
+
+/* Filfelt med træk og slip (logo, ikonkilde, CSV). Den rigtige filvælger er visuelt skjult, men kan nås med tastaturet. */
+.dropzone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: var(--accent);
+}
+
+.dropzone.dragover {
+  background: var(--ok-bg);
+}
+
+.file-input:focus-visible + .dropzone {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.drop-text {
+  display: grid;
+  min-width: 0;
+}
+
+.drop-main {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.drop-hint {
+  font-size: 0.875rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.logo-preview {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: var(--surface);
+}

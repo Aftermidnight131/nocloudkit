@@ -1,0 +1,160 @@
+---
+import ToolSettings from '../../components/ToolSettings.astro';
+import type { Lang } from '../../config/routes';
+import { BARCODE_FORMATS, PDF_SCALES } from '../../lib/barcode';
+import { fmt, getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = getDict(lang).tools.barcode;
+const ui = text.ui;
+const s = ui.settings;
+const ex = text.example;
+// Tekster, som scriptet skal bruge: beskeder, formatnavne og hjælpetekster pr. format.
+const strings = { msg: ui.msg, formats: ui.formats, hints: ui.hints };
+---
+
+<div class="tool-grid" data-barcode-tool data-lang={lang} data-file-base={text.fileBase} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form autocomplete="off">
+    <fieldset>
+      <legend>{ui.formatLabel}</legend>
+      <div class="seg">
+        {
+          BARCODE_FORMATS.map((format) => (
+            <label>
+              <input type="radio" name="format" value={format} checked={format === ex.format} />
+              <span>{ui.formats[format]}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="bc-value">{ui.valueLabel}</label>
+      <input id="bc-value" name="value" type="text" spellcheck="false" value={ex.value} aria-describedby="bc-hint bc-check" />
+      <p class="field-hint" id="bc-hint" data-hint>{ui.hints[ex.format as keyof typeof ui.hints]}</p>
+    </div>
+    <div id="bc-check" aria-live="polite">
+      <p class="notice" data-check hidden></p>
+      <button type="button" class="btn btn-secondary" data-fix hidden></button>
+    </div>
+  </form>
+
+  <section class="tool-preview" aria-label={ui.previewLabel}>
+    <div class="barcode-wrap">
+      <svg data-barcode role="img" aria-label={ui.previewLabel}></svg>
+    </div>
+    <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.empty}</p>
+    <h2 class="export-heading">{ui.exportHeading}</h2>
+    <div class="export">
+      <div class="export-row">
+        <button type="button" class="btn" data-export="png" disabled>{ui.exportPng}</button>
+        <button type="button" class="btn btn-secondary" data-export="svg" disabled>{ui.exportSvg}</button>
+      </div>
+      <div class="export-row">
+        <button type="button" class="btn btn-secondary" data-export="pdf" disabled>{ui.exportPdf}</button>
+        <label class="visually-hidden" for="bc-pdf-scale">{ui.pdfScale}</label>
+        <select id="bc-pdf-scale" aria-describedby="bc-pdf-note">
+          {
+            PDF_SCALES.map((pct) => (
+              <option value={pct} selected={pct === 100}>
+                {fmt(ui.pdfScaleOption, { pct })}
+              </option>
+            ))
+          }
+        </select>
+      </div>
+      <p class="field-hint" id="bc-pdf-note">{ui.pdfNote}</p>
+      <button type="button" class="btn btn-secondary" data-copy disabled hidden>{ui.copyImage}</button>
+      <p class="copied" data-copied aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <ToolSettings summary={s.summary} data-settings>
+    <div class="settings-body">
+      <label class="check">
+        <input type="checkbox" name="showText" checked />
+        {s.showText}
+      </label>
+      <div class="field">
+        <label for="bc-height">{s.height}</label>
+        <div class="range">
+          <input id="bc-height" name="height" type="range" min="40" max="160" step="10" value="80" />
+          <output for="bc-height" data-out="height"></output>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bc-width">{s.barWidth}</label>
+        <div class="range">
+          <input id="bc-width" name="barWidth" type="range" min="1" max="4" step="1" value="2" />
+          <output for="bc-width" data-out="barWidth"></output>
+        </div>
+      </div>
+      <label class="check remember">
+        <input id="bc-remember" type="checkbox" />
+        {s.remember}
+      </label>
+    </div>
+  </ToolSettings>
+</div>
+
+<script>
+  import { initBarcodeTool } from './barcode-app';
+  document.querySelectorAll<HTMLElement>('[data-barcode-tool]').forEach(initBarcodeTool);
+</script>
+
+<style>
+  .barcode-wrap {
+    display: grid;
+    place-items: center;
+    min-height: 10rem;
+    margin-bottom: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .barcode-wrap svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .barcode-wrap svg:not([viewBox]) {
+    display: none;
+  }
+  [data-fix] {
+    margin-top: var(--space-1);
+  }
+  .settings-body {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+  @media (min-width: 30rem) {
+    .settings-body {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: end;
+    }
+  }
+  .remember {
+    grid-column: 1 / -1;
+  }
+  .range {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .range input {
+    flex: 1;
+    min-height: 2.75rem;
+  }
+  .range output {
+    min-width: 3rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

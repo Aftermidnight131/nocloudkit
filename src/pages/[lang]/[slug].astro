@@ -1,0 +1,127 @@
+---
+// Alle sider under /[lang]/[slug]/ – suiter, værktøjer og fælles sider – genereres ud fra src/config/routes.ts.
+import Base from '../../layouts/Base.astro';
+import ToolList from '../../components/ToolList.astro';
+import ToolPage from '../../components/ToolPage.astro';
+import QrTool from '../../tools/qr/QrTool.astro';
+import VcardTool from '../../tools/vcard/VcardTool.astro';
+import BarcodeTool from '../../tools/barcode/BarcodeTool.astro';
+import FaviconTool from '../../tools/favicon/FaviconTool.astro';
+import CsvTool from '../../tools/csv/CsvTool.astro';
+import { CREDITS } from '../../config/credits';
+import { SITE } from '../../config/site';
+import { alternatesFor, slugRoutes, type Lang, type PageRef } from '../../config/routes';
+import { fmt, getDict } from '../../i18n';
+
+export function getStaticPaths() {
+  return slugRoutes().map(({ lang, slug, ref }) => ({ params: { lang, slug }, props: { ref } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { ref } = Astro.props as { ref: PageRef };
+const dict = getDict(lang);
+const alternates = alternatesFor(ref);
+const suite = ref.kind === 'suite' ? dict.suites[ref.id as keyof typeof dict.suites] : null;
+const page = ref.kind === 'page' ? dict.pages[ref.id] : null;
+---
+
+{
+  ref.kind === 'tool' && ref.id === 'qr' && (
+    <ToolPage lang={lang} toolId="qr">
+      <QrTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'vcard' && (
+    <ToolPage lang={lang} toolId="vcard">
+      <VcardTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'barcode' && (
+    <ToolPage lang={lang} toolId="barcode">
+      <BarcodeTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'favicon' && (
+    <ToolPage lang={lang} toolId="favicon">
+      <FaviconTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'csv' && (
+    <ToolPage lang={lang} toolId="csv">
+      <CsvTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  suite && ref.kind === 'suite' && (
+    <Base lang={lang} title={suite.title} description={suite.description} alternates={alternates}>
+      <section class="page-head">
+        <h1>{suite.h1}</h1>
+        <p class="lead">{suite.lead}</p>
+      </section>
+      <ToolList lang={lang} suiteId={ref.id} />
+    </Base>
+  )
+}
+
+{
+  page && ref.kind === 'page' && (
+    <Base lang={lang} title={page.title} description={page.description} alternates={alternates}>
+      <article class="prose">
+        <h1>{page.h1}</h1>
+        {page.sections.map((section) => (
+          <section>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((p) => (
+              <p>{fmt(p, { email: SITE.email })}</p>
+            ))}
+          </section>
+        ))}
+        {ref.id === 'about' && (
+          <section>
+            <h2>{dict.pages.about.creditsHeading}</h2>
+            <p>{dict.pages.about.creditsIntro}</p>
+            <ul>
+              {CREDITS.map((c) => (
+                <li>
+                  <a href={c.url} rel="noopener">
+                    {c.name}
+                  </a>{' '}
+                  ({c.license})
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </article>
+    </Base>
+  )
+}
+
+<style>
+  .page-head {
+    padding-top: var(--space-6);
+    max-width: 46rem;
+  }
+  .lead {
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+  .prose {
+    max-width: 46rem;
+    padding-top: var(--space-6);
+  }
+</style>

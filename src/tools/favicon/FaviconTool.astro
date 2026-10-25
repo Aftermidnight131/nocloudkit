@@ -1,0 +1,305 @@
+---
+// Favicon- og app-ikon-generator: ét billede → favicon.ico, PNG-ikoner, maskable-ikon, manifest og HTML i én ZIP.
+import ToolSettings from '../../components/ToolSettings.astro';
+import { SITE } from '../../config/site';
+import type { Lang } from '../../config/routes';
+import { ICO_SIZES, PNG_FILES } from '../../lib/favicon';
+import { fmt, getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = getDict(lang).tools.favicon;
+const ui = text.ui;
+const s = ui.settings;
+const files = ['favicon.ico', ...PNG_FILES.map((f) => f.name), 'site.webmanifest', 'head-snippet.html'];
+const strings = { msg: ui.msg, downloadZip: ui.downloadZip };
+---
+
+<div
+  class="tool-grid"
+  data-favicon-tool
+  data-lang={lang}
+  data-file-base={text.fileBase}
+  data-file-count={files.length}
+  data-strings={JSON.stringify(strings)}
+  data-example-src="/icons/icon.svg"
+>
+  <form class="tool-content" data-form autocomplete="off">
+    <div class="field">
+      <span class="field-label">{ui.sourceLabel}</span>
+      <input id="fav-source" class="visually-hidden file-input" type="file" accept="image/png,image/jpeg,image/svg+xml,.svg" />
+      <label for="fav-source" class="dropzone" data-dropzone>
+        <img class="logo-preview" data-source-preview alt="" hidden />
+        <span class="drop-text">
+          <span class="drop-main">{ui.drop}</span>
+          <span class="drop-hint">{ui.dropHint}</span>
+        </span>
+      </label>
+      <p class="field-hint" data-example-note>{ui.exampleNote}</p>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="fav-name">{ui.nameLabel}</label>
+        <input id="fav-name" name="name" type="text" value={text.example.name} />
+      </div>
+      <div class="field">
+        <label for="fav-short">{ui.shortNameLabel}</label>
+        <input id="fav-short" name="shortName" type="text" maxlength="24" value={text.example.shortName} />
+      </div>
+    </div>
+    <div class="field color-field">
+      <input id="fav-theme" name="themeColor" type="color" value={SITE.colors.light.accent} />
+      <label for="fav-theme">{ui.themeColor}</label>
+    </div>
+  </form>
+
+  <section class="tool-preview" aria-labelledby="fav-preview-heading">
+    <h2 class="preview-heading" id="fav-preview-heading">{ui.previewHeading}</h2>
+    <div class="tabs">
+      {
+        (['light', 'dark'] as const).map((theme) => (
+          <div class={`tab ${theme}`} role="img" aria-label={theme === 'light' ? ui.tabLight : ui.tabDark}>
+            <img data-tab-icon width="16" height="16" alt="" />
+            <span class="tab-title" data-tab-title>
+              {text.example.name}
+            </span>
+            <span class="tab-close" aria-hidden="true">
+              ×
+            </span>
+          </div>
+        ))
+      }
+    </div>
+    <div class="devices">
+      <figure class="phone">
+        <div class="screen" role="img" aria-label={ui.phone}>
+          <span class="app">
+            <img class="app-icon" data-app-icon width="48" height="48" alt="" />
+            <span class="app-name" data-app-name>{text.example.shortName}</span>
+          </span>
+          <span class="app placeholder" aria-hidden="true"><span class="app-icon"></span></span>
+          <span class="app placeholder" aria-hidden="true"><span class="app-icon"></span></span>
+        </div>
+        <figcaption>{ui.phone}</figcaption>
+      </figure>
+      <figure class="maskable">
+        <div class="maskable-wrap">
+          <img data-maskable width="128" height="128" alt={ui.maskable} />
+          <svg class="safe-zone" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3 2"></circle>
+          </svg>
+        </div>
+        <figcaption>{ui.maskable}<br /><small>{ui.safeZone}</small></figcaption>
+      </figure>
+    </div>
+
+    <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.working}</p>
+    <div data-warnings aria-live="polite"></div>
+
+    <h2 class="export-heading">{ui.exportHeading}</h2>
+    <div class="export">
+      <button type="button" class="btn" data-download disabled>{fmt(ui.downloadZip, { n: files.length })}</button>
+      <button type="button" class="btn btn-secondary" data-copy-html disabled>{ui.copyHtml}</button>
+      <p class="copied" data-copied aria-live="polite" hidden></p>
+    </div>
+    <details class="files">
+      <summary>{ui.filesHeading}</summary>
+      <ul>
+        {files.map((f) => <li><code>{f}</code>{f === 'favicon.ico' && ` (${ICO_SIZES.join(', ')} px)`}</li>)}
+      </ul>
+    </details>
+    <h3 class="html-heading">{ui.htmlHeading}</h3>
+    <pre class="html-code"><code data-html></code></pre>
+  </section>
+
+  <ToolSettings summary={s.summary} data-settings>
+    <div class="settings-body">
+      <div class="bg-row">
+        <label class="check">
+          <input id="fav-use-bg" name="useBackground" type="checkbox" />
+          {s.useBackground}
+        </label>
+        <input id="fav-bg" name="background" type="color" value="#ffffff" aria-label={s.background} disabled />
+      </div>
+      <div class="field">
+        <label for="fav-padding">{s.padding}</label>
+        <div class="range">
+          <input id="fav-padding" name="padding" type="range" min="0" max="0.3" step="0.01" value="0.2" />
+          <output for="fav-padding" data-padding-out></output>
+        </div>
+      </div>
+    </div>
+  </ToolSettings>
+</div>
+
+<script>
+  import { initFaviconTool } from './favicon-app';
+  document.querySelectorAll<HTMLElement>('[data-favicon-tool]').forEach(initFaviconTool);
+</script>
+
+<style>
+  .color-field {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: var(--space-2);
+  }
+  .color-field label {
+    order: 2;
+  }
+  .preview-heading {
+    font-size: 1rem;
+    margin: 0 0 var(--space-3);
+  }
+  .tabs {
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 16rem;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-size: 0.8125rem;
+  }
+  .tab.light {
+    background: #ffffff;
+    color: #1f2328;
+    border: 1px solid #d0d7de;
+  }
+  .tab.dark {
+    background: #2b2d31;
+    color: #e6e6e6;
+    border: 1px solid #3c3f44;
+  }
+  .tab img {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+  .tab-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tab-close {
+    opacity: 0.6;
+  }
+  .devices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: flex-start;
+    margin-bottom: var(--space-3);
+  }
+  figure {
+    margin: 0;
+  }
+  figcaption {
+    margin-top: var(--space-1);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .screen {
+    display: grid;
+    grid-template-columns: repeat(3, 3rem);
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-3);
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, #3b5b7a, #1e2f40);
+  }
+  .app {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+  }
+  .app-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 22%;
+    display: block;
+  }
+  .placeholder .app-icon {
+    background: rgb(255 255 255 / 0.25);
+  }
+  .app-name {
+    max-width: 3.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.625rem;
+    color: #ffffff;
+  }
+  .maskable-wrap {
+    position: relative;
+    width: 8rem;
+    height: 8rem;
+  }
+  .maskable-wrap img,
+  .safe-zone {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .files {
+    margin-top: var(--space-3);
+    font-size: 0.875rem;
+  }
+  .files summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .files ul {
+    padding-left: 1.25rem;
+  }
+  .html-heading {
+    font-size: 0.9375rem;
+    margin: var(--space-3) 0 var(--space-2);
+  }
+  .html-code {
+    margin: 0;
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .settings-body {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+  .bg-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .bg-row input[type='color']:disabled {
+    opacity: 0.45;
+  }
+  .range {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .range input {
+    flex: 1;
+    min-height: 2.75rem;
+  }
+  .range output {
+    min-width: 3rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

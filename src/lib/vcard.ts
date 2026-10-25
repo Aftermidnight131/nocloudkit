@@ -1,0 +1,110 @@
+// vCard 3.0 (RFC 2426) som UTF-8-tekst. Ren logik uden DOM.
+
+export interface VCardInput {
+  firstName: string;
+  lastName: string;
+  title: string;
+  org: string;
+  phone: string;
+  mobile: string;
+  email: string;
+  url: string;
+  street: string;
+  postalCode: string;
+  city: string;
+  country: string;
+  note: string;
+}
+
+export const EMPTY_VCARD: VCardInput = {
+  firstName: '',
+  lastName: '',
+  title: '',
+  org: '',
+  phone: '',
+  mobile: '',
+  email: '',
+  url: '',
+  street: '',
+  postalCode: '',
+  city: '',
+  country: '',
+  note: '',
+};
+
+/** Escaping af tekstværdier: \ ; , og linjeskift (RFC 2426, afsnit 4). */
+export function escapeVCard(value: string): string {
+  return value
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\r\n|\r|\n/g, '\\n');
+}
+
+const enc = new TextEncoder();
+
+/**
+ * Folder en linje til højst 75 bytes pr. linje (CRLF + mellemrum), uden at dele et UTF-8-tegn.
+ * Fortsættelseslinjer tæller mellemrummet med i de 75 bytes.
+ */
+export function foldLine(line: string): string {
+  if (enc.encode(line).length <= 75) return line;
+  const parts: string[] = [];
+  let current = '';
+  let bytes = 0;
+  let limit = 75;
+  for (const ch of line) {
+    const size = enc.encode(ch).length;
+    if (bytes + size > limit) {
+      parts.push(current);
+      current = '';
+      bytes = 0;
+      limit = 74;
+    }
+    current += ch;
+    bytes += size;
+  }
+  parts.push(current);
+  return parts.join('\r\n ');
+}
+
+function normalizeUrl(url: string): string {
+  const v = url.trim();
+  if (!v) return '';
+  return /^[a-z][a-z\d+.-]*:/i.test(v) ? v : `https://${v}`;
+}
+
+/**
+ * Bygger et vCard. Returnerer null, hvis der hverken er navn eller firma.
+ * `fold: true` folder lange linjer (til .vcf-filen); QR-koden bruger ufoldede linjer for at spare plads.
+ */
+export function buildVCard(input: VCardInput, { fold = false } = {}): string | null {
+  const v = Object.fromEntries(Object.entries(input).map(([k, x]) => [k, x.trim()])) as VCardInput;
+  const fullName = [v.firstName, v.lastName].filter(Boolean).join(' ');
+  if (!fullName && !v.org) return null;
+
+  const lines = ['BEGIN:VCARD', 'VERSION:3.0'];
+  lines.push(`N:${escapeVCard(v.lastName)};${escapeVCard(v.firstName)};;;`);
+  lines.push(`FN:${escapeVCard(fullName || v.org)}`);
+  if (v.org) lines.push(`ORG:${escapeVCard(v.org)}`);
+  if (v.title) lines.push(`TITLE:${escapeVCard(v.title)}`);
+  if (v.phone) lines.push(`TEL;TYPE=WORK,VOICE:${escapeVCard(v.phone)}`);
+  if (v.mobile) lines.push(`TEL;TYPE=CELL:${escapeVCard(v.mobile)}`);
+  if (v.email) lines.push(`EMAIL;TYPE=INTERNET:${escapeVCard(v.email)}`);
+  if (v.url) lines.push(`URL:${normalizeUrl(v.url)}`);
+  if (v.street || v.postalCode || v.city || v.country) {
+    // ADR: postboks;udvidet adresse;gade;by;region;postnummer;land
+    const adr = ['', '', v.street, v.city, '', v.postalCode, v.country].map(escapeVCard).join(';');
+    lines.push(`ADR;TYPE=WORK:${adr}`);
+  }
+  if (v.note) lines.push(`NOTE:${escapeVCard(v.note)}`);
+  lines.push('END:VCARD');
+
+  return (fold ? lines.map(foldLine) : lines).join('\r\n') + '\r\n';
+}
+
+/** Filnavn uden tegn, som styresystemer ikke tillader. */
+export function vcardFileName(input: VCardInput, fallback: string): string {
+  const name = [input.firstName, input.lastName].filter(Boolean).join(' ').trim() || input.org.trim() || fallback;
+  return `${name.replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '-')}.vcf`;
+}

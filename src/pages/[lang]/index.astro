@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import LocalBadge from '../../components/LocalBadge.astro';
+import ToolList from '../../components/ToolList.astro';
+import { LANGS, SUITES, alternatesFor, pathFor, type Lang } from '../../config/routes';
+import { fmt, getDict } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const dict = getDict(lang);
+---
+
+<Base lang={lang} title={dict.home.title} description={dict.home.description} alternates={alternatesFor({ kind: 'home' })} xDefault="/">
+  <section class="hero">
+    <h1>{dict.home.h1}</h1>
+    <p class="lead">{dict.home.lead}</p>
+    <LocalBadge lang={lang} />
+    <ul class="benefits">
+      {
+        dict.home.benefits.map((b) => (
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+              <path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+            {b}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <h2 class="visually-hidden">{dict.common.suitesHeading}</h2>
+  {
+    SUITES.map((suite) => {
+      const s = dict.suites[suite.id as keyof typeof dict.suites];
+      return (
+        <section class="suite">
+          <h2>
+            <a href={pathFor({ kind: 'suite', id: suite.id }, lang)}>{s.name}</a>
+          </h2>
+          <p>{s.lead}</p>
+          <ToolList lang={lang} suiteId={suite.id} />
+          <p class="more">
+            <a href={pathFor({ kind: 'suite', id: suite.id }, lang)}>{fmt(dict.common.seeSuite, { suite: s.name })}</a>
+          </p>
+        </section>
+      );
+    })
+  }
+</Base>
+
+<style>
+  .hero {
+    padding-top: var(--space-6);
+    max-width: 46rem;
+  }
+  .lead {
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+  .benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .benefits li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .benefits svg {
+    flex: none;
+    color: var(--accent);
+  }
+  .suite h2 a {
+    color: var(--text);
+  }
+  .more {
+    margin-top: var(--space-3);
+  }
+</style>

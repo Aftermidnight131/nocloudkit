@@ -1,0 +1,56 @@
+# Beslutningslog – LokalKit
+
+Én linje pr. beslutning: dato, beslutning, kort begrundelse. Nyeste nederst. Beslutninger ændres ved at tilføje en ny linje, der erstatter den gamle – slet ikke historikken.
+
+| Dato | Beslutning | Begrundelse |
+| --- | --- | --- |
+| 2026-10-24 | Format: suiter med 9–16 lokale værktøjer, gratis med annoncer + Pro som engangskøb | Klientside giver nul serveromkostninger; engangskøb er en klar kontrast til abonnementsfælder |
+| 2026-10-24 | Målet er indtjening, ikke antal apps | Jakob |
+| 2026-10-24 | Én stor PWA under ét brand og ét domæne; hver suite er et produkt med egen målgruppe og egen Pro | Google-tillid samles ét sted; kernen genbruges |
+| 2026-10-24 | Brand: LokalKit | Virker på dansk og engelsk og siger salgsargumentet |
+| 2026-10-24 | URL-struktur: værktøjer direkte under sproget (`/da/qr-kode-generator/`), suite-oversigt på `/da/<suite>/` | Kortest muligt til det, folk søger efter; nye suiter ændrer ikke eksisterende URL'er |
+| 2026-10-24 | Hosting: Cloudflare Pages (gratis), analyse: Cloudflare Web Analytics (cookiefri) | Vercel Hobby og GitHub Pages tillader ikke kommerciel brug |
+| 2026-10-24 | Sprog: dansk + engelsk fra start | Engelsk = stort marked, dansk = svag konkurrence |
+| 2026-10-24 | Licenser: kun MIT, Apache-2.0, BSD, ISC i det, der sendes til browseren | Lukket produkt; AGPL/GPL/ikke-kommercielle modeller kan ikke bruges |
+| 2026-10-24 | Første suite: Web & Biz; weekend-version med 6 værktøjer | Hurtigst at lancere, lav risiko, bygger kernen |
+| 2026-10-24 | Web & Biz endelig: 9 værktøjer (QR, vCard, stregkoder, favicon, CSV-renser, e-mailsignatur, faktura, QR-skilte, UTM-bygger) | Fragtseddel droppet (testbyrde); underskriver → Fil & PDF; avanceberegner → Beregner Norden; menukort → QR-skilte; etiketark → funktion |
+| 2026-10-24 | QR: eksport blokeres ved fejlet scan-tjek ("Hent alligevel" som aktivt valg); to-trins tjek; den downloadede fil tjekkes | "Verificeret scanbar" skal være et løfte, vi kan stå inde for |
+| 2026-10-24 | Pasfoto-PWA er fravalgt | Jakob |
+| 2026-10-24 | Eksterne gennemgange (Gemini) skriver kun i `docs/reviews/`; rettelser går via `docs/beskeder/` | Én kilde til instruktioner til Claude Code |
+| 2026-10-24 | MakerKit er fravalgt; Text & Study bliver på roadmappen | Jakob |
+| 2026-10-24 | DevKit tilføjes som ny suite (udviklerværktøjer, annoncefinansieret) | jsonformatter.org ~3,9 mio. besøg/md; ideelt til klientside; passer til NWS-profilen |
+| 2026-10-24 | QR-logikken er delt ud i et fælles QR-studie (`src/tools/qr/qr-studio.ts`, `QrPreview.astro`, `QrDesign.astro`), som alle værktøjer med QR-kode bruger | vCard (og senere QR-skilte) får scan-tjek, blokering og "Hent alligevel" uden kopieret kode |
+| 2026-10-24 | Indstillinger/Design er åben fra 900 px og lukket på mobil via fælles `ToolSettings.astro` | Mønster fra besked 003 gælder alle værktøjer |
+| 2026-10-24 | vCard: separate felter for fornavn/efternavn og adresse (gade, postnr., by, land) i stedet for ét navne- og ét adressefelt | vCard-felterne N og ADR er strukturerede; gæt på opdeling af "Anne Marie Jensen" giver fejl |
+| 2026-10-24 | vCard: .vcf foldes ved 75 bytes (RFC 2425); QR-koden bruger ufoldede linjer | Standard i filen, færre bytes i koden |
+| 2026-10-24 | vCard-eksempler er kortet til (dansk uden land, engelsk uden adresse), så de er "verificeret" ved første visning | Et fuldt kort lå på grænsen af trin 2 |
+| 2026-10-24 | Stregkoder: JsBarcode (MIT) tegner; kontrolciffer og validering er egen kode i `src/lib/barcode.ts`; Code 39 laver små bogstaver om til store; PNG eksporteres i 4× | Testbar logik uden DOM; Code 39 kender kun store bogstaver |
+| 2026-10-24 | Dansk h1 på QR-siden: "Gratis QR-kode generator med logo – Evigheds-QR" | Søgeordene først (besked 004) |
+| 2026-10-24 | **LokalKit er sat på pause efter fase 2.** Besked 005 sendes ikke, domæne købes ikke | lokalkit.com er taget af et næsten identisk produkt (registreret sep. 2026); markedet for gratis lokale værktøjer er mættet af AI-byggede kopisider og værktøjsfabrikker (fx Teamz Lab med 1.400+ værktøjer); den danske SMV-retning er dækket (Dinero/Billy, Jobindex, QRCode Tiger m.fl.) |
+| 2026-10-24 | Nye idéer undersøges for konkurrenter, priser og klager *før* der bygges; krav: skal kunne køre uden løbende kundeservice ved siden af fuldtidsjob | Lære fra LokalKit |
+| 2026-10-25 | **Pausen ophæves: LokalKit bygges færdigt** efter `CLAUDE.md`, spec og roadmap. Erstatter pause-linjen fra 2026-10-24 | Jakob: de fleste "gratis" konkurrenter er abonnementsfælder (QR-koder der deaktiveres, låste downloads, popups, upload af filer); LokalKit skal være det ærlige, lokale alternativ med reelle garantier (scan-tjek) og Pro som engangskøb. `lokalkit.dk` er ledigt, dansk konkurrence er lav, hosting koster 0 kr., og kernen er færdig og testet |
+| 2026-10-25 | Forventet domæne: `lokalkit.dk` (Jakob køber; pladsholder bruges indtil da) | lokalkit.com er taget |
+| 2026-10-25 | Besked 005 erstattes af 006, som også tilføjer fokus-lås (modal) i mobilmenuen i stedet for "luk ved fokus ud" | 005 blev aldrig sendt; en fuldskærmsmenu bør opføre sig som en modal |
+| 2026-10-25 | Rettelse til linjen ovenfor: Jakobs besked 006 gælder, og den siger "udfør 005". Claude Codes udkast til en lang 006 er slettet. Mobilmenuen har fået fokus-lås (modal), som Jakob bad om | Én gældende instruktion |
+| 2026-10-25 | Stregkoder får ikke scan-tjek nu; i stedet en tydelig "Gyldigt kontrolciffer"-status for EAN/UPC | `@zxing/library` er for stor til gevinsten; kontrolciffer og validering er unit-testet, og JsBarcode tegner deterministisk |
+| 2026-10-25 | Trin 2 i scan-tjekket beholdes uændret til efter Jakobs telefontest | "Svær at læse" er kun en advarsel og blokerer ikke eksport |
+| 2026-10-25 | Inverteret QR (lys kode på mørk baggrund) får højst "svær at læse", aldrig grønt flueben | jsQR læser den, men mange telefonscannere gør ikke |
+| 2026-10-25 | Eksport og kopiering tager altid koden på skærmen: er formularen ændret siden sidste tjek, tjekkes den først; ændres den under eksporten, hentes intet | Brugeren må aldrig få en gammel kode |
+| 2026-10-25 | vCard-eksemplet ryddes ved første ændring (og med "Ryd eksempel"); kun værdier, der stadig er eksemplets, ryddes | Eksemplets data må ikke ende i brugerens kort; autofyld bevares |
+| 2026-10-25 | hreflang x-default = engelsk udgave af samme side; kun forsiderne peger på `/` | Besked 005 |
+| 2026-10-25 | Uploadede SVG-logoer tegnes om til PNG (1024 px) | Brugerens rå SVG følger aldrig med i eksporten |
+| 2026-10-25 | Navneskift i koden til NoCloudKit gennemført (site.ts, sprogfiler, manifest, PDF, tests, package.json); `docs/`-historik og mappenavn uændret | Besked 007; undgå forveksling med lokalkit.com |
+| 2026-10-25 | SVG-logoer renses med DOMPurify (SVG-profil) + egen gennemgang i `src/lib/svg-sanitize.ts` og forbliver vektor; erstatter rasteriseringen fra 005 | Besked 007. DOMPurify "(MPL-2.0 OR Apache-2.0)" bruges under Apache-2.0 |
+| 2026-10-25 | vCard: knappen hedder "Ryd alle felter", er altid synlig og tømmer alt; automatisk rydning af eksemplet bevares | Besked 007 |
+| 2026-10-25 | Gennemsigtig baggrund: PNG/SVG gennemsigtige, PDF altid hvid; scan-, kontrast- og filtjek sker på hvidt | En gennemsigtig kode skal stå på lys baggrund for at kunne scannes |
+| 2026-10-25 | "Husk mit design" gemmer farver, former og gennemsigtighed (ikke logo) i `localStorage` (`nocloudkit:qr-design`), fælles for QR og vCard; kun efter aktivt valg | Besked 007; logoet er brugerens fil og gemmes ikke |
+| 2026-10-25 | Stregkode-PDF i ægte målestok: 0,33 mm modul, GS1-stillezoner, 80–200 %; EAN-13's første ciffer tegnes selv, fordi jsbarcode reserverer 12 i stedet for 11 moduler | Målt bredde skal passe (37,29 mm ved 100 %) |
+| 2026-10-25 | Menupanel og dropdown skjules eksplicit, når `<details>` er lukket, og alle sider testes for vandret rulning | Chromium lagde et lukket, fast placeret panel ud, så siden kunne rulles vandret på mobil |
+| 2026-10-25 | "Husk indstillinger" for stregkoder med egen nøgle `nocloudkit:barcode-design`: format, højde, stregbredde, forstørrelse og tekst – ikke indholdet | Besked 008 |
+| 2026-10-25 | Favicon-pakke: ICO- og ZIP-skriver er egen kode (ZIP "stored" uden komprimering, PNG'er er allerede komprimerede); apple-touch og maskable får altid fuld baggrund | Ingen tung afhængighed; iOS og maskable må ikke være gennemsigtige |
+| 2026-10-25 | CSV: telefon-normalisering er egen dansk regel (+45 + 8 cifre; udenlandske med + beholdes) i stedet for libphonenumber-js | Lille, fuldt testbar og dækker behovet; spar ~80 KB |
+| 2026-10-25 | CSV: separatoren gættes med egen funktion (konsistent antal pr. linje; ved uafgjort semikolon) | papaparse gættede komma ved små semikolon-filer |
+| 2026-10-25 | CSV: CVR kun formatkontrol (8 cifre), ingen kontrolciffer-regel | Kunne ikke bekræftes fra en officiel kilde (besked 008) |
+| 2026-10-25 | CSV: Excel-eksporten skriver værdier som `+45…` og `0…` som `="…"`, så Excel ikke fjerner + og foranstillede nuller; standard-CSV er uændret | Telefonnumre og postnumre som 0800 skal overleve åbning i Excel |
+| 2026-10-25 | Postnumre: Klimadatastyrelsens DAGI-data (CC BY 4.0, kommerciel brug tilladt mod kreditering) bruges, men listen er tom, til Jakob har hentet den officielle fil; tjekket er skjult imens | DAWA er lukket (HTTP 410); Datafordeleren kræver konto/nøgle |
+| 2026-10-25 | Playwright: `mobile`-indstilling pr. projekt (`e2e/fixtures.ts`) i stedet for `isMobile`; Firefox desktop + 390 px viewport tilføjet | `isMobile` virker ikke i Firefox |

@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "htmlLang": "da",
+    "langName": "Dansk",
+    "ogLocale": "da_DK",
+    "currency": "DKK"
+  },
+  "common": {
+    "skipToContent": "Gå til indhold",
+    "mainNav": "Hovedmenu",
+    "menuTools": "Værktøjer",
+    "menuOpen": "Menu",
+    "menuClose": "Luk menu",
+    "navAbout": "Om",
+    "navPrivacy": "Privatliv",
+    "langSwitchLabel": "Skift sprog",
+    "otherLangLabel": "English",
+    "localBadge": "Kører på din enhed – intet uploades",
+    "howToHeading": "Sådan gør du",
+    "faqHeading": "Ofte stillede spørgsmål",
+    "moreToolsHeading": "Flere værktøjer i {suite}",
+    "comingSoon": "Kommer snart",
+    "suitesHeading": "Værktøjssamlinger",
+    "seeSuite": "Se alle værktøjer i {suite}",
+    "footerNote": "Alle værktøjer kører lokalt i din browser. Ingen cookies, ingen konto.",
+    "contact": "Kontakt",
+    "offlineReady": "Klar til brug uden internet.",
+    "homeLink": "Forside",
+    "offlineBadge": "Offline – værktøjet virker stadig"
+  },
+  "root": {
+    "title": "NoCloudKit – vælg sprog",
+    "description": "Gratis værktøjer, der kører i din browser. Intet uploades.",
+    "choose": "Vælg sprog"
+  },
+  "home": {
+    "title": "NoCloudKit – gratis værktøjer, der kører i din browser",
+    "description": "Lav QR-koder, visitkort, stregkoder og meget mere direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
+    "h1": "Værktøjer, der bliver på din enhed",
+    "lead": "Lav QR-koder, visitkort, stregkoder og meget mere direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
+    "benefits": [
+      "Virker uden internet, når du først har besøgt siden",
+      "Ingen vandmærker på det, du laver",
+      "Kan installeres som app på telefon og computer"
+    ]
+  },
+  "suites": {
+    "web-biz": {
+      "name": "Web & Biz",
+      "title": "Web & Biz – gratis værktøjer til små virksomheder | NoCloudKit",
+      "description": "QR-koder, visitkort, stregkoder, favicons, CSV-oprydning og e-mailsignaturer. Gratis og direkte i browseren – intet uploades.",
+      "h1": "Web & Biz",
+      "lead": "Værktøjer til hjemmesiden og den daglige drift: QR-koder, visitkort, stregkoder, favicons, oprydning i CSV-filer og e-mailsignaturer."
+    }
+  },
+  "tools": {
+    "qr": {
+      "name": "Evigheds-QR",
+      "short": "QR-koder, der aldrig udløber – med logo, farver og scan-tjek.",
+      "title": "Gratis QR-kode generator med logo – udløber aldrig | NoCloudKit",
+      "description": "Lav QR-koder til links, Wi-Fi, tekst, e-mail, telefon og SMS. Tilføj logo og farver, og hent som PNG, SVG eller PDF. Gratis, uden konto – intet uploades.",
+      "h1": "Gratis QR-kode generator med logo – Evigheds-QR",
+      "lead": "Lav QR-koder, der aldrig udløber, med dine egne farver og logo – direkte i browseren.",
+      "notes": [
+        "Statiske koder udløber aldrig. De kræver ingen konto, og indholdet ligger i selve billedet – der er ingen server imellem, som kan lukke ned eller pludselig begynde at tage betaling."
+      ],
+      "howTo": [
+        "Vælg, hvad koden skal indeholde: link, tekst, Wi-Fi, e-mail, telefon eller SMS.",
+        "Udfyld felterne. Koden opdateres, mens du skriver.",
+        "Tilpas farver, former og logo under Design, og hold øje med scan-tjekket.",
+        "Hent koden som PNG, SVG eller PDF, og prøv den med telefonens kamera, før du trykker den."
+      ],
+      "faq": [
+        {
+          "q": "Udløber QR-koden på et tidspunkt?",
+          "a": "Nej. Koden er statisk, så indholdet står direkte i mønsteret. Der er intet mellemled eller omdirigering, der kan lukke. Et link virker, så længe den side, det peger på, findes."
+        },
+        {
+          "q": "Skal jeg oprette en konto eller betale?",
+          "a": "Nej. Værktøjet er gratis, kræver ingen konto, og der kommer ikke vandmærke på koderne."
+        },
+        {
+          "q": "Bliver mine oplysninger eller mit logo uploadet?",
+          "a": "Nej. Alt sker i din browser – også dit logo og din Wi-Fi-kode. Når siden først er indlæst, kan du slå internettet fra, og værktøjet virker stadig."
+        },
+        {
+          "q": "Hvilket format skal jeg bruge til tryk?",
+          "a": "Brug SVG eller PDF til tryksager og skilte, så koden står skarpt i alle størrelser. PNG er fint til hjemmesider, sociale medier og præsentationer."
+        },
+        {
+          "q": "Hvorfor skifter fejlkorrektionen til H, når jeg tilføjer et logo?",
+          "a": "Logoet dækker en del af koden. Med fejlkorrektion H kan en scanner genskabe op til ca. 30 % af koden, så den stadig kan læses."
+        },
+        {
+          "q": "Hvad betyder \"Verificeret scanbar\"?",
+          "a": "Efter hver ændring læser værktøjet selv koden med en QR-læser i browseren og sammenligner resultatet med det, du har skrevet. Test alligevel med din egen telefon, før du trykker store oplag."
+        }
+      ],
+      "fileBase": "qr-kode",
+      "ui": {
+        "typeLegend": "Hvad skal koden indeholde?",
+        "types": {
+          "url": "Link",
+          "text": "Tekst",
+          "wifi": "Wi-Fi",
+          "email": "E-mail",
+          "phone": "Telefon",
+          "sms": "SMS"
+        },
+        "fields": {
+          "url": "Webadresse",
+          "urlPlaceholder": "https://eksempel.dk",
+          "text": "Tekst",
+          "ssid": "Netværksnavn (SSID)",
+          "password": "Adgangskode",
+          "encryption": "Kryptering",
+          "encWpa": "WPA/WPA2/WPA3",
+          "encWep": "WEP",
+          "encNone": "Ingen (åbent netværk)",
+          "hidden": "Skjult netværk",
+          "emailTo": "Modtager",
+          "emailSubject": "Emne",
+          "emailBody": "Besked",
+          "phone": "Telefonnummer",
+          "phonePlaceholder": "+45 12 34 56 78",
+          "smsNumber": "Telefonnummer",
+          "smsMessage": "Besked"
+        },
+        "design": {
+          "summary": "Design",
+          "fg": "Forgrund",
+          "bg": "Baggrund",
+          "dots": "Prikform",
+          "corners": "Hjørneform",
+          "cornerDots": "Hjørneprik",
+          "logo": "Logo i midten",
+          "logoSize": "Logostørrelse",
+          "removeLogo": "Fjern logo",
+          "dotTypes": {
+            "square": "Firkanter",
+            "dots": "Prikker",
+            "rounded": "Afrundede",
+            "extra-rounded": "Ekstra afrundede",
+            "classy": "Elegante",
+            "classy-rounded": "Elegante, afrundede"
+          },
+          "cornerTypes": {
+            "square": "Firkantet",
+            "extra-rounded": "Afrundet",
+            "dot": "Rund"
+          },
+          "cornerDotTypes": {
+            "square": "Firkantet",
+            "dot": "Rund"
+          },
+          "logoDrop": "Træk et logo hertil, eller vælg fil",
+          "logoHint": "PNG, SVG eller JPG",
+          "logoPreviewAlt": "Valgt logo",
+          "fgHex": "Hex-kode for forgrund",
+          "bgHex": "Hex-kode for baggrund",
+          "hexInvalid": "Ugyldig hex-kode – brug fx #0b6b4e",
+          "transparent": "Gennemsigtig baggrund",
+          "transparentNote": "Gennemsigtig kode skal placeres på en lys baggrund – på mørk baggrund kan den ikke scannes.",
+          "remember": "Husk farver og former på denne enhed"
+        },
+        "previewLabel": "Forhåndsvisning af QR-koden",
+        "exportHeading": "Hent koden",
+        "exportPng": "Hent PNG",
+        "exportSvg": "SVG",
+        "exportPdf": "PDF",
+        "msg": {
+          "empty": "Udfyld feltet for at lave en kode.",
+          "checking": "Tjekker, om koden kan scannes …",
+          "verified": "Verificeret scanbar",
+          "unscannable": "Koden kan ikke scannes – mindre logo eller mere kontrast",
+          "tooLong": "Der er for meget indhold til én QR-kode. Forkort teksten.",
+          "lowContrast": "Lav kontrast ({ratio}:1). Brug en mørkere forgrund eller en lysere baggrund.",
+          "inverted": "Lys kode på mørk baggrund kan ikke læses af alle scannere. Byt om på farverne.",
+          "ecAuto": "Fejlkorrektion: H (valgt automatisk på grund af logoet)",
+          "logoError": "Logoet kunne ikke indlæses. Brug en PNG-, SVG- eller JPG-fil.",
+          "exportError": "Filen kunne ikke laves. Prøv igen.",
+          "fragile": "Kan scannes, men kan være svær at læse i små tryk eller på afstand – gør logoet mindre eller øg kontrasten.",
+          "exportUnscannable": "Den færdige fil kunne ikke scannes, så den er ikke hentet. Gør logoet mindre eller øg kontrasten.",
+          "copied": "Kopieret!",
+          "copyError": "Billedet kunne ikke kopieres. Brug \"Hent PNG\" i stedet.",
+          "printSize": "Anbefalet min. trykstørrelse: {n} × {n} mm (scanning på ca. 20–30 cm afstand)",
+          "printSizeLarger": "Gør den gerne større."
+        },
+        "downloadAnyway": "Hent alligevel (ikke anbefalet)",
+        "pngSize": "Størrelse",
+        "pngSizeOption": "{size} px",
+        "copyImage": "Kopiér billede",
+        "testHint": "Tip: Peg telefonens kamera mod skærmen for at teste koden med det samme."
+      }
+    },
+    "vcard": {
+      "name": "vCard-visitkort med QR",
+      "short": "Digitalt visitkort som .vcf-fil og QR-kode.",
+      "title": "Gratis vCard-generator med QR-kode – digitalt visitkort | NoCloudKit",
+      "description": "Lav et digitalt visitkort som .vcf-fil og QR-kode. Telefonen gemmer kontakten med ét scan. Gratis, uden konto – intet uploades.",
+      "h1": "Gratis vCard-generator – visitkort med QR-kode",
+      "lead": "Lav et digitalt visitkort, som andre kan gemme direkte i telefonens kontakter – som fil eller med ét scan.",
+      "notes": [
+        "Visitkortet er en almindelig vCard-fil (version 3.0), som iPhone, Android, Outlook og Gmail kan læse. QR-koden indeholder hele kortet, så den virker uden internet og udløber aldrig."
+      ],
+      "howTo": [
+        "Udfyld navn, firma og de kontaktoplysninger, du vil dele. Tomme felter kommer ikke med.",
+        "Se QR-koden opdatere sig, og tjek at den er verificeret scanbar.",
+        "Hent kontaktkortet som .vcf-fil, eller hent QR-koden til dit trykte visitkort, din e-mailsignatur eller din stand.",
+        "Scan koden med din egen telefon, og gem kontakten for at se, hvordan den ser ud."
+      ],
+      "faq": [
+        {
+          "q": "Hvad er en vCard-fil?",
+          "a": "En .vcf-fil er standardformatet for kontaktkort. Når man åbner den, tilbyder telefonen eller mailprogrammet at gemme kontakten med navn, nummer, e-mail og adresse udfyldt."
+        },
+        {
+          "q": "Kræver QR-koden internet?",
+          "a": "Nej. Hele kontaktkortet ligger i selve QR-koden. Telefonen læser det direkte, uden at besøge en hjemmeside."
+        },
+        {
+          "q": "Virker æ, ø og å?",
+          "a": "Ja. Kortet gemmes som UTF-8, så danske bogstaver kommer korrekt med på både iPhone og Android."
+        },
+        {
+          "q": "Hvorfor bliver QR-koden så tæt?",
+          "a": "Jo mere tekst, jo flere felter i koden. Udelad noten eller adressen, hvis koden skal trykkes lille."
+        },
+        {
+          "q": "Bliver mine oplysninger gemt et sted?",
+          "a": "Nej. Alt sker i din browser. Intet sendes til os eller andre."
+        }
+      ],
+      "fileBase": "visitkort-qr",
+      "example": {
+        "firstName": "Mette",
+        "lastName": "Sørensen",
+        "title": "Indehaver",
+        "org": "Sørensens Blomster ApS",
+        "phone": "+45 33 12 34 56",
+        "mobile": "+45 20 12 34 56",
+        "email": "mette@eksempel.dk",
+        "url": "https://eksempel.dk",
+        "street": "Nørregade 12",
+        "postalCode": "8000",
+        "city": "Aarhus C",
+        "country": "",
+        "note": ""
+      },
+      "ui": {
+        "personLegend": "Navn og firma",
+        "contactLegend": "Kontakt",
+        "addressLegend": "Adresse",
+        "fields": {
+          "firstName": "Fornavn",
+          "lastName": "Efternavn",
+          "title": "Titel",
+          "org": "Firma",
+          "phone": "Telefon (arbejde)",
+          "mobile": "Mobil",
+          "email": "E-mail",
+          "url": "Hjemmeside",
+          "street": "Gade og nummer",
+          "postalCode": "Postnr.",
+          "city": "By",
+          "country": "Land",
+          "note": "Note"
+        },
+        "downloadVcf": "Hent kontaktkort (.vcf)",
+        "vcfFallbackName": "kontakt",
+        "qrHeading": "QR-kode til visitkortet",
+        "msg": {
+          "empty": "Skriv mindst et navn eller et firma for at lave visitkortet.",
+          "tooLong": "Der er for meget tekst til én QR-kode. Forkort noten eller adressen."
+        },
+        "exampleCleared": "Eksemplet er ryddet",
+        "clearAll": "Ryd alle felter"
+      }
+    },
+    "barcode": {
+      "name": "Stregkode-generator",
+      "short": "EAN-13, EAN-8, UPC-A, Code 128 og Code 39 med kontrolciffer.",
+      "title": "Gratis stregkode-generator – EAN-13, Code 128 og flere | NoCloudKit",
+      "description": "Lav stregkoder i EAN-13, EAN-8, UPC-A, Code 128 og Code 39. Kontrolcifferet beregnes og tjekkes automatisk. Hent som SVG eller PNG – gratis og uden upload.",
+      "h1": "Gratis stregkode-generator – EAN, UPC og Code 128",
+      "lead": "Lav stregkoder til varer, lager og etiketter. Kontrolcifferet beregnes og tjekkes for dig.",
+      "notes": [
+        "EAN-numre til varer i detailhandlen kræver medlemskab af GS1 (i Danmark GS1 Denmark), som tildeler dit firma en nummerserie. Til interne formål som lager, bibliotek eller billetter kan du bruge Code 128 eller Code 39 frit."
+      ],
+      "howTo": [
+        "Vælg format: EAN-13 eller EAN-8 til varer, UPC-A til det nordamerikanske marked, Code 128 eller Code 39 til interne koder.",
+        "Skriv nummeret. Til EAN og UPC kan du udelade kontrolcifferet – det beregnes. Skriver du det med, bliver det tjekket.",
+        "Juster højde, stregbredde og tekst under Indstillinger.",
+        "Hent stregkoden som PNG eller SVG. Brug SVG til tryk, så stregerne står skarpt."
+      ],
+      "faq": [
+        {
+          "q": "Hvad er et kontrolciffer?",
+          "a": "Det sidste ciffer i en EAN- eller UPC-kode beregnes ud fra de andre. Scanneren bruger det til at opdage læsefejl. Er det forkert, afviser kassen koden."
+        },
+        {
+          "q": "Kan jeg selv finde på et EAN-nummer?",
+          "a": "Ikke til varer, der skal sælges i butikker. Numrene skal komme fra GS1, så de er unikke i hele verden. Til interne formål er Code 128 et bedre valg."
+        },
+        {
+          "q": "Hvilket format skal jeg vælge?",
+          "a": "EAN-13 til varer i Europa, UPC-A til USA og Canada, EAN-8 til meget små pakninger. Code 128 er det mest fleksible til lager og logistik, og Code 39 bruges i ældre systemer."
+        },
+        {
+          "q": "Hvorfor kan jeg ikke skrive æ, ø og å?",
+          "a": "Code 128 og Code 39 kan kun kode de grundlæggende ASCII-tegn. Skriv fx \"ae\", \"oe\" og \"aa\" i stedet."
+        },
+        {
+          "q": "Hvor stor skal stregkoden trykkes?",
+          "a": "En EAN-13 er normalt omkring 37 × 26 mm. Mindre kan virke, men test altid med den scanner, der skal bruges."
+        }
+      ],
+      "fileBase": "stregkode",
+      "example": {
+        "format": "EAN13",
+        "value": "570123456789"
+      },
+      "ui": {
+        "formatLabel": "Format",
+        "formats": {
+          "EAN13": "EAN-13",
+          "EAN8": "EAN-8",
+          "UPC": "UPC-A",
+          "CODE128": "Code 128",
+          "CODE39": "Code 39"
+        },
+        "valueLabel": "Nummer eller tekst",
+        "hints": {
+          "EAN13": "12 cifre – kontrolcifferet beregnes. Eller 13 cifre, hvis du vil tjekke det.",
+          "EAN8": "7 cifre – kontrolcifferet beregnes. Eller 8 cifre, hvis du vil tjekke det.",
+          "UPC": "11 cifre – kontrolcifferet beregnes. Eller 12 cifre, hvis du vil tjekke det.",
+          "CODE128": "Bogstaver, tal og tegn – dog ikke æ, ø og å.",
+          "CODE39": "Store bogstaver, tal, mellemrum og - . $ / + %."
+        },
+        "settings": {
+          "summary": "Indstillinger",
+          "showText": "Vis tekst under stregkoden",
+          "height": "Højde",
+          "barWidth": "Stregbredde",
+          "remember": "Husk indstillinger på denne enhed"
+        },
+        "previewLabel": "Forhåndsvisning af stregkoden",
+        "exportHeading": "Hent stregkoden",
+        "exportPng": "Hent PNG",
+        "exportSvg": "SVG",
+        "msg": {
+          "empty": "Skriv et nummer eller en tekst for at lave en stregkode.",
+          "ready": "Stregkoden er klar",
+          "computed": "Kontrolciffer {digit} er beregnet og sat på.",
+          "valid": "Kontrolcifferet {digit} er korrekt.",
+          "checksum": "Kontrolcifferet er forkert: {given}. Det rigtige er {correct}.",
+          "useCorrect": "Brug {correct}",
+          "length": "{format} skal have {short} cifre (eller {full} med kontrolciffer).",
+          "chars": "{format} kan ikke indeholde: {chars}",
+          "uppercased": "Små bogstaver er lavet om til store – Code 39 kender kun store bogstaver.",
+          "exportError": "Filen kunne ikke laves. Prøv igen.",
+          "validCheck": "Gyldigt kontrolciffer",
+          "copied": "Kopieret!",
+          "copyError": "Billedet kunne ikke kopieres. Brug \"Hent PNG\" i stedet."
+        },
+        "copyImage": "Kopiér billede",
+        "exportPdf": "PDF",
+        "pdfScale": "Størrelse ved print",
+        "pdfScaleOption": "{pct} %",
+        "pdfNote": "Print PDF'en i 100 % – slå \"Tilpas til side\" fra, ellers passer målene ikke."
+      }
+    },
+    "favicon": {
+      "name": "Favicon- og app-ikon-generator",
+      "short": "Alle ikonstørrelser og manifest samlet i én ZIP-fil.",
+      "title": "Gratis favicon-generator – ICO, PNG og app-ikoner i én ZIP | NoCloudKit",
+      "description": "Lav favicon.ico, ikoner til iPhone og Android, maskable-ikon og manifest ud fra ét billede – med live forhåndsvisning. Gratis, og intet uploades.",
+      "h1": "Gratis favicon-generator – alle ikoner i én ZIP",
+      "lead": "Lav favicon, app-ikoner og manifest til din hjemmeside ud fra ét billede – og se resultatet med det samme.",
+      "notes": [
+        "Pakken indeholder favicon.ico med 16, 32 og 48 px, PNG-ikoner til browsere, iPhone og Android, et maskable-ikon og en færdig site.webmanifest. Læg filerne i roden af din hjemmeside, og indsæt HTML-koden i <head>."
+      ],
+      "howTo": [
+        "Vælg et kvadratisk billede – helst SVG eller PNG på mindst 512 × 512 px.",
+        "Justér baggrundsfarve og afstand, og se fanen, telefonikonet og maskable-ikonet opdatere sig.",
+        "Hent ZIP-filen, og læg filerne i roden af din hjemmeside.",
+        "Kopiér HTML-koden ind i <head> på dine sider."
+      ],
+      "faq": [
+        {
+          "q": "Hvilket billede skal jeg bruge?",
+          "a": "Et kvadratisk logo eller symbol uden tekst virker bedst, fordi ikonet vises helt ned til 16 × 16 px. SVG giver det skarpeste resultat."
+        },
+        {
+          "q": "Hvad er et maskable-ikon?",
+          "a": "Android beskærer app-ikoner til cirkler, firkanter med runde hjørner og andre former. Et maskable-ikon har ekstra luft, så det vigtige ligger inden for den sikre zone – cirklen i forhåndsvisningen."
+        },
+        {
+          "q": "Hvorfor både .ico og PNG?",
+          "a": "Ældre browsere og Windows bruger favicon.ico. Moderne browsere vælger en PNG i den rigtige størrelse, og iPhone bruger apple-touch-icon.png."
+        },
+        {
+          "q": "Hvor skal filerne ligge?",
+          "a": "I roden af din hjemmeside, så de kan nås som /favicon.ico og så videre. Stierne i HTML-koden og manifestet forudsætter det."
+        },
+        {
+          "q": "Bliver mit logo uploadet?",
+          "a": "Nej. Alle ikoner laves i din browser, og ZIP-filen bygges lokalt."
+        }
+      ],
+      "fileBase": "favicon-pakke",
+      "example": {
+        "name": "Min hjemmeside",
+        "shortName": "Min side"
+      },
+      "ui": {
+        "sourceLabel": "Kildebillede",
+        "drop": "Træk et billede hertil, eller vælg fil",
+        "dropHint": "PNG, JPG eller SVG – helst kvadratisk og mindst 512 × 512 px",
+        "exampleNote": "Eksempel: NoCloudKit-ikonet. Vælg dit eget billede for at lave din pakke.",
+        "nameLabel": "Navn på hjemmesiden",
+        "shortNameLabel": "Kort navn (under app-ikonet)",
+        "themeColor": "Temafarve",
+        "settings": {
+          "summary": "Indstillinger",
+          "useBackground": "Baggrundsfarve bag ikonet",
+          "background": "Baggrundsfarve",
+          "padding": "Afstand i maskable-ikonet"
+        },
+        "previewHeading": "Forhåndsvisning",
+        "tabLight": "Fane i lyst tema",
+        "tabDark": "Fane i mørkt tema",
+        "phone": "App-ikon på telefon",
+        "maskable": "Maskable-ikon",
+        "safeZone": "Stiplet cirkel: sikker zone (80 %)",
+        "exportHeading": "Hent pakken",
+        "downloadZip": "Hent ZIP ({n} filer)",
+        "copyHtml": "Kopiér HTML-kode",
+        "htmlHeading": "HTML til <head>",
+        "filesHeading": "Filer i pakken",
+        "msg": {
+          "empty": "Vælg et billede for at lave ikonerne.",
+          "working": "Laver ikoner …",
+          "ready": "Ikonpakken er klar",
+          "smallSource": "Billedet er kun {w} × {h} px. Brug mindst 512 × 512 px, ellers bliver de store ikoner uskarpe.",
+          "outsideSafe": "Noget af ikonet ligger uden for den sikre zone og kan blive skåret væk på Android. Øg afstanden.",
+          "imageError": "Billedet kunne ikke indlæses. Brug en PNG-, JPG- eller SVG-fil.",
+          "exportError": "ZIP-filen kunne ikke laves. Prøv igen.",
+          "copied": "Kopieret!",
+          "copyError": "Koden kunne ikke kopieres – markér den, og kopiér selv."
+        }
+      }
+    },
+    "csv": {
+      "name": "CSV-renser",
+      "short": "Ryd op i lister: dubletter, telefonnumre og e-mails.",
+      "title": "Gratis CSV-renser – dubletter, telefonnumre og e-mails | NoCloudKit",
+      "description": "Ryd op i CSV-filer fra Excel: fjern dubletter og tomme rækker, ret telefonnumre til +45, og tjek e-mails og CVR-numre. Gratis – filen forlader aldrig din computer.",
+      "h1": "Gratis CSV-renser – ryd op i lister fra Excel",
+      "lead": "Fjern dubletter, ret telefonnumre og find ugyldige e-mails – og hent en fil, der åbner korrekt i dansk Excel.",
+      "notes": [
+        "Filen behandles i din browser og forlader aldrig din computer. Selv store filer med over 50.000 rækker renses, uden at siden fryser."
+      ],
+      "howTo": [
+        "Træk din CSV-fil ind, eller vælg den. Tegnsæt og separator findes automatisk – du kan rette dem.",
+        "Tjek, at de rigtige kolonner er valgt som e-mail, telefon og CVR, og vælg, hvilke kolonner der afgør dubletter.",
+        "Se optællingen før og efter, og kig de markerede rækker igennem.",
+        "Hent den rensede fil til dansk Excel eller som standard-CSV."
+      ],
+      "faq": [
+        {
+          "q": "Hvorfor ser æ, ø og å forkerte ud, når jeg åbner min CSV i Excel?",
+          "a": "Dansk Excel gætter ofte forkert på tegnsættet. Filen fra \"Hent til dansk Excel\" har en UTF-8-markering (BOM) og semikolon som separator, så Excel læser den rigtigt."
+        },
+        {
+          "q": "Hvordan finder værktøjet dubletter?",
+          "a": "To rækker er dubletter, hvis de valgte kolonner er ens – uden forskel på store og små bogstaver og mellemrum. Den første række beholdes. Rækker uden værdi i kolonnerne regnes ikke som dubletter."
+        },
+        {
+          "q": "Hvad sker der med telefonnumrene?",
+          "a": "Danske numre skrives som +45 efterfulgt af 8 cifre. Udenlandske numre med + beholdes. Numre, der ikke kan læses, bliver stående og markeres."
+        },
+        {
+          "q": "Tjekkes CVR-numre mod CVR-registret?",
+          "a": "Nej, kun formatet: 8 cifre, efter at mellemrum, punktummer og \"DK\" er fjernet. Et opslag i registret ville kræve, at data blev sendt ud af din computer."
+        },
+        {
+          "q": "Bliver min fil uploadet?",
+          "a": "Nej. Alt sker i din browser. Du kan slå internettet fra, mens du arbejder."
+        }
+      ],
+      "fileBase": "renset",
+      "exampleCsv": "Navn;Firma;E-mail;Telefon;CVR;Postnr;By\r\nMette Sørensen;Sørensens Blomster ApS;Mette@Eksempel.dk ;20 12 34 56;DK 12 34 56 78;8000;Aarhus C\r\nJens Ærø;Ærø Tømrer;jens@eksempel.dk;0045 31 22 33 44;23.45.67.89;5970;Ærøskøbing\r\n;;;;;;\r\nMette Sørensen;Sørensens Blomster ApS;mette@eksempel.dk;+45 20123456;12345678;8000;Aarhus C\r\nÅse Ødegård;Ødegård Design;aase@eksempel;31 22 33 44;3456789;2100;København Ø\r\nLars Hansen;Hansen & Co.;lars@firma.dk;45 40 50 60 70;;9000;Aalborg\r\nKaren Holm;Holm Consult;karen@firma.dk;+46 8 123 456 78;;;\r\nPeter Bo;;peter@firma.dk;123;;;",
+      "exampleName": "eksempel.csv",
+      "ui": {
+        "drop": "Træk en CSV-fil hertil, eller vælg fil",
+        "dropHint": "CSV eller TXT fra Excel, Google Sheets m.fl.",
+        "exampleNote": "Eksempeldata er indlæst. Vælg din egen fil for at rense den.",
+        "fileLoaded": "{name}: {rows} rækker",
+        "encoding": "Tegnsæt",
+        "encAuto": "Automatisk",
+        "separator": "Separator",
+        "sepAuto": "Automatisk",
+        "sepSemicolon": "Semikolon (;)",
+        "sepComma": "Komma (,)",
+        "sepTab": "Tabulator",
+        "detected": "Fundet: {value}",
+        "hasHeader": "Første række er overskrifter",
+        "rolesLegend": "Kolonner",
+        "roleEmail": "E-mail",
+        "rolePhone": "Telefon",
+        "roleCvr": "CVR-nummer",
+        "rolePostal": "Postnummer",
+        "roleNone": "(ingen)",
+        "dedupeLegend": "Find dubletter på",
+        "settings": {
+          "summary": "Rensning",
+          "trim": "Fjern mellemrum før og efter",
+          "removeEmpty": "Fjern tomme rækker",
+          "normalizeEmail": "E-mails med små bogstaver",
+          "normalizePhone": "Telefonnumre til +45-format",
+          "checkCvr": "Tjek CVR-numre (8 cifre)",
+          "checkPostal": "Tjek danske postnumre",
+          "addIssueColumn": "Tilføj kolonne med fejl ved eksport"
+        },
+        "issueColumn": "Fejl",
+        "statsHeading": "Før og efter",
+        "stats": {
+          "rowsIn": "Rækker ind",
+          "rowsOut": "Rækker ud",
+          "emptyRemoved": "Tomme rækker fjernet",
+          "duplicatesRemoved": "Dubletter fjernet",
+          "invalidEmails": "Ugyldige e-mails",
+          "phonesNormalized": "Telefonnumre rettet",
+          "invalidPhones": "Telefonnumre, der ikke kunne læses",
+          "invalidCvr": "CVR-fejl",
+          "unknownPostal": "Ukendte postnumre"
+        },
+        "issues": {
+          "email": "Ugyldig e-mail",
+          "phone": "Ulæseligt telefonnummer",
+          "cvr": "CVR ikke 8 cifre",
+          "postal": "Ukendt postnummer"
+        },
+        "exportHeading": "Hent den rensede fil",
+        "downloadExcel": "Hent til dansk Excel (UTF-8 med BOM + semikolon)",
+        "downloadStandard": "Hent som standard-CSV (komma)",
+        "previewHeading": "Første {n} rækker efter rensning",
+        "showFlagged": "Vis markerede rækker ({n})",
+        "hideFlagged": "Skjul markerede rækker",
+        "flaggedMore": "Viser de første {n} af {total}.",
+        "previewLabel": "Resultat af rensningen",
+        "msg": {
+          "empty": "Vælg en CSV-fil for at rense den.",
+          "working": "Renser …",
+          "ready": "{rows} rækker er klar",
+          "readError": "Filen kunne ikke læses som CSV.",
+          "noRows": "Filen indeholder ingen rækker.",
+          "exportError": "Filen kunne ikke laves. Prøv igen."
+        }
+      }
+    },
+    "signature": {
+      "name": "E-mailsignatur-bygger",
+      "short": "Pæn signatur til Gmail, Outlook og Apple Mail."
+    }
+  },
+  "pages": {
+    "privacy": {
+      "title": "Privatlivspolitik | NoCloudKit",
+      "description": "NoCloudKit indsamler ingen personoplysninger. Alt sker i din browser, og vi bruger ingen cookies.",
+      "h1": "Privatliv",
+      "sections": [
+        {
+          "heading": "Kort fortalt",
+          "paragraphs": [
+            "NoCloudKit indsamler ingen personoplysninger. Alt, hvad du skriver eller vælger i værktøjerne – tekster, filer og logoer – behandles i din egen browser og sendes ikke til os eller andre."
+          ]
+        },
+        {
+          "heading": "Ingen cookies",
+          "paragraphs": [
+            "Vi bruger ingen cookies, ingen sporing på tværs af sider, ingen annoncer og ingen scripts fra tredjeparter."
+          ]
+        },
+        {
+          "heading": "Besøgsstatistik",
+          "paragraphs": [
+            "Vi tæller besøg med Cloudflare Web Analytics. Det bruger ikke cookies og gemmer ikke oplysninger, der kan identificere dig. Vi ser kun samlede tal, fx hvor mange der besøger en side."
+          ]
+        },
+        {
+          "heading": "Hosting",
+          "paragraphs": [
+            "Siden ligger hos Cloudflare Pages. Som alle webservere modtager Cloudflare din IP-adresse, når siden hentes, for at kunne levere den og beskytte mod angreb. Vi bruger ikke de oplysninger og gemmer dem ikke selv."
+          ]
+        },
+        {
+          "heading": "Brug uden internet",
+          "paragraphs": [
+            "Når du besøger siden, gemmer din browser en kopi af værktøjerne, så de også virker uden internet. Det er kun selve værktøjerne – ingen oplysninger om dig. Du kan fjerne kopien ved at slette webstedsdata i browseren."
+          ]
+        },
+        {
+          "heading": "Kontakt",
+          "paragraphs": [
+            "Har du spørgsmål om privatliv, så skriv til {email}."
+          ]
+        }
+      ]
+    },
+    "about": {
+      "title": "Om NoCloudKit",
+      "description": "NoCloudKit er gratis værktøjer, der kører helt i din browser. Ingen konto, ingen upload, intet abonnement.",
+      "h1": "Om NoCloudKit",
+      "sections": [
+        {
+          "heading": "Værktøjer uden mellemled",
+          "paragraphs": [
+            "NoCloudKit er små, hurtige værktøjer til hverdagsopgaver, der kører helt i din browser. Ingen konto, ingen upload og intet abonnement."
+          ]
+        },
+        {
+          "heading": "Hvorfor lokalt?",
+          "paragraphs": [
+            "Dine filer og oplysninger er dine. Når alt foregår på din enhed, er der ingen server, der kan lække data, og værktøjerne virker også uden internet, når du først har besøgt siden."
+          ]
+        },
+        {
+          "heading": "Samlinger",
+          "paragraphs": [
+            "Web & Biz er den første samling med værktøjer til hjemmesiden og den daglige drift. Flere samlinger kommer til."
+          ]
+        }
+      ],
+      "creditsHeading": "Open source-komponenter",
+      "creditsIntro": "NoCloudKit er bygget med disse open source-projekter:"
+    }
+  },
+  "notFound": {
+    "title": "Siden findes ikke | NoCloudKit",
+    "h1": "Siden findes ikke",
+    "text": "Vi kunne ikke finde siden. Måske er linket forkert, eller siden er flyttet.",
+    "back": "Gå til forsiden"
+  }
+}

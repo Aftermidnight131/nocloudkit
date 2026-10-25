@@ -1,0 +1,4 @@
+# Ensartede linjeskift i repoet (LF), uanset om der arbejdes på Windows eller i CI på Linux.
+* text=auto
+*.png binary
+*.ico binary

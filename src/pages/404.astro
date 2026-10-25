@@ -1,0 +1,37 @@
+---
+// Én 404-side for hele domænet. Vi ved ikke, hvilket sprog besøgende bruger, så begge vises.
+import Base from '../layouts/Base.astro';
+import { LANGS, DEFAULT_LANG, pathFor } from '../config/routes';
+import { getDict } from '../i18n';
+
+const dict = getDict(DEFAULT_LANG);
+const others = LANGS.filter((l) => l !== DEFAULT_LANG).map((l) => ({ lang: l, dict: getDict(l) }));
+---
+
+<Base lang={DEFAULT_LANG} title={dict.notFound.title} description={dict.notFound.text} noindex>
+  <section class="nf">
+    <h1>{dict.notFound.h1}</h1>
+    <p>{dict.notFound.text}</p>
+    <p><a class="btn" href={pathFor({ kind: 'home' }, DEFAULT_LANG)}>{dict.notFound.back}</a></p>
+  </section>
+  {
+    others.map((o) => (
+      <section class="nf" lang={o.dict.meta.htmlLang}>
+        <h2>{o.dict.notFound.h1}</h2>
+        <p>{o.dict.notFound.text}</p>
+        <p>
+          <a class="btn btn-secondary" href={pathFor({ kind: 'home' }, o.lang)}>
+            {o.dict.notFound.back}
+          </a>
+        </p>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .nf {
+    padding-top: var(--space-6);
+    max-width: 40rem;
+  }
+</style>

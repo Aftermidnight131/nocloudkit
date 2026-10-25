@@ -1,0 +1,97 @@
+---
+import { pathFor, toolsInSuite, type Lang } from '../config/routes';
+import { getDict, type ToolId } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  suiteId: string;
+  /** Værktøj, der ikke skal vises (fx den side, man står på). */
+  exclude?: string;
+}
+
+const { lang, suiteId, exclude } = Astro.props;
+const dict = getDict(lang);
+const tools = toolsInSuite(suiteId).filter((t) => t.id !== exclude);
+---
+
+<ul class="tool-list">
+  {
+    tools.map((tool) => {
+      const text = dict.tools[tool.id as ToolId];
+      return (
+        <li class:list={['tool-card', { soon: !tool.ready }]}>
+          {tool.ready ? (
+            <a href={pathFor({ kind: 'tool', id: tool.id }, lang)}>
+              <span class="name">{text.name}</span>
+            </a>
+          ) : (
+            <span class="name">{text.name}</span>
+          )}
+          <span class="short">{text.short}</span>
+          {!tool.ready && <span class="tag">{dict.common.comingSoon}</span>}
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .tool-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--space-3);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tool-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+  }
+  .tool-card:not(.soon):hover {
+    border-color: var(--accent);
+  }
+  .tool-card a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  /* Hele kortet er klikbart */
+  .tool-card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+  .tool-card a:focus-visible {
+    outline: none;
+  }
+  .tool-card:has(a:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .name {
+    font-weight: 700;
+  }
+  .short {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .soon {
+    background: var(--surface);
+  }
+  .tag {
+    align-self: flex-start;
+    margin-top: var(--space-1);
+    padding: 0 var(--space-2);
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+</style>

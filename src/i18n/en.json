@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "htmlLang": "en",
+    "langName": "English",
+    "ogLocale": "en_GB",
+    "currency": "EUR"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main menu",
+    "menuTools": "Tools",
+    "menuOpen": "Menu",
+    "menuClose": "Close menu",
+    "navAbout": "About",
+    "navPrivacy": "Privacy",
+    "langSwitchLabel": "Change language",
+    "otherLangLabel": "Dansk",
+    "localBadge": "Runs on your device – nothing is uploaded",
+    "howToHeading": "How it works",
+    "faqHeading": "Frequently asked questions",
+    "moreToolsHeading": "More tools in {suite}",
+    "comingSoon": "Coming soon",
+    "suitesHeading": "Tool collections",
+    "seeSuite": "See all tools in {suite}",
+    "footerNote": "Every tool runs locally in your browser. No cookies, no account.",
+    "contact": "Contact",
+    "offlineReady": "Ready to use offline.",
+    "homeLink": "Home",
+    "offlineBadge": "Offline – the tool still works"
+  },
+  "root": {
+    "title": "NoCloudKit – choose language",
+    "description": "Free tools that run in your browser. Nothing is uploaded.",
+    "choose": "Choose language"
+  },
+  "home": {
+    "title": "NoCloudKit – free tools that run in your browser",
+    "description": "Create QR codes, business cards, barcodes and more right in your browser. Nothing is uploaded, no account and no cookies.",
+    "h1": "Tools that stay on your device",
+    "lead": "Create QR codes, business cards, barcodes and more right in your browser. Nothing is uploaded, no account and no cookies.",
+    "benefits": [
+      "Works offline once you have visited the site",
+      "No watermarks on what you create",
+      "Install it as an app on your phone or computer"
+    ]
+  },
+  "suites": {
+    "web-biz": {
+      "name": "Web & Biz",
+      "title": "Web & Biz – free tools for small businesses | NoCloudKit",
+      "description": "QR codes, business cards, barcodes, favicons, CSV clean-up and email signatures. Free and right in your browser – nothing is uploaded.",
+      "h1": "Web & Biz",
+      "lead": "Tools for your website and day-to-day business: QR codes, business cards, barcodes, favicons, CSV clean-up and email signatures."
+    }
+  },
+  "tools": {
+    "qr": {
+      "name": "Forever QR",
+      "short": "QR codes that never expire – with logo, colours and scan check.",
+      "title": "Free QR Code Generator with Logo – Never Expires | NoCloudKit",
+      "description": "Create QR codes for links, Wi-Fi, text, email, phone and SMS. Add a logo and colours, and download as PNG, SVG or PDF. Free, no account – nothing is uploaded.",
+      "h1": "Free QR Code Generator with Logo – Forever QR",
+      "lead": "Create QR codes that never expire, with your own colours and logo – right in your browser.",
+      "notes": [
+        "Static codes never expire. They need no account, and the content lives in the image itself – there is no server in between that could shut down or start charging you."
+      ],
+      "howTo": [
+        "Choose what the code should contain: link, text, Wi-Fi, email, phone or SMS.",
+        "Fill in the fields. The code updates as you type.",
+        "Adjust colours, shapes and logo under Design, and keep an eye on the scan check.",
+        "Download the code as PNG, SVG or PDF, and try it with your phone camera before printing."
+      ],
+      "faq": [
+        {
+          "q": "Will the QR code ever expire?",
+          "a": "No. The code is static, so the content is stored directly in the pattern. There is no redirect or middleman that can shut down. A link works as long as the page it points to exists."
+        },
+        {
+          "q": "Do I need an account or to pay?",
+          "a": "No. The tool is free, needs no account, and there is no watermark on your codes."
+        },
+        {
+          "q": "Is my data or logo uploaded?",
+          "a": "No. Everything happens in your browser – including your logo and Wi-Fi password. Once the page has loaded you can go offline and the tool still works."
+        },
+        {
+          "q": "Which format should I use for print?",
+          "a": "Use SVG or PDF for print and signage so the code stays sharp at any size. PNG is fine for websites, social media and slides."
+        },
+        {
+          "q": "Why does error correction switch to H when I add a logo?",
+          "a": "The logo covers part of the code. With error correction H a scanner can recover up to about 30% of the code, so it still reads."
+        },
+        {
+          "q": "What does \"Verified scannable\" mean?",
+          "a": "After every change the tool reads the code itself with a QR reader in your browser and compares the result with what you typed. Still test with your own phone before printing large runs."
+        }
+      ],
+      "fileBase": "qr-code",
+      "ui": {
+        "typeLegend": "What should the code contain?",
+        "types": {
+          "url": "Link",
+          "text": "Text",
+          "wifi": "Wi-Fi",
+          "email": "Email",
+          "phone": "Phone",
+          "sms": "SMS"
+        },
+        "fields": {
+          "url": "Web address",
+          "urlPlaceholder": "https://example.com",
+          "text": "Text",
+          "ssid": "Network name (SSID)",
+          "password": "Password",
+          "encryption": "Security",
+          "encWpa": "WPA/WPA2/WPA3",
+          "encWep": "WEP",
+          "encNone": "None (open network)",
+          "hidden": "Hidden network",
+          "emailTo": "Recipient",
+          "emailSubject": "Subject",
+          "emailBody": "Message",
+          "phone": "Phone number",
+          "phonePlaceholder": "+44 20 7946 0000",
+          "smsNumber": "Phone number",
+          "smsMessage": "Message"
+        },
+        "design": {
+          "summary": "Design",
+          "fg": "Foreground",
+          "bg": "Background",
+          "dots": "Dot style",
+          "corners": "Corner style",
+          "cornerDots": "Corner dot",
+          "logo": "Logo in the centre",
+          "logoSize": "Logo size",
+          "removeLogo": "Remove logo",
+          "dotTypes": {
+            "square": "Squares",
+            "dots": "Dots",
+            "rounded": "Rounded",
+            "extra-rounded": "Extra rounded",
+            "classy": "Classy",
+            "classy-rounded": "Classy rounded"
+          },
+          "cornerTypes": {
+            "square": "Square",
+            "extra-rounded": "Rounded",
+            "dot": "Round"
+          },
+          "cornerDotTypes": {
+            "square": "Square",
+            "dot": "Round"
+          },
+          "logoDrop": "Drag a logo here, or choose a file",
+          "logoHint": "PNG, SVG or JPG",
+          "logoPreviewAlt": "Selected logo",
+          "fgHex": "Hex code for foreground",
+          "bgHex": "Hex code for background",
+          "hexInvalid": "Invalid hex code – use e.g. #0b6b4e",
+          "transparent": "Transparent background",
+          "transparentNote": "A transparent code must be placed on a light background – it cannot be scanned on a dark one.",
+          "remember": "Remember colours and shapes on this device"
+        },
+        "previewLabel": "QR code preview",
+        "exportHeading": "Download the code",
+        "exportPng": "Download PNG",
+        "exportSvg": "SVG",
+        "exportPdf": "PDF",
+        "msg": {
+          "empty": "Fill in the field to create a code.",
+          "checking": "Checking that the code scans …",
+          "verified": "Verified scannable",
+          "unscannable": "The code cannot be scanned – use a smaller logo or more contrast",
+          "tooLong": "Too much content for one QR code. Please shorten the text.",
+          "lowContrast": "Low contrast ({ratio}:1). Use a darker foreground or a lighter background.",
+          "inverted": "A light code on a dark background cannot be read by every scanner. Swap the colours.",
+          "ecAuto": "Error correction: H (chosen automatically because of the logo)",
+          "logoError": "The logo could not be loaded. Use a PNG, SVG or JPG file.",
+          "exportError": "The file could not be created. Please try again.",
+          "fragile": "Scannable, but may be hard to read in small print or from a distance – make the logo smaller or increase the contrast.",
+          "exportUnscannable": "The finished file could not be scanned, so it was not downloaded. Make the logo smaller or increase the contrast.",
+          "copied": "Copied!",
+          "copyError": "The image could not be copied. Use \"Download PNG\" instead.",
+          "printSize": "Recommended minimum print size: {n} × {n} mm (scanning at about 20–30 cm)",
+          "printSizeLarger": "Consider making it larger."
+        },
+        "downloadAnyway": "Download anyway (not recommended)",
+        "pngSize": "Size",
+        "pngSizeOption": "{size} px",
+        "copyImage": "Copy image",
+        "testHint": "Tip: Point your phone camera at the screen to test the code right away."
+      }
+    },
+    "vcard": {
+      "name": "vCard business card with QR",
+      "short": "Digital business card as a .vcf file and QR code.",
+      "title": "Free vCard Generator with QR Code – Digital Business Card | NoCloudKit",
+      "description": "Create a digital business card as a .vcf file and a QR code. Phones save the contact with one scan. Free, no account – nothing is uploaded.",
+      "h1": "Free vCard Generator – Business Card with QR Code",
+      "lead": "Create a digital business card that people can save straight to their phone contacts – as a file or with one scan.",
+      "notes": [
+        "The card is a standard vCard file (version 3.0) that iPhone, Android, Outlook and Gmail can read. The QR code contains the whole card, so it works offline and never expires."
+      ],
+      "howTo": [
+        "Fill in your name, company and the contact details you want to share. Empty fields are left out.",
+        "Watch the QR code update, and check that it is verified scannable.",
+        "Download the contact card as a .vcf file, or download the QR code for your printed card, email signature or stand.",
+        "Scan the code with your own phone and save the contact to see how it looks."
+      ],
+      "faq": [
+        {
+          "q": "What is a vCard file?",
+          "a": "A .vcf file is the standard format for contact cards. When opened, the phone or email app offers to save the contact with name, number, email and address filled in."
+        },
+        {
+          "q": "Does the QR code need internet?",
+          "a": "No. The whole contact card is stored in the QR code itself. The phone reads it directly, without visiting a website."
+        },
+        {
+          "q": "Do accented letters work?",
+          "a": "Yes. The card is saved as UTF-8, so letters like é, ü and ø come through correctly on both iPhone and Android."
+        },
+        {
+          "q": "Why is the QR code so dense?",
+          "a": "The more text, the more modules in the code. Leave out the note or address if the code will be printed small."
+        },
+        {
+          "q": "Is my information stored anywhere?",
+          "a": "No. Everything happens in your browser. Nothing is sent to us or anyone else."
+        }
+      ],
+      "fileBase": "business-card-qr",
+      "example": {
+        "firstName": "Jane",
+        "lastName": "Miller",
+        "title": "Owner",
+        "org": "Miller Flowers Ltd",
+        "phone": "+44 20 7946 0000",
+        "mobile": "+44 7700 900123",
+        "email": "jane@example.com",
+        "url": "https://example.com",
+        "street": "",
+        "postalCode": "",
+        "city": "",
+        "country": "",
+        "note": ""
+      },
+      "ui": {
+        "personLegend": "Name and company",
+        "contactLegend": "Contact",
+        "addressLegend": "Address",
+        "fields": {
+          "firstName": "First name",
+          "lastName": "Last name",
+          "title": "Job title",
+          "org": "Company",
+          "phone": "Phone (work)",
+          "mobile": "Mobile",
+          "email": "Email",
+          "url": "Website",
+          "street": "Street address",
+          "postalCode": "Postcode",
+          "city": "City",
+          "country": "Country",
+          "note": "Note"
+        },
+        "downloadVcf": "Download contact card (.vcf)",
+        "vcfFallbackName": "contact",
+        "qrHeading": "QR code for the card",
+        "msg": {
+          "empty": "Enter at least a name or a company to create the card.",
+          "tooLong": "Too much text for one QR code. Shorten the note or the address."
+        },
+        "exampleCleared": "Example cleared",
+        "clearAll": "Clear all fields"
+      }
+    },
+    "barcode": {
+      "name": "Barcode generator",
+      "short": "EAN-13, EAN-8, UPC-A, Code 128 and Code 39 with check digit.",
+      "title": "Free Barcode Generator – EAN-13, Code 128 and More | NoCloudKit",
+      "description": "Create EAN-13, EAN-8, UPC-A, Code 128 and Code 39 barcodes. The check digit is calculated and verified automatically. Download as SVG or PNG – free, no upload.",
+      "h1": "Free Barcode Generator – EAN, UPC and Code 128",
+      "lead": "Create barcodes for products, stock and labels. The check digit is calculated and verified for you.",
+      "notes": [
+        "EAN and UPC numbers for retail products require GS1 membership; GS1 assigns your company a number range. For internal use such as stock, libraries or tickets you can use Code 128 or Code 39 freely."
+      ],
+      "howTo": [
+        "Choose a format: EAN-13 or EAN-8 for products, UPC-A for North America, Code 128 or Code 39 for internal codes.",
+        "Enter the number. For EAN and UPC you can leave out the check digit – it is calculated. If you include it, it is verified.",
+        "Adjust height, bar width and text under Settings.",
+        "Download the barcode as PNG or SVG. Use SVG for print so the bars stay sharp."
+      ],
+      "faq": [
+        {
+          "q": "What is a check digit?",
+          "a": "The last digit of an EAN or UPC code is calculated from the others. Scanners use it to catch reading errors. If it is wrong, the till rejects the code."
+        },
+        {
+          "q": "Can I make up my own EAN number?",
+          "a": "Not for products sold in shops. Numbers must come from GS1 so they are unique worldwide. For internal use, Code 128 is a better choice."
+        },
+        {
+          "q": "Which format should I choose?",
+          "a": "EAN-13 for products in Europe, UPC-A for the US and Canada, EAN-8 for very small packs. Code 128 is the most flexible for stock and logistics, and Code 39 is used in older systems."
+        },
+        {
+          "q": "Why can I not use accented letters?",
+          "a": "Code 128 and Code 39 can only encode basic ASCII characters. Write the letters without accents instead."
+        },
+        {
+          "q": "How large should the barcode be printed?",
+          "a": "An EAN-13 is usually around 37 × 26 mm. Smaller can work, but always test with the scanner that will be used."
+        }
+      ],
+      "fileBase": "barcode",
+      "example": {
+        "format": "EAN13",
+        "value": "570123456789"
+      },
+      "ui": {
+        "formatLabel": "Format",
+        "formats": {
+          "EAN13": "EAN-13",
+          "EAN8": "EAN-8",
+          "UPC": "UPC-A",
+          "CODE128": "Code 128",
+          "CODE39": "Code 39"
+        },
+        "valueLabel": "Number or text",
+        "hints": {
+          "EAN13": "12 digits – the check digit is calculated. Or 13 digits to verify it.",
+          "EAN8": "7 digits – the check digit is calculated. Or 8 digits to verify it.",
+          "UPC": "11 digits – the check digit is calculated. Or 12 digits to verify it.",
+          "CODE128": "Letters, digits and symbols – basic ASCII only.",
+          "CODE39": "Capital letters, digits, space and - . $ / + %."
+        },
+        "settings": {
+          "summary": "Settings",
+          "showText": "Show text under the barcode",
+          "height": "Height",
+          "barWidth": "Bar width",
+          "remember": "Remember settings on this device"
+        },
+        "previewLabel": "Barcode preview",
+        "exportHeading": "Download the barcode",
+        "exportPng": "Download PNG",
+        "exportSvg": "SVG",
+        "msg": {
+          "empty": "Enter a number or text to create a barcode.",
+          "ready": "The barcode is ready",
+          "computed": "Check digit {digit} was calculated and added.",
+          "valid": "Check digit {digit} is correct.",
+          "checksum": "The check digit is wrong: {given}. The correct one is {correct}.",
+          "useCorrect": "Use {correct}",
+          "length": "{format} needs {short} digits (or {full} with the check digit).",
+          "chars": "{format} cannot contain: {chars}",
+          "uppercased": "Lower-case letters were changed to capitals – Code 39 only knows capitals.",
+          "exportError": "The file could not be created. Please try again.",
+          "validCheck": "Valid check digit",
+          "copied": "Copied!",
+          "copyError": "The image could not be copied. Use \"Download PNG\" instead."
+        },
+        "copyImage": "Copy image",
+        "exportPdf": "PDF",
+        "pdfScale": "Print size",
+        "pdfScaleOption": "{pct}%",
+        "pdfNote": "Print the PDF at 100% – turn off \"Fit to page\", or the measurements will be off."
+      }
+    },
+    "favicon": {
+      "name": "Favicon and app icon generator",
+      "short": "Every icon size plus manifest in one ZIP file.",
+      "title": "Free Favicon Generator – ICO, PNG and App Icons in One ZIP | NoCloudKit",
+      "description": "Create favicon.ico, iPhone and Android icons, a maskable icon and a manifest from one image – with live preview. Free, nothing is uploaded.",
+      "h1": "Free Favicon Generator – Every Icon in One ZIP",
+      "lead": "Create a favicon, app icons and a manifest for your website from one image – and see the result instantly.",
+      "notes": [
+        "The package contains favicon.ico with 16, 32 and 48 px, PNG icons for browsers, iPhone and Android, a maskable icon and a ready-made site.webmanifest. Put the files in the root of your website and paste the HTML into <head>."
+      ],
+      "howTo": [
+        "Choose a square image – ideally SVG or a PNG of at least 512 × 512 px.",
+        "Adjust background colour and padding, and watch the tab, phone icon and maskable icon update.",
+        "Download the ZIP file and put the files in the root of your website.",
+        "Paste the HTML code into <head> on your pages."
+      ],
+      "faq": [
+        {
+          "q": "Which image should I use?",
+          "a": "A square logo or symbol without text works best, because the icon is shown as small as 16 × 16 px. SVG gives the sharpest result."
+        },
+        {
+          "q": "What is a maskable icon?",
+          "a": "Android crops app icons to circles, rounded squares and other shapes. A maskable icon has extra space, so the important part stays inside the safe zone – the circle in the preview."
+        },
+        {
+          "q": "Why both .ico and PNG?",
+          "a": "Older browsers and Windows use favicon.ico. Modern browsers pick a PNG in the right size, and iPhone uses apple-touch-icon.png."
+        },
+        {
+          "q": "Where should the files go?",
+          "a": "In the root of your website, so they can be reached as /favicon.ico and so on. The paths in the HTML and manifest assume this."
+        },
+        {
+          "q": "Is my logo uploaded?",
+          "a": "No. Every icon is created in your browser, and the ZIP file is built locally."
+        }
+      ],
+      "fileBase": "favicon-package",
+      "example": {
+        "name": "My website",
+        "shortName": "My site"
+      },
+      "ui": {
+        "sourceLabel": "Source image",
+        "drop": "Drag an image here, or choose a file",
+        "dropHint": "PNG, JPG or SVG – ideally square and at least 512 × 512 px",
+        "exampleNote": "Example: the NoCloudKit icon. Choose your own image to create your package.",
+        "nameLabel": "Website name",
+        "shortNameLabel": "Short name (under the app icon)",
+        "themeColor": "Theme colour",
+        "settings": {
+          "summary": "Settings",
+          "useBackground": "Background colour behind the icon",
+          "background": "Background colour",
+          "padding": "Padding in the maskable icon"
+        },
+        "previewHeading": "Preview",
+        "tabLight": "Tab in light theme",
+        "tabDark": "Tab in dark theme",
+        "phone": "App icon on a phone",
+        "maskable": "Maskable icon",
+        "safeZone": "Dashed circle: safe zone (80%)",
+        "exportHeading": "Download the package",
+        "downloadZip": "Download ZIP ({n} files)",
+        "copyHtml": "Copy HTML code",
+        "htmlHeading": "HTML for <head>",
+        "filesHeading": "Files in the package",
+        "msg": {
+          "empty": "Choose an image to create the icons.",
+          "working": "Creating icons …",
+          "ready": "The icon package is ready",
+          "smallSource": "The image is only {w} × {h} px. Use at least 512 × 512 px, or the large icons will be blurry.",
+          "outsideSafe": "Part of the icon lies outside the safe zone and may be cropped on Android. Increase the padding.",
+          "imageError": "The image could not be loaded. Use a PNG, JPG or SVG file.",
+          "exportError": "The ZIP file could not be created. Please try again.",
+          "copied": "Copied!",
+          "copyError": "The code could not be copied – select it and copy it yourself."
+        }
+      }
+    },
+    "csv": {
+      "name": "CSV cleaner",
+      "short": "Tidy up lists: duplicates, phone numbers and emails.",
+      "title": "Free CSV Cleaner – Duplicates, Phone Numbers and Emails | NoCloudKit",
+      "description": "Clean up CSV files from Excel: remove duplicates and empty rows, normalise Danish phone numbers to +45, and check emails and CVR numbers. Free – your file never leaves your computer.",
+      "h1": "Free CSV Cleaner – Tidy Up Lists from Excel",
+      "lead": "Remove duplicates, fix phone numbers and find invalid emails – and download a file that opens correctly in Excel.",
+      "notes": [
+        "The file is processed in your browser and never leaves your computer. Even large files with more than 50,000 rows are cleaned without freezing the page."
+      ],
+      "howTo": [
+        "Drag in your CSV file, or choose it. Encoding and separator are detected automatically – you can change them.",
+        "Check that the right columns are chosen as email, phone and CVR, and choose which columns decide duplicates.",
+        "Review the before and after counts and the flagged rows.",
+        "Download the cleaned file for Excel or as a standard CSV."
+      ],
+      "faq": [
+        {
+          "q": "Why do special characters look wrong when I open my CSV in Excel?",
+          "a": "Excel often guesses the encoding wrong. The file from \"Download for Excel\" has a UTF-8 marker (BOM) and semicolons, which Danish and many other European Excel versions read correctly."
+        },
+        {
+          "q": "How are duplicates found?",
+          "a": "Two rows are duplicates if the chosen columns are equal – ignoring upper and lower case and spaces. The first row is kept. Rows without a value in those columns are not treated as duplicates."
+        },
+        {
+          "q": "What happens to phone numbers?",
+          "a": "Danish numbers are written as +45 followed by 8 digits. Foreign numbers with + are kept. Numbers that cannot be read are left as they are and flagged."
+        },
+        {
+          "q": "Are CVR numbers checked against the Danish business register?",
+          "a": "No, only the format: 8 digits after spaces, dots and \"DK\" are removed. A register lookup would require sending data out of your computer."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. Everything happens in your browser. You can go offline while you work."
+        }
+      ],
+      "fileBase": "cleaned",
+      "exampleCsv": "Name,Company,Email,Phone,CVR,Postcode,City\r\nJane Miller,Miller Flowers Ltd,Jane@Example.com ,20 12 34 56,DK 12 34 56 78,8000,Aarhus C\r\nJohn Smith,Smith Joinery,john@example.com,0045 31 22 33 44,23.45.67.89,5970,Aeroeskoebing\r\n,,,,,,\r\nJane Miller,Miller Flowers Ltd,jane@example.com,+45 20123456,12345678,8000,Aarhus C\r\nAnn Dale,Dale Design,ann@example,31 22 33 44,3456789,2100,Copenhagen\r\nLars Hansen,Hansen & Co.,lars@company.dk,45 40 50 60 70,,9000,Aalborg\r\nKaren Holm,Holm Consult,karen@company.dk,+46 8 123 456 78,,,\r\nPeter Bo,,peter@company.dk,123,,,",
+      "exampleName": "example.csv",
+      "ui": {
+        "drop": "Drag a CSV file here, or choose a file",
+        "dropHint": "CSV or TXT from Excel, Google Sheets and others",
+        "exampleNote": "Example data is loaded. Choose your own file to clean it.",
+        "fileLoaded": "{name}: {rows} rows",
+        "encoding": "Encoding",
+        "encAuto": "Automatic",
+        "separator": "Separator",
+        "sepAuto": "Automatic",
+        "sepSemicolon": "Semicolon (;)",
+        "sepComma": "Comma (,)",
+        "sepTab": "Tab",
+        "detected": "Detected: {value}",
+        "hasHeader": "First row is headers",
+        "rolesLegend": "Columns",
+        "roleEmail": "Email",
+        "rolePhone": "Phone",
+        "roleCvr": "CVR number",
+        "rolePostal": "Postcode",
+        "roleNone": "(none)",
+        "dedupeLegend": "Find duplicates on",
+        "settings": {
+          "summary": "Cleaning",
+          "trim": "Remove leading and trailing spaces",
+          "removeEmpty": "Remove empty rows",
+          "normalizeEmail": "Emails in lower case",
+          "normalizePhone": "Phone numbers to +45 format",
+          "checkCvr": "Check CVR numbers (8 digits)",
+          "checkPostal": "Check Danish postcodes",
+          "addIssueColumn": "Add a column with issues on export"
+        },
+        "issueColumn": "Issues",
+        "statsHeading": "Before and after",
+        "stats": {
+          "rowsIn": "Rows in",
+          "rowsOut": "Rows out",
+          "emptyRemoved": "Empty rows removed",
+          "duplicatesRemoved": "Duplicates removed",
+          "invalidEmails": "Invalid emails",
+          "phonesNormalized": "Phone numbers fixed",
+          "invalidPhones": "Phone numbers that could not be read",
+          "invalidCvr": "CVR errors",
+          "unknownPostal": "Unknown postcodes"
+        },
+        "issues": {
+          "email": "Invalid email",
+          "phone": "Unreadable phone number",
+          "cvr": "CVR not 8 digits",
+          "postal": "Unknown postcode"
+        },
+        "exportHeading": "Download the cleaned file",
+        "downloadExcel": "Download for Excel (UTF-8 with BOM + semicolon)",
+        "downloadStandard": "Download as standard CSV (comma)",
+        "previewHeading": "First {n} rows after cleaning",
+        "showFlagged": "Show flagged rows ({n})",
+        "hideFlagged": "Hide flagged rows",
+        "flaggedMore": "Showing the first {n} of {total}.",
+        "previewLabel": "Cleaning result",
+        "msg": {
+          "empty": "Choose a CSV file to clean it.",
+          "working": "Cleaning …",
+          "ready": "{rows} rows are ready",
+          "readError": "The file could not be read as CSV.",
+          "noRows": "The file contains no rows.",
+          "exportError": "The file could not be created. Please try again."
+        }
+      }
+    },
+    "signature": {
+      "name": "Email signature builder",
+      "short": "Clean signatures for Gmail, Outlook and Apple Mail."
+    }
+  },
+  "pages": {
+    "privacy": {
+      "title": "Privacy policy | NoCloudKit",
+      "description": "NoCloudKit collects no personal data. Everything happens in your browser, and we use no cookies.",
+      "h1": "Privacy",
+      "sections": [
+        {
+          "heading": "In short",
+          "paragraphs": [
+            "NoCloudKit collects no personal data. Everything you type or choose in the tools – text, files and logos – is processed in your own browser and is never sent to us or anyone else."
+          ]
+        },
+        {
+          "heading": "No cookies",
+          "paragraphs": [
+            "We use no cookies, no cross-site tracking, no ads and no third-party scripts."
+          ]
+        },
+        {
+          "heading": "Visitor statistics",
+          "paragraphs": [
+            "We count visits with Cloudflare Web Analytics. It uses no cookies and stores nothing that can identify you. We only see totals, such as how many people visit a page."
+          ]
+        },
+        {
+          "heading": "Hosting",
+          "paragraphs": [
+            "The site is hosted on Cloudflare Pages. Like every web server, Cloudflare receives your IP address when the page is loaded, in order to deliver it and protect against attacks. We do not use or store that information ourselves."
+          ]
+        },
+        {
+          "heading": "Offline use",
+          "paragraphs": [
+            "When you visit the site, your browser stores a copy of the tools so they also work offline. It is only the tools themselves – nothing about you. You can remove the copy by clearing site data in your browser."
+          ]
+        },
+        {
+          "heading": "Contact",
+          "paragraphs": [
+            "Questions about privacy? Write to {email}."
+          ]
+        }
+      ]
+    },
+    "about": {
+      "title": "About NoCloudKit",
+      "description": "NoCloudKit is a set of free tools that run entirely in your browser. No account, no upload, no subscription.",
+      "h1": "About NoCloudKit",
+      "sections": [
+        {
+          "heading": "Tools without a middleman",
+          "paragraphs": [
+            "NoCloudKit is a set of small, fast tools for everyday tasks that run entirely in your browser. No account, no upload and no subscription."
+          ]
+        },
+        {
+          "heading": "Why local?",
+          "paragraphs": [
+            "Your files and data are yours. When everything happens on your device, there is no server that can leak data, and the tools keep working offline once you have visited the site."
+          ]
+        },
+        {
+          "heading": "Collections",
+          "paragraphs": [
+            "Web & Biz is the first collection, with tools for your website and day-to-day business. More collections are on the way."
+          ]
+        }
+      ],
+      "creditsHeading": "Open source components",
+      "creditsIntro": "NoCloudKit is built with these open source projects:"
+    }
+  },
+  "notFound": {
+    "title": "Page not found | NoCloudKit",
+    "h1": "Page not found",
+    "text": "We could not find that page. The link may be wrong, or the page may have moved.",
+    "back": "Go to the home page"
+  }
+}

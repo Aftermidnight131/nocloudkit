@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { pwaInfo } from 'virtual:pwa-info';
+import { SITE } from '../config/site';
+import { LANGS, type Lang } from '../config/routes';
+import { getDict } from '../i18n';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Stier til samme side på hvert sprog. Udelades på sider uden sprogversioner (fx 404). */
+  alternates?: Record<Lang, string>;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+  /** hreflang x-default. Standard: den engelske udgave af samme side; forsiderne bruger `/` (sprogvalg). */
+  xDefault?: string;
+}
+
+const { lang, title, description, alternates, noindex = false, jsonLd, xDefault } = Astro.props;
+const dict = getDict(lang);
+const canonical = alternates ? new URL(alternates[lang], SITE.url).href : undefined;
+
+const brandCss =
+  `:root{--accent:${SITE.colors.light.accent};--accent-contrast:${SITE.colors.light.accentContrast}}` +
+  `@media (prefers-color-scheme: dark){:root{--accent:${SITE.colors.dark.accent};--accent-contrast:${SITE.colors.dark.accentContrast}}}`;
+---
+
+<!doctype html>
+<html lang={dict.meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      alternates &&
+        LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(alternates[l], SITE.url).href} />)
+    }
+    {alternates && <link rel="alternate" hreflang="x-default" href={new URL(xDefault ?? alternates.en, SITE.url).href} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={dict.meta.ogLocale} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content={SITE.colors.light.themeColor} />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content={SITE.colors.dark.themeColor} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+    <style is:inline set:html={brandCss} />
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
+    {
+      SITE.analyticsToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: SITE.analyticsToken })}
+        />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{dict.common.skipToContent}</a>
+    <Header lang={lang} alternates={alternates} />
+    <main id="main" class="container">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import { registerSW } from 'virtual:pwa-register';
+      registerSW({ immediate: true });
+    </script>
+  </body>
+</html>

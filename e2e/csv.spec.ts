@@ -1,0 +1,125 @@
+import { type Page } from '@playwright/test';
+import { expect, test } from './fixtures';
+import da from '../src/i18n/da.json' with { type: 'json' };
+import { downloadVia } from './helpers';
+
+const PATH = '/da/csv-renser/';
+const ui = da.tools.csv.ui;
+const status = (page: Page) => page.locator('[data-status]');
+const stat = (page: Page, key: string) => page.locator(`[data-stat="${key}"]`);
+
+/** Windows-1252-bytes for ASCII og danske bogstaver. */
+function cp1252(text: string): Buffer {
+  const map: Record<string, number> = { æ: 0xe6, ø: 0xf8, å: 0xe5, Æ: 0xc6, Ø: 0xd8, Å: 0xc5 };
+  return Buffer.from([...text].map((c) => map[c] ?? c.charCodeAt(0)));
+}
+
+async function ready(page: Page) {
+  await expect(status(page)).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
+}
+
+test.describe('CSV-renser', () => {
+  test('eksemplet er renset ved første visning', async ({ page }) => {
+    await page.goto(PATH);
+    await ready(page);
+    await expect(page.locator('[data-file-info]')).toContainText(ui.exampleNote);
+    await expect(stat(page, 'rowsIn')).toHaveText('8');
+    await expect(stat(page, 'rowsOut')).toHaveText('6');
+    await expect(stat(page, 'duplicatesRemoved')).toHaveText('1');
+    await expect(stat(page, 'emptyRemoved')).toHaveText('1');
+    await expect(stat(page, 'invalidEmails')).toHaveText('1');
+    await expect(stat(page, 'invalidCvr')).toHaveText('1');
+    await expect(page.locator('#csv-role-email')).toHaveValue('2');
+    await expect(page.locator('#csv-role-phone')).toHaveValue('3');
+  });
+
+  test('Excel-eksport: UTF-8 med BOM, semikolon og +45 bevaret som tekst; standard-CSV med komma', async ({ page }) => {
+    await page.goto(PATH);
+    await ready(page);
+    const excel = await downloadVia(page, page.getByRole('button', { name: ui.downloadExcel }));
+    expect([...excel.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    const text = excel.toString('utf8').slice(1);
+    expect(text.split('\r\n')[0]).toBe('Navn;Firma;E-mail;Telefon;CVR;Postnr;By;Fejl');
+    expect(text).toContain('Mette Sørensen;Sørensens Blomster ApS;mette@eksempel.dk;"=""+4520123456""";12345678;8000;Aarhus C;');
+    expect(text).toContain(ui.issues.email);
+    const standard = await downloadVia(page, page.getByRole('button', { name: ui.downloadStandard }));
+    expect(standard[0]).not.toBe(0xef);
+    expect(standard.toString('utf8')).toContain('Mette Sørensen,Sørensens Blomster ApS,mette@eksempel.dk,+4520123456,12345678,8000,Aarhus C');
+  });
+
+  test('Windows-1252-fil med ; og æøå læses og eksporteres korrekt', async ({ page }) => {
+    await page.goto(PATH);
+    await ready(page);
+    const file = cp1252('Navn;E-mail;By\r\nSøren Ærø;soren@eksempel.dk;Århus\r\nÅse Ødegård;aase@eksempel.dk;Ølstykke\r\n');
+    await page.locator('#csv-file').setInputFiles({ name: 'kunder.csv', mimeType: 'text/csv', buffer: file });
+    await expect(page.locator('[data-file-info]')).toHaveText(ui.fileLoaded.replace('{name}', 'kunder.csv').replace('{rows}', '2'));
+    await ready(page);
+    await expect(page.locator('[data-detected]')).toContainText('WINDOWS-1252');
+    await expect(page.locator('[data-preview-table]')).toContainText('Søren Ærø');
+    await expect(page.locator('[data-preview-table]')).toContainText('Ølstykke');
+    const out = (await downloadVia(page, page.getByRole('button', { name: ui.downloadExcel }))).toString('utf8');
+    expect(out).toBe('﻿Navn;E-mail;By\r\nSøren Ærø;soren@eksempel.dk;Århus\r\nÅse Ødegård;aase@eksempel.dk;Ølstykke\r\n');
+  });
+
+  test('tegnsæt kan rettes manuelt', async ({ page }) => {
+    await page.goto(PATH);
+    await ready(page);
+    await page.locator('#csv-file').setInputFiles({ name: 'a.csv', mimeType: 'text/csv', buffer: cp1252('Navn\r\nÆble\r\n') });
+    await ready(page);
+    await expect(page.locator('[data-preview-table]')).toContainText('Æble');
+    await page.locator('#csv-encoding').selectOption('utf-8');
+    await ready(page);
+    await expect(page.locator('[data-preview-table]')).not.toContainText('Æble');
+  });
+
+  test('dubletter afgøres af de valgte kolonner', async ({ page }) => {
+    await page.goto(PATH);
+    await ready(page);
+    await expect(stat(page, 'duplicatesRemoved')).toHaveText('1');
+    // Fjern e-mail fra dublet-kolonnerne: så er der ingen dubletter.
+    await page.locator('[data-dedupe] input[value="2"]').uncheck();
+    await expect(stat(page, 'duplicatesRemoved')).toHaveText('0');
+    await expect(stat(page, 'rowsOut')).toHaveText('7');
+  });
+
+  test('markerede rækker kan vises med forklaring', async ({ page }) => {
+    await page.goto(PATH);
+    await ready(page);
+    const toggle = page.locator('[data-toggle-flagged]');
+    await expect(toggle).toHaveText(ui.showFlagged.replace('{n}', '2'));
+    await toggle.click();
+    await expect(page.locator('[data-flagged-table]')).toContainText(ui.issues.email);
+    await expect(page.locator('[data-flagged-table]')).toContainText(ui.issues.cvr);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  test('stor fil (60.000 rækker) renses uden at siden fryser', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto(PATH);
+    await ready(page);
+    const lines = ['Navn;E-mail;Telefon'];
+    for (let i = 0; i < 60_000; i++) lines.push(`Person ${i};person${i % 50_000}@eksempel.dk;20 ${String(i).padStart(6, '0')}`);
+    const buffer = Buffer.from(lines.join('\r\n'), 'utf8');
+    // Tæl billeder (requestAnimationFrame), mens filen behandles: en frossen side tegner ingen.
+    await page.evaluate(() => {
+      const w = window as unknown as { __frames: number; __counting: boolean };
+      w.__frames = 0;
+      w.__counting = true;
+      const tick = () => {
+        w.__frames++;
+        if (w.__counting) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    await page.locator('#csv-file').setInputFiles({ name: 'stor.csv', mimeType: 'text/csv', buffer });
+    await expect(stat(page, 'rowsIn')).toHaveText((60_000).toLocaleString('da'), { timeout: 60_000 });
+    await ready(page);
+    const frames = await page.evaluate(() => {
+      const w = window as unknown as { __frames: number; __counting: boolean };
+      w.__counting = false;
+      return w.__frames;
+    });
+    expect(frames).toBeGreaterThan(10);
+    await expect(stat(page, 'duplicatesRemoved')).toHaveText((10_000).toLocaleString('da'));
+  });
+});

@@ -1,0 +1,102 @@
+---
+// Forhåndsvisning, scan-status og eksport af en QR-kode. Bruges af alle værktøjer, der laver QR-koder (styres af qr-studio.ts).
+import type { Lang } from '../../config/routes';
+import { fmt, getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  /** Overskrift over eksportknapperne (standard: "Hent koden"). */
+  exportHeading?: string;
+  /** false: PNG er en sekundær knap, fordi siden har en anden primær download (slot "primary"). */
+  pngPrimary?: boolean;
+}
+
+const { lang, exportHeading, pngPrimary = true } = Astro.props;
+const ui = getDict(lang).tools.qr.ui;
+const PNG_SIZES = [512, 1024, 2048];
+const DEFAULT_PNG_SIZE = 1024;
+---
+
+<section class="tool-preview" aria-label={ui.previewLabel}>
+  <div class="canvas-wrap" data-preview role="img" aria-label={ui.previewLabel}></div>
+  <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.empty}</p>
+  <p class="print-size" data-print-size hidden></p>
+  <p class="test-hint" data-test-hint hidden>{ui.testHint}</p>
+  <button type="button" class="link-button" data-override hidden>{ui.downloadAnyway}</button>
+  <div data-warnings aria-live="polite"></div>
+  <p class="ec" data-ec hidden></p>
+  <slot name="primary" />
+  <h2 class="export-heading">{exportHeading ?? ui.exportHeading}</h2>
+  <div class="export">
+    <div class="export-row">
+      <button type="button" class:list={['btn', { 'btn-secondary': !pngPrimary }]} data-export="png" disabled>
+        {ui.exportPng}
+      </button>
+      <label class="visually-hidden" for="qr-png-size">{ui.pngSize}</label>
+      <select id="qr-png-size" data-png-size>
+        {
+          PNG_SIZES.map((size) => (
+            <option value={size} selected={size === DEFAULT_PNG_SIZE}>
+              {fmt(ui.pngSizeOption, { size })}
+            </option>
+          ))
+        }
+      </select>
+    </div>
+    <div class="export-row wrap">
+      <button type="button" class="btn btn-secondary copy" data-copy disabled hidden>{ui.copyImage}</button>
+      <button type="button" class="btn btn-secondary" data-export="svg" disabled>{ui.exportSvg}</button>
+      <button type="button" class="btn btn-secondary" data-export="pdf" disabled>{ui.exportPdf}</button>
+    </div>
+    <p class="copied" data-copied aria-live="polite" hidden></p>
+  </div>
+</section>
+
+<style>
+  .canvas-wrap {
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 18rem;
+    margin: 0 auto var(--space-3);
+    border-radius: var(--radius);
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    overflow: hidden;
+  }
+  .canvas-wrap:global(.has-code) {
+    border-style: solid;
+  }
+  .canvas-wrap :global(canvas),
+  .canvas-wrap :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .ec {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: var(--space-2);
+  }
+  /* Gennemsigtig kode: ternet mønster bag, så det er tydeligt, at baggrunden er væk. */
+  .canvas-wrap:global(.transparent) {
+    background: repeating-conic-gradient(#e5e5e5 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
+  }
+  .print-size {
+    margin: 0 0 var(--space-2);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .test-hint {
+    margin: 0 0 var(--space-2);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  /* På mobil er telefonen selv skærmen – så giver hintet ingen mening. */
+  @media (max-width: 899.98px) {
+    .test-hint {
+      display: none;
+    }
+  }
+  .copy {
+    flex-basis: 100%;
+  }
+</style>

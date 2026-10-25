@@ -1,0 +1,146 @@
+---
+// vCard-visitkort: formularen bygger kortet, QR-studiet (fra QR-værktøjet) laver, tjekker og eksporterer QR-koden.
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+import QrPreview from '../qr/QrPreview.astro';
+import QrDesign from '../qr/QrDesign.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const text = dict.tools.vcard;
+const ui = text.ui;
+const f = ui.fields;
+const ex = text.example;
+// QR-beskederne genbruges; vCard har sine egne for tom og for lang.
+const msg = { ...dict.tools.qr.ui.msg, ...ui.msg };
+---
+
+<div
+  class="tool-grid"
+  data-vcard-tool
+  data-lang={lang}
+  data-file-base={text.fileBase}
+  data-vcf-fallback={ui.vcfFallbackName}
+  data-strings={JSON.stringify(msg)}
+>
+  <form class="tool-content" data-form autocomplete="off">
+    <div class="example-bar">
+      <button type="button" class="btn btn-secondary" data-clear-all hidden>{ui.clearAll}</button>
+      <p class="example-note" data-example-note aria-live="polite" hidden>{ui.exampleCleared}</p>
+    </div>
+    <fieldset>
+      <legend>{ui.personLegend}</legend>
+      <div class="panel">
+        <div class="row">
+          <div class="field">
+            <label for="vc-firstName">{f.firstName}</label>
+            <input id="vc-firstName" name="firstName" type="text" autocomplete="given-name" value={ex.firstName} />
+          </div>
+          <div class="field">
+            <label for="vc-lastName">{f.lastName}</label>
+            <input id="vc-lastName" name="lastName" type="text" autocomplete="family-name" value={ex.lastName} />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="vc-title">{f.title}</label>
+            <input id="vc-title" name="title" type="text" autocomplete="organization-title" value={ex.title} />
+          </div>
+          <div class="field">
+            <label for="vc-org">{f.org}</label>
+            <input id="vc-org" name="org" type="text" autocomplete="organization" value={ex.org} />
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{ui.contactLegend}</legend>
+      <div class="panel">
+        <div class="row">
+          <div class="field">
+            <label for="vc-phone">{f.phone}</label>
+            <input id="vc-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value={ex.phone} />
+          </div>
+          <div class="field">
+            <label for="vc-mobile">{f.mobile}</label>
+            <input id="vc-mobile" name="mobile" type="tel" inputmode="tel" value={ex.mobile} />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="vc-email">{f.email}</label>
+            <input id="vc-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" value={ex.email} />
+          </div>
+          <div class="field">
+            <label for="vc-url">{f.url}</label>
+            <input id="vc-url" name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" value={ex.url} />
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{ui.addressLegend}</legend>
+      <div class="panel">
+        <div class="field">
+          <label for="vc-street">{f.street}</label>
+          <input id="vc-street" name="street" type="text" autocomplete="street-address" value={ex.street} />
+        </div>
+        <div class="row">
+          <div class="field narrow">
+            <label for="vc-postalCode">{f.postalCode}</label>
+            <input id="vc-postalCode" name="postalCode" type="text" autocomplete="postal-code" value={ex.postalCode} />
+          </div>
+          <div class="field">
+            <label for="vc-city">{f.city}</label>
+            <input id="vc-city" name="city" type="text" autocomplete="address-level2" value={ex.city} />
+          </div>
+          <div class="field">
+            <label for="vc-country">{f.country}</label>
+            <input id="vc-country" name="country" type="text" autocomplete="country-name" value={ex.country} />
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="vc-note">{f.note}</label>
+      <textarea id="vc-note" name="note" rows="2">{ex.note}</textarea>
+    </div>
+  </form>
+
+  <QrPreview lang={lang} exportHeading={ui.qrHeading} pngPrimary={false}>
+    <button slot="primary" type="button" class="btn vcf-button" data-vcf disabled>{ui.downloadVcf}</button>
+  </QrPreview>
+  <QrDesign lang={lang} />
+</div>
+
+<script>
+  import { initVcardTool } from './vcard-app';
+  document.querySelectorAll<HTMLElement>('[data-vcard-tool]').forEach(initVcardTool);
+</script>
+
+<style>
+  .vcf-button {
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+  .example-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .example-bar:not(:has(:not([hidden]))) {
+    display: none;
+  }
+  .example-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+</style>
