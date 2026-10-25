@@ -2,7 +2,7 @@
 import type { CsvEncoding } from '../../lib/csv/encoding';
 import type { Delimiter } from '../../lib/csv/io';
 import type { CleanOptions, ColumnRoles, IssueKind } from '../../lib/csv/clean';
-import { attachDropzone, download } from '../../lib/browser';
+import { attachDropzone, download, resetFields } from '../../lib/browser';
 import { fmt } from '../../i18n/format';
 import type { WorkerRequest, WorkerResponse } from './csv-worker';
 
@@ -31,6 +31,7 @@ type Reply<T extends WorkerRequest['type']> = Extract<
 >;
 
 export function initCsvTool(root: HTMLElement): void {
+  resetFields(root);
   const t = JSON.parse(root.dataset.strings ?? '{}') as Strings;
   const fileBase = root.dataset.fileBase ?? 'cleaned';
   const $ = <T extends Element>(sel: string, scope: ParentNode = root) => scope.querySelector<T>(sel)!;

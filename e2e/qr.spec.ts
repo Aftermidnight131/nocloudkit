@@ -6,7 +6,7 @@ import { SITE } from '../src/config/site';
 import { PNG } from 'pngjs';
 import { toUtf8ByteString } from '../src/lib/qr/payload';
 import { makeQr, minPrintSizeMm } from '../src/lib/qr/matrix';
-import { LOGO_SVG, afterRecheck, decodePng, downloadPng, downloadVia, expectVerified, fillQr, makeLogoPng, openDesign } from './helpers';
+import { LOGO_SVG, afterRecheck, decodePng, downloadPng, downloadVia, expectVerified, fillQr, makeLogoPng, openDesign, simulateRestoredFields } from './helpers';
 
 const ui = da.tools.qr.ui;
 const QR_PATH = '/da/qr-kode-generator/';
@@ -275,7 +275,9 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
 
   test('gennemsigtig baggrund: PNG med alfa, scan-tjek på hvidt, note og slået-fra baggrundsvælger', async ({ page }) => {
     await openDesign(page);
-    await page.getByLabel(ui.design.transparent).check();
+    // Vent på det nye tjek: ellers kan klikket på "Hent PNG" ramme knappen i det øjeblik, tjekket slår den fra
+    // (set i WebKit mobil på Linux, hvor knappen først skal rulles frem).
+    await afterRecheck(page, () => page.getByLabel(ui.design.transparent).check());
     await expect(page.locator('#qr-bg')).toBeDisabled();
     await expect(page.locator('#qr-bg-hex')).toBeDisabled();
     await expect(page.getByText(ui.design.transparentNote)).toBeVisible();
@@ -353,7 +355,35 @@ test.describe('Husk mit design', () => {
     await page.getByLabel(ui.design.remember).uncheck();
     expect(await page.evaluate(() => localStorage.getItem('nocloudkit:qr-design'))).toBeNull();
     await page.reload();
+    // Intet er gemt: alle felter står på standard, også i Firefox, der ellers genskaber formularværdier.
+    await openDesign(page);
     await expect(page.locator('#qr-fg')).toHaveValue('#000000');
+    await expect(page.locator('#qr-fg-hex')).toHaveValue('#000000');
+    await expect(page.locator('#qr-dots')).toHaveValue('square');
+    await expect(page.getByLabel(ui.design.remember)).not.toBeChecked();
+  });
+
+  test('felter, browseren genskaber, overskrives af standard eller det gemte design', async ({ page }) => {
+    await simulateRestoredFields(page, { '#qr-fg': '#0b6b4e', '#qr-fg-hex': '#0b6b4e', '#qr-dots': 'dots', '#qr-transparent': true, '#qr-remember': true });
+    await page.goto(QR_PATH);
+    await expectVerified(page);
+    await openDesign(page);
+    await expect(page.locator('#qr-fg')).toHaveValue('#000000');
+    await expect(page.locator('#qr-fg-hex')).toHaveValue('#000000');
+    await expect(page.locator('#qr-dots')).toHaveValue('square');
+    await expect(page.getByLabel(ui.design.transparent)).not.toBeChecked();
+    await expect(page.getByLabel(ui.design.remember)).not.toBeChecked();
+    // Med et gemt design vinder det gemte over det genskabte.
+    await page.evaluate(() =>
+      localStorage.setItem('nocloudkit:qr-design', JSON.stringify({ fg: '#222222', bg: '#ffffff', dots: 'rounded', corners: 'square', cornerDots: 'square', transparent: false })),
+    );
+    await page.reload();
+    await expectVerified(page);
+    await openDesign(page);
+    await expect(page.locator('#qr-fg')).toHaveValue('#222222');
+    await expect(page.locator('#qr-fg-hex')).toHaveValue('#222222');
+    await expect(page.locator('#qr-dots')).toHaveValue('rounded');
+    await expect(page.getByLabel(ui.design.remember)).toBeChecked();
   });
 
   test('blokeret lager giver ingen fejl', async ({ page }) => {

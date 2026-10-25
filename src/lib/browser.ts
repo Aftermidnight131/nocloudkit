@@ -1,5 +1,24 @@
 // Små browserhjælpere, der deles af værktøjerne.
 
+/**
+ * Sætter alle felter i `root` til værdien i HTML'en. Firefox genskaber formularværdier ved genindlæsning;
+ * værktøjerne starter altid fra standardværdien (eller det gemte), aldrig fra det, browseren har genskabt.
+ */
+export function resetFields(root: ParentNode) {
+  for (const el of root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')) {
+    if (el instanceof HTMLSelectElement) {
+      for (const o of el.options) o.selected = o.defaultSelected;
+      if (!el.multiple && el.selectedIndex === -1 && el.options.length) el.selectedIndex = 0;
+    } else if (el instanceof HTMLInputElement && (el.type === 'checkbox' || el.type === 'radio')) {
+      el.checked = el.defaultChecked;
+    } else if (el.type === 'file') {
+      el.value = '';
+    } else {
+      el.value = el.defaultValue;
+    }
+  }
+}
+
 export function download(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');

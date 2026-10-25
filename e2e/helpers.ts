@@ -103,6 +103,24 @@ export async function afterRecheck(page: Page, action: () => Promise<void>) {
   await expect(page.locator('[data-status]')).not.toHaveAttribute('data-state', 'checking', { timeout: 15_000 });
 }
 
+/**
+ * Efterligner Firefox, der genskaber formularværdier ved genindlæsning: felterne får andre værdier, når HTML'en er
+ * læst, men før sidens scripts kører (`interactive` kommer før modul-scripts). Virker i alle browsere.
+ */
+export async function simulateRestoredFields(page: Page, values: Record<string, string | boolean>) {
+  await page.addInitScript((values: Record<string, string | boolean>) => {
+    document.addEventListener('readystatechange', () => {
+      if (document.readyState !== 'interactive') return;
+      for (const [selector, value] of Object.entries(values)) {
+        const el = document.querySelector<HTMLInputElement | HTMLSelectElement>(selector);
+        if (!el) continue;
+        if (typeof value === 'boolean') (el as HTMLInputElement).checked = value;
+        else el.value = value;
+      }
+    });
+  }, values);
+}
+
 export async function downloadVia(page: Page, button: ReturnType<Page['locator']>): Promise<Buffer> {
   const [download] = await Promise.all([page.waitForEvent('download'), button.click()]);
   return readDownload(download);

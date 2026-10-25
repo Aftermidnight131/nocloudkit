@@ -2,7 +2,7 @@ import { type Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { PNG } from 'pngjs';
 import da from '../src/i18n/da.json' with { type: 'json' };
-import { downloadVia } from './helpers';
+import { downloadVia, simulateRestoredFields } from './helpers';
 
 const PATH = '/da/stregkode-generator/';
 const ui = da.tools.barcode.ui;
@@ -16,6 +16,17 @@ async function choose(page: Page, format: keyof typeof ui.formats, value: string
 const status = (page: Page) => page.locator('[data-status]');
 const check = (page: Page) => page.locator('[data-check]');
 const bars = (page: Page) => page.locator('[data-barcode] rect');
+
+/** Standardværdierne fra HTML'en; indstillingspanelet skal være åbent. */
+async function expectDefaults(page: Page) {
+  await expect(page.getByRole('radio', { name: ui.formats[da.tools.barcode.example.format as keyof typeof ui.formats], exact: true })).toBeChecked();
+  await expect(page.locator('#bc-value')).toHaveValue(da.tools.barcode.example.value);
+  await expect(page.locator('#bc-height')).toHaveValue('80');
+  await expect(page.locator('#bc-width')).toHaveValue('2');
+  await expect(page.locator('#bc-pdf-scale')).toHaveValue('100');
+  await expect(page.getByLabel(ui.settings.showText)).toBeChecked();
+  await expect(page.getByLabel(ui.settings.remember)).not.toBeChecked();
+}
 
 test.describe('stregkode-generator', () => {
   test('eksemplet viser en færdig EAN-13 med beregnet kontrolciffer', async ({ page }) => {
@@ -194,6 +205,39 @@ test.describe('stregkode-generator', () => {
     if (!(await settings.evaluate((el: HTMLDetailsElement) => el.open))) await settings.locator('summary').click();
     await page.getByLabel(ui.settings.remember).uncheck();
     expect(await page.evaluate(() => localStorage.getItem('nocloudkit:barcode-design'))).toBeNull();
+    // Intet er gemt: alt står på standard efter genindlæsning, også i Firefox, der ellers genskaber formularværdier.
+    await page.reload();
+    if (!(await settings.evaluate((el: HTMLDetailsElement) => el.open))) await settings.locator('summary').click();
+    await expectDefaults(page);
+  });
+
+  test('felter, browseren genskaber, overskrives af standard eller de gemte indstillinger', async ({ page }) => {
+    await simulateRestoredFields(page, {
+      'input[name="format"][value="CODE128"]': true,
+      '#bc-value': 'GENSKABT',
+      '#bc-height': '120',
+      '#bc-width': '4',
+      '#bc-pdf-scale': '150',
+      'input[name="showText"]': false,
+      '#bc-remember': true,
+    });
+    await page.goto(PATH);
+    const settings = page.locator('[data-settings]');
+    if (!(await settings.evaluate((el: HTMLDetailsElement) => el.open))) await settings.locator('summary').click();
+    await expectDefaults(page);
+    // Med gemte indstillinger vinder de gemte over de genskabte.
+    await page.evaluate(() =>
+      localStorage.setItem('nocloudkit:barcode-design', JSON.stringify({ format: 'CODE39', height: '60', barWidth: '3', scale: '80', showText: true })),
+    );
+    await page.reload();
+    if (!(await settings.evaluate((el: HTMLDetailsElement) => el.open))) await settings.locator('summary').click();
+    await expect(page.getByRole('radio', { name: ui.formats.CODE39, exact: true })).toBeChecked();
+    await expect(page.locator('#bc-height')).toHaveValue('60');
+    await expect(page.locator('#bc-width')).toHaveValue('3');
+    await expect(page.locator('#bc-pdf-scale')).toHaveValue('80');
+    await expect(page.getByLabel(ui.settings.showText)).toBeChecked();
+    await expect(page.getByLabel(ui.settings.remember)).toBeChecked();
+    await expect(page.locator('#bc-value')).toHaveValue(da.tools.barcode.example.value);
   });
 
   test('"Kopiér billede" uden udklipsholder-tilladelse: skjult eller med en synlig besked', async ({ page, browserName }) => {

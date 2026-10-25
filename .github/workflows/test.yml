@@ -1,9 +1,20 @@
-# Kører alle tests ved hvert push – også i Firefox, som ikke kan starte på udviklingsmaskinen.
+# Kører alle tests ved push til main og manuelt – også i Firefox, som ikke kan starte på udviklingsmaskinen.
+# Commits, der kun rører beskeder, rapporter og dokumentation, koster ingen minutter (paths-ignore).
 name: Test
 
 on:
   push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'gemini-pakke/**'
   workflow_dispatch:
+
+# Et nyt push afbryder en kørsel, der stadig er i gang på samme branch.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -20,18 +31,34 @@ jobs:
       - name: Installér afhængigheder
         run: npm ci
 
-      - name: Installér browsere (Chromium, WebKit, Firefox) med systempakker
-        run: npx playwright install --with-deps
+      - name: Licenstjek
+        run: npm run licenses || true
+        # Viser listen i loggen; de godkendte build-licenser (se docs/BESLUTNINGER.md) får ikke CI til at fejle.
+
+      # Browserne caches efter Playwright-versionen i package-lock.json; systempakkerne installeres hver gang.
+      - name: Find Playwright-version
+        id: playwright
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/playwright-core'].version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright-browsere
+        id: browser-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
+      - name: Installér browsere (Chromium, WebKit, Firefox)
+        if: steps.browser-cache.outputs.cache-hit != 'true'
+        run: npx playwright install
+
+      - name: Installér systempakker til browserne
+        run: npx playwright install-deps
 
       - name: Typecheck
         run: npx astro check
 
       - name: Unit-tests (Vitest)
         run: npm test
-
-      - name: Licenstjek
-        run: npm run licenses || true
-        # Viser listen i loggen; de godkendte build-licenser (se docs/BESLUTNINGER.md) får ikke CI til at fejle.
 
       - name: Byg
         run: npx astro build

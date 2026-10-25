@@ -20,7 +20,7 @@ const d = getDict(Astro.props.lang).tools.qr.ui.design;
           { name: 'bg', label: d.bg, hexLabel: d.bgHex, value: '#ffffff' },
         ].map((c) => (
           <div class="field color">
-            <input id={`qr-${c.name}`} name={c.name} type="color" value={c.value} />
+            <input id={`qr-${c.name}`} name={c.name} type="color" value={c.value} autocomplete="off" />
             <label for={`qr-${c.name}`}>{c.label}</label>
             <label class="visually-hidden" for={`qr-${c.name}-hex`}>
               {c.hexLabel}
@@ -45,7 +45,7 @@ const d = getDict(Astro.props.lang).tools.qr.ui.design;
         ))
       }
       <label class="check transparent-check">
-        <input id="qr-transparent" name="transparent" type="checkbox" aria-describedby="qr-transparent-note" />
+        <input id="qr-transparent" name="transparent" type="checkbox" autocomplete="off" aria-describedby="qr-transparent-note" />
         {d.transparent}
       </label>
       <p class="field-hint transparent-note" id="qr-transparent-note" data-transparent-note hidden>{d.transparentNote}</p>
@@ -53,26 +53,26 @@ const d = getDict(Astro.props.lang).tools.qr.ui.design;
     <div class="design-row shapes">
       <div class="field">
         <label for="qr-dots">{d.dots}</label>
-        <select id="qr-dots" name="dots">
+        <select id="qr-dots" name="dots" autocomplete="off">
           {Object.entries(d.dotTypes).map(([value, label]) => <option value={value}>{label}</option>)}
         </select>
       </div>
       <div class="field">
         <label for="qr-corners">{d.corners}</label>
-        <select id="qr-corners" name="corners">
+        <select id="qr-corners" name="corners" autocomplete="off">
           {Object.entries(d.cornerTypes).map(([value, label]) => <option value={value}>{label}</option>)}
         </select>
       </div>
       <div class="field">
         <label for="qr-corner-dots">{d.cornerDots}</label>
-        <select id="qr-corner-dots" name="cornerDots">
+        <select id="qr-corner-dots" name="cornerDots" autocomplete="off">
           {Object.entries(d.cornerDotTypes).map(([value, label]) => <option value={value}>{label}</option>)}
         </select>
       </div>
     </div>
     <div class="field logo">
       <span class="field-label">{d.logo}</span>
-      <input id="qr-logo" class="visually-hidden file-input" name="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,.svg" />
+      <input id="qr-logo" class="visually-hidden file-input" name="logo" type="file" autocomplete="off" accept="image/png,image/jpeg,image/svg+xml,.svg" />
       <label for="qr-logo" class="dropzone" data-dropzone>
         <img class="logo-preview" data-logo-preview alt={d.logoPreviewAlt} hidden />
         <span class="drop-text">
@@ -85,12 +85,12 @@ const d = getDict(Astro.props.lang).tools.qr.ui.design;
     <div class="field" data-logo-size-field hidden>
       <label for="qr-logo-size">{d.logoSize}</label>
       <div class="range">
-        <input id="qr-logo-size" name="logoSize" type="range" min="0.2" max="0.7" step="0.05" value="0.4" />
+        <input id="qr-logo-size" name="logoSize" type="range" min="0.2" max="0.7" step="0.05" value="0.4" autocomplete="off" />
         <output for="qr-logo-size" data-logo-size-out></output>
       </div>
     </div>
     <label class="check remember">
-      <input id="qr-remember" type="checkbox" />
+      <input id="qr-remember" type="checkbox" autocomplete="off" />
       {d.remember}
     </label>
   </div>

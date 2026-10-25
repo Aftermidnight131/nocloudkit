@@ -119,15 +119,15 @@ const strings = { msg: ui.msg, downloadZip: ui.downloadZip };
     <div class="settings-body">
       <div class="bg-row">
         <label class="check">
-          <input id="fav-use-bg" name="useBackground" type="checkbox" />
+          <input id="fav-use-bg" name="useBackground" type="checkbox" autocomplete="off" />
           {s.useBackground}
         </label>
-        <input id="fav-bg" name="background" type="color" value="#ffffff" aria-label={s.background} disabled />
+        <input id="fav-bg" name="background" type="color" value="#ffffff" aria-label={s.background} autocomplete="off" disabled />
       </div>
       <div class="field">
         <label for="fav-padding">{s.padding}</label>
         <div class="range">
-          <input id="fav-padding" name="padding" type="range" min="0" max="0.3" step="0.01" value="0.2" />
+          <input id="fav-padding" name="padding" type="range" min="0" max="0.3" step="0.01" value="0.2" autocomplete="off" />
           <output for="fav-padding" data-padding-out></output>
         </div>
       </div>

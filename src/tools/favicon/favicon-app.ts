@@ -2,7 +2,7 @@
 import { buildHeadSnippet, buildManifest, fitContain, ICO_SIZES, MIN_SOURCE_PX, outsideSafeZone, PNG_FILES, type FaviconFile } from '../../lib/favicon';
 import { buildIco } from '../../lib/ico';
 import { buildZip, type ZipEntry } from '../../lib/zip';
-import { attachDropzone, download } from '../../lib/browser';
+import { attachDropzone, download, resetFields } from '../../lib/browser';
 import { isSvgFile, readImageFile } from '../../lib/image-file';
 import { fmt } from '../../i18n/format';
 
@@ -24,6 +24,7 @@ const SAFE_ZONE_TOLERANCE = 0.005;
 const SAFE_CHECK_PX = 128;
 
 export function initFaviconTool(root: HTMLElement): void {
+  resetFields(root);
   const strings = JSON.parse(root.dataset.strings ?? '{}') as { msg: Messages; downloadZip: string };
   const msg = strings.msg;
   const fileBase = root.dataset.fileBase ?? 'favicon';

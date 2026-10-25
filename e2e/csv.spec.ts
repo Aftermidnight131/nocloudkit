@@ -100,26 +100,40 @@ test.describe('CSV-renser', () => {
     const lines = ['Navn;E-mail;Telefon'];
     for (let i = 0; i < 60_000; i++) lines.push(`Person ${i};person${i % 50_000}@eksempel.dk;20 ${String(i).padStart(6, '0')}`);
     const buffer = Buffer.from(lines.join('\r\n'), 'utf8');
-    // Tæl billeder (requestAnimationFrame), mens filen behandles: en frossen side tegner ingen.
+    // Registrér hvert billede (requestAnimationFrame), mens filen behandles: en frossen side tegner ingen.
+    // Målet er det længste hul mellem to billeder, ikke antallet: på en hurtig Linux-runner tog behandlingen
+    // under 0,5 s, og WebKit nåede kun 10 billeder, så "flere end 10" faldt på hastigheden, ikke på en frossen side.
+    // Målingen starter ved filens `change`: Playwrights setInputFiles bygger selv filen i siden og blokerer den
+    // i op til 0,6 s, før siden får filen. Fryser siden under hele behandlingen, er hullet lige så langt som
+    // behandlingen; derfor skal det være under halvdelen af den (og mindst 250 ms, så ét langsomt billede ikke tæller).
     await page.evaluate(() => {
-      const w = window as unknown as { __frames: number; __counting: boolean };
-      w.__frames = 0;
+      const w = window as unknown as { __frames: number[]; __counting: boolean; __start: number };
+      w.__frames = [];
       w.__counting = true;
+      w.__start = 0;
+      // performance.now() frem for rAF-tidsstemplet: Chromium giver første billede efter en blokering et gammelt tidsstempel.
       const tick = () => {
-        w.__frames++;
+        if (w.__start) w.__frames.push(performance.now());
         if (w.__counting) requestAnimationFrame(tick);
       };
+      document.querySelector('#csv-file')!.addEventListener('change', () => (w.__start = performance.now()), { once: true });
       requestAnimationFrame(tick);
     });
     await page.locator('#csv-file').setInputFiles({ name: 'stor.csv', mimeType: 'text/csv', buffer });
     await expect(stat(page, 'rowsIn')).toHaveText((60_000).toLocaleString('da'), { timeout: 60_000 });
     await ready(page);
-    const frames = await page.evaluate(() => {
-      const w = window as unknown as { __frames: number; __counting: boolean };
+    const { frames, elapsed, longestGap } = await page.evaluate(() => {
+      const w = window as unknown as { __frames: number[]; __counting: boolean; __start: number };
       w.__counting = false;
-      return w.__frames;
+      const end = performance.now();
+      const times = [w.__start, ...w.__frames, end];
+      let gap = 0;
+      for (let i = 1; i < times.length; i++) gap = Math.max(gap, times[i] - times[i - 1]);
+      return { frames: w.__frames.length, elapsed: end - w.__start, longestGap: gap };
     });
-    expect(frames).toBeGreaterThan(10);
+    test.info().annotations.push({ type: 'billeder', description: `${frames} billeder på ${Math.round(elapsed)} ms, længste hul ${Math.round(longestGap)} ms` });
+    expect(frames).toBeGreaterThan(0);
+    expect(longestGap).toBeLessThan(Math.max(250, elapsed / 2));
     await expect(stat(page, 'duplicatesRemoved')).toHaveText((10_000).toLocaleString('da'));
   });
 });

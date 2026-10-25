@@ -9,7 +9,7 @@ import {
   type BarcodeFormat,
 } from '../../lib/barcode';
 import { buildImagePdf, rgbaToRgb } from '../../lib/pdf';
-import { download } from '../../lib/browser';
+import { download, resetFields } from '../../lib/browser';
 import { fmt } from '../../i18n/format';
 
 type Strings = {
@@ -52,6 +52,7 @@ interface SavedSettings {
 }
 
 export function initBarcodeTool(root: HTMLElement): void {
+  resetFields(root);
   const { msg, formats, hints } = JSON.parse(root.dataset.strings ?? '{}') as Strings;
   const fileBase = root.dataset.fileBase ?? 'barcode';
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;

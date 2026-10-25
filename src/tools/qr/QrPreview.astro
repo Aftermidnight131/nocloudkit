@@ -33,7 +33,7 @@ const DEFAULT_PNG_SIZE = 1024;
         {ui.exportPng}
       </button>
       <label class="visually-hidden" for="qr-png-size">{ui.pngSize}</label>
-      <select id="qr-png-size" data-png-size>
+      <select id="qr-png-size" data-png-size autocomplete="off">
         {
           PNG_SIZES.map((size) => (
             <option value={size} selected={size === DEFAULT_PNG_SIZE}>

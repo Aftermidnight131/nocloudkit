@@ -58,7 +58,7 @@ const strings = { msg: ui.msg, formats: ui.formats, hints: ui.hints };
       <div class="export-row">
         <button type="button" class="btn btn-secondary" data-export="pdf" disabled>{ui.exportPdf}</button>
         <label class="visually-hidden" for="bc-pdf-scale">{ui.pdfScale}</label>
-        <select id="bc-pdf-scale" aria-describedby="bc-pdf-note">
+        <select id="bc-pdf-scale" autocomplete="off" aria-describedby="bc-pdf-note">
           {
             PDF_SCALES.map((pct) => (
               <option value={pct} selected={pct === 100}>
@@ -77,25 +77,25 @@ const strings = { msg: ui.msg, formats: ui.formats, hints: ui.hints };
   <ToolSettings summary={s.summary} data-settings>
     <div class="settings-body">
       <label class="check">
-        <input type="checkbox" name="showText" checked />
+        <input type="checkbox" name="showText" checked autocomplete="off" />
         {s.showText}
       </label>
       <div class="field">
         <label for="bc-height">{s.height}</label>
         <div class="range">
-          <input id="bc-height" name="height" type="range" min="40" max="160" step="10" value="80" />
+          <input id="bc-height" name="height" type="range" min="40" max="160" step="10" value="80" autocomplete="off" />
           <output for="bc-height" data-out="height"></output>
         </div>
       </div>
       <div class="field">
         <label for="bc-width">{s.barWidth}</label>
         <div class="range">
-          <input id="bc-width" name="barWidth" type="range" min="1" max="4" step="1" value="2" />
+          <input id="bc-width" name="barWidth" type="range" min="1" max="4" step="1" value="2" autocomplete="off" />
           <output for="bc-width" data-out="barWidth"></output>
         </div>
       </div>
       <label class="check remember">
-        <input id="bc-remember" type="checkbox" />
+        <input id="bc-remember" type="checkbox" autocomplete="off" />
         {s.remember}
       </label>
     </div>

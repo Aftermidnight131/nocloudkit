@@ -122,13 +122,13 @@ const stats = Object.entries(ui.stats).filter(([key]) => hasPostal || key !== 'u
 
   <ToolSettings summary={s.summary} data-settings>
     <div class="settings-body">
-      <label class="check"><input name="trim" type="checkbox" checked />{s.trim}</label>
-      <label class="check"><input name="removeEmpty" type="checkbox" checked />{s.removeEmpty}</label>
-      <label class="check"><input name="normalizeEmail" type="checkbox" checked />{s.normalizeEmail}</label>
-      <label class="check"><input name="normalizePhone" type="checkbox" checked />{s.normalizePhone}</label>
-      <label class="check"><input name="checkCvr" type="checkbox" checked />{s.checkCvr}</label>
-      {hasPostal && <label class="check"><input name="checkPostal" type="checkbox" checked />{s.checkPostal}</label>}
-      <label class="check"><input name="addIssueColumn" type="checkbox" checked />{s.addIssueColumn}</label>
+      <label class="check"><input name="trim" type="checkbox" checked autocomplete="off" />{s.trim}</label>
+      <label class="check"><input name="removeEmpty" type="checkbox" checked autocomplete="off" />{s.removeEmpty}</label>
+      <label class="check"><input name="normalizeEmail" type="checkbox" checked autocomplete="off" />{s.normalizeEmail}</label>
+      <label class="check"><input name="normalizePhone" type="checkbox" checked autocomplete="off" />{s.normalizePhone}</label>
+      <label class="check"><input name="checkCvr" type="checkbox" checked autocomplete="off" />{s.checkCvr}</label>
+      {hasPostal && <label class="check"><input name="checkPostal" type="checkbox" checked autocomplete="off" />{s.checkPostal}</label>}
+      <label class="check"><input name="addIssueColumn" type="checkbox" checked autocomplete="off" />{s.addIssueColumn}</label>
     </div>
   </ToolSettings>
 </div>

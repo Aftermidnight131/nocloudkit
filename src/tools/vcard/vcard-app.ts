@@ -1,11 +1,12 @@
 // Klientlogik for vCard-visitkortet. Kortet bygges lokalt; QR-delen klares af QR-studiet.
 import { EMPTY_VCARD, buildVCard, vcardFileName, type VCardInput } from '../../lib/vcard';
-import { download } from '../../lib/browser';
+import { download, resetFields } from '../../lib/browser';
 import { createQrStudio, type QrMessages } from '../qr/qr-studio';
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
 export function initVcardTool(root: HTMLElement): void {
+  resetFields(root);
   const form = root.querySelector<HTMLFormElement>('[data-form]')!;
   const vcfButton = root.querySelector<HTMLButtonElement>('[data-vcf]')!;
   const clearButton = root.querySelector<HTMLButtonElement>('[data-clear-all]')!;

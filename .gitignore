@@ -27,3 +27,6 @@ gemini-pakke/
 Thumbs.db
 npm-debug.log*
 *.tmp.mjs
+
+# CI-rapporter, som Jakob lægger ind lokalt (besked 011)
+docs/ci/
