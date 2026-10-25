@@ -2,14 +2,14 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-10-25 af Claude Code (STOP i besked 009, punkt 2)
+**Sidst opdateret:** 2026-10-25 af Claude Code (STOP efter CI-rettelserne i besked 011/012)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
 - **Suite i arbejde:** Web & Biz, weekend-version. Fase 3 er færdig (5 af 6 værktøjer live: QR, vCard, stregkoder, favicon, CSV-renser). Se `docs/rapporter/fase-3.md`.
-- **Git og CI:** Projektet er under versionsstyring (branch `main`, første commit "Web & Biz: fase 1–3"). CI-workflow med alle browsere inkl. Firefox ligger i `.github/workflows/test.yml`, men er ikke kørt endnu. Lokalt kører Playwright kun Chromium og WebKit (besked 010); Firefox kun i CI eller med `FIREFOX=1`.
-- **Venter på Jakob (STOP i besked 009):** opret et **privat** GitHub-repo og push (se `docs/rapporter/009-git-og-ci.md`). Derefter: punkt 3 (knaptekster i CSV-renseren, tekster i besked 010) og fase 4 (e-mailsignatur med præciseringerne i besked 010).
-- **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox er sat op i Playwright, men ikke testet. Postnummertjekket i CSV-renseren venter på den officielle fil.
+- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. Første Actions-kørsel var rød (4 fejl, 38 min). Rettelserne og et licenstjek, der kan fejle, er committet og pushet (se `docs/rapporter/012-ci-rettelser.md`). CI kører nu kun ved push til `main` (ikke ved rene docs-commits) og manuelt. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI eller med `FIREFOX=1`.
+- **Venter på Jakob (STOP efter besked 012):** resultatet af næste Actions-kørsel og tiderne for de enkelte trin. Fase 4 starter først, når CI er grøn, eller de tilbageværende fejl er forklaret og godkendt. Derefter: punkt 3 i besked 009 (knaptekster i CSV-renseren, tekster i besked 010) og fase 4 (e-mailsignatur).
+- **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
 ## Færdigt
@@ -22,6 +22,7 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 | 2026-10-25 | Besked 005/006: inverteret QR højst gul, eksport-lås, "Ryd eksempel", x-default, modal mobilmenu, hex-felt, "Kopiér billede", test-hint, "Gyldigt kontrolciffer" | Vitest 73/73, Playwright 325 ✓ |
 | 2026-10-25 | Besked 007: navneskift til NoCloudKit, SVG-rensning (DOMPurify), gennemsigtig baggrund, "Husk mit design", trykstørrelse, stregkode-PDF i ægte målestok, offline-badge | Vitest 75/75, Playwright 361 ✓ |
 | 2026-10-25 | Fase 3 (besked 008): favicon-generator, CSV-renser (Web Worker, CVR, Excel-eksport), "Husk indstillinger" for stregkoder, Firefox-projekter i Playwright | Vitest 92/92, Playwright 441 ✓ (Chromium + WebKit; Firefox kan ikke starte) |
+| 2026-10-25 | Besked 011/012: CI-rettelser (Firefox-genskabte felter, race i gennemsigtig-test, frys-test måler hul), licenstjek der kan fejle, billigere workflow | Vitest 92/92, Playwright 449 ✓ (Chromium + WebKit); CI afventer |
 
 ## Åbne spørgsmål til Jakob
 1. Telefontest af QR, vCard (.vcf + QR) og stregkoder: importér `.vcf`, scan vCard-QR, scan EAN-13 og Code 128. Prøv også "Kopiér billede" i Safari på iPhone/Mac.
@@ -30,8 +31,9 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 4. Kalibrering af trin 2 i scan-tjekket efter telefontesten (støjende på tætte koder, se `docs/rapporter/fase-2.md`).
 5. Test fase 3: åbn den eksporterede Excel-CSV i Excel (æøå, +45 og kolonner), og læg favicon-pakken på en testside (fane, iPhone, Android).
 6. Postnumre: ikke en del af lanceringen (besked 009). Tjekket forbliver skjult; importscriptet bevares til senere.
-7. Opret privat GitHub-repo og push (kommandoer i `docs/rapporter/009-git-og-ci.md`). Git-e-mailen beholdes.
-8. Før v2: grænse mellem gratis og Pro i fakturaen; OK at OIOUBL venter?
+7. ~~Opret privat GitHub-repo og push.~~ Løst (besked 011).
+8. Næste Actions-kørsel: grøn eller rød, og tiderne for hvert trin (især "Installér systempakker til browserne"), så minutforbruget kan sammenlignes (`docs/rapporter/012-ci-rettelser.md`).
+9. Før v2: grænse mellem gratis og Pro i fakturaen; OK at OIOUBL venter?
 
 ## Åbne tekniske punkter (byg ikke nu)
 - **Workbox** precacher alle sider og al JS. Før suite nr. 2 skal HTML og værktøjsspecifik JS over på runtime-caching, så første besøg ikke henter hele sitet.
