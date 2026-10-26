@@ -1,0 +1,534 @@
+---
+// Faktura og tilbud: formular til venstre, totaler, PDF og data til højre, dine oplysninger og indstillinger under formularen.
+// Logikken ligger i invoice-app.ts og src/lib/invoice/; data gemmes i browserens IndexedDB.
+import ToolSettings from '../../components/ToolSettings.astro';
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+import { CURRENCIES, DEFAULT_SETTINGS, FREE_TEMPLATES, TEMPLATES, VAT_RATES } from '../../lib/invoice/model';
+import { FREE_LIMITS } from '../../lib/pro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = getDict(lang).tools.invoice;
+const ui = text.ui;
+const s = ui.settings;
+const d = DEFAULT_SETTINGS;
+const strings = { ...ui, limits: FREE_LIMITS };
+---
+
+<div class="tool-grid invoice" data-invoice-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form autocomplete="off">
+    <fieldset>
+      <legend>{ui.kindLegend}</legend>
+      <div class="seg">
+        {
+          (['invoice', 'quote'] as const).map((k) => (
+            <label>
+              <input type="radio" name="kind" value={k} checked={k === 'invoice'} autocomplete="off" />
+              <span>{ui.kinds[k]}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <div class="field">
+        <label for="inv-number">{ui.fields.number}</label>
+        <input id="inv-number" name="number" type="text" spellcheck="false" autocomplete="off" aria-describedby="inv-number-warning" />
+        <p class="field-hint warn" id="inv-number-warning" data-duplicate hidden></p>
+      </div>
+      <div class="field">
+        <label for="inv-date">{ui.fields.date}</label>
+        <input id="inv-date" name="date" type="date" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="inv-delivery">{ui.fields.deliveryDate}</label>
+        <input id="inv-delivery" name="deliveryDate" type="date" autocomplete="off" aria-describedby="inv-delivery-hint" />
+        <p class="field-hint" id="inv-delivery-hint">{ui.fields.deliveryHint}</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="inv-currency">{ui.fields.currency}</label>
+        <select id="inv-currency" name="currency" autocomplete="off">
+          {CURRENCIES.map((c) => <option value={c} selected={c === d.currency}>{c}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="inv-doclang">{ui.fields.docLang}</label>
+        <select id="inv-doclang" name="docLang" autocomplete="off">
+          {(['da', 'en'] as const).map((l) => <option value={l} selected={l === lang}>{ui.docLangs[l]}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>{ui.customerLegend}</legend>
+      <div class="panel">
+        <div class="field">
+          <label for="inv-customer-pick">{ui.customerPick}</label>
+          <select id="inv-customer-pick" data-customer-pick autocomplete="off">
+            <option value="">{ui.customerPickNone}</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="inv-customer-name">{ui.customer.name}</label>
+            <input id="inv-customer-name" name="customerName" type="text" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="inv-customer-cvr">{ui.customer.cvr}</label>
+            <input id="inv-customer-cvr" name="customerCvr" type="text" autocomplete="off" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="inv-customer-address">{ui.customer.address}</label>
+            <textarea id="inv-customer-address" name="customerAddress" rows="3" autocomplete="off"></textarea>
+          </div>
+          <div class="field">
+            <label for="inv-customer-email">{ui.customer.email}</label>
+            <input id="inv-customer-email" name="customerEmail" type="email" autocomplete="off" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-save-customer>{ui.saveCustomer}</button>
+          <p class="saved-note" data-customer-note role="status" hidden></p>
+        </div>
+        <div class="pro-note" data-limit="customers" role="status" hidden>
+          <span class="pro-badge">{ui.pro.badge}</span>
+          <p></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{ui.linesLegend}</legend>
+      <div class="lines" data-lines></div>
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" data-add-line>{ui.addLine}</button>
+        <label class="visually-hidden" for="inv-product-pick">{ui.productPick}</label>
+        <select id="inv-product-pick" data-product-pick autocomplete="off">
+          <option value="">{ui.productPick}</option>
+        </select>
+      </div>
+      <p class="saved-note" data-product-note role="status" hidden></p>
+      <div class="pro-note" data-limit="products" role="status" hidden>
+        <span class="pro-badge">{ui.pro.badge}</span>
+        <p></p>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="inv-note">{ui.note}</label>
+      <textarea id="inv-note" name="note" rows="2" autocomplete="off"></textarea>
+    </div>
+  </form>
+
+  <template data-line-template>
+    <div class="line" data-line>
+      <div class="field desc">
+        <label>{ui.line.description}</label>
+        <input type="text" data-k="description" autocomplete="off" />
+      </div>
+      <div class="field num">
+        <label>{ui.line.quantity}</label>
+        <input type="text" inputmode="decimal" data-k="quantity" autocomplete="off" />
+      </div>
+      <div class="field unit">
+        <label>{ui.line.unit}</label>
+        <input type="text" data-k="unit" autocomplete="off" />
+      </div>
+      <div class="field price">
+        <label>{ui.line.unitPrice}</label>
+        <input type="text" inputmode="decimal" data-k="unitPrice" autocomplete="off" />
+      </div>
+      <div class="field num">
+        <label>{ui.line.discount}</label>
+        <input type="text" inputmode="decimal" data-k="discount" autocomplete="off" />
+      </div>
+      <div class="field num">
+        <label>{ui.line.vat}</label>
+        <select data-k="vatRate" autocomplete="off">
+          {VAT_RATES.map((r) => <option value={r}>{r} %</option>)}
+        </select>
+      </div>
+      <div class="field amount">
+        <span class="field-label">{ui.line.amount}</span>
+        <output data-line-amount></output>
+      </div>
+      <div class="line-actions">
+        <button type="button" class="link-button" data-save-product>{ui.saveProduct}</button>
+        <button type="button" class="link-button" data-remove-line>{ui.removeLine}</button>
+      </div>
+      <p class="field-hint warn" data-line-error hidden>{ui.invalidNumber}</p>
+    </div>
+  </template>
+
+  <section class="tool-preview" aria-label={ui.kindLegend}>
+    <dl class="totals">
+      <div><dt>{ui.totals.net}</dt><dd data-total="net">0,00</dd></div>
+      <div><dt>{ui.totals.vat}</dt><dd data-total="vat">0,00</dd></div>
+      <div class="grand"><dt>{ui.totals.total}</dt><dd data-total="total">0,00</dd></div>
+    </dl>
+    <div class="missing" data-missing hidden>
+      <p>{ui.missingHeading}</p>
+      <ul></ul>
+    </div>
+    <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.incomplete}</p>
+    <div class="export">
+      <button type="button" class="btn" data-pdf disabled>{ui.downloadPdf}</button>
+      <button type="button" class="btn btn-secondary" data-to-invoice hidden>{ui.toInvoice}</button>
+      <div class="export-row">
+        <button type="button" class="btn btn-secondary" data-new="invoice">{ui.newInvoice}</button>
+        <button type="button" class="btn btn-secondary" data-new="quote">{ui.newQuote}</button>
+      </div>
+    </div>
+    <div class="disclaimer">
+      {text.notes.slice(0, 1).map((p) => <p>{p}</p>)}
+    </div>
+
+    <h2 class="side-heading">{ui.dataHeading}</h2>
+    <p class="field-hint">{ui.dataNote}</p>
+    <p class="notice notice-warn" data-memory-only hidden>{ui.msg.memoryOnly}</p>
+    <p class="notice notice-warn" data-backup-reminder hidden></p>
+    <div class="export-row wrap">
+      <button type="button" class="btn btn-secondary" data-backup-save>{ui.backupSave}</button>
+      <input id="inv-backup-file" class="visually-hidden file-input" type="file" accept="application/json,.json" autocomplete="off" />
+      <label for="inv-backup-file" class="btn btn-secondary">{ui.backupLoad}</label>
+    </div>
+    <p class="field-hint">{ui.backupLoadHint}</p>
+    <p class="field-hint" data-last-backup hidden></p>
+    <p class="saved-note" data-backup-note role="status" hidden></p>
+
+    <h2 class="side-heading">{ui.docsHeading}</h2>
+    <ul class="docs" data-docs></ul>
+    <p class="field-hint" data-docs-empty>{ui.docsEmpty}</p>
+
+    <h2 class="side-heading">{ui.registerHeading} <span class="pro-badge">{ui.pro.badge}</span></h2>
+    <p class="field-hint" data-register-count></p>
+    <button type="button" class="btn btn-secondary" data-register-csv aria-describedby="inv-register-hint">{ui.registerCsv}</button>
+    <p class="field-hint" id="inv-register-hint">{ui.registerHint}</p>
+    <p class="field-hint pro-text" data-register-locked hidden>{ui.pro.locked}. {ui.pro.text}</p>
+  </section>
+
+  <ToolSettings summary={s.summary} data-settings>
+    <div class="settings-body">
+      <fieldset>
+        <legend>{s.seller}</legend>
+        <div class="panel">
+          <div class="row">
+            <div class="field">
+              <label for="inv-seller-name">{s.sellerName}</label>
+              <input id="inv-seller-name" data-s="seller.name" type="text" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="inv-seller-cvr">{s.sellerCvr}</label>
+              <input id="inv-seller-cvr" data-s="seller.cvr" type="text" autocomplete="off" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="inv-seller-address">{s.sellerAddress}</label>
+            <textarea id="inv-seller-address" data-s="seller.address" rows="3" autocomplete="off"></textarea>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="inv-seller-email">{s.sellerEmail}</label>
+              <input id="inv-seller-email" data-s="seller.email" type="email" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="inv-seller-phone">{s.sellerPhone}</label>
+              <input id="inv-seller-phone" data-s="seller.phone" type="tel" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>{s.vat}</legend>
+        <label class="check"><input id="inv-vat-registered" data-s="vatRegistered" type="checkbox" checked autocomplete="off" />{s.vatRegistered}</label>
+        <div class="field" data-vat-exempt-field hidden>
+          <label for="inv-vat-exempt">{s.vatExempt}</label>
+          <input id="inv-vat-exempt" data-s="vatExemptText" type="text" placeholder={s.vatExemptPlaceholder} autocomplete="off" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>{s.payment}</legend>
+        <div class="panel">
+          <div class="row">
+            <div class="field narrow">
+              <label for="inv-reg">{s.regNo}</label>
+              <input id="inv-reg" data-s="payment.regNo" type="text" inputmode="numeric" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="inv-account">{s.accountNo}</label>
+              <input id="inv-account" data-s="payment.accountNo" type="text" inputmode="numeric" autocomplete="off" />
+            </div>
+            <div class="field narrow">
+              <label for="inv-terms">{s.termsDays}</label>
+              <input id="inv-terms" data-s="payment.termsDays" type="number" min="0" max="365" value={d.payment.termsDays} autocomplete="off" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="inv-iban">{s.iban}</label>
+              <input id="inv-iban" data-s="payment.iban" type="text" spellcheck="false" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="inv-bic">{s.bic}</label>
+              <input id="inv-bic" data-s="payment.bic" type="text" spellcheck="false" autocomplete="off" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="inv-pay-note">{s.payNote}</label>
+            <textarea id="inv-pay-note" data-s="payment.note" rows="2" autocomplete="off"></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>{s.numbering}</legend>
+        <div class="panel">
+          <label class="check"><input id="inv-year-prefix" data-s="numbering.yearPrefix" type="checkbox" checked autocomplete="off" />{s.yearPrefix}</label>
+          <div class="row">
+            <div class="field" data-prefix-field hidden>
+              <label for="inv-prefix">{s.prefix}</label>
+              <input id="inv-prefix" data-s="numbering.prefix" type="text" autocomplete="off" />
+            </div>
+            <div class="field narrow">
+              <label for="inv-start">{s.start}</label>
+              <input id="inv-start" data-s="numbering.start" type="number" min="1" value={d.numbering.start} autocomplete="off" />
+            </div>
+            <div class="field narrow">
+              <label for="inv-digits">{s.digits}</label>
+              <input id="inv-digits" data-s="numbering.digits" type="number" min="1" max="8" value={d.numbering.digits} autocomplete="off" />
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>{s.look}</legend>
+        <div class="panel">
+          <div class="field">
+            <label for="inv-logo">{s.logo}</label>
+            <input id="inv-logo" type="file" accept="image/png,image/jpeg,image/svg+xml,.svg" autocomplete="off" />
+            <img class="logo-preview" data-logo-preview alt="" hidden />
+            <button type="button" class="link-button" data-logo-remove hidden>{s.removeLogo}</button>
+          </div>
+          <div class="field color">
+            <input id="inv-accent" data-s="accent" type="color" value={d.accent} autocomplete="off" />
+            <label for="inv-accent">{s.accent}</label>
+            <label class="visually-hidden" for="inv-accent-hex">{s.accentHex}</label>
+            <input id="inv-accent-hex" class="hex" type="text" value={d.accent} maxlength="7" size="7" spellcheck="false" autocomplete="off" aria-invalid="false" />
+          </div>
+          <fieldset>
+            <legend>{s.template}</legend>
+            <div class="seg">
+              {
+                TEMPLATES.map((t) => (
+                  <label>
+                    <input type="radio" name="template" value={t} checked={t === d.template} data-pro={FREE_TEMPLATES.includes(t) ? undefined : 'true'} autocomplete="off" />
+                    <span>
+                      {s.templates[t]}
+                      {!FREE_TEMPLATES.includes(t) && <span class="pro-badge">{ui.pro.badge}</span>}
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+            <p class="field-hint pro-text" data-template-locked hidden>{ui.pro.locked}. {ui.pro.text}</p>
+          </fieldset>
+        </div>
+      </fieldset>
+    </div>
+  </ToolSettings>
+</div>
+
+<script>
+  import { initInvoiceTool } from './invoice-app';
+  document.querySelectorAll<HTMLElement>('[data-invoice-tool]').forEach(initInvoiceTool);
+</script>
+
+<style>
+  .invoice textarea {
+    resize: vertical;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .lines {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+  .line {
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+  .line .desc {
+    grid-column: 1 / -1;
+  }
+  .line .unit,
+  .line .price {
+    grid-column: span 2;
+  }
+  .line .num {
+    grid-column: span 2;
+  }
+  .line .amount {
+    grid-column: span 2;
+  }
+  .line output {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    padding-top: 0.6rem;
+  }
+  .line-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: var(--space-3);
+  }
+  .line-actions .link-button {
+    margin: 0;
+  }
+  @media (min-width: 40rem) {
+    .line .desc {
+      grid-column: span 6;
+    }
+    .line .num {
+      grid-column: span 1;
+    }
+  }
+  .warn {
+    color: var(--warn-text);
+  }
+  .saved-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .totals {
+    margin: 0 0 var(--space-3);
+    display: grid;
+    gap: var(--space-1);
+  }
+  .totals div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .totals dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .totals .grand {
+    font-weight: 700;
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-1);
+  }
+  .missing {
+    font-size: 0.875rem;
+    margin-bottom: var(--space-2);
+  }
+  .missing p {
+    margin: 0 0 var(--space-1);
+    font-weight: 600;
+  }
+  .missing ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .disclaimer {
+    margin-top: var(--space-3);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .side-heading {
+    font-size: 1rem;
+    margin: var(--space-4) 0 var(--space-2);
+  }
+  .docs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+    font-size: 0.875rem;
+  }
+  .docs li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .docs .link-button {
+    margin: 0;
+  }
+  .pro-badge {
+    display: inline-block;
+    margin-left: 0.35em;
+    padding: 0 0.45em;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    vertical-align: middle;
+    color: var(--accent-contrast);
+    background: var(--accent);
+  }
+  .pro-note {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    font-size: 0.875rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .pro-note .pro-badge {
+    margin: 0.15rem 0 0;
+  }
+  .pro-note p {
+    margin: 0;
+  }
+  .pro-text {
+    color: var(--muted);
+  }
+  .settings-body {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+  .field.color {
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    column-gap: var(--space-2);
+  }
+  .hex {
+    width: 6.5rem;
+    font-family: var(--mono);
+    grid-column: 1 / -1;
+  }
+  .logo-preview {
+    max-width: 10rem;
+    max-height: 4rem;
+    object-fit: contain;
+    margin-top: var(--space-1);
+  }
+  .seg input:disabled + span {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+</style>

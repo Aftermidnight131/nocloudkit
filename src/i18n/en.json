@@ -749,6 +749,195 @@
         "darkPreview": "Preview on dark background",
         "darkNote": "Approximate view: some email apps also change the colours in dark mode."
       }
+    },
+    "invoice": {
+      "name": "Invoices and quotes",
+      "short": "Invoices and quotes as PDF – your data stays on your device.",
+      "title": "Free Invoice Generator – Invoices and Quotes as PDF | NoCloudKit",
+      "description": "Create invoices and quotes with VAT, discounts, your logo and sequential numbers, and download them as PDF. Free, no account – your data stays in your browser.",
+      "h1": "Free Invoice and Quote Generator",
+      "lead": "Create an invoice or a quote with VAT, discounts and your own logo, and download it as PDF. Customers, products and numbers are remembered in your browser.",
+      "notes": [
+        "This is not an accounting system. Invoices must still be booked, and you are responsible for the content. The invoice contains the fields required by the Danish VAT order, section 58(1).",
+        "Everything is stored only in this browser on this device. Make a backup regularly – it is one file that you keep yourself."
+      ],
+      "howTo": [
+        "Enter your details once: company name, address, VAT/CVR number and payment details. They are remembered for next time.",
+        "Choose invoice or quote, and enter the customer and the lines. VAT and totals are calculated as you type.",
+        "Click \"Download PDF\". If a field is missing, it is listed above the button.",
+        "Save a backup so your invoices, customers and products are not lost if the browser data is cleared."
+      ],
+      "faq": [
+        {
+          "q": "How do invoice numbers work?",
+          "a": "Numbers are sequential. With the year as prefix they become e.g. 2027-001, 2027-002 and start again in the new year. You can choose your own prefix and starting number, and the tool warns you if a number is already used."
+        },
+        {
+          "q": "Can I create an invoice without VAT?",
+          "a": "Yes. Lines can have 0% VAT, and if you are not VAT registered, you can switch VAT off and add an explanation that appears on the invoice."
+        },
+        {
+          "q": "Where are my invoices stored?",
+          "a": "In your browser's local database (IndexedDB) on this device. Nothing is sent to us. If you clear the browser data, they are gone, so make a backup – it can be loaded again on the same or another computer."
+        },
+        {
+          "q": "Can I send the invoice to public authorities (e-invoice)?",
+          "a": "No. The tool creates a PDF. Danish public authorities require an e-invoice (OIOUBL or Peppol), which must be sent through another system."
+        },
+        {
+          "q": "Do I still need to book the invoices?",
+          "a": "Yes. This is not an accounting system. The invoices must be booked like any other, and you are responsible for the content."
+        }
+      ],
+      "fileBase": "invoice",
+      "ui": {
+        "kindLegend": "Document",
+        "kinds": {
+          "invoice": "Invoice",
+          "quote": "Quote"
+        },
+        "fields": {
+          "number": "Number",
+          "date": "Date",
+          "deliveryDate": "Delivery date",
+          "deliveryHint": "Only if it differs from the date.",
+          "currency": "Currency",
+          "docLang": "Document language"
+        },
+        "docLangs": {
+          "da": "Danish",
+          "en": "English"
+        },
+        "duplicate": "The number {number} is already used on another document. Numbers must be sequential and unique.",
+        "customerLegend": "Customer",
+        "customerPick": "Saved customer",
+        "customerPickNone": "Choose a saved customer …",
+        "customer": {
+          "name": "Name",
+          "address": "Address",
+          "cvr": "VAT/CVR no. (optional)",
+          "email": "Email (optional)"
+        },
+        "saveCustomer": "Save customer",
+        "customerSaved": "Customer saved.",
+        "linesLegend": "Lines",
+        "line": {
+          "description": "Description",
+          "quantity": "Qty",
+          "unit": "Unit",
+          "unitPrice": "Unit price excl. VAT",
+          "discount": "Discount %",
+          "vat": "VAT",
+          "amount": "Amount"
+        },
+        "addLine": "Add line",
+        "removeLine": "Remove line",
+        "saveProduct": "Save as product",
+        "productPick": "Insert saved product …",
+        "productSaved": "Product saved.",
+        "invalidNumber": "Enter a number, e.g. 1,250.00",
+        "note": "Note on the document",
+        "totals": {
+          "net": "Total excl. VAT",
+          "vat": "VAT",
+          "total": "Total"
+        },
+        "missingHeading": "Missing before the PDF can be downloaded:",
+        "missing": {
+          "number": "Number",
+          "date": "Date",
+          "sellerName": "Your company name (under Your details)",
+          "sellerAddress": "Your address",
+          "sellerCvr": "Your VAT/CVR number",
+          "customerName": "Customer's name",
+          "customerAddress": "Customer's address",
+          "lines": "At least one line",
+          "lineDescription": "A description on every line",
+          "lineQuantity": "A quantity above 0 on every line",
+          "vatExemptText": "An explanation of why there is no VAT"
+        },
+        "downloadPdf": "Download PDF",
+        "toInvoice": "Turn the quote into an invoice",
+        "newInvoice": "New invoice",
+        "newQuote": "New quote",
+        "msg": {
+          "ready": "Ready for PDF.",
+          "incomplete": "Fill in the missing fields.",
+          "downloaded": "The PDF is downloaded, and the invoice is in the overview of issued invoices.",
+          "quoteDownloaded": "The PDF is downloaded.",
+          "converted": "Quote {number} has been turned into an invoice.",
+          "pdfError": "The PDF could not be created. Try again.",
+          "memoryOnly": "The browser does not allow data to be stored. What you type disappears when the page closes – make a backup.",
+          "backupSaved": "The backup is downloaded.",
+          "backupLoaded": "The backup is loaded: {docs} documents, {customers} customers and {products} products.",
+          "backupError": "The file could not be loaded: {reason}",
+          "logoError": "The logo could not be loaded. Use PNG, JPG or SVG."
+        },
+        "dataHeading": "Your data",
+        "dataNote": "Invoices, customers and products are stored only in this browser on this device. If you clear the browser data, they are gone – so make a backup.",
+        "backupSave": "Save backup",
+        "backupLoad": "Load backup",
+        "backupLoadHint": "Loading replaces everything stored here now.",
+        "backupReminder": {
+          "never": "You have not made a backup yet.",
+          "old": "It is more than 30 days since your last backup.",
+          "many": "You have created {n} new invoices since your last backup."
+        },
+        "lastBackup": "Last backup: {date}",
+        "docsHeading": "Your documents",
+        "docsEmpty": "No saved documents yet.",
+        "open": "Open",
+        "current": "open",
+        "registerHeading": "Issued invoices",
+        "registerCount": "{n} invoices in the overview.",
+        "registerCsv": "Download overview (CSV)",
+        "registerHint": "For bookkeeping or your accountant: number, date, customer, amount, VAT and total.",
+        "pro": {
+          "badge": "Pro",
+          "text": "Pro gives unlimited saved customers and products, more templates and a CSV overview of issued invoices – as a one-time purchase. Pro is coming soon.",
+          "customersLimit": "The free version saves up to {n} customers. You can still type the customer directly on the invoice.",
+          "productsLimit": "The free version saves up to {n} products. You can still type the line directly on the invoice.",
+          "locked": "Requires Pro"
+        },
+        "settings": {
+          "summary": "Your details and settings",
+          "seller": "Your details",
+          "sellerName": "Company name",
+          "sellerAddress": "Address",
+          "sellerCvr": "VAT/CVR no.",
+          "sellerEmail": "Email",
+          "sellerPhone": "Phone",
+          "vat": "VAT",
+          "vatRegistered": "VAT registered",
+          "vatExempt": "Text on the invoice when you are not VAT registered",
+          "vatExemptPlaceholder": "E.g.: The business is not VAT registered.",
+          "payment": "Payment",
+          "regNo": "Bank reg. no.",
+          "accountNo": "Account no.",
+          "iban": "IBAN",
+          "bic": "BIC/SWIFT",
+          "termsDays": "Payment terms (days)",
+          "payNote": "Payment note",
+          "numbering": "Number series",
+          "yearPrefix": "Year as prefix (e.g. 2027-001)",
+          "prefix": "Prefix",
+          "start": "Starting number",
+          "digits": "Digits",
+          "look": "Appearance",
+          "logo": "Logo (PNG, JPG or SVG)",
+          "removeLogo": "Remove logo",
+          "accent": "Accent colour",
+          "accentHex": "Hex code for accent colour",
+          "hexInvalid": "Invalid hex code – use e.g. #0b6b4e",
+          "template": "Template",
+          "templates": {
+            "classic": "Classic",
+            "minimal": "Minimal",
+            "modern": "Modern",
+            "compact": "Compact"
+          }
+        }
+      }
     }
   },
   "pages": {
@@ -776,6 +965,7 @@
             "If you tick one of the \"Remember … on this device\" options in the tools, your browser stores your choices in its local storage (localStorage) on the device you are using. Nothing is stored until you tick the box yourself.",
             "QR codes and vCard: colours, shapes and transparent background – not the logo. Barcodes: format, height, bar width, PDF scale and whether the text is shown – not the content. Email signature: template, accent colour and font size – never your details.",
             "If you use \"Make a matching vCard with QR code\" on the signature page, the details are briefly stored in the browser's session storage (sessionStorage) to move them to the vCard page. They are deleted as soon as the vCard page has read them, and never leave the browser.",
+            "Invoices and quotes stores your invoices, quotes, customers, products and settings in the browser's local database (IndexedDB) on the device. They are never sent anywhere, but disappear if you clear the browser data. That is why the tool offers a backup, which is one file that you keep yourself.",
             "Your choices are deleted when you untick the box or clear the site data in your browser. They are never sent anywhere."
           ]
         },

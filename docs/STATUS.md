@@ -2,13 +2,13 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-10-26 af Claude Code (STOP efter fase 5A, besked 015)
+**Sidst opdateret:** 2026-10-26 af Claude Code (STOP efter V2 fase 1, besked 016)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
-- **Suite i arbejde:** Web & Biz v1 er færdigbygget (fase 1–5A): 6 værktøjer, tekster, SEO, delingsbilleder, hosting-forberedelse. Mangler kun domænet (5B, `docs/LANCERING.md`). Se `docs/rapporter/fase-5a.md`.
-- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CI var grøn på "Fase 4"; kørslen for 5A kendes ikke endnu. Repoet er klar til Cloudflare Pages (`public/_headers` med noindex på pages.dev). Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
-- **Venter på Jakob (STOP efter 5A):** pages.dev-adressen, godkendelse af CSP-forslaget og domænekøbet. v2 startes først, når Jakob skriver "start v2" (besked 016 ligger klar, ulæst).
+- **Suite i arbejde:** Web & Biz v2. v1 (6 værktøjer) er færdig og venter kun på domænet (5B, `docs/LANCERING.md`). V2 fase 1 er bygget: faktura og tilbud (`docs/rapporter/v2-fase-1.md`). Næste: V2 fase 2 (QR-skilte, UTM-bygger, etiketark) efter "fortsæt".
+- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI-kørslerne efter 5A kendes ikke endnu. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
+- **Venter på Jakob (STOP efter V2 fase 1):** test af fakturaen med rigtige data, CI-resultatet, pages.dev-adressen og domænekøbet (`.com` primært, `.dk` viderestilles).
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -26,6 +26,8 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 | 2026-10-25 | Besked 013: intet eksport-klik forsvinder (venter på tjekket eller viser besked), `data-settled` + fælles test-hjælpere | Vitest 92/92, Playwright 460 ✓ (1 enkeltstående WebKit-fejl, ikke genskabt i 48 gentagelser) |
 | 2026-10-25 | Fase 4: e-mailsignatur (3 skabeloner, kun tabeller/inline-styles, kopiér HTML+tekst, .html-fil, vejledninger) og CSV-knaptekster | Vitest 103/103, Playwright 527 ✓ (Chromium + WebKit); CI afventer |
 | 2026-10-26 | Fase 5A (besked 014/015): hosting til Cloudflare Pages, domæne kun i site.ts, sitemap/robots, delingsbilleder, tekster og privatliv, scan-tjek i Web Worker, signatur → vCard, mørk forhåndsvisning, `npm run lighthouse` | Vitest 110/110, Playwright 561 ✓; Lighthouse ≥ 98 på alle 24 målinger |
+| 2026-10-26 | Besked 016: CSP og sikkerhedsheadere håndhævet, hele e2e-suiten under CSP (fandt service worker-fejl og to CSP-fejl, rettet i koden) | Vitest 113/113, Playwright 581 ✓ |
+| 2026-10-26 | V2 fase 1: faktura og tilbud (§ 58, moms, nummerserie, tekst-PDF, IndexedDB, backup, gemte kunder/produkter med Pro-grænse 3/5, låste Pro-skabeloner og CSV-oversigt) | Vitest 132/132, Playwright 652 ✓; Lighthouse ≥ 95 på alle 28 |
 
 ## Åbne spørgsmål til Jakob
 1. Telefontest af QR, vCard (.vcf + QR) og stregkoder: importér `.vcf`, scan vCard-QR, scan EAN-13 og Code 128. Prøv også "Kopiér billede" i Safari på iPhone/Mac.
@@ -37,10 +39,12 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 7. ~~Opret privat GitHub-repo og push.~~ Løst (besked 011).
 8. CI-resultat af pushet for fase 5A.
 9. Test af e-mailsignaturen: indsæt i Gmail (web) og Outlook (web), send en testmail, og tjek vejledningernes menunavne.
-10. Før v2: grænse mellem gratis og Pro i fakturaen; OK at OIOUBL venter?
+10. ~~Før v2: gratis/Pro i fakturaen og OIOUBL~~ Besvaret i besked 016.
 11. ~~Licens for Lighthouse (axe-core, MPL-2.0)~~ Godkendt 2026-10-26 som lokalt måleværktøj uden for package.json.
-12. pages.dev-adressen, så noindex og 200-svar kan kontrolleres på rigtig hosting.
-13. CSP-forslaget i `docs/rapporter/fase-5a.md`: godkend eller ret, før det slås til (først som Report-Only).
+12. pages.dev-adressen, så noindex, CSP og 200-svar kan kontrolleres på rigtig hosting.
+13. ~~CSP-forslaget~~ Godkendt og slået til (besked 016).
+14. Test af fakturaen med rigtige data (PDF i bogføringsprogrammet eller hos revisor).
+15. Testkrogen `window.__nocloudkitPro` skal fjernes i V2 fase 4.
 
 ## Åbne tekniske punkter (byg ikke nu)
 - **Workbox** precacher alle sider og al JS. Før suite nr. 2 skal HTML og værktøjsspecifik JS over på runtime-caching, så første besøg ikke henter hele sitet.

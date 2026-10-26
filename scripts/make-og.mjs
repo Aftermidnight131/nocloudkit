@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const LANGS = ['da', 'en'];
-const TOOL_IDS = ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature'];
+const TOOL_IDS = ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature', 'invoice'];
 const icon = readFileSync('public/icons/icon.svg', 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

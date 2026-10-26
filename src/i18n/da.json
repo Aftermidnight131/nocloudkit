@@ -749,6 +749,195 @@
         "darkPreview": "Vis på mørk baggrund",
         "darkNote": "Omtrentlig visning: nogle mailprogrammer ændrer også farverne i mørkt tema."
       }
+    },
+    "invoice": {
+      "name": "Faktura og tilbud",
+      "short": "Fakturaer og tilbud som PDF – data bliver på din enhed.",
+      "title": "Gratis fakturaprogram – faktura og tilbud som PDF | NoCloudKit",
+      "description": "Lav fakturaer og tilbud med moms, rabat, logo og fortløbende numre, og hent dem som PDF. Gratis, uden konto – dine data bliver i din browser.",
+      "h1": "Gratis faktura- og tilbudsgenerator",
+      "lead": "Lav en faktura eller et tilbud med moms, rabat og dit eget logo, og hent den som PDF. Kunder, produkter og numre huskes i din browser.",
+      "notes": [
+        "Dette er ikke et bogføringssystem. Fakturaer skal stadig bogføres, og du er selv ansvarlig for indholdet. Fakturaen indeholder felterne fra momsbekendtgørelsens § 58, stk. 1.",
+        "Alt gemmes kun i denne browser på denne enhed. Tag en backup jævnligt – den er én fil, du selv opbevarer."
+      ],
+      "howTo": [
+        "Udfyld dine oplysninger én gang: firmanavn, adresse, CVR/SE-nummer og betalingsoplysninger. De huskes til næste gang.",
+        "Vælg faktura eller tilbud, og skriv kunden og linjerne. Moms og totaler regnes ud, mens du skriver.",
+        "Klik på \"Hent PDF\". Mangler der et felt, står det i listen over knappen.",
+        "Gem en backup, så dine fakturaer, kunder og produkter ikke går tabt, hvis browserens data ryddes."
+      ],
+      "faq": [
+        {
+          "q": "Hvordan virker fakturanumrene?",
+          "a": "Numrene er fortløbende. Med årstal som præfiks bliver de fx 2027-001, 2027-002 og starter forfra ved nytår. Du kan vælge dit eget præfiks og startnummer, og værktøjet advarer, hvis et nummer allerede er brugt."
+        },
+        {
+          "q": "Kan jeg lave en faktura uden moms?",
+          "a": "Ja. Linjer kan have 0 % moms, og er du ikke momsregistreret, kan du slå moms fra og skrive en begrundelse, som står på fakturaen."
+        },
+        {
+          "q": "Hvor bliver mine fakturaer gemt?",
+          "a": "I din browsers lokale database (IndexedDB) på denne enhed. Intet sendes til os. Rydder du browserens data, forsvinder de, så tag en backup – den kan indlæses igen på samme eller en anden computer."
+        },
+        {
+          "q": "Kan jeg sende fakturaen til det offentlige (e-faktura)?",
+          "a": "Nej. Værktøjet laver en PDF. Offentlige myndigheder kræver en e-faktura (OIOUBL eller Peppol), som skal sendes gennem et andet system."
+        },
+        {
+          "q": "Skal jeg stadig bogføre fakturaerne?",
+          "a": "Ja. Dette er ikke et bogføringssystem. Fakturaerne skal bogføres som alle andre, og du er selv ansvarlig for indholdet."
+        }
+      ],
+      "fileBase": "faktura",
+      "ui": {
+        "kindLegend": "Dokument",
+        "kinds": {
+          "invoice": "Faktura",
+          "quote": "Tilbud"
+        },
+        "fields": {
+          "number": "Nummer",
+          "date": "Dato",
+          "deliveryDate": "Leveringsdato",
+          "deliveryHint": "Kun hvis den afviger fra datoen.",
+          "currency": "Valuta",
+          "docLang": "Sprog på dokumentet"
+        },
+        "docLangs": {
+          "da": "Dansk",
+          "en": "Engelsk"
+        },
+        "duplicate": "Nummeret {number} er allerede brugt på et andet dokument. Numre skal være fortløbende og unikke.",
+        "customerLegend": "Kunde",
+        "customerPick": "Gemt kunde",
+        "customerPickNone": "Vælg gemt kunde …",
+        "customer": {
+          "name": "Navn",
+          "address": "Adresse",
+          "cvr": "CVR-nr. (valgfrit)",
+          "email": "E-mail (valgfri)"
+        },
+        "saveCustomer": "Gem kunde",
+        "customerSaved": "Kunden er gemt.",
+        "linesLegend": "Linjer",
+        "line": {
+          "description": "Beskrivelse",
+          "quantity": "Antal",
+          "unit": "Enhed",
+          "unitPrice": "Enhedspris ekskl. moms",
+          "discount": "Rabat %",
+          "vat": "Moms",
+          "amount": "Beløb"
+        },
+        "addLine": "Tilføj linje",
+        "removeLine": "Fjern linje",
+        "saveProduct": "Gem som produkt",
+        "productPick": "Indsæt gemt produkt …",
+        "productSaved": "Produktet er gemt.",
+        "invalidNumber": "Skriv et tal, fx 1.250,00",
+        "note": "Bemærkning på dokumentet",
+        "totals": {
+          "net": "I alt ekskl. moms",
+          "vat": "Moms",
+          "total": "I alt"
+        },
+        "missingHeading": "Det mangler, før PDF'en kan hentes:",
+        "missing": {
+          "number": "Nummer",
+          "date": "Dato",
+          "sellerName": "Dit firmanavn (under Dine oplysninger)",
+          "sellerAddress": "Din adresse",
+          "sellerCvr": "Dit CVR/SE-nummer",
+          "customerName": "Kundens navn",
+          "customerAddress": "Kundens adresse",
+          "lines": "Mindst én linje",
+          "lineDescription": "Beskrivelse på alle linjer",
+          "lineQuantity": "Antal større end 0 på alle linjer",
+          "vatExemptText": "Begrundelse for, at der ikke er moms"
+        },
+        "downloadPdf": "Hent PDF",
+        "toInvoice": "Lav tilbuddet om til faktura",
+        "newInvoice": "Ny faktura",
+        "newQuote": "Nyt tilbud",
+        "msg": {
+          "ready": "Klar til PDF.",
+          "incomplete": "Udfyld de manglende felter.",
+          "downloaded": "PDF'en er hentet, og fakturaen står i oversigten over udstedte fakturaer.",
+          "quoteDownloaded": "PDF'en er hentet.",
+          "converted": "Tilbud {number} er lavet om til en faktura.",
+          "pdfError": "PDF'en kunne ikke laves. Prøv igen.",
+          "memoryOnly": "Browseren tillader ikke, at data gemmes. Det, du skriver, forsvinder, når siden lukkes – tag en backup.",
+          "backupSaved": "Backuppen er hentet.",
+          "backupLoaded": "Backuppen er indlæst: {docs} dokumenter, {customers} kunder og {products} produkter.",
+          "backupError": "Filen kunne ikke indlæses: {reason}",
+          "logoError": "Logoet kunne ikke indlæses. Brug PNG, JPG eller SVG."
+        },
+        "dataHeading": "Dine data",
+        "dataNote": "Fakturaer, kunder og produkter gemmes kun i denne browser på denne enhed. Rydder du browserens data, forsvinder de – tag derfor en backup.",
+        "backupSave": "Gem backup",
+        "backupLoad": "Indlæs backup",
+        "backupLoadHint": "Indlæsning erstatter alt, der ligger her nu.",
+        "backupReminder": {
+          "never": "Du har ikke taget backup endnu.",
+          "old": "Det er over 30 dage siden din seneste backup.",
+          "many": "Du har lavet {n} nye fakturaer siden din seneste backup."
+        },
+        "lastBackup": "Seneste backup: {date}",
+        "docsHeading": "Dine dokumenter",
+        "docsEmpty": "Ingen gemte dokumenter endnu.",
+        "open": "Åbn",
+        "current": "åben",
+        "registerHeading": "Udstedte fakturaer",
+        "registerCount": "{n} fakturaer i oversigten.",
+        "registerCsv": "Hent oversigt (CSV)",
+        "registerHint": "Til bogføring eller revisor: nummer, dato, kunde, beløb, moms og i alt.",
+        "pro": {
+          "badge": "Pro",
+          "text": "Pro giver ubegrænset antal gemte kunder og produkter, flere skabeloner og en CSV-oversigt over udstedte fakturaer – som et engangskøb. Pro kommer snart.",
+          "customersLimit": "Gratis-versionen gemmer op til {n} kunder. Du kan stadig skrive kunden direkte på fakturaen.",
+          "productsLimit": "Gratis-versionen gemmer op til {n} produkter. Du kan stadig skrive linjen direkte på fakturaen.",
+          "locked": "Kræver Pro"
+        },
+        "settings": {
+          "summary": "Dine oplysninger og indstillinger",
+          "seller": "Dine oplysninger",
+          "sellerName": "Firmanavn",
+          "sellerAddress": "Adresse",
+          "sellerCvr": "CVR/SE-nr.",
+          "sellerEmail": "E-mail",
+          "sellerPhone": "Telefon",
+          "vat": "Moms",
+          "vatRegistered": "Momsregistreret",
+          "vatExempt": "Tekst på fakturaen, når du ikke er momsregistreret",
+          "vatExemptPlaceholder": "Fx: Virksomheden er ikke momsregistreret.",
+          "payment": "Betaling",
+          "regNo": "Reg.nr.",
+          "accountNo": "Kontonr.",
+          "iban": "IBAN",
+          "bic": "BIC/SWIFT",
+          "termsDays": "Betalingsfrist (dage)",
+          "payNote": "Fritekst om betaling",
+          "numbering": "Nummerserie",
+          "yearPrefix": "Årstal som præfiks (fx 2027-001)",
+          "prefix": "Præfiks",
+          "start": "Startnummer",
+          "digits": "Antal cifre",
+          "look": "Udseende",
+          "logo": "Logo (PNG, JPG eller SVG)",
+          "removeLogo": "Fjern logo",
+          "accent": "Accentfarve",
+          "accentHex": "Hex-kode for accentfarve",
+          "hexInvalid": "Ugyldig hex-kode – brug fx #0b6b4e",
+          "template": "Skabelon",
+          "templates": {
+            "classic": "Klassisk",
+            "minimal": "Minimal",
+            "modern": "Moderne",
+            "compact": "Kompakt"
+          }
+        }
+      }
     }
   },
   "pages": {
@@ -776,6 +965,7 @@
             "Sætter du flueben ved en af \"Husk … på denne enhed\"-indstillingerne i værktøjerne, gemmer din browser dine valg i sit lokale lager (localStorage) på den enhed, du bruger. Intet gemmes, før du selv sætter fluebenet.",
             "QR-koder og vCard: farver, former og gennemsigtig baggrund – ikke logoet. Stregkoder: format, højde, stregbredde, forstørrelse i PDF og om teksten vises – ikke indholdet. E-mailsignatur: skabelon, accentfarve og skriftstørrelse – aldrig dine oplysninger.",
             "Bruger du \"Lav matchende vCard med QR-kode\" på signatursiden, lægges oplysningerne et øjeblik i browserens sessionslager (sessionStorage) for at flytte dem til vCard-siden. De slettes, så snart vCard-siden har læst dem, og forlader aldrig browseren.",
+            "Faktura og tilbud gemmer dine fakturaer, tilbud, kunder, produkter og indstillinger i browserens lokale database (IndexedDB) på enheden. De sendes aldrig nogen steder hen, men forsvinder, hvis du rydder browserens data. Derfor tilbyder værktøjet en backup, som er én fil, du selv opbevarer.",
             "Valgene slettes, når du fjerner fluebenet, eller når du sletter webstedsdata i browseren. De sendes aldrig nogen steder hen."
           ]
         },

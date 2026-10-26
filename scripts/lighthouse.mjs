@@ -24,6 +24,7 @@ const PAGES = [
   '/da/favicon-generator/', '/en/favicon-generator/',
   '/da/csv-renser/', '/en/csv-cleaner/',
   '/da/e-mailsignatur/', '/en/email-signature-generator/',
+  '/da/faktura-generator/', '/en/invoice-generator/',
 ];
 
 /** Kører en fast kommando (ingen brugerinput) gennem skallen, så npx/npm også findes på Windows. */

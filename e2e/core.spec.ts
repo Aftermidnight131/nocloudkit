@@ -38,7 +38,7 @@ test.describe('fælles sider', () => {
     await page.goto('/da/');
     const main = page.locator('main');
     // Alle 6 værktøjer er færdige og står som links; intet er "kommer snart".
-    for (const id of ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature'] as const) {
+    for (const id of ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature', 'invoice'] as const) {
       await expect(main.getByRole('link', { name: da.tools[id].name }).first()).toBeVisible();
     }
     await expect(main.getByText(da.common.comingSoon)).toHaveCount(0);
