@@ -105,6 +105,12 @@ const contact = [
 
   <section class="tool-preview" aria-labelledby="sig-preview-heading">
     <h2 class="preview-heading" id="sig-preview-heading">{ui.previewHeading}</h2>
+    <div class="preview-bar">
+      <button type="button" class="btn btn-secondary btn-small" data-dark-toggle aria-pressed="false" aria-describedby="sig-dark-note">
+        {ui.darkPreview}
+      </button>
+      <p class="field-hint" id="sig-dark-note">{ui.darkNote}</p>
+    </div>
     <!-- Mailen vises på hvidt hos de fleste; forhåndsvisningen gør det samme, også i mørkt tema. -->
     <div class="signature-preview" data-preview role="region" aria-label={ui.previewLabel}></div>
     <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.empty}</p>
@@ -242,6 +248,29 @@ const contact = [
     margin-bottom: var(--space-3);
     overflow-x: auto;
     min-height: 4rem;
+  }
+  .preview-bar {
+    display: grid;
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
+  }
+  .preview-bar .btn {
+    justify-self: start;
+  }
+  .preview-bar .btn[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .btn-small {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.875rem;
+  }
+  /* Mørk visning: kun forhåndsvisningens baggrund skifter, aldrig den kopierede signatur. */
+  .signature-preview.dark {
+    background: #202124;
+    border-color: #202124;
   }
   .export > .field-hint {
     margin-top: calc(-1 * var(--space-1));

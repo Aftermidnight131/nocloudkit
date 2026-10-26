@@ -22,7 +22,7 @@ import { fmt } from '../../i18n/format';
 
 interface Strings {
   msg: Record<'empty' | 'ready' | 'copied' | 'htmlCopied' | 'copyError' | 'htmlCopyError', string>;
-  warnings: Record<'logoInvalid' | 'logoInsecure' | 'logoData' | 'logoLoad' | 'logoSvg' | 'badLink' | 'lowContrast', string>;
+  warnings: Record<'logoInvalid' | 'logoInsecure' | 'logoData' | 'logoLoad' | 'logoSvg' | 'badLink' | 'lowContrast' | 'darkContrast', string>;
   labels: SignatureLabels;
   fields: Record<keyof SignatureInput, string>;
   title: string;
@@ -31,6 +31,8 @@ interface Strings {
 const DESIGN_STORAGE_KEY = 'nocloudkit:signature-design';
 /** Under denne kontrast mod hvid advares der om accentfarven (WCAG for store tekster og grafik). */
 const MIN_ACCENT_CONTRAST = 3;
+/** Baggrunden i den mørke forhåndsvisning (som Gmails mørke tema). */
+const DARK_BACKGROUND = '#202124';
 
 export function initSignatureTool(root: HTMLElement): void {
   resetFields(root);
@@ -49,6 +51,9 @@ export function initSignatureTool(root: HTMLElement): void {
   const copyHtmlButton = $<HTMLButtonElement>('[data-copy-html]');
   const downloadButton = $<HTMLButtonElement>('[data-download-html]');
   const toVcardButton = $<HTMLButtonElement>('[data-to-vcard]');
+  const darkToggle = $<HTMLButtonElement>('[data-dark-toggle]');
+  /** Mørk forhåndsvisning; gemmes ikke og påvirker aldrig den kopierede signatur. */
+  let dark = false;
   const copiedEl = $<HTMLElement>('[data-copied]');
   const clearButton = $<HTMLButtonElement>('[data-clear-all]');
   const exampleNote = $<HTMLElement>('[data-example-note]');
@@ -128,6 +133,7 @@ export function initSignatureTool(root: HTMLElement): void {
       if (input[key].trim() && !webUrl(input[key])) list.push({ key: `link-${key}`, text: fmt(t.warnings.badLink, { field: t.fields[key] }) });
     }
     if (contrastRatio(design.accent, '#ffffff') < MIN_ACCENT_CONTRAST) list.push({ key: 'contrast', text: t.warnings.lowContrast });
+    if (dark && contrastRatio(design.accent, DARK_BACKGROUND) < MIN_ACCENT_CONTRAST) list.push({ key: 'dark-contrast', text: t.warnings.darkContrast });
     warningsEl.replaceChildren(
       ...list.map(({ key, text }) => {
         const p = document.createElement('p');
@@ -330,6 +336,12 @@ export function initSignatureTool(root: HTMLElement): void {
   copyHtmlButton.addEventListener('click', () => void onCopyHtml());
   downloadButton.addEventListener('click', onDownload);
   toVcardButton.addEventListener('click', onToVcard);
+  darkToggle.addEventListener('click', () => {
+    dark = !dark;
+    darkToggle.setAttribute('aria-pressed', String(dark));
+    preview.classList.toggle('dark', dark);
+    update();
+  });
 
   restoreDesign();
   root.dataset.ready = 'true';

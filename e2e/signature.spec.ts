@@ -310,6 +310,31 @@ test.describe('E-mailsignatur', () => {
     expect(errors).toEqual([]);
   });
 
+  test('mørk forhåndsvisning ændrer kun baggrunden, ikke signaturen; mørk accentfarve giver advarsel', async ({ page }) => {
+    await page.goto(PATH);
+    const toggle = page.getByRole('button', { name: ui.darkPreview });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByText(ui.darkNote)).toBeVisible();
+    const before = await htmlCode(page);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(preview(page)).toHaveCSS('background-color', 'rgb(32, 33, 36)');
+    expect(await htmlCode(page)).toBe(before);
+    await openDesign(page);
+    await page.locator('#sig-accent-hex').fill('#123456');
+    await expect(warning(page, 'dark-contrast')).toHaveText(ui.warnings.darkContrast);
+    await page.locator('#sig-accent-hex').fill('#5fd3a5');
+    await expect(warning(page, 'dark-contrast')).toHaveCount(0);
+    // Slås visningen fra, forsvinder advarslen om mørk baggrund.
+    await page.locator('#sig-accent-hex').fill('#123456');
+    await toggle.click();
+    await expect(preview(page)).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(warning(page, 'dark-contrast')).toHaveCount(0);
+    // Valget gemmes ikke.
+    await page.reload();
+    await expect(page.getByRole('button', { name: ui.darkPreview })).toHaveAttribute('aria-pressed', 'false');
+  });
+
   test('engelsk side virker med engelske etiketter', async ({ page }) => {
     await page.goto('/en/email-signature-generator/');
     await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'ready');
