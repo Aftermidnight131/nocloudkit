@@ -573,7 +573,7 @@
       "h1": "Free email signature generator for Gmail, Outlook and Apple Mail",
       "lead": "Fill in your details, pick a template and paste the signature straight into your email app.",
       "notes": [
-        "The signature is built from tables with the formatting written directly on each element. That is the only thing every email app shows the same way – including Outlook on Windows. It uses the Arial font and no embedded images."
+        "The signature is built from tables with the formatting written directly on each element. Email apps show that structure most consistently – including Outlook on Windows. It uses the Arial font and no embedded images."
       ],
       "howTo": [
         "Fill in your name, contact details and, if you like, the address of your logo. Empty fields are left out.",
@@ -588,7 +588,7 @@
         },
         {
           "q": "Does the signature look right in Outlook?",
-          "a": "Yes. It is built from tables with inline formatting, which Outlook on Windows also displays correctly, and the font is Arial, which every computer has."
+          "a": "It is built for it: tables with inline formatting, which Outlook on Windows also understands, and the Arial font, which every computer has. Still, send a test email to yourself before you start using it."
         },
         {
           "q": "Can I get icons for social media?",

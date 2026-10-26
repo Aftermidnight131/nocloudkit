@@ -206,7 +206,7 @@
       ],
       "howTo": [
         "Udfyld navn, firma og de kontaktoplysninger, du vil dele. Tomme felter kommer ikke med.",
-        "Se QR-koden opdatere sig, og tjek at den er verificeret scanbar.",
+        "Se QR-koden opdatere sig, og tjek, at den er verificeret scanbar.",
         "Hent kontaktkortet som .vcf-fil, eller hent QR-koden til dit trykte visitkort, din e-mailsignatur eller din stand.",
         "Scan koden med din egen telefon, og gem kontakten for at se, hvordan den ser ud."
       ],
@@ -573,7 +573,7 @@
       "h1": "Gratis e-mailsignatur til Gmail, Outlook og Apple Mail",
       "lead": "Udfyld dine oplysninger, vælg en skabelon, og kopiér signaturen direkte ind i dit mailprogram.",
       "notes": [
-        "Signaturen er bygget af tabeller med formateringen skrevet direkte på hvert element. Det er det eneste, alle mailprogrammer viser ens – også Outlook på Windows. Den bruger skrifttypen Arial og ingen indlejrede billeder."
+        "Signaturen er bygget af tabeller med formateringen skrevet direkte på hvert element. Den opbygning viser mailprogrammerne mest ens – også Outlook på Windows. Den bruger skrifttypen Arial og ingen indlejrede billeder."
       ],
       "howTo": [
         "Udfyld navn, kontaktoplysninger og eventuelt adressen på dit logo. Tomme felter kommer ikke med.",
@@ -588,7 +588,7 @@
         },
         {
           "q": "Ser signaturen rigtig ud i Outlook?",
-          "a": "Ja. Den er bygget af tabeller med indbygget formatering, som også Outlook på Windows viser korrekt, og skrifttypen er Arial, der findes på alle computere."
+          "a": "Den er bygget til det: tabeller med indbygget formatering, som også Outlook på Windows forstår, og skrifttypen Arial, der findes på alle computere. Send alligevel en testmail til dig selv, før du tager den i brug."
         },
         {
           "q": "Kan jeg få ikoner for de sociale medier?",
