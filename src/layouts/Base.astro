@@ -84,7 +84,9 @@ const brandCss =
     <Footer lang={lang} />
     <script>
       import { registerSW } from 'virtual:pwa-register';
+      import { cacheThisPage } from '../lib/offline-cache';
       registerSW({ immediate: true });
+      void cacheThisPage();
     </script>
   </body>
 </html>

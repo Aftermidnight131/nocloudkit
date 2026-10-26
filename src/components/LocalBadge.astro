@@ -4,12 +4,16 @@ import { getDict } from '../i18n';
 
 interface Props {
   lang: Lang;
+  /** På forsiden gælder offline-teksten de værktøjer, der er gemt; på et værktøj gælder den værktøjet selv. */
+  context?: 'tool' | 'site';
 }
 
-const dict = getDict(Astro.props.lang);
+const { lang, context = 'tool' } = Astro.props;
+const dict = getDict(lang);
+const offlineText = context === 'site' ? dict.common.offlineBadgeSite : dict.common.offlineBadge;
 ---
 
-<p class="local-badge" data-local-badge data-online-text={dict.common.localBadge} data-offline-text={dict.common.offlineBadge}>
+<p class="local-badge" data-local-badge data-online-text={dict.common.localBadge} data-offline-text={offlineText}>
   <svg class="shield" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
     <path
       fill="currentColor"

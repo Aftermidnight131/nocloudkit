@@ -1,0 +1,76 @@
+---
+// Offline-siden: vises af service workeren, når man uden net åbner en side, der ikke er gemt på enheden.
+// Precaches som en del af skallen; noindex og ikke i sitemap. Listen viser de værktøjer, der ligger i cachen.
+import Base from '../../layouts/Base.astro';
+import { LANGS, TOOLS, pathFor, type Lang } from '../../config/routes';
+import { getDict, type ToolId } from '../../i18n';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const dict = getDict(lang);
+const t = dict.offline;
+const tools = TOOLS.filter((tool) => tool.ready).map((tool) => ({ name: dict.tools[tool.id as ToolId].name, path: pathFor({ kind: 'tool', id: tool.id }, lang) }));
+---
+
+<Base lang={lang} title={t.title} description={t.text} noindex>
+  <section class="offline" data-offline-page data-tools={JSON.stringify(tools)}>
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.text}</p>
+    <h2>{t.listHeading}</h2>
+    <ul class="cached" data-cached-tools></ul>
+    <p data-cached-empty hidden>{t.empty}</p>
+    <p><a class="btn" href={pathFor({ kind: 'home' }, lang)}>{t.back}</a></p>
+  </section>
+</Base>
+
+<script>
+  // Viser de værktøjer, der ligger i cachen. Cache Storage kan læses direkte fra siden.
+  async function listCached() {
+    const root = document.querySelector<HTMLElement>('[data-offline-page]')!;
+    const list = root.querySelector<HTMLUListElement>('[data-cached-tools]')!;
+    const tools = JSON.parse(root.dataset.tools ?? '[]') as { name: string; path: string }[];
+    const cached: typeof tools = [];
+    if ('caches' in window) {
+      for (const tool of tools) {
+        try {
+          if (await caches.match(tool.path)) cached.push(tool);
+        } catch {
+          // Blokeret lager: listen forbliver tom.
+        }
+      }
+    }
+    list.replaceChildren(
+      ...cached.map((tool) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = tool.path;
+        a.textContent = tool.name;
+        li.append(a);
+        return li;
+      }),
+    );
+    root.querySelector<HTMLElement>('[data-cached-empty]')!.hidden = cached.length > 0;
+    root.dataset.ready = 'true';
+  }
+  void listCached();
+</script>
+
+<style>
+  .offline {
+    padding-top: var(--space-6);
+    max-width: 40rem;
+  }
+  .lead {
+    font-size: 1.0625rem;
+    color: var(--muted);
+  }
+  .cached {
+    padding-left: 1.25rem;
+  }
+  .cached li {
+    margin-bottom: var(--space-2);
+  }
+</style>

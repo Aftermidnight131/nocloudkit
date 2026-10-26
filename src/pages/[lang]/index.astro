@@ -17,7 +17,7 @@ const dict = getDict(lang);
   <section class="hero">
     <h1>{dict.home.h1}</h1>
     <p class="lead">{dict.home.lead}</p>
-    <LocalBadge lang={lang} />
+    <LocalBadge lang={lang} context="site" />
     <ul class="benefits">
       {
         dict.home.benefits.map((b) => (

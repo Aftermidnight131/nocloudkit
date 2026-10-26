@@ -26,7 +26,8 @@
     "contact": "Kontakt",
     "offlineReady": "Klar til brug uden internet.",
     "homeLink": "Forside",
-    "offlineBadge": "Offline – værktøjet virker stadig"
+    "offlineBadge": "Offline – værktøjet virker stadig",
+    "offlineBadgeSite": "Offline – værktøjer, du har åbnet før, virker stadig"
   },
   "root": {
     "title": "NoCloudKit – vælg sprog",
@@ -39,7 +40,7 @@
     "h1": "Værktøjer, der bliver på din enhed",
     "lead": "Lav QR-koder, visitkort, stregkoder, favicons, e-mailsignaturer, fakturaer og tilbud, og ryd op i CSV-filer – direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
     "benefits": [
-      "Virker uden internet, når du først har besøgt siden",
+      "Værktøjer, du har åbnet én gang, virker også uden internet",
       "Ingen vandmærker på det, du laver",
       "Kan installeres som app på telefon og computer"
     ]
@@ -991,7 +992,7 @@
         {
           "heading": "Brug uden internet",
           "paragraphs": [
-            "Når du besøger siden, gemmer din browser en kopi af værktøjerne, så de også virker uden internet. Det er kun selve værktøjerne – ingen oplysninger om dig. Du kan fjerne kopien ved at slette webstedsdata i browseren."
+            "Når du åbner et værktøj, gemmer din browser en kopi af det, så det også virker uden internet næste gang. Forsiden gemmes ved første besøg; værktøjer, du aldrig har åbnet, gemmes ikke. Det er kun selve siderne og programkoden – ingen oplysninger om dig. Du kan fjerne kopien ved at slette webstedsdata i browseren."
           ]
         },
         {
@@ -1016,7 +1017,7 @@
         {
           "heading": "Hvorfor lokalt?",
           "paragraphs": [
-            "Dine filer og oplysninger er dine. Når alt foregår på din enhed, er der ingen server, der kan lække data, og værktøjerne virker også uden internet, når du først har besøgt siden."
+            "Dine filer og oplysninger er dine. Når alt foregår på din enhed, er der ingen server, der kan lække data, og et værktøj, du har åbnet én gang, virker også uden internet."
           ]
         },
         {
@@ -1034,6 +1035,14 @@
     "title": "Siden findes ikke | NoCloudKit",
     "h1": "Siden findes ikke",
     "text": "Vi kunne ikke finde siden. Måske er linket forkert, eller siden er flyttet.",
+    "back": "Gå til forsiden"
+  },
+  "offline": {
+    "title": "Du er offline | NoCloudKit",
+    "h1": "Du er offline",
+    "text": "Siden er ikke gemt på denne enhed, så den kræver internet. Et værktøj gemmes, første gang du åbner det, og virker derefter også uden internet.",
+    "listHeading": "Værktøjer, der virker uden internet på denne enhed",
+    "empty": "Du har ikke åbnet nogen værktøjer på denne enhed endnu. Åbn dem, du vil bruge, næste gang du er på nettet.",
     "back": "Gå til forsiden"
   }
 }

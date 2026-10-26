@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { expect, test } from './fixtures';
 import { SITE } from '../src/config/site';
+import { SHELL_PAGES, pageAssets, shellAssets } from '../scripts/pwa-shell.mjs';
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -60,9 +61,10 @@ test.describe('det byggede site', () => {
       loc: /<loc>([^<]+)<\/loc>/.exec(m[1])![1],
       alternates: [...m[1].matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((x) => `${x[1]} ${x[2]}`).sort(),
     }));
+    // Sider med noindex (offline-siderne) hører ikke til i sitemap.
     const pages = files('dist')
       .map((f) => relative('dist', f).replace(/\\/g, '/'))
-      .filter((f) => f.endsWith('index.html'))
+      .filter((f) => f.endsWith('index.html') && !readFileSync(join('dist', f), 'utf8').includes('<meta name="robots" content="noindex">'))
       .map((f) => '/' + f.replace(/index\.html$/, ''));
     expect(entries.map((e) => new URL(e.loc).pathname).sort()).toEqual(pages.sort());
     for (const e of entries) {
@@ -93,12 +95,49 @@ test.describe('det byggede site', () => {
   test('alle adresser i offline-cachen findes som filer (ellers kan service workeren ikke installeres)', () => {
     const sw = readFileSync('dist/sw.js', 'utf8');
     const urls = [...sw.matchAll(/url:"([^"]+)"/g)].map((m) => m[1]);
-    expect(urls.length).toBeGreaterThan(20);
+    expect(urls.length).toBeGreaterThan(5);
     const missing = urls.filter((u) => {
       const p = join('dist', u.replace(/^\//, ''));
       return !(u.endsWith('/') ? statSafe(join(p, 'index.html')) : statSafe(p));
     });
     expect(missing).toEqual([]);
+  });
+
+  test('offline-cachen precacher kun skallen: forsider, offline-sider, ikoner, manifest og deres egne filer', () => {
+    const sw = readFileSync('dist/sw.js', 'utf8');
+    const urls = [...sw.matchAll(/url:"([^"]+)"/g)].map((m) => m[1]);
+    expect(urls.filter((u) => u.endsWith('/')).sort()).toEqual(['/', 'da/', 'da/offline/', 'en/', 'en/offline/']);
+    const assets = urls.filter((u) => u.startsWith('_astro/'));
+    expect(assets.sort()).toEqual([...shellAssets('dist')].sort());
+    expect(assets.filter((a) => /Tool\.astro/.test(a))).toEqual([]);
+    expect(SHELL_PAGES).toContain('da/offline/index.html');
+  });
+
+  test('hver side uden for skallen har sin egen filliste til offline-cachen, og filerne findes', () => {
+    const shell = shellAssets('dist');
+    for (const file of files('dist').filter((f) => f.endsWith('index.html'))) {
+      const rel = relative('dist', file).replace(/\\/g, '/');
+      const meta = /<meta name="nck-offline" content="([^"]*)">/.exec(readFileSync(file, 'utf8'));
+      if (SHELL_PAGES.includes(rel)) {
+        expect(meta, rel).toBeNull();
+        continue;
+      }
+      expect(meta, rel).not.toBeNull();
+      const listed = meta![1].split(' ').filter(Boolean);
+      const expected = pageAssets('dist', rel)
+        .filter((a) => !shell.has(a))
+        .map((a) => `/${a}`);
+      expect(listed.sort(), rel).toEqual(expected.sort());
+      for (const a of listed) expect(statSafe(join('dist', a)), a).toBe(true);
+    }
+  });
+
+  test('offline-siderne har noindex og står ikke i sitemap', () => {
+    const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+    for (const lang of ['da', 'en']) {
+      expect(readFileSync(`dist/${lang}/offline/index.html`, 'utf8')).toContain('<meta name="robots" content="noindex">');
+      expect(sitemap).not.toContain(`/${lang}/offline/`);
+    }
   });
 
   test('CSP står i dist/_headers under Cloudflares grænse på 2000 tegn pr. linje, efter noindex-reglerne', () => {

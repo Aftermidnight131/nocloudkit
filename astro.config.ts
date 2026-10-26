@@ -4,25 +4,33 @@ import { SITE } from './src/config/site';
 import da from './src/i18n/da.json';
 import { fileURLToPath } from 'node:url';
 import { writeHeaders } from './scripts/csp.mjs';
+import { shellManifestTransform, writeOfflineMeta } from './scripts/pwa-shell.mjs';
 
 // Testbyggeri (npm run build:test): samme site med testkroge (fx Pro-krogen i src/lib/pro.ts) i dist-test/.
 // Produktionsbyggeriet i dist/ har ingen testkroge; det sikrer e2e/dist.spec.ts.
 const testHooks = process.env.NOCLOUDKIT_TEST_HOOKS === '1';
+const outDir = testHooks ? './dist-test' : './dist';
 
 export default defineConfig({
   site: SITE.url,
   output: 'static',
-  outDir: testHooks ? './dist-test' : './dist',
+  outDir,
   trailingSlash: 'always',
   build: { format: 'directory' },
   // Ingen billedoptimering ved build: sharp (LGPL) må ikke tages i brug.
   image: { service: passthroughImageService() },
   vite: { define: { __NOCLOUDKIT_TEST_HOOKS__: JSON.stringify(testHooks) } },
   integrations: [
-    // CSP og sikkerhedsheadere i dist/_headers (scripts/csp.mjs), beregnet af de færdige HTML-filer.
+    // Hver sides filliste til offline-cachen (scripts/pwa-shell.mjs) og derefter CSP og sikkerhedsheadere i
+    // dist/_headers (scripts/csp.mjs), beregnet af de færdige HTML-filer. Kører før service workeren bygges.
     {
       name: 'nocloudkit-csp',
-      hooks: { 'astro:build:done': ({ dir }) => writeHeaders(fileURLToPath(dir)) },
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          writeOfflineMeta(fileURLToPath(dir));
+          writeHeaders(fileURLToPath(dir));
+        },
+      },
     },
     AstroPWA({
       registerType: 'autoUpdate',
@@ -45,17 +53,54 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Alle sider og filer precaches, så værktøjerne virker offline efter første besøg.
+        // Kun skallen precaches: fælles CSS/JS, ikoner, manifest, forsiderne og offline-siderne (scripts/pwa-shell.mjs).
+        // Et værktøj gemmes, første gang det åbnes (src/lib/offline-cache.ts), så første besøg ikke henter hele sitet.
         globPatterns: ['**/*.{html,js,css,svg,png,ico,webmanifest}'],
-        // Delingsbilledet bruges kun af sociale medier, ikke offline. 404.html ville blive til adressen "404/", som ingen
-        // statisk server (heller ikke Cloudflare) svarer 200 på – så kunne service workeren slet ikke installeres.
         globIgnores: ['og/**', '404.html'],
+        manifestTransforms: [shellManifestTransform(fileURLToPath(new URL(outDir, import.meta.url)))],
         navigateFallback: null,
         directoryIndex: 'index.html',
         cleanupOutdatedCaches: true,
-        // Ny version tager over med det samme; ellers hænger brugere fast på den gamle cache.
+        // Ny version tager over med det samme; ellers hænger brugere fast på den gamle cache. Åbne sider genindlæses
+        // (registerType autoUpdate), så ingen side kører med en blanding af gammel og ny kode.
         skipWaiting: true,
         clientsClaim: true,
+        // Funktionerne kopieres som tekst ind i sw.js; de må ikke bruge variabler udefra.
+        runtimeCaching: [
+          {
+            // Sider: nyeste version fra nettet; uden net den gemte, og findes den ikke, offline-siden.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/da/') && url.pathname.length > 4 && url.pathname.endsWith('/'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'nck-pages-da',
+              networkTimeoutSeconds: 4,
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 150, purgeOnQuotaError: true },
+              precacheFallback: { fallbackURL: '/da/offline/' },
+            },
+          },
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/en/') && url.pathname.length > 4 && url.pathname.endsWith('/'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'nck-pages-en',
+              networkTimeoutSeconds: 4,
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 150, purgeOnQuotaError: true },
+              precacheFallback: { fallbackURL: '/en/offline/' },
+            },
+          },
+          {
+            // Filer med hash i navnet ændrer sig aldrig. Loftet er højt nok til mange suiter; de mindst brugte ryger først.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/_astro/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'nck-assets',
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 400, purgeOnQuotaError: true },
+            },
+          },
+        ],
       },
     }),
   ],

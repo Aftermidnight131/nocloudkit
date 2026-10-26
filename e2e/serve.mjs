@@ -3,10 +3,10 @@
 // Brug: node e2e/serve.mjs <port> [mappe]   (standard: dist; dist-test er testbyggeriet med testkroge)
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize, sep } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const port = Number(process.argv[2] ?? 4324);
-const DIST = join(process.cwd(), process.argv[3] ?? 'dist');
+const DIST = resolve(process.cwd(), process.argv[3] ?? 'dist');
 if (!existsSync(join(DIST, '_headers'))) {
   console.error(`${DIST} findes ikke eller er ikke bygget. Kør npm run build (dist) og npm run build:test (dist-test).`);
   process.exit(1);

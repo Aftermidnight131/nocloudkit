@@ -26,7 +26,8 @@
     "contact": "Contact",
     "offlineReady": "Ready to use offline.",
     "homeLink": "Home",
-    "offlineBadge": "Offline – the tool still works"
+    "offlineBadge": "Offline – the tool still works",
+    "offlineBadgeSite": "Offline – tools you have opened before still work"
   },
   "root": {
     "title": "NoCloudKit – choose language",
@@ -39,7 +40,7 @@
     "h1": "Tools that stay on your device",
     "lead": "Create QR codes, business cards, barcodes, favicons, email signatures, invoices and quotes, and clean up CSV files – right in your browser. Nothing is uploaded, no account and no cookies.",
     "benefits": [
-      "Works offline once you have visited the site",
+      "Tools you have opened once also work offline",
       "No watermarks on what you create",
       "Install it as an app on your phone or computer"
     ]
@@ -991,7 +992,7 @@
         {
           "heading": "Offline use",
           "paragraphs": [
-            "When you visit the site, your browser stores a copy of the tools so they also work without internet. It is only the tools themselves – no information about you. You can remove the copy by clearing the site data in your browser."
+            "When you open a tool, your browser stores a copy of it so it also works offline next time. The home page is stored on your first visit; tools you have never opened are not stored. It is only the pages and the program code – no information about you. You can remove the copy by clearing the site data in your browser."
           ]
         },
         {
@@ -1016,7 +1017,7 @@
         {
           "heading": "Why local?",
           "paragraphs": [
-            "Your files and data are yours. When everything happens on your device, there is no server that can leak data, and the tools keep working offline once you have visited the site."
+            "Your files and data are yours. When everything happens on your device, there is no server that can leak data, and a tool you have opened once also works offline."
           ]
         },
         {
@@ -1034,6 +1035,14 @@
     "title": "Page not found | NoCloudKit",
     "h1": "Page not found",
     "text": "We could not find that page. The link may be wrong, or the page may have moved.",
+    "back": "Go to the home page"
+  },
+  "offline": {
+    "title": "You are offline | NoCloudKit",
+    "h1": "You are offline",
+    "text": "This page is not saved on this device, so it needs an internet connection. A tool is saved the first time you open it and then works offline too.",
+    "listHeading": "Tools that work offline on this device",
+    "empty": "You have not opened any tools on this device yet. Open the ones you want to use next time you are online.",
     "back": "Go to the home page"
   }
 }
