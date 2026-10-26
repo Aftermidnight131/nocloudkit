@@ -8,6 +8,7 @@ import { buildImagePdf, rgbaToRgb } from '../../lib/pdf';
 import { attachDropzone, blobToImageData, download, rasterizeSvg } from '../../lib/browser';
 import { readImageFile } from '../../lib/image-file';
 import { fmt } from '../../i18n/format';
+import { decodeQrAsync, scanCheckAsync } from '../../lib/qr/scan-client';
 
 export type QrMessages = {
   empty: string;
@@ -299,10 +300,11 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
     try {
       const blob = (await preview.getRawData('png')) as Blob;
       const image = await blobToImageData(blob, CHECK_BACKGROUND);
-      const { scanCheck, capForInverted } = await import('../../lib/qr/verify');
       if (id !== seq) return;
-      const level = scanCheck(image, payload, modulePx(spec, PREVIEW_SIZE)).level;
-      spec.level = capForInverted(level, checkQrContrast(d.fg, effectiveBg(d)).inverted);
+      // Tjekket kører i en Web Worker (scan-client.ts), så siden ikke hakker; svaret gælder kun, hvis intet nyere er startet.
+      const level = await scanCheckAsync(image, payload, modulePx(spec, PREVIEW_SIZE), checkQrContrast(d.fg, effectiveBg(d)).inverted);
+      if (id !== seq) return;
+      spec.level = level;
       refreshExport();
       testHint.hidden = spec.level !== 'verified';
       // Anbefalet trykstørrelse; ved "svær at læse" opfordres til at gøre den større.
@@ -412,8 +414,7 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
         filename = `${fileBase}.pdf`;
       }
 
-      const { decodeQr } = await import('../../lib/qr/verify');
-      if (decodeQr(image.data, image.width, image.height) !== spec.payload && !spec.override) {
+      if ((await decodeQrAsync(image)) !== spec.payload && !spec.override) {
         setStatus('danger', msg.exportUnscannable, 'export-unscannable');
         return;
       }
@@ -461,8 +462,7 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
       const editsAtStart = edits;
       const file = await render(spec, size, 'png');
       const image = await blobToImageData(file, CHECK_BACKGROUND);
-      const { decodeQr } = await import('../../lib/qr/verify');
-      if (decodeQr(image.data, image.width, image.height) !== spec.payload && !spec.override) throw new Error('unscannable');
+      if ((await decodeQrAsync(image)) !== spec.payload && !spec.override) throw new Error('unscannable');
       if (spec !== current || edits !== editsAtStart) throw new Error('stale');
       return file;
     })();

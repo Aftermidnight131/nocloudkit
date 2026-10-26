@@ -360,6 +360,53 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
   });
 });
 
+test.describe('Scan-tjek i Web Worker', () => {
+  test('tjekket kører i en worker, ikke i hovedtråden', async ({ page }) => {
+    const worker = page.waitForEvent('worker', { predicate: (w) => w.url().includes('scan-worker'), timeout: 15_000 });
+    await page.goto(QR_PATH);
+    await worker;
+    await expectVerified(page);
+  });
+
+  for (const [name, init] of [
+    [
+      'uden Worker i browseren',
+      () => Object.defineProperty(window, 'Worker', { value: undefined, configurable: true }),
+    ],
+    [
+      'når workeren fejler',
+      () => {
+        // En worker, der dør med det samme (som en browser uden modul-workers).
+        const Orig = window.Worker;
+        Object.defineProperty(window, 'Worker', {
+          configurable: true,
+          value: class extends Orig {
+            constructor() {
+              super(URL.createObjectURL(new Blob(['throw new Error("worker fejler")'], { type: 'text/javascript' })));
+            }
+          },
+        });
+      },
+    ],
+  ] as const) {
+    test(`fallback ${name}: tjek og eksport virker i hovedtråden`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.addInitScript(init);
+      await page.goto(QR_PATH);
+      await expectVerified(page);
+      await fillQr(page, 'url', { url: 'https://nocloudkit.example/fallback' });
+      await expectVerified(page);
+      expect(decodePng(await downloadPng(page, 512))).toBe('https://nocloudkit.example/fallback');
+      // En kode, der ikke kan scannes, fanges også uden worker.
+      await openDesign(page);
+      await page.locator('#qr-fg-hex').fill('#f4f4f4');
+      await expectState(page, 'unscannable');
+      expect(errors).toEqual([]);
+    });
+  }
+});
+
 test.describe('Husk mit design', () => {
   test('gemmes på enheden, genbruges i vCard og slettes, når fluebenet fjernes', async ({ page }) => {
     await page.goto(QR_PATH);
