@@ -275,7 +275,9 @@
           "tooLong": "Too much text for one QR code. Shorten the note or the address."
         },
         "exampleCleared": "Example cleared",
-        "clearAll": "Clear all fields"
+        "clearAll": "Clear all fields",
+        "handoffDone": "The fields are filled in with the details from your email signature.",
+        "handoffFailed": "The details from the email signature could not be transferred because the browser blocks temporary storage. Fill in the fields here."
       }
     },
     "barcode": {
@@ -652,7 +654,8 @@
           "logoLoad": "The logo could not be loaded from the address. Check that it is public and points directly to an image.",
           "logoSvg": "SVG images are not shown in Outlook. Use a PNG or JPG logo.",
           "badLink": "{field}: invalid address – the link is left out.",
-          "lowContrast": "The light accent colour may be hard to read on a white background. Choose a darker colour."
+          "lowContrast": "The light accent colour may be hard to read on a white background. Choose a darker colour.",
+          "darkContrast": "The dark accent colour may be hard to read on a dark background. Choose a lighter colour if many people read your emails in dark mode."
         },
         "previewHeading": "Preview",
         "previewLabel": "Signature preview",
@@ -740,7 +743,11 @@
               "Untick \"Always match my default message font\" so colours and sizes are kept."
             ]
           }
-        ]
+        ],
+        "toVcard": "Make a matching vCard with QR code",
+        "toVcardHint": "Name, job title, company, phone, email, website and address move to the vCard page in this tab. Logo and social links are not included.",
+        "darkPreview": "Preview on dark background",
+        "darkNote": "Approximate view: some email apps also change the colours in dark mode."
       }
     }
   },
@@ -768,6 +775,7 @@
           "paragraphs": [
             "If you tick one of the \"Remember … on this device\" options in the tools, your browser stores your choices in its local storage (localStorage) on the device you are using. Nothing is stored until you tick the box yourself.",
             "QR codes and vCard: colours, shapes and transparent background – not the logo. Barcodes: format, height, bar width, PDF scale and whether the text is shown – not the content. Email signature: template, accent colour and font size – never your details.",
+            "If you use \"Make a matching vCard with QR code\" on the signature page, the details are briefly stored in the browser's session storage (sessionStorage) to move them to the vCard page. They are deleted as soon as the vCard page has read them, and never leave the browser.",
             "Your choices are deleted when you untick the box or clear the site data in your browser. They are never sent anywhere."
           ]
         },

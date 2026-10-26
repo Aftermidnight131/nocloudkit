@@ -2,7 +2,7 @@
 // E-mailsignatur: formular til venstre, forhåndsvisning og kopiering til højre, design under formularen.
 // Signaturen bygges af src/lib/signature.ts; alt sker i browseren.
 import ToolSettings from '../../components/ToolSettings.astro';
-import type { Lang } from '../../config/routes';
+import { pathFor, type Lang } from '../../config/routes';
 import { getDict } from '../../i18n';
 import { DEFAULT_DESIGN, FONT_SIZES, SOCIAL_KEYS, TEMPLATES } from '../../lib/signature';
 
@@ -119,6 +119,15 @@ const contact = [
         <button type="button" class="btn btn-secondary" data-download-html disabled>{ui.downloadHtml}</button>
       </div>
       <p class="copied" data-copied aria-live="polite" hidden></p>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        data-to-vcard
+        data-href={pathFor({ kind: 'tool', id: 'vcard' }, lang)}
+        aria-describedby="sig-to-vcard-hint"
+        disabled>{ui.toVcard}</button
+      >
+      <p class="field-hint" id="sig-to-vcard-hint">{ui.toVcardHint}</p>
     </div>
     <details class="html-details">
       <summary>{ui.htmlHeading}</summary>

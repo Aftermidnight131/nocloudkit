@@ -1,9 +1,31 @@
 // Klientlogik for vCard-visitkortet. Kortet bygges lokalt; QR-delen klares af QR-studiet.
 import { EMPTY_VCARD, buildVCard, vcardFileName, type VCardInput } from '../../lib/vcard';
 import { download, resetFields } from '../../lib/browser';
+import { HANDOFF_KEY, HANDOFF_MARKER, parseHandoff } from '../../lib/handoff';
 import { createQrStudio, type QrMessages } from '../qr/qr-studio';
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
+
+/** Overførte værdier fra e-mailsignaturen, 'failed' hvis en overførsel blev sat i gang, men ikke kan læses, ellers 'none'. */
+function takeHandoff(): VCardInput | 'failed' | 'none' {
+  if (window.name !== HANDOFF_MARKER) {
+    // En afbrudt overførsel må ikke blive liggende.
+    try {
+      sessionStorage.removeItem(HANDOFF_KEY);
+    } catch {
+      // Lageret er blokeret; så ligger der heller intet.
+    }
+    return 'none';
+  }
+  window.name = '';
+  try {
+    const raw = sessionStorage.getItem(HANDOFF_KEY);
+    sessionStorage.removeItem(HANDOFF_KEY);
+    return parseHandoff(raw) ?? 'failed';
+  } catch {
+    return 'failed';
+  }
+}
 
 export function initVcardTool(root: HTMLElement): void {
   resetFields(root);
@@ -21,9 +43,20 @@ export function initVcardTool(root: HTMLElement): void {
     return input;
   }
 
+  // Kommer brugeren fra e-mailsignaturens "Lav matchende vCard", fyldes felterne med de overførte værdier i stedet for
+  // eksemplet. Nøglen slettes med det samme; kan lageret ikke læses, står felterne tomme med en besked.
+  const handoff = takeHandoff();
+  if (handoff !== 'none') {
+    for (const key of keys) {
+      const el = field(key);
+      if (el) el.value = handoff === 'failed' ? '' : handoff[key];
+    }
+    root.querySelector<HTMLElement>(`[data-handoff="${handoff === 'failed' ? 'failed' : 'done'}"]`)!.hidden = false;
+  }
+
   // Siden åbner med et eksempel. Det må aldrig ende i brugerens kort: ved første ændring ryddes resten af eksemplet.
   const example = read();
-  let exampleActive = keys.some((k) => example[k]);
+  let exampleActive = handoff === 'none' && keys.some((k) => example[k]);
   // "Ryd alle felter" kræver JS og vises derfor først her.
   clearButton.hidden = false;
 

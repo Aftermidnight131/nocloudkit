@@ -17,6 +17,7 @@ import {
 } from '../../lib/signature';
 import { contrastRatio, normalizeHex } from '../../lib/qr/contrast';
 import { download, resetFields } from '../../lib/browser';
+import { HANDOFF_KEY, HANDOFF_MARKER, signatureToVcard } from '../../lib/handoff';
 import { fmt } from '../../i18n/format';
 
 interface Strings {
@@ -47,6 +48,7 @@ export function initSignatureTool(root: HTMLElement): void {
   const copySignatureButton = $<HTMLButtonElement>('[data-copy-signature]');
   const copyHtmlButton = $<HTMLButtonElement>('[data-copy-html]');
   const downloadButton = $<HTMLButtonElement>('[data-download-html]');
+  const toVcardButton = $<HTMLButtonElement>('[data-to-vcard]');
   const copiedEl = $<HTMLElement>('[data-copied]');
   const clearButton = $<HTMLButtonElement>('[data-clear-all]');
   const exampleNote = $<HTMLElement>('[data-example-note]');
@@ -156,7 +158,7 @@ export function initSignatureTool(root: HTMLElement): void {
     text = buildSignatureText(input, t.labels);
     renderWarnings(input, design);
     const ready = !!html;
-    for (const b of [copySignatureButton, copyHtmlButton, downloadButton]) b.disabled = !ready;
+    for (const b of [copySignatureButton, copyHtmlButton, downloadButton, toVcardButton]) b.disabled = !ready;
     // Signaturen er bygget af escapet brugerinput (src/lib/signature.ts), så den kan vises direkte.
     preview.innerHTML = html ?? '';
     htmlEl.textContent = html ?? '';
@@ -222,6 +224,20 @@ export function initSignatureTool(root: HTMLElement): void {
     if (!html) return;
     const doc = buildSignatureDocument(html, t.title, lang);
     download(new Blob([doc], { type: 'text/html;charset=utf-8' }), `${fileBase}.html`);
+  }
+
+  /**
+   * "Lav matchende vCard": felterne lægges i sessionStorage, og vCard-siden åbnes i samme fane. Markøren i window.name
+   * (uden persondata) får vCard-siden til at vise en besked, hvis lageret er blokeret.
+   */
+  function onToVcard() {
+    window.name = HANDOFF_MARKER;
+    try {
+      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify(signatureToVcard(read())));
+    } catch {
+      // vCard-siden finder ingen data og viser, at overførslen ikke kunne lade sig gøre.
+    }
+    location.assign(toVcardButton.dataset.href!);
   }
 
   // "Husk mit design": skabelon, farve og skriftstørrelse – aldrig personlige oplysninger. Lageret kan være blokeret.
@@ -313,6 +329,7 @@ export function initSignatureTool(root: HTMLElement): void {
   copySignatureButton.addEventListener('click', () => void onCopySignature());
   copyHtmlButton.addEventListener('click', () => void onCopyHtml());
   downloadButton.addEventListener('click', onDownload);
+  toVcardButton.addEventListener('click', onToVcard);
 
   restoreDesign();
   root.dataset.ready = 'true';

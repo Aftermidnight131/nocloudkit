@@ -1,6 +1,7 @@
 import { type Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import da from '../src/i18n/da.json' with { type: 'json' };
+import en from '../src/i18n/en.json' with { type: 'json' };
 import { EMPTY_SIGNATURE, buildSignatureHtml, buildSignatureText, type SignatureInput } from '../src/lib/signature';
 import { downloadVia, makeLogoPng, simulateRestoredFields } from './helpers';
 
@@ -249,6 +250,64 @@ test.describe('E-mailsignatur', () => {
       await expect(guide.locator('li')).toHaveCount(g.steps.length);
       await expect(guide.locator('li').first()).toBeVisible();
     }
+  });
+
+  for (const lang of ['da', 'en'] as const) {
+    test(`${lang}: "Lav matchende vCard" fylder vCard-siden i samme fane og sletter overførslen`, async ({ page }) => {
+      const dict = lang === 'da' ? da : en;
+      const sigPath = lang === 'da' ? PATH : '/en/email-signature-generator/';
+      const vcardPath = lang === 'da' ? '/da/vcard-visitkort/' : '/en/vcard-business-card/';
+      await page.goto(sigPath);
+      await field(page, 'firstName').fill('Søren "Ø" <Å>');
+      await field(page, 'lastName').fill('Æble & Co');
+      await field(page, 'company').fill('Ørsted & "Søn" <ApS>');
+      await field(page, 'email').fill('soren@eksempel.dk');
+      await field(page, 'address').fill('Ågade 1, 8000 Aarhus C');
+      await field(page, 'logoUrl').fill('https://eksempel.dk/logo.png');
+      await field(page, 'linkedin').fill('https://www.linkedin.com/in/soren');
+      await page.getByRole('button', { name: dict.tools.signature.ui.toVcard }).click();
+      await page.waitForURL(`**${vcardPath}`);
+      // Intet i adressen.
+      expect(new URL(page.url()).search).toBe('');
+      expect(new URL(page.url()).hash).toBe('');
+      const v = (key: string) => page.locator(`#vc-${key}`);
+      await expect(v('firstName')).toHaveValue('Søren "Ø" <Å>');
+      await expect(v('lastName')).toHaveValue('Æble & Co');
+      await expect(v('org')).toHaveValue('Ørsted & "Søn" <ApS>');
+      await expect(v('email')).toHaveValue('soren@eksempel.dk');
+      await expect(v('street')).toHaveValue('Ågade 1');
+      await expect(v('postalCode')).toHaveValue('8000');
+      await expect(v('city')).toHaveValue('Aarhus C');
+      // Tomme felter forbliver tomme; eksemplet vises ikke.
+      for (const key of ['title', 'phone', 'mobile', 'url', 'country', 'note']) await expect(v(key), key).toHaveValue('');
+      await expect(page.getByText(dict.tools.vcard.ui.handoffDone)).toBeVisible();
+      await expect(page.locator('[data-status]')).toHaveAttribute('data-settled', 'true', { timeout: 15_000 });
+      await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'verified');
+      // Læst én gang og slettet med det samme.
+      expect(await page.evaluate(() => sessionStorage.getItem('nocloudkit:handoff-vcard'))).toBeNull();
+      expect(await page.evaluate(() => window.name)).toBe('');
+      await page.reload();
+      await expect(v('firstName')).toHaveValue(dict.tools.vcard.example.firstName);
+      await expect(page.getByText(dict.tools.vcard.ui.handoffDone)).toBeHidden();
+    });
+  }
+
+  test('blokeret sessionStorage: vCard-siden åbner tom med en besked', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'sessionStorage', {
+        get() {
+          throw new DOMException('Blokeret', 'SecurityError');
+        },
+      });
+    });
+    await page.goto(PATH);
+    await page.getByRole('button', { name: ui.toVcard }).click();
+    await page.waitForURL('**/da/vcard-visitkort/');
+    await expect(page.getByText(da.tools.vcard.ui.handoffFailed)).toBeVisible();
+    for (const key of ['firstName', 'lastName', 'org', 'email', 'street']) await expect(page.locator(`#vc-${key}`), key).toHaveValue('');
+    expect(errors).toEqual([]);
   });
 
   test('engelsk side virker med engelske etiketter', async ({ page }) => {

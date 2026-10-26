@@ -275,7 +275,9 @@
           "tooLong": "Der er for meget tekst til én QR-kode. Forkort noten eller adressen."
         },
         "exampleCleared": "Eksemplet er ryddet",
-        "clearAll": "Ryd alle felter"
+        "clearAll": "Ryd alle felter",
+        "handoffDone": "Felterne er udfyldt med oplysningerne fra din e-mailsignatur.",
+        "handoffFailed": "Oplysningerne fra e-mailsignaturen kunne ikke overføres, fordi browseren blokerer midlertidigt lager. Udfyld felterne her."
       }
     },
     "barcode": {
@@ -652,7 +654,8 @@
           "logoLoad": "Logoet kunne ikke hentes fra adressen. Tjek, at den er offentlig og peger direkte på et billede.",
           "logoSvg": "SVG-billeder vises ikke i Outlook. Brug et PNG- eller JPG-logo.",
           "badLink": "{field}: ugyldig adresse – linket kommer ikke med.",
-          "lowContrast": "Den lyse accentfarve kan være svær at læse på hvid baggrund. Vælg en mørkere farve."
+          "lowContrast": "Den lyse accentfarve kan være svær at læse på hvid baggrund. Vælg en mørkere farve.",
+          "darkContrast": "Den mørke accentfarve kan være svær at læse på mørk baggrund. Vælg en lysere farve, hvis mange læser dine mails i mørkt tema."
         },
         "previewHeading": "Forhåndsvisning",
         "previewLabel": "Forhåndsvisning af signaturen",
@@ -740,7 +743,11 @@
               "Fjern fluebenet ved \"Brug altid min standardskrift\", så farver og størrelser bevares."
             ]
           }
-        ]
+        ],
+        "toVcard": "Lav matchende vCard med QR-kode",
+        "toVcardHint": "Navn, titel, firma, telefon, e-mail, hjemmeside og adresse flyttes til vCard-siden i denne fane. Logo og sociale links kommer ikke med.",
+        "darkPreview": "Vis på mørk baggrund",
+        "darkNote": "Omtrentlig visning: nogle mailprogrammer ændrer også farverne i mørkt tema."
       }
     }
   },
@@ -768,6 +775,7 @@
           "paragraphs": [
             "Sætter du flueben ved en af \"Husk … på denne enhed\"-indstillingerne i værktøjerne, gemmer din browser dine valg i sit lokale lager (localStorage) på den enhed, du bruger. Intet gemmes, før du selv sætter fluebenet.",
             "QR-koder og vCard: farver, former og gennemsigtig baggrund – ikke logoet. Stregkoder: format, højde, stregbredde, forstørrelse i PDF og om teksten vises – ikke indholdet. E-mailsignatur: skabelon, accentfarve og skriftstørrelse – aldrig dine oplysninger.",
+            "Bruger du \"Lav matchende vCard med QR-kode\" på signatursiden, lægges oplysningerne et øjeblik i browserens sessionslager (sessionStorage) for at flytte dem til vCard-siden. De slettes, så snart vCard-siden har læst dem, og forlader aldrig browseren.",
             "Valgene slettes, når du fjerner fluebenet, eller når du sletter webstedsdata i browseren. De sendes aldrig nogen steder hen."
           ]
         },

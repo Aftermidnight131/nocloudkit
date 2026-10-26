@@ -32,6 +32,9 @@ const msg = { ...dict.tools.qr.ui.msg, ...ui.msg };
       <button type="button" class="btn btn-secondary" data-clear-all hidden>{ui.clearAll}</button>
       <p class="example-note" data-example-note aria-live="polite" hidden>{ui.exampleCleared}</p>
     </div>
+    <!-- Overførsel fra e-mailsignaturen (src/lib/handoff.ts) -->
+    <p class="notice notice-ok" data-handoff="done" role="status" hidden>{ui.handoffDone}</p>
+    <p class="notice notice-warn" data-handoff="failed" role="status" hidden>{ui.handoffFailed}</p>
     <fieldset>
       <legend>{ui.personLegend}</legend>
       <div class="panel">
