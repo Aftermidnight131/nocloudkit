@@ -2,13 +2,13 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-10-25 af Claude Code (STOP efter fase 4, besked 013)
+**Sidst opdateret:** 2026-10-26 af Claude Code (STOP efter fase 5A, besked 015)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
-- **Suite i arbejde:** Web & Biz, weekend-version. Alle 6 værktøjer er bygget (fase 1–4): QR, vCard, stregkoder, favicon, CSV-renser og e-mailsignatur. Se `docs/rapporter/fase-4.md`.
-- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. Kørsel 2 havde 1 fejl (race i eksport, vCard WebKit mobil); rettet i `c35c4ac` "Eksport: intet klik må forsvinde". CI-resultatet af den og af "Fase 4" kendes ikke endnu. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI eller med `FIREFOX=1`.
-- **Venter på Jakob (STOP efter fase 4):** CI-resultatet af begge pushes, test af signaturen i Gmail (web) og Outlook (web) med en testmail, og "fortsæt". Fase 5 (tekster, SEO, lancering) kræver, at domænet er købt.
+- **Suite i arbejde:** Web & Biz v1 er færdigbygget (fase 1–5A): 6 værktøjer, tekster, SEO, delingsbilleder, hosting-forberedelse. Mangler kun domænet (5B, `docs/LANCERING.md`). Se `docs/rapporter/fase-5a.md`.
+- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CI var grøn på "Fase 4"; kørslen for 5A kendes ikke endnu. Repoet er klar til Cloudflare Pages (`public/_headers` med noindex på pages.dev). Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
+- **Venter på Jakob (STOP efter 5A):** svar på licens for Lighthouse (axe-core MPL-2.0), pages.dev-adressen, godkendelse af CSP-forslaget og domænekøbet. v2 startes først, når Jakob skriver "start v2" (besked 016 ligger klar, ulæst).
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -25,23 +25,26 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 | 2026-10-25 | Besked 011/012: CI-rettelser (Firefox-genskabte felter, race i gennemsigtig-test, frys-test måler hul), licenstjek der kan fejle, billigere workflow | Vitest 92/92, Playwright 449 ✓ (Chromium + WebKit); CI afventer |
 | 2026-10-25 | Besked 013: intet eksport-klik forsvinder (venter på tjekket eller viser besked), `data-settled` + fælles test-hjælpere | Vitest 92/92, Playwright 460 ✓ (1 enkeltstående WebKit-fejl, ikke genskabt i 48 gentagelser) |
 | 2026-10-25 | Fase 4: e-mailsignatur (3 skabeloner, kun tabeller/inline-styles, kopiér HTML+tekst, .html-fil, vejledninger) og CSV-knaptekster | Vitest 103/103, Playwright 527 ✓ (Chromium + WebKit); CI afventer |
+| 2026-10-26 | Fase 5A (besked 014/015): hosting til Cloudflare Pages, domæne kun i site.ts, sitemap/robots, delingsbilleder, tekster og privatliv, scan-tjek i Web Worker, signatur → vCard, mørk forhåndsvisning, `npm run lighthouse` | Vitest 110/110, Playwright 561 ✓; Lighthouse ≥ 98 på alle 24 målinger |
 
 ## Åbne spørgsmål til Jakob
 1. Telefontest af QR, vCard (.vcf + QR) og stregkoder: importér `.vcf`, scan vCard-QR, scan EAN-13 og Code 128. Prøv også "Kopiér billede" i Safari på iPhone/Mac.
 2. Print stregkode-PDF'en i 100 %, og mål EAN-13 (skal være ca. 37,3 mm bred inkl. hvide kanter).
-3. Køb af `nocloudkit.dk` og `nocloudkit.com` (skal være på plads før fase 5).
+3. Køb af `nocloudkit.dk` og `nocloudkit.com`, og valg af primært domæne (5B, `docs/LANCERING.md`).
 4. Kalibrering af trin 2 i scan-tjekket efter telefontesten (støjende på tætte koder, se `docs/rapporter/fase-2.md`).
 5. Test fase 3: åbn den eksporterede Excel-CSV i Excel (æøå, +45 og kolonner), og læg favicon-pakken på en testside (fane, iPhone, Android).
 6. Postnumre: ikke en del af lanceringen (besked 009). Tjekket forbliver skjult; importscriptet bevares til senere.
 7. ~~Opret privat GitHub-repo og push.~~ Løst (besked 011).
-8. ~~Tider for CI-trin~~ Løst (besked 013: opsætning ca. 1 min). Nyt: CI-resultat af `c35c4ac` og "Fase 4: e-mailsignatur".
+8. CI-resultat af pushet for fase 5A.
 9. Test af e-mailsignaturen: indsæt i Gmail (web) og Outlook (web), send en testmail, og tjek vejledningernes menunavne.
 10. Før v2: grænse mellem gratis og Pro i fakturaen; OK at OIOUBL venter?
+11. Licens: må Lighthouse (trækker axe-core, MPL-2.0) bruges som lokalt måleværktøj uden for package.json?
+12. pages.dev-adressen, så noindex og 200-svar kan kontrolleres på rigtig hosting.
+13. CSP-forslaget i `docs/rapporter/fase-5a.md`: godkend eller ret, før det slås til (først som Report-Only).
 
 ## Åbne tekniske punkter (byg ikke nu)
 - **Workbox** precacher alle sider og al JS. Før suite nr. 2 skal HTML og værktøjsspecifik JS over på runtime-caching, så første besøg ikke henter hele sitet.
 - **Privatlivsteksten** skal opdateres, før annoncer eller Pro-checkout tilføjes (noteret i `docs/specs/web-biz-v2-spec.md`, V2 fase 4).
-- **Privatlivsteksten og `localStorage`:** "Husk mit design" gemmer farver og former i browseren (kun efter aktivt valg). Teksten "Brug uden internet" nævner kun værktøjskopien; en sætning om det gemte design bør tilføjes i fase 5's tekstgennemgang.
 - **Ustabile tests:** to forbigående fejl i én fuld kørsel efter besked 006 (PWA-timeout og blur-test i WebKit mobil). Ikke set i de to seneste fulde kørsler. Holdes øje med.
 
 ## Vigtige filer
