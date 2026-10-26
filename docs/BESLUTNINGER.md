@@ -83,3 +83,13 @@
 | 2026-10-26 | `npm run lighthouse` måler lokalt med Lighthouse 13.5.0, der installeres i en temp-mappe uden for repoet og ikke står i `package.json`, fordi den trækker axe-core (MPL-2.0) med. Kører ikke i CI | Licensreglen; kræver Jakobs svar (rapport 5A) |
 | 2026-10-26 | CI i Playwright-containeren laves ikke | Besked 015: opsætningen tager kun ca. 1 min |
 | 2026-10-26 | Lighthouse (med axe-core, MPL-2.0) må bruges som lokalt måleværktøj via `npm run lighthouse`, installeret uden for repoet og ikke i `package.json` | Jakob godkendte; det ender aldrig i sitet |
+| 2026-10-26 | CSP og sikkerhedsheadere slås til med det samme (ingen Report-Only): `scripts/csp.mjs` hasher inline-scripts/-styles efter hvert `astro build` og skriver `/*`-reglen i `dist/_headers`; noindex-reglerne står uændret | Besked 016: Report-Only kræver et endpoint (backend) |
+| 2026-10-26 | Hele e2e-suiten kører med CSP håndhævet via `e2e/serve.mjs` (sender `dist/_headers` som Cloudflare), og `cspGuard` i `e2e/fixtures.ts` får enhver test til at fejle ved en overtrædelse | Besked 016 |
+| 2026-10-26 | `upgrade-insecure-requests` er udeladt af politikken | Alt hentes fra samme oprindelse eller https; direktivet ville kunne opgradere http://localhost i tests |
+| 2026-10-26 | 404.html er taget ud af offline-cachen | Blev til adressen "404/", som en statisk server svarer 404 på, så service workeren kunne ikke installeres (fundet med den nye testserver) |
+| 2026-10-26 | qr-code-styling får `saveAsBlob: false` | Logoet er allerede en data:-URL; true hentede den igen og krævede `connect-src data:` |
+| 2026-10-26 | SVG-uploads får on*-attributter fjernet tekstuelt før DOMPurify | Chromium tjekker et SVG-onload mod CSP under inert parsing (køres ikke, men logges); DOMPurify er stadig den egentlige rensning |
+| 2026-10-26 | OIOUBL/e-faktura er ikke med i v2; fakturaen er en PDF med felterne fra momsbekendtgørelsens § 58, stk. 1 | Jakob, besked 016 |
+| 2026-10-26 | Faktura gratis: alle felter, logo, accentfarve, 2 skabeloner, tilbud → faktura, JSON-backup, ubegrænset PDF uden vandmærke, op til 3 gemte kunder og 5 gemte produkter. Pro (engangskøb): ubegrænset gemte, ekstra skabeloner, CSV-oversigt over udstedte fakturaer + suitens øvrige Pro | Jakob, besked 016; erstatter forslaget 5/10 i v2-spec'en |
+| 2026-10-26 | Pro-grænsen bygges bag ét tjek (`isPro()` i `src/lib/pro.ts`, false indtil V2 fase 4); den håndhæves lokalt og kan omgås – ingen kopibeskyttelse; data slettes aldrig pga. grænsen | Jakob, besked 016 |
+| 2026-10-26 | Primært domæne bliver `https://nocloudkit.com` (/da/ og /en/); `nocloudkit.dk` viderestilles permanent med bevaret sti (`/` → `/da/`); `SITE.url` forbliver pladsholderen, til købet er bekræftet | Jakob, besked 016 (til 5B) |

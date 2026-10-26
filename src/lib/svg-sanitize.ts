@@ -10,6 +10,10 @@ function isSafeRef(value: string): boolean {
 
 /** Returnerer renset SVG-markup (med xmlns), eller null hvis filen ikke er et SVG. */
 export function sanitizeSvg(text: string): string | null {
+  // Grov forrensning af on*-attributter, før en parser ser filen: Chromium tjekker et SVG-onload mod sidens CSP allerede
+  // under DOMPurifys inerte parsing (det køres ikke, men logges som en overtrædelse). DOMPurify og løkken herunder er
+  // stadig den egentlige rensning.
+  text = text.replace(/[\s/]on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, ' ');
   const fragment = DOMPurify.sanitize(text, {
     USE_PROFILES: { svg: true, svgFilters: true },
     FORBID_TAGS: ['foreignObject', 'script'],

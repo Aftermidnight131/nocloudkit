@@ -3,24 +3,27 @@
 Tjekliste til Jakob og Claude Code. Intet her bygges på forhånd; alt i koden er klar, så domænet kun ændrer én fil.
 Sitet kører allerede på `<projekt>.pages.dev`, som altid har `X-Robots-Tag: noindex` (`public/_headers`).
 
-## 1. Beslut det primære domæne
-- Vælg `nocloudkit.dk` eller `nocloudkit.com` som primært. Det andet omdirigerer dertil (punkt 3).
-- Skriv valget i en besked til Claude Code og i `docs/BESLUTNINGER.md`.
+## 1. Primært domæne (besluttet 2026-10-26, besked 016)
+- **`https://nocloudkit.com`** er det primære domæne med `/da/` og `/en/`. `nocloudkit.dk` viderestilles permanent dertil (punkt 3).
+- Bekræft købet af begge domæner i en besked til Claude Code; først derefter ændres `SITE.url`.
 
 ## 2. Koble domænerne på Cloudflare Pages
 - Domænerne skal ligge i Cloudflare (som DNS-zone). Er de købt et andet sted, flyt navneserverne til Cloudflare først.
 - Pages-projektet › **Custom domains** › **Set up a custom domain**: tilføj det primære domæne. Tilføj også `www.<primært>` og det sekundære domæne, så de har certifikater.
 - Vent, til status er **Active** (certifikat udstedt).
 
-## 3. Omdirigering til det primære domæne
-- Cloudflare › det sekundære domæne (og `www`) › **Rules** › **Redirect Rules**: 301 til `https://<primært>/` med samme sti (bevar sti og query).
-- Tjek: `curl -sI https://<sekundært>/da/` giver `301` og `location: https://<primært>/da/`.
+## 3. Omdirigering fra nocloudkit.dk til nocloudkit.com (stien bevares)
+- Cloudflare › `nocloudkit.dk` (og `www.nocloudkit.dk`, `www.nocloudkit.com`) › **Rules** › **Redirect Rules**, permanent (301), med bevaret query:
+  - `nocloudkit.dk/` (kun forsiden) → `https://nocloudkit.com/da/` (danske besøgende lander på dansk).
+  - `nocloudkit.dk/<sti>` → `https://nocloudkit.com/<sti>`, fx `/da/qr-kode-generator/` → `https://nocloudkit.com/da/qr-kode-generator/`. Stien har allerede sproget, så der må ikke sættes `/da/` foran (ingen `/da/da/`).
+  - `www.nocloudkit.com/<sti>` → `https://nocloudkit.com/<sti>`.
+- Tjek: `curl -sI https://nocloudkit.dk/` → `301`, `location: https://nocloudkit.com/da/`; `curl -sI https://nocloudkit.dk/en/csv-cleaner/` → `location: https://nocloudkit.com/en/csv-cleaner/`.
 
 ## 4. Ændring i koden (én commit: "Lancering: domæne")
-- `src/config/site.ts`: `url` = `https://<primært>` og `email` = `kontakt@<primært>` (kun disse to linjer).
-- `exampleUrl` følger `url` af sig selv, når pladsholderen er væk.
+- `src/config/site.ts`: `url` = `https://nocloudkit.com` og `email` = `kontakt@nocloudkit.com` (kun disse to linjer).
+- `exampleUrl` følger `url` af sig selv og bliver dermed `https://nocloudkit.com`, når pladsholderen er væk.
 - Kør `npm test` og `npm run test:e2e`. `e2e/dist.spec.ts` viser, at domænet kun står dér, hvor `SITE.url` bruges.
-- Opret postkassen/viderestillingen til `kontakt@<primært>`, før siden går live. Brug ikke en privat adresse.
+- Opret postkassen/viderestillingen til `kontakt@nocloudkit.com`, før siden går live. Brug ikke en privat adresse.
 - Push. Cloudflare bygger automatisk.
 
 ## 5. Kontrol af X-Robots-Tag

@@ -11,6 +11,14 @@ function files(dir: string): string[] {
   });
 }
 
+const statSafe = (p: string) => {
+  try {
+    return statSync(p).isFile();
+  } catch {
+    return false;
+  }
+};
+
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const origin = escape(SITE.url.replace(/\/$/, ''));
 const email = escape(SITE.email);
@@ -80,6 +88,23 @@ test.describe('det byggede site', () => {
     for (const id of ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature']) for (const lang of ['da', 'en']) expect(seen).toContain(`/og/${id}-${lang}.png`);
     // Delingsbillederne skal ikke ligge i offline-cachen.
     expect(readFileSync('dist/sw.js', 'utf8')).not.toContain('og/');
+  });
+
+  test('alle adresser i offline-cachen findes som filer (ellers kan service workeren ikke installeres)', () => {
+    const sw = readFileSync('dist/sw.js', 'utf8');
+    const urls = [...sw.matchAll(/url:"([^"]+)"/g)].map((m) => m[1]);
+    expect(urls.length).toBeGreaterThan(20);
+    const missing = urls.filter((u) => {
+      const p = join('dist', u.replace(/^\//, ''));
+      return !(u.endsWith('/') ? statSafe(join(p, 'index.html')) : statSafe(p));
+    });
+    expect(missing).toEqual([]);
+  });
+
+  test('CSP står i dist/_headers under Cloudflares grænse på 2000 tegn pr. linje, efter noindex-reglerne', () => {
+    const headers = readFileSync('dist/_headers', 'utf8');
+    expect(headers.indexOf('X-Robots-Tag: noindex')).toBeLessThan(headers.indexOf('Content-Security-Policy'));
+    for (const line of headers.split(/\r?\n/)) expect(line.length).toBeLessThan(2000);
   });
 
   test('robots.txt tillader alt og peger på sitemap.xml', () => {

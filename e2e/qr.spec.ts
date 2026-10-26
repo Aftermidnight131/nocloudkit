@@ -376,13 +376,13 @@ test.describe('Scan-tjek i Web Worker', () => {
     [
       'når workeren fejler',
       () => {
-        // En worker, der dør med det samme (som en browser uden modul-workers).
+        // En worker, der ikke kan indlæses (som en browser uden modul-workers). Samme oprindelse, så CSP tillader den.
         const Orig = window.Worker;
         Object.defineProperty(window, 'Worker', {
           configurable: true,
           value: class extends Orig {
             constructor() {
-              super(URL.createObjectURL(new Blob(['throw new Error("worker fejler")'], { type: 'text/javascript' })));
+              super('/findes-ikke-worker.js', { type: 'module' });
             }
           },
         });

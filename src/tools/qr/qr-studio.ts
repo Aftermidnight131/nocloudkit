@@ -159,7 +159,8 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
       data: spec.bytes,
       image: d.logo ?? undefined,
       qrOptions: { errorCorrectionLevel: spec.ec, mode: detectMode(spec.bytes) },
-      imageOptions: { hideBackgroundDots: true, imageSize: d.logoSize, margin: Math.round(size / 160), saveAsBlob: true },
+      // saveAsBlob: false – logoet er allerede en data:-URL; true fik qr-code-styling til at hente den igen (connect-src).
+      imageOptions: { hideBackgroundDots: true, imageSize: d.logoSize, margin: Math.round(size / 160), saveAsBlob: false },
       dotsOptions: { type: d.dots, color: d.fg },
       cornersSquareOptions: { type: d.corners, color: d.fg },
       cornersDotOptions: { type: d.cornerDots, color: d.fg },

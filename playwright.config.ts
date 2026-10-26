@@ -1,8 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 import type { TestOptions } from './e2e/fixtures';
 
-// Kør `npm run build` først; testene kører mod det statiske build via `astro preview`.
-const PORT = 4322;
+// Kør `npm run build` først. Testene kører mod det statiske build via e2e/serve.mjs, der sender de samme headere
+// som Cloudflare Pages (dist/_headers), så hele suiten kører med CSP håndhævet. Egen port, så en kørende
+// `astro preview` (uden CSP) aldrig genbruges ved en fejl.
+const PORT = 4324;
 
 // Firefox kan ikke starte på udviklingsmaskinen (Windows-DLL), så Firefox-projekterne kører kun i CI
 // eller ved manuel kørsel med FIREFOX=1.
@@ -19,7 +21,7 @@ export default defineConfig<TestOptions>({
     acceptDownloads: true,
   },
   webServer: {
-    command: `npx astro preview --port ${PORT}`,
+    command: `node e2e/serve.mjs ${PORT}`,
     port: PORT,
     reuseExistingServer: !process.env.CI,
   },

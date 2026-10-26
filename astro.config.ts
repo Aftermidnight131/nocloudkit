@@ -2,6 +2,8 @@ import { defineConfig, passthroughImageService } from 'astro/config';
 import AstroPWA from '@vite-pwa/astro';
 import { SITE } from './src/config/site';
 import da from './src/i18n/da.json';
+import { fileURLToPath } from 'node:url';
+import { writeHeaders } from './scripts/csp.mjs';
 
 export default defineConfig({
   site: SITE.url,
@@ -11,6 +13,11 @@ export default defineConfig({
   // Ingen billedoptimering ved build: sharp (LGPL) må ikke tages i brug.
   image: { service: passthroughImageService() },
   integrations: [
+    // CSP og sikkerhedsheadere i dist/_headers (scripts/csp.mjs), beregnet af de færdige HTML-filer.
+    {
+      name: 'nocloudkit-csp',
+      hooks: { 'astro:build:done': ({ dir }) => writeHeaders(fileURLToPath(dir)) },
+    },
     AstroPWA({
       registerType: 'autoUpdate',
       injectRegister: false,
@@ -34,8 +41,9 @@ export default defineConfig({
       workbox: {
         // Alle sider og filer precaches, så værktøjerne virker offline efter første besøg.
         globPatterns: ['**/*.{html,js,css,svg,png,ico,webmanifest}'],
-        // Delingsbilledet bruges kun af sociale medier, ikke offline.
-        globIgnores: ['og/**'],
+        // Delingsbilledet bruges kun af sociale medier, ikke offline. 404.html ville blive til adressen "404/", som ingen
+        // statisk server (heller ikke Cloudflare) svarer 200 på – så kunne service workeren slet ikke installeres.
+        globIgnores: ['og/**', '404.html'],
         navigateFallback: null,
         directoryIndex: 'index.html',
         cleanupOutdatedCaches: true,
