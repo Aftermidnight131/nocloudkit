@@ -82,3 +82,4 @@
 | 2026-10-26 | Mørk forhåndsvisning af signaturen (#202124) ændrer kun forhåndsvisningen; advarsel ved accentfarve med kontrast under 3:1 mod den mørke baggrund. Valget gemmes ikke | Besked 015 |
 | 2026-10-26 | `npm run lighthouse` måler lokalt med Lighthouse 13.5.0, der installeres i en temp-mappe uden for repoet og ikke står i `package.json`, fordi den trækker axe-core (MPL-2.0) med. Kører ikke i CI | Licensreglen; kræver Jakobs svar (rapport 5A) |
 | 2026-10-26 | CI i Playwright-containeren laves ikke | Besked 015: opsætningen tager kun ca. 1 min |
+| 2026-10-26 | Lighthouse (med axe-core, MPL-2.0) må bruges som lokalt måleværktøj via `npm run lighthouse`, installeret uden for repoet og ikke i `package.json` | Jakob godkendte; det ender aldrig i sitet |

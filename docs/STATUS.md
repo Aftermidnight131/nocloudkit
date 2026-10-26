@@ -8,7 +8,7 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
 - **Suite i arbejde:** Web & Biz v1 er færdigbygget (fase 1–5A): 6 værktøjer, tekster, SEO, delingsbilleder, hosting-forberedelse. Mangler kun domænet (5B, `docs/LANCERING.md`). Se `docs/rapporter/fase-5a.md`.
 - **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CI var grøn på "Fase 4"; kørslen for 5A kendes ikke endnu. Repoet er klar til Cloudflare Pages (`public/_headers` med noindex på pages.dev). Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
-- **Venter på Jakob (STOP efter 5A):** svar på licens for Lighthouse (axe-core MPL-2.0), pages.dev-adressen, godkendelse af CSP-forslaget og domænekøbet. v2 startes først, når Jakob skriver "start v2" (besked 016 ligger klar, ulæst).
+- **Venter på Jakob (STOP efter 5A):** pages.dev-adressen, godkendelse af CSP-forslaget og domænekøbet. v2 startes først, når Jakob skriver "start v2" (besked 016 ligger klar, ulæst).
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -38,7 +38,7 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 8. CI-resultat af pushet for fase 5A.
 9. Test af e-mailsignaturen: indsæt i Gmail (web) og Outlook (web), send en testmail, og tjek vejledningernes menunavne.
 10. Før v2: grænse mellem gratis og Pro i fakturaen; OK at OIOUBL venter?
-11. Licens: må Lighthouse (trækker axe-core, MPL-2.0) bruges som lokalt måleværktøj uden for package.json?
+11. ~~Licens for Lighthouse (axe-core, MPL-2.0)~~ Godkendt 2026-10-26 som lokalt måleværktøj uden for package.json.
 12. pages.dev-adressen, så noindex og 200-svar kan kontrolleres på rigtig hosting.
 13. CSP-forslaget i `docs/rapporter/fase-5a.md`: godkend eller ret, før det slås til (først som Report-Only).
 
