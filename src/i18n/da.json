@@ -36,9 +36,9 @@
   },
   "home": {
     "title": "NoCloudKit – gratis værktøjer, der kører i din browser",
-    "description": "Lav QR-koder, visitkort, stregkoder, fakturaer og e-mailsignaturer, og ryd op i CSV-filer – direkte i browseren. Intet uploades, ingen konto, ingen cookies.",
+    "description": "Gratis værktøjer til arbejdet og klassen: QR-koder, fakturaer, visitkort, navnehjul og meget mere – direkte i browseren. Intet uploades, ingen konto, ingen cookies.",
     "h1": "Værktøjer, der bliver på din enhed",
-    "lead": "Lav QR-koder, visitkort, stregkoder, favicons, e-mailsignaturer, fakturaer og tilbud, og ryd op i CSV-filer – direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
+    "lead": "Gratis værktøjer til arbejdet og undervisningen: QR-koder, visitkort, stregkoder, fakturaer og e-mailsignaturer – og navnehjul og tilfældige tal til klassen. Alt sker direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
     "benefits": [
       "Værktøjer, du har åbnet én gang, virker også uden internet",
       "Ingen vandmærker på det, du laver",
@@ -52,6 +52,13 @@
       "description": "QR-koder, visitkort, stregkoder, favicons, CSV-oprydning, e-mailsignaturer, fakturaer og tilbud. Gratis og direkte i browseren – intet uploades.",
       "h1": "Web & Biz",
       "lead": "Værktøjer til hjemmesiden og den daglige drift: QR-koder, visitkort, stregkoder, favicons, oprydning i CSV-filer, e-mailsignaturer samt fakturaer og tilbud som PDF."
+    },
+    "classkit": {
+      "name": "ClassKit",
+      "title": "ClassKit – gratis værktøjer til undervisningen | NoCloudKit",
+      "description": "Navnehjul, tilfældigt tal og flere værktøjer til klassen. Gratis, uden konto og uden loft – elevnavne bliver på din egen computer.",
+      "h1": "ClassKit – værktøjer til undervisningen",
+      "lead": "Til lærere, pædagoger, trænere og alle andre, der står foran en gruppe. Gratis og uden loft, med tavletilstand til smartboardet – og elevnavnene bliver på din egen computer."
     }
   },
   "tools": {
@@ -939,7 +946,196 @@
           }
         }
       }
+    },
+    "wheel": {
+      "name": "Navnehjul",
+      "short": "Drej hjulet og find en tilfældig elev – også uden gentagelser.",
+      "title": "Navnehjul – gratis lykkehjul med navne til klassen | NoCloudKit",
+      "description": "Skriv navnene, drej hjulet og find en tilfældig elev. Fjern vinderen, så alle kommer til, gem klassen og vis hjulet i fuld skærm på tavlen. Gratis, og navnene bliver på din computer.",
+      "h1": "Navnehjul – drej og find en tilfældig elev",
+      "lead": "Skriv eller indsæt navnene, og drej hjulet. Vinderen trækkes helt tilfældigt, og navnene forlader aldrig din computer.",
+      "notes": [
+        "Vinderen findes med browserens kryptografiske tilfældighedsgenerator, før hjulet begynder at dreje, og hjulet lander præcist på det navn. Alle navne har nøjagtig samme chance.",
+        "Navnene bliver i din browser. De sendes ikke til os eller andre, og de gemmes kun, hvis du selv klikker \"Gem som klasse\"."
+      ],
+      "howTo": [
+        "Skriv navnene ét pr. linje, eller indsæt en kolonne fra et regneark. Har du gemt klassen før, så vælg den øverst.",
+        "Klik \"Drej hjulet\" eller tryk mellemrum. Vinderen vises stort, når hjulet stopper.",
+        "Sæt flueben ved \"Fjern vinderen fra hjulet\", hvis alle skal have en tur, før nogen kommer igen. \"Nulstil hjulet\" sætter alle navne tilbage.",
+        "Klik \"Fuld skærm\" (eller tast F) for at vise hjulet stort på tavlen. Esc lukker.",
+        "Klik \"Gem som klasse\", så ligger listen klar næste gang."
+      ],
+      "faq": [
+        {
+          "q": "Er hjulet virkelig tilfældigt?",
+          "a": "Ja. Vinderen trækkes med browserens kryptografiske tilfældighedsgenerator (den samme, der bruges til sikkerhed), og alle navne har præcis lige stor chance. Animationen viser bare resultatet."
+        },
+        {
+          "q": "Bliver elevernes navne sendt nogen steder hen?",
+          "a": "Nej. Alt sker i din browser. Navnene gemmes kun på din egen computer, og kun hvis du klikker \"Gem som klasse\". Du kan slette dem igen under \"Mine klasser\"."
+        },
+        {
+          "q": "Hvor mange navne kan hjulet have?",
+          "a": "Op til 500. Ved mange navne bliver felterne smalle, og navnene forkortes på hjulet, men vinderen vises altid i fuld længde."
+        },
+        {
+          "q": "Kan samme elev komme flere gange?",
+          "a": "Kun hvis du vil. Med \"Fjern vinderen fra hjulet\" bliver hver vinder taget af hjulet, så alle kommer til én gang, før du nulstiller."
+        },
+        {
+          "q": "Kan jeg slå lyden fra?",
+          "a": "Ja, med lydknappen over hjulet. Valget huskes på denne enhed. Lyden laves direkte i browseren og spiller først, når du selv har klikket."
+        },
+        {
+          "q": "Virker det uden internet?",
+          "a": "Ja, når du har åbnet siden én gang på enheden. Så kan du bruge hjulet, også hvis netværket i klassen driller."
+        }
+      ],
+      "ui": {
+        "namesLabel": "Navne (ét pr. linje)",
+        "namesHint": "Indsæt gerne en kolonne fra et regneark. Højst {max} navne.",
+        "namesCount": "{n} navne",
+        "duplicates": "Står flere gange: {names}. Det er tilladt, men giver dem flere felter på hjulet.",
+        "tooMany": "Hjulet kan højst have {max} navne. De første {max} bruges.",
+        "empty": "Skriv mindst ét navn.",
+        "clearAll": "Ryd navnene",
+        "exampleCleared": "Eksemplets navne er ryddet.",
+        "removeWinner": "Fjern vinderen fra hjulet (ingen gentagelser)",
+        "spin": "Drej hjulet",
+        "spinning": "Hjulet drejer …",
+        "winner": "Vinder: {name}",
+        "remaining": "{n} af {total} navne tilbage på hjulet",
+        "allDrawn": "Alle navne er trukket. Klik \"Nulstil hjulet\" for at starte forfra.",
+        "reset": "Nulstil hjulet",
+        "history": "Historik (de sidste {n})",
+        "historyEmpty": "Ingen endnu.",
+        "wheelLabel": "Navnehjul med {n} navne"
+      },
+      "example": [
+        "Alma",
+        "Noah",
+        "Ida",
+        "Oscar",
+        "Freja",
+        "William",
+        "Ella",
+        "Karl"
+      ]
+    },
+    "random-number": {
+      "name": "Tilfældigt tal",
+      "short": "Træk et eller flere tal i et interval – med eller uden gentagelser.",
+      "title": "Tilfældigt tal – gratis talgenerator til klassen | NoCloudKit",
+      "description": "Træk tilfældige tal mellem to grænser, ét eller op til 1.000 ad gangen, med eller uden gentagelser. Vis tallene stort på tavlen. Gratis og direkte i browseren.",
+      "h1": "Tilfældigt tal – træk tal mellem to grænser",
+      "lead": "Vælg fra og til, og træk ét eller flere tal. Uden gentagelser, sorteret eller som de kommer.",
+      "notes": [
+        "Tallene trækkes med browserens kryptografiske tilfældighedsgenerator, og alle tal i intervallet har nøjagtig samme chance – også ved meget store intervaller."
+      ],
+      "howTo": [
+        "Skriv det mindste og det største tal. Negative tal er tilladt.",
+        "Vælg, hvor mange tal du vil trække (1–1.000), og om de skal være forskellige og sorterede.",
+        "Klik \"Træk tal\". Tallene kan kopieres med ét klik.",
+        "I fuld skærm vises ét tal ad gangen stort. Tryk mellemrum for det næste."
+      ],
+      "faq": [
+        {
+          "q": "Hvad bruger man det til i undervisningen?",
+          "a": "Til at trække et elevnummer, en opgave, en side i bogen eller et tal til en matematikleg. Med \"uden gentagelser\" kan du trække en hel rækkefølge."
+        },
+        {
+          "q": "Hvor store tal kan jeg bruge?",
+          "a": "Fra −1.000.000.000 til 1.000.000.000, og op til 1.000 tal ad gangen."
+        },
+        {
+          "q": "Hvad betyder \"uden gentagelser\"?",
+          "a": "At hvert tal højst kan komme én gang. Beder du om flere tal, end der er i intervallet, får du en besked i stedet for et forkert resultat."
+        },
+        {
+          "q": "Er tallene virkelig tilfældige?",
+          "a": "Ja. De trækkes med browserens kryptografiske tilfældighedsgenerator, og der er ingen skævhed mod bestemte tal."
+        }
+      ],
+      "ui": {
+        "from": "Fra",
+        "to": "Til",
+        "count": "Antal tal",
+        "unique": "Uden gentagelser",
+        "sort": "Sortér tallene",
+        "draw": "Træk tal",
+        "copy": "Kopiér tallene",
+        "copied": "Kopieret",
+        "copyFailed": "Kunne ikke kopiere. Markér tallene og kopiér dem selv.",
+        "next": "Næste tal",
+        "position": "{i} af {n}",
+        "resultLabel": "Resultat",
+        "placeholder": "Klik \"Træk tal\".",
+        "err": {
+          "notInteger": "\"{field}\" skal være et helt tal.",
+          "range": "Tallene skal ligge mellem −1.000.000.000 og 1.000.000.000.",
+          "order": "\"Fra\" må ikke være større end \"Til\".",
+          "count": "Antal skal være et helt tal fra 1 til 1.000.",
+          "tooFewUnique": "Der er kun {size} forskellige tal fra {from} til {to}, så du kan ikke trække {count} uden gentagelser."
+        }
+      }
+    },
+    "teams": {
+      "name": "Holdinddeler",
+      "short": "Del klassen i hold – med regler for, hvem der skal eller ikke må være sammen."
+    },
+    "timer": {
+      "name": "Timer og stopur",
+      "short": "Nedtælling og stopur i stor visning til tavlen."
+    },
+    "dice": {
+      "name": "Terning og mønt",
+      "short": "Slå med 1–10 terninger eller kast en mønt."
+    },
+    "bingo": {
+      "name": "Bankoplader",
+      "short": "Danske bankoplader og bingo med opråber og pladetjek."
+    },
+    "word-bingo": {
+      "name": "Ord-bingo",
+      "short": "Bingoplader med dine egne ord, gloser eller regnestykker."
     }
+  },
+  "classkit": {
+    "classLabel": "Klasse",
+    "noClass": "Ingen – skriv navnene selv",
+    "saveAsClass": "Gem som klasse",
+    "className": "Klassens navn",
+    "classNamePlaceholder": "fx 7.A",
+    "save": "Gem",
+    "cancel": "Annuller",
+    "saved": "Klassen {name} er gemt.",
+    "updated": "Klassen {name} er opdateret.",
+    "deleteClass": "Slet klassen",
+    "deleteClassConfirm": "Klik igen for at slette {name}",
+    "deleted": "Klassen {name} er slettet.",
+    "manage": "Mine klasser: backup og sletning",
+    "privacy": "Klasserne gemmes kun i denne browser på denne enhed, og først når du klikker \"Gem som klasse\". Elevnavnene sendes aldrig nogen steder hen – heller ikke til os.",
+    "backupHint": "Gem en backup, hvis du vil flytte klasserne til en anden computer eller browser, eller hvis du rydder browserens data.",
+    "backupSave": "Hent backup",
+    "backupLoad": "Indlæs backup",
+    "backupLoaded": "{n} klasser er indlæst. Klasser med samme navn er erstattet; de andre er bevaret.",
+    "backupError": "Filen er ikke en backup af klasser fra NoCloudKit.",
+    "backupFileBase": "klasser-backup",
+    "deleteAll": "Slet alle klasser",
+    "deleteAllConfirm": "Klik igen for at slette alle klasser",
+    "allDeleted": "Alle klasser er slettet fra denne enhed.",
+    "noneSaved": "Ingen klasser gemt på denne enhed endnu.",
+    "savedCount": "{n} klasser gemt på denne enhed.",
+    "storageBlocked": "Browseren tillader ikke, at siden gemmer data, så klasser kan ikke gemmes her. Værktøjet virker stadig, så længe siden er åben.",
+    "nameMissing": "Skriv et navn til klassen.",
+    "namesMissing": "Skriv mindst ét navn, før du gemmer klassen.",
+    "classesLimit": "Gratis-versionen gemmer op til {n} klasser. Du kan stadig skrive eller indsætte navnene direkte.",
+    "fullscreen": "Fuld skærm",
+    "fullscreenHint": "Tast F. Esc lukker.",
+    "exitFullscreen": "Luk fuld skærm",
+    "sound": "Lyd",
+    "soundOn": "Lyd til",
+    "soundOff": "Lyd fra"
   },
   "pages": {
     "privacy": {
@@ -967,6 +1163,7 @@
             "QR-koder og vCard: farver, former og gennemsigtig baggrund – ikke logoet. Stregkoder: format, højde, stregbredde, forstørrelse i PDF og om teksten vises – ikke indholdet. E-mailsignatur: skabelon, accentfarve og skriftstørrelse – aldrig dine oplysninger.",
             "Bruger du \"Lav matchende vCard med QR-kode\" på signatursiden, lægges oplysningerne et øjeblik i browserens sessionslager (sessionStorage) for at flytte dem til vCard-siden. De slettes, så snart vCard-siden har læst dem, og forlader aldrig browseren.",
             "Faktura og tilbud gemmer dine fakturaer, tilbud, kunder, produkter og indstillinger i browserens lokale database (IndexedDB) på enheden. De sendes aldrig nogen steder hen, men forsvinder, hvis du rydder browserens data. Derfor tilbyder værktøjet en backup, som er én fil, du selv opbevarer.",
+            "Mine klasser (ClassKit): klikker du \"Gem som klasse\", gemmes klassens navn og elevnavnene i browserens lokale lager (localStorage) på enheden, sammen med hvilken klasse du sidst valgte. Intet gemmes, før du selv klikker. Navnene sendes aldrig nogen steder hen – heller ikke til os – og du kan slette dem under \"Mine klasser\". Valget af lyd til eller fra huskes også her.",
             "Valgene slettes, når du fjerner fluebenet, eller når du sletter webstedsdata i browseren. De sendes aldrig nogen steder hen."
           ]
         },
@@ -1023,7 +1220,7 @@
         {
           "heading": "Samlinger",
           "paragraphs": [
-            "Web & Biz er den første samling med værktøjer til hjemmesiden og den daglige drift. Flere samlinger kommer til."
+            "Web & Biz har værktøjer til hjemmesiden og den daglige drift. ClassKit har værktøjer til undervisningen – fra navnehjul til bankoplader – hvor elevernes navne bliver på lærerens egen computer. Flere samlinger kommer til."
           ]
         }
       ],

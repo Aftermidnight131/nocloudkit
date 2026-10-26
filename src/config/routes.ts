@@ -19,7 +19,7 @@ export interface ToolDef {
   /** Kun færdige værktøjer får en side; resten vises som "kommer snart". */
   ready: boolean;
   /** schema.org applicationCategory */
-  category: 'UtilitiesApplication' | 'BusinessApplication' | 'DesignApplication' | 'DeveloperApplication';
+  category: 'UtilitiesApplication' | 'BusinessApplication' | 'DesignApplication' | 'DeveloperApplication' | 'EducationalApplication';
 }
 
 export interface StaticPageDef {
@@ -27,7 +27,11 @@ export interface StaticPageDef {
   slug: Slugs;
 }
 
-export const SUITES: SuiteDef[] = [{ id: 'web-biz', slug: { da: 'web-biz', en: 'web-biz' } }];
+// ClassKit er kun et visningsnavn (Apple har en udviklerramme med samme navn); URL'erne bruger generiske ord.
+export const SUITES: SuiteDef[] = [
+  { id: 'web-biz', slug: { da: 'web-biz', en: 'web-biz' } },
+  { id: 'classkit', slug: { da: 'undervisning', en: 'classroom-tools' } },
+];
 
 export const TOOLS: ToolDef[] = [
   { id: 'qr', suite: 'web-biz', slug: { da: 'qr-kode-generator', en: 'qr-code-generator' }, ready: true, category: 'UtilitiesApplication' },
@@ -37,6 +41,13 @@ export const TOOLS: ToolDef[] = [
   { id: 'csv', suite: 'web-biz', slug: { da: 'csv-renser', en: 'csv-cleaner' }, ready: true, category: 'BusinessApplication' },
   { id: 'signature', suite: 'web-biz', slug: { da: 'e-mailsignatur', en: 'email-signature-generator' }, ready: true, category: 'BusinessApplication' },
   { id: 'invoice', suite: 'web-biz', slug: { da: 'faktura-generator', en: 'invoice-generator' }, ready: true, category: 'BusinessApplication' },
+  { id: 'wheel', suite: 'classkit', slug: { da: 'navnehjul', en: 'wheel-spinner' }, ready: true, category: 'EducationalApplication' },
+  { id: 'teams', suite: 'classkit', slug: { da: 'holdinddeler', en: 'team-generator' }, ready: false, category: 'EducationalApplication' },
+  { id: 'timer', suite: 'classkit', slug: { da: 'timer', en: 'classroom-timer' }, ready: false, category: 'EducationalApplication' },
+  { id: 'dice', suite: 'classkit', slug: { da: 'kast-terning', en: 'dice-roller' }, ready: false, category: 'EducationalApplication' },
+  { id: 'random-number', suite: 'classkit', slug: { da: 'tilfaeldigt-tal', en: 'random-number-generator' }, ready: true, category: 'EducationalApplication' },
+  { id: 'bingo', suite: 'classkit', slug: { da: 'bankoplader', en: 'bingo-card-generator' }, ready: false, category: 'EducationalApplication' },
+  { id: 'word-bingo', suite: 'classkit', slug: { da: 'ordbingo', en: 'word-bingo-generator' }, ready: false, category: 'EducationalApplication' },
 ];
 
 export const STATIC_PAGES: StaticPageDef[] = [

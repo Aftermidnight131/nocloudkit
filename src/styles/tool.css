@@ -283,3 +283,44 @@
   border-radius: var(--radius);
   background: var(--surface);
 }
+
+/* ClassKit: hjul, tal og ure fylder mere end en forhåndsvisning, så højre kolonne er lige så bred som formularen. */
+@media (min-width: 52rem) {
+  .tool-grid.wide-preview {
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 1fr);
+  }
+}
+
+.stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  align-self: stretch;
+}
+
+.stage-button {
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  font-size: 0.9375rem;
+}
+
+/* Tavletilstand (src/lib/board-mode.ts): scenen dækker hele vinduet med stor tekst og høj kontrast. */
+.board-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: auto;
+  justify-content: center;
+  margin: 0;
+  padding: var(--space-5);
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.25rem;
+}
+
+html.board-open {
+  overflow: hidden;
+}

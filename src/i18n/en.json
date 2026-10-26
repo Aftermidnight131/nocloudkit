@@ -36,9 +36,9 @@
   },
   "home": {
     "title": "NoCloudKit – free tools that run in your browser",
-    "description": "Create QR codes, business cards, barcodes, invoices and email signatures, and clean up CSV files – right in your browser. Nothing uploaded, no account, no cookies.",
+    "description": "Free tools for work and the classroom: QR codes, invoices, business cards, a wheel spinner and more – right in your browser. Nothing uploaded, no account, no cookies.",
     "h1": "Tools that stay on your device",
-    "lead": "Create QR codes, business cards, barcodes, favicons, email signatures, invoices and quotes, and clean up CSV files – right in your browser. Nothing is uploaded, no account and no cookies.",
+    "lead": "Free tools for work and teaching: QR codes, business cards, barcodes, invoices and email signatures – plus a wheel spinner and random numbers for the classroom. Everything happens right in your browser. Nothing is uploaded, no account and no cookies.",
     "benefits": [
       "Tools you have opened once also work offline",
       "No watermarks on what you create",
@@ -52,6 +52,13 @@
       "description": "QR codes, business cards, barcodes, favicons, CSV clean-up, email signatures, invoices and quotes. Free and right in your browser – nothing is uploaded.",
       "h1": "Web & Biz",
       "lead": "Tools for your website and day-to-day business: QR codes, business cards, barcodes, favicons, CSV clean-up, email signatures, and invoices and quotes as PDF."
+    },
+    "classkit": {
+      "name": "ClassKit",
+      "title": "ClassKit – free classroom tools | NoCloudKit",
+      "description": "Wheel spinner, random numbers and more tools for the classroom. Free, no account and no limits – student names stay on your own computer.",
+      "h1": "ClassKit – tools for the classroom",
+      "lead": "For teachers, coaches and anyone standing in front of a group. Free and without limits, with a board mode for the smartboard – and student names stay on your own computer."
     }
   },
   "tools": {
@@ -939,7 +946,196 @@
           }
         }
       }
+    },
+    "wheel": {
+      "name": "Wheel spinner",
+      "short": "Spin the wheel to pick a random student – with or without repeats.",
+      "title": "Wheel spinner – free random name picker for the classroom | NoCloudKit",
+      "description": "Type the names, spin the wheel and pick a random student. Remove the winner so everyone gets a turn, save the class and show the wheel full screen on the board. Free, and names stay on your computer.",
+      "h1": "Wheel spinner – pick a random student",
+      "lead": "Type or paste the names and spin the wheel. The winner is picked completely at random, and the names never leave your computer.",
+      "notes": [
+        "The winner is picked with the browser’s cryptographic random number generator before the wheel starts spinning, and the wheel lands exactly on that name. Every name has exactly the same chance.",
+        "The names stay in your browser. They are not sent to us or anyone else, and they are only stored if you click \"Save as class\"."
+      ],
+      "howTo": [
+        "Type the names one per line, or paste a column from a spreadsheet. If you have saved the class before, pick it at the top.",
+        "Click \"Spin the wheel\" or press space. The winner is shown in large text when the wheel stops.",
+        "Tick \"Remove the winner from the wheel\" if everyone should get a turn before anyone comes up again. \"Reset the wheel\" puts all names back.",
+        "Click \"Full screen\" (or press F) to show the wheel large on the board. Esc closes it.",
+        "Click \"Save as class\" to have the list ready next time."
+      ],
+      "faq": [
+        {
+          "q": "Is the wheel really random?",
+          "a": "Yes. The winner is picked with the browser’s cryptographic random number generator (the one used for security), and every name has exactly the same chance. The animation just shows the result."
+        },
+        {
+          "q": "Are the students’ names sent anywhere?",
+          "a": "No. Everything happens in your browser. The names are only stored on your own computer, and only if you click \"Save as class\". You can delete them again under \"My classes\"."
+        },
+        {
+          "q": "How many names can the wheel hold?",
+          "a": "Up to 500. With many names the slices get narrow and names are shortened on the wheel, but the winner is always shown in full."
+        },
+        {
+          "q": "Can the same student come up more than once?",
+          "a": "Only if you want. With \"Remove the winner from the wheel\", each winner is taken off, so everyone gets one turn before you reset."
+        },
+        {
+          "q": "Can I turn the sound off?",
+          "a": "Yes, with the sound button above the wheel. Your choice is remembered on this device. The sound is made in the browser and only plays after you have clicked."
+        },
+        {
+          "q": "Does it work offline?",
+          "a": "Yes, once you have opened the page on the device. Then the wheel works even when the classroom network does not."
+        }
+      ],
+      "ui": {
+        "namesLabel": "Names (one per line)",
+        "namesHint": "You can paste a column from a spreadsheet. Up to {max} names.",
+        "namesCount": "{n} names",
+        "duplicates": "Listed more than once: {names}. That is allowed, but gives them more slices on the wheel.",
+        "tooMany": "The wheel can hold at most {max} names. The first {max} are used.",
+        "empty": "Type at least one name.",
+        "clearAll": "Clear the names",
+        "exampleCleared": "The example names have been cleared.",
+        "removeWinner": "Remove the winner from the wheel (no repeats)",
+        "spin": "Spin the wheel",
+        "spinning": "The wheel is spinning …",
+        "winner": "Winner: {name}",
+        "remaining": "{n} of {total} names left on the wheel",
+        "allDrawn": "Every name has been drawn. Click \"Reset the wheel\" to start over.",
+        "reset": "Reset the wheel",
+        "history": "History (last {n})",
+        "historyEmpty": "None yet.",
+        "wheelLabel": "Wheel spinner with {n} names"
+      },
+      "example": [
+        "Ava",
+        "Leo",
+        "Mia",
+        "Noah",
+        "Zoe",
+        "Max",
+        "Ruby",
+        "Sam"
+      ]
+    },
+    "random-number": {
+      "name": "Random number generator",
+      "short": "Draw one or more numbers in a range – with or without repeats.",
+      "title": "Random number generator – free for the classroom | NoCloudKit",
+      "description": "Draw random numbers between two limits, one or up to 1,000 at a time, with or without repeats. Show the numbers large on the board. Free and right in your browser.",
+      "h1": "Random number generator – draw numbers in a range",
+      "lead": "Choose from and to, and draw one or more numbers. Without repeats, sorted or as they come.",
+      "notes": [
+        "The numbers are drawn with the browser’s cryptographic random number generator, and every number in the range has exactly the same chance – even for very large ranges."
+      ],
+      "howTo": [
+        "Type the lowest and the highest number. Negative numbers are allowed.",
+        "Choose how many numbers to draw (1–1,000), and whether they should be different and sorted.",
+        "Click \"Draw numbers\". You can copy the numbers with one click.",
+        "In full screen, one number at a time is shown in large text. Press space for the next."
+      ],
+      "faq": [
+        {
+          "q": "What can I use it for in class?",
+          "a": "To pick a student number, an exercise, a page in the book or a number for a maths game. With \"no repeats\" you can draw a whole order."
+        },
+        {
+          "q": "How large can the numbers be?",
+          "a": "From −1,000,000,000 to 1,000,000,000, and up to 1,000 numbers at a time."
+        },
+        {
+          "q": "What does \"no repeats\" mean?",
+          "a": "That each number can come up at most once. If you ask for more numbers than the range holds, you get a message instead of a wrong result."
+        },
+        {
+          "q": "Are the numbers really random?",
+          "a": "Yes. They are drawn with the browser’s cryptographic random number generator, with no bias towards particular numbers."
+        }
+      ],
+      "ui": {
+        "from": "From",
+        "to": "To",
+        "count": "How many",
+        "unique": "No repeats",
+        "sort": "Sort the numbers",
+        "draw": "Draw numbers",
+        "copy": "Copy the numbers",
+        "copied": "Copied",
+        "copyFailed": "Could not copy. Select the numbers and copy them yourself.",
+        "next": "Next number",
+        "position": "{i} of {n}",
+        "resultLabel": "Result",
+        "placeholder": "Click \"Draw numbers\".",
+        "err": {
+          "notInteger": "\"{field}\" must be a whole number.",
+          "range": "The numbers must be between −1,000,000,000 and 1,000,000,000.",
+          "order": "\"From\" must not be greater than \"To\".",
+          "count": "How many must be a whole number from 1 to 1,000.",
+          "tooFewUnique": "There are only {size} different numbers from {from} to {to}, so you cannot draw {count} without repeats."
+        }
+      }
+    },
+    "teams": {
+      "name": "Team generator",
+      "short": "Split the class into teams – with rules for who must or must not be together."
+    },
+    "timer": {
+      "name": "Timer and stopwatch",
+      "short": "Countdown and stopwatch in large text for the board."
+    },
+    "dice": {
+      "name": "Dice and coin",
+      "short": "Roll 1–10 dice or flip a coin."
+    },
+    "bingo": {
+      "name": "Bingo cards",
+      "short": "Danish 90-ball and 75-ball bingo cards with a caller and card check."
+    },
+    "word-bingo": {
+      "name": "Word bingo",
+      "short": "Bingo cards with your own words, vocabulary or sums."
     }
+  },
+  "classkit": {
+    "classLabel": "Class",
+    "noClass": "None – type the names",
+    "saveAsClass": "Save as class",
+    "className": "Class name",
+    "classNamePlaceholder": "e.g. Year 7A",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "The class {name} has been saved.",
+    "updated": "The class {name} has been updated.",
+    "deleteClass": "Delete class",
+    "deleteClassConfirm": "Click again to delete {name}",
+    "deleted": "The class {name} has been deleted.",
+    "manage": "My classes: backup and deletion",
+    "privacy": "Classes are only stored in this browser on this device, and only when you click \"Save as class\". Student names are never sent anywhere – not even to us.",
+    "backupHint": "Save a backup if you want to move your classes to another computer or browser, or before you clear your browser data.",
+    "backupSave": "Download backup",
+    "backupLoad": "Load backup",
+    "backupLoaded": "{n} classes loaded. Classes with the same name were replaced; the others were kept.",
+    "backupError": "The file is not a NoCloudKit class backup.",
+    "backupFileBase": "classes-backup",
+    "deleteAll": "Delete all classes",
+    "deleteAllConfirm": "Click again to delete all classes",
+    "allDeleted": "All classes have been deleted from this device.",
+    "noneSaved": "No classes saved on this device yet.",
+    "savedCount": "{n} classes saved on this device.",
+    "storageBlocked": "Your browser does not allow this page to store data, so classes cannot be saved here. The tool still works while the page is open.",
+    "nameMissing": "Type a name for the class.",
+    "namesMissing": "Type at least one name before saving the class.",
+    "classesLimit": "The free version saves up to {n} classes. You can still type or paste the names directly.",
+    "fullscreen": "Full screen",
+    "fullscreenHint": "Press F. Esc closes.",
+    "exitFullscreen": "Close full screen",
+    "sound": "Sound",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off"
   },
   "pages": {
     "privacy": {
@@ -967,6 +1163,7 @@
             "QR codes and vCard: colours, shapes and transparent background – not the logo. Barcodes: format, height, bar width, PDF scale and whether the text is shown – not the content. Email signature: template, accent colour and font size – never your details.",
             "If you use \"Make a matching vCard with QR code\" on the signature page, the details are briefly stored in the browser's session storage (sessionStorage) to move them to the vCard page. They are deleted as soon as the vCard page has read them, and never leave the browser.",
             "Invoices and quotes stores your invoices, quotes, customers, products and settings in the browser's local database (IndexedDB) on the device. They are never sent anywhere, but disappear if you clear the browser data. That is why the tool offers a backup, which is one file that you keep yourself.",
+            "My classes (ClassKit): if you click \"Save as class\", the class name and the student names are stored in the browser’s local storage (localStorage) on the device, together with the class you last picked. Nothing is stored until you click. The names are never sent anywhere – not even to us – and you can delete them under \"My classes\". Your sound on/off choice is also remembered here.",
             "Your choices are deleted when you untick the box or clear the site data in your browser. They are never sent anywhere."
           ]
         },
@@ -1023,7 +1220,7 @@
         {
           "heading": "Collections",
           "paragraphs": [
-            "Web & Biz is the first collection, with tools for your website and day-to-day business. More collections are on the way."
+            "Web & Biz has tools for your website and day-to-day business. ClassKit has tools for the classroom – from a wheel spinner to bingo cards – where student names stay on the teacher’s own computer. More collections are on the way."
           ]
         }
       ],

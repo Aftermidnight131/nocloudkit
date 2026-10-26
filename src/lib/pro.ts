@@ -7,8 +7,8 @@
  */
 export const PRO_SALE_ACTIVE = false;
 
-/** Gratis-grænser i faktura og tilbud. Gælder kun, når salget er aktivt. */
-export const FREE_LIMITS = { customers: 3, products: 5 } as const;
+/** Gratis-grænser (faktura og tilbud; Mine klasser i ClassKit). Gælder kun, når salget er aktivt. */
+export const FREE_LIMITS = { customers: 3, products: 5, classes: 3 } as const;
 
 export interface ProState {
   /** Salget er aktivt: grænser håndhæves, og Pro-funktioner vises (låst uden Pro). */

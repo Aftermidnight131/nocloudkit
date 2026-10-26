@@ -35,8 +35,9 @@ describe('ruter', () => {
     const toolSlugs = slugRoutes().filter((r) => r.ref.kind === 'tool').map((r) => r.slug);
     const expected = TOOLS.filter((t) => t.ready).flatMap((t) => LANGS.map((l) => t.slug[l]));
     expect(toolSlugs.sort()).toEqual(expected.sort());
-    // Alle 6 værktøjer i weekend-versionen er færdige (fase 4); nye værktøjer kan stadig stå som ikke færdige.
-    expect(TOOLS.filter((t) => !t.ready).map((t) => t.id)).toEqual([]);
+    // Web & Biz er færdig; i ClassKit mangler K2 og K3 endnu.
+    expect(TOOLS.filter((t) => !t.ready).map((t) => t.id)).toEqual(['teams', 'timer', 'dice', 'bingo', 'word-bingo']);
+    expect(TOOLS.filter((t) => t.suite === 'web-biz' && !t.ready)).toEqual([]);
     for (const t of TOOLS.filter((x) => !x.ready)) expect(toolSlugs).not.toContain(t.slug.da);
   });
 });

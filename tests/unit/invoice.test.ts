@@ -190,7 +190,7 @@ describe('Pro-grænse', () => {
   it('med aktivt salg: gratis 3 kunder og 5 produkter; Pro: ingen grænse', () => {
     setProForTests({ saleActive: true, pro: false });
     expect(isPro()).toBe(false);
-    expect(FREE_LIMITS).toEqual({ customers: 3, products: 5 });
+    expect(FREE_LIMITS).toEqual({ customers: 3, products: 5, classes: 3 });
     expect(canSaveMore('customers', 2)).toBe(true);
     expect(canSaveMore('customers', 3)).toBe(false);
     expect(canSaveMore('products', 4)).toBe(true);

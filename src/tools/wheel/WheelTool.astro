@@ -1,0 +1,157 @@
+---
+// Navnehjul (ClassKit): navneliste eller gemt klasse til venstre, hjulet til højre. Hjulet kan vises i tavletilstand.
+import type { Lang } from '../../config/routes';
+import { getDict, fmt } from '../../i18n';
+import ClassPicker from '../../components/ClassPicker.astro';
+import { MAX_NAMES } from '../../lib/classes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const text = dict.tools.wheel;
+const ui = text.ui;
+const ck = dict.classkit;
+const HISTORY = 20;
+const strings = { ...ui, maxNames: MAX_NAMES, historySize: HISTORY, soundOn: ck.soundOn, soundOff: ck.soundOff, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFullscreen };
+---
+
+<div class="tool-grid wide-preview wheel-tool" data-wheel-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <div class="tool-content">
+    <ClassPicker lang={lang} idPrefix="wheel" />
+    <div class="field">
+      <label for="wheel-names">{ui.namesLabel}</label>
+      <textarea id="wheel-names" rows="10" spellcheck="false" autocomplete="off" data-names aria-describedby="wheel-names-hint">{text.example.join('\n')}</textarea>
+      <p class="field-hint" id="wheel-names-hint">{fmt(ui.namesHint, { max: MAX_NAMES })} <span data-names-count></span></p>
+    </div>
+    <div class="example-bar">
+      <button type="button" class="btn btn-secondary" data-clear-all hidden>{ui.clearAll}</button>
+      <p class="example-note" data-example-note aria-live="polite" hidden>{ui.exampleCleared}</p>
+    </div>
+    <p class="notice notice-warn" data-duplicates hidden></p>
+    <p class="notice notice-warn" data-too-many hidden>{fmt(ui.tooMany, { max: MAX_NAMES })}</p>
+    <label class="check">
+      <input type="checkbox" data-remove-winner autocomplete="off" />
+      <span>{ui.removeWinner}</span>
+    </label>
+  </div>
+
+  <section class="tool-preview wheel-stage" data-stage aria-label={text.name}>
+    <div class="stage-bar">
+      <button type="button" class="btn btn-secondary stage-button" data-sound aria-pressed="true">{ck.soundOn}</button>
+      <button type="button" class="btn btn-secondary stage-button" data-board aria-keyshortcuts="F" title={ck.fullscreenHint}>{ck.fullscreen}</button>
+    </div>
+    <div class="wheel-wrap">
+      <canvas data-wheel-canvas width="600" height="600" role="img" aria-label={fmt(ui.wheelLabel, { n: text.example.length })}></canvas>
+      <svg class="pointer" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38 4 6h32Z"></path></svg>
+    </div>
+    <button type="button" class="btn spin-button" data-spin>{ui.spin}</button>
+    <p class="winner" data-winner aria-live="polite" aria-atomic="true"></p>
+    <p class="remaining" data-remaining hidden></p>
+    <button type="button" class="link-button" data-reset hidden>{ui.reset}</button>
+    <details class="history" data-history-box>
+      <summary>{fmt(ui.history, { n: HISTORY })}</summary>
+      <ol data-history></ol>
+      <p class="field-hint" data-history-empty>{ui.historyEmpty}</p>
+    </details>
+  </section>
+</div>
+
+<script>
+  import { initWheelTool } from './wheel-app';
+  document.querySelectorAll<HTMLElement>('[data-wheel-tool]').forEach(initWheelTool);
+</script>
+
+<style>
+  .example-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+  .example-bar:not(:has(:not([hidden]))) {
+    display: none;
+  }
+  .example-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  textarea {
+    width: 100%;
+    font: inherit;
+  }
+  .wheel-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .wheel-wrap {
+    position: relative;
+    width: min(100%, 30rem);
+    aspect-ratio: 1;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .pointer {
+    position: absolute;
+    top: -0.5rem;
+    left: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    transform: translateX(-50%);
+    fill: var(--text);
+    stroke: var(--bg);
+    stroke-width: 2;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
+  }
+  .spin-button {
+    min-width: 12rem;
+    font-size: 1.125rem;
+  }
+  .winner {
+    min-height: 2.5rem;
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 800;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .remaining {
+    margin: 0;
+    color: var(--muted);
+    text-align: center;
+  }
+  .history {
+    align-self: stretch;
+  }
+  .history summary {
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .history ol {
+    margin: var(--space-2) 0 0;
+    padding-left: 1.5rem;
+  }
+  /* Tavletilstand: hjulet fylder skærmen, resultatet læses fra bagerste række. */
+  .wheel-stage.board-mode .wheel-wrap {
+    width: min(92vw, 58vh);
+  }
+  .wheel-stage.board-mode .spin-button {
+    font-size: 1.5rem;
+    min-width: 16rem;
+  }
+  .wheel-stage.board-mode .winner {
+    font-size: clamp(2rem, min(8vw, 9vh), 6rem);
+    min-height: 1.2em;
+  }
+  .wheel-stage.board-mode .history {
+    display: none;
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+// Fælles vælger for Mine klasser (ClassKit): "Klasse: 7.A ▾" øverst i værktøjer, der bruger navne, med "Gem som klasse",
+// backup og "Slet alle klasser". Logikken ligger i src/lib/class-picker.ts; værktøjet kobler den til sit navnefelt.
+import type { Lang } from '../config/routes';
+import { getDict } from '../i18n';
+import { FREE_LIMITS } from '../lib/pro';
+
+interface Props {
+  lang: Lang;
+  /** Unikt præfiks til id'er, fx "wheel". */
+  idPrefix: string;
+}
+
+const { lang, idPrefix } = Astro.props;
+const t = getDict(lang).classkit;
+const id = (s: string) => `${idPrefix}-${s}`;
+---
+
+<div class="class-picker" data-class-picker data-strings={JSON.stringify({ ...t, limit: FREE_LIMITS.classes })}>
+  <div class="picker-row">
+    <div class="field">
+      <label for={id('class')}>{t.classLabel}</label>
+      <select id={id('class')} data-class-select autocomplete="off">
+        <option value="">{t.noClass}</option>
+      </select>
+    </div>
+    <div class="picker-actions">
+      <button type="button" class="btn btn-secondary" data-class-save-open>{t.saveAsClass}</button>
+      <button type="button" class="btn btn-secondary" data-class-delete hidden>{t.deleteClass}</button>
+    </div>
+  </div>
+  <div class="save-row" data-class-save-form hidden>
+    <div class="field">
+      <label for={id('class-name')}>{t.className}</label>
+      <input id={id('class-name')} type="text" maxlength="60" placeholder={t.classNamePlaceholder} autocomplete="off" spellcheck="false" data-class-name />
+    </div>
+    <button type="button" class="btn" data-class-save>{t.save}</button>
+    <button type="button" class="link-button" data-class-save-cancel>{t.cancel}</button>
+  </div>
+  <p class="saved-note" data-class-note role="status" hidden></p>
+  <p class="notice notice-warn" data-class-blocked hidden>{t.storageBlocked}</p>
+  <details class="manage" data-class-manage>
+    <summary>{t.manage}</summary>
+    <p class="field-hint">{t.privacy}</p>
+    <p class="field-hint" data-class-count></p>
+    <p class="field-hint">{t.backupHint}</p>
+    <div class="manage-row">
+      <button type="button" class="btn btn-secondary" data-class-backup>{t.backupSave}</button>
+      <input id={id('class-backup-file')} class="visually-hidden file-input" type="file" accept="application/json,.json" autocomplete="off" data-class-backup-file />
+      <label for={id('class-backup-file')} class="btn btn-secondary">{t.backupLoad}</label>
+      <button type="button" class="btn btn-secondary danger" data-class-delete-all>{t.deleteAll}</button>
+    </div>
+  </details>
+</div>
+
+<style>
+  .class-picker {
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .picker-row,
+  .save-row,
+  .manage-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-2) var(--space-3);
+  }
+  .picker-row .field,
+  .save-row .field {
+    flex: 1 1 12rem;
+    margin: 0;
+  }
+  .picker-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .saved-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--ok-text);
+  }
+  .manage summary {
+    cursor: pointer;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .manage[open] summary {
+    margin-bottom: var(--space-2);
+  }
+  .manage .field-hint {
+    margin: 0 0 var(--space-2);
+  }
+  .danger {
+    color: var(--danger-text);
+  }
+</style>

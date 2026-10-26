@@ -1,0 +1,130 @@
+---
+// Tilfældigt tal (ClassKit): fra–til, antal, uden gentagelser og sortering. I tavletilstand vises ét tal ad gangen.
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const text = dict.tools['random-number'];
+const ui = text.ui;
+const ck = dict.classkit;
+const strings = { ...ui, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFullscreen };
+---
+
+<div class="tool-grid wide-preview random-tool" data-random-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form novalidate autocomplete="off">
+    <div class="row">
+      <div class="field">
+        <label for="rn-from">{ui.from}</label>
+        <input id="rn-from" name="from" type="text" inputmode="numeric" value="1" spellcheck="false" />
+      </div>
+      <div class="field">
+        <label for="rn-to">{ui.to}</label>
+        <input id="rn-to" name="to" type="text" inputmode="numeric" value="100" spellcheck="false" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field narrow">
+        <label for="rn-count">{ui.count}</label>
+        <input id="rn-count" name="count" type="text" inputmode="numeric" value="1" spellcheck="false" />
+      </div>
+    </div>
+    <label class="check">
+      <input type="checkbox" name="unique" checked />
+      <span>{ui.unique}</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="sort" />
+      <span>{ui.sort}</span>
+    </label>
+    <p class="notice notice-danger" id="rn-error" data-error role="alert" hidden></p>
+    <button type="submit" class="btn draw-button" data-draw>{ui.draw}</button>
+  </form>
+
+  <section class="tool-preview number-stage" data-stage aria-label={ui.resultLabel}>
+    <div class="stage-bar">
+      <button type="button" class="btn btn-secondary stage-button" data-board aria-keyshortcuts="F" title={ck.fullscreenHint}>{ck.fullscreen}</button>
+    </div>
+    <p class="big-number" data-big aria-live="polite" aria-atomic="true">–</p>
+    <p class="position" data-position hidden></p>
+    <button type="button" class="btn next-button" data-next hidden>{ui.next}</button>
+    <p class="field-hint placeholder" data-placeholder>{ui.placeholder}</p>
+    <ol class="numbers" data-numbers hidden></ol>
+    <div class="copy-row" data-copy-row hidden>
+      <button type="button" class="btn btn-secondary" data-copy>{ui.copy}</button>
+      <span class="copied" data-copied role="status" hidden>{ui.copied}</span>
+    </div>
+    <p class="notice notice-warn" data-copy-failed hidden>{ui.copyFailed}</p>
+  </section>
+</div>
+
+<script>
+  import { initRandomNumberTool } from './random-number-app';
+  document.querySelectorAll<HTMLElement>('[data-random-tool]').forEach(initRandomNumberTool);
+</script>
+
+<style>
+  .draw-button {
+    justify-self: start;
+    min-width: 10rem;
+  }
+  .number-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .big-number {
+    margin: 0;
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .position {
+    margin: 0;
+    color: var(--muted);
+  }
+  .numbers {
+    align-self: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    max-height: 20rem;
+    overflow: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .numbers li {
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .copy-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  /* Tavletilstand: ét tal ad gangen, så stort som muligt. */
+  .number-stage.board-mode .big-number {
+    font-size: clamp(5rem, 28vh, 18rem);
+  }
+  .number-stage.board-mode .numbers,
+  .number-stage.board-mode .copy-row,
+  .number-stage.board-mode .placeholder {
+    display: none;
+  }
+  .number-stage.board-mode .next-button {
+    font-size: 1.5rem;
+    min-width: 14rem;
+  }
+</style>
