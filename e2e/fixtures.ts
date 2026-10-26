@@ -5,6 +5,9 @@ import { test as base, expect } from '@playwright/test';
 
 export type TestOptions = { mobile: boolean };
 
+/** Testbyggeriet (dist-test/, npm run build:test) med testkroge. Produktionsbyggeriet på baseURL har ingen. */
+export const TEST_BUILD_URL = 'http://localhost:4325';
+
 /** Browserens egne konsolbeskeder ved blokering (Chromium, WebKit og Firefox formulerer dem forskelligt). */
 const CSP_CONSOLE = /Content[ -]Security[ -]Policy|Refused to (load|execute|apply|create|connect|frame|evaluate)/i;
 

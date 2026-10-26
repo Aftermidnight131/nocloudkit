@@ -1,6 +1,7 @@
 # Afhængigheder og bygget output
 node_modules/
 dist/
+dist-test/
 .astro/
 
 # Testresultater

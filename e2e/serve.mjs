@@ -1,12 +1,16 @@
 // Statisk server til e2e: serverer dist/ som Cloudflare Pages, inkl. headerne fra dist/_headers (CSP m.m.),
 // så hele e2e-suiten kører med CSP håndhævet. `astro preview` sender ikke _headers.
-// Brug: node e2e/serve.mjs <port>
+// Brug: node e2e/serve.mjs <port> [mappe]   (standard: dist; dist-test er testbyggeriet med testkroge)
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 
-const DIST = join(process.cwd(), 'dist');
 const port = Number(process.argv[2] ?? 4324);
+const DIST = join(process.cwd(), process.argv[3] ?? 'dist');
+if (!existsSync(join(DIST, '_headers'))) {
+  console.error(`${DIST} findes ikke eller er ikke bygget. Kør npm run build (dist) og npm run build:test (dist-test).`);
+  process.exit(1);
+}
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',

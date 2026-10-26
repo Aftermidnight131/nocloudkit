@@ -1,10 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 import type { TestOptions } from './e2e/fixtures';
 
-// Kør `npm run build` først. Testene kører mod det statiske build via e2e/serve.mjs, der sender de samme headere
-// som Cloudflare Pages (dist/_headers), så hele suiten kører med CSP håndhævet. Egen port, så en kørende
+// Kør `npm run build` og `npm run build:test` først. Testene kører mod det statiske build via e2e/serve.mjs, der sender
+// de samme headere som Cloudflare Pages (dist/_headers), så hele suiten kører med CSP håndhævet. Egen port, så en kørende
 // `astro preview` (uden CSP) aldrig genbruges ved en fejl.
 const PORT = 4324;
+/** Testbyggeriet (dist-test/) med testkroge, fx til at slå Pro-salget til. Brug `TEST_BUILD_URL` fra e2e/fixtures.ts. */
+const TEST_BUILD_PORT = 4325;
 
 // Firefox kan ikke starte på udviklingsmaskinen (Windows-DLL), så Firefox-projekterne kører kun i CI
 // eller ved manuel kørsel med FIREFOX=1.
@@ -20,11 +22,10 @@ export default defineConfig<TestOptions>({
     baseURL: `http://localhost:${PORT}`,
     acceptDownloads: true,
   },
-  webServer: {
-    command: `node e2e/serve.mjs ${PORT}`,
-    port: PORT,
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    { command: `node e2e/serve.mjs ${PORT}`, port: PORT, reuseExistingServer: !process.env.CI },
+    { command: `node e2e/serve.mjs ${TEST_BUILD_PORT} dist-test`, port: TEST_BUILD_PORT, reuseExistingServer: !process.env.CI },
+  ],
   projects: [
     { name: 'chromium-desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'chromium-mobile', use: { ...devices['Pixel 7'], mobile: true } },

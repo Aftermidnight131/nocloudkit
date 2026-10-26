@@ -63,6 +63,9 @@ jobs:
       - name: Byg
         run: npx astro build
 
+      - name: Byg testudgaven (testkroge, dist-test)
+        run: npm run build:test
+
       - name: E2E-tests (Playwright, alle projekter inkl. Firefox)
         run: npm run test:e2e
 

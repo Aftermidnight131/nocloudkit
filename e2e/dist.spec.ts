@@ -107,6 +107,16 @@ test.describe('det byggede site', () => {
     for (const line of headers.split(/\r?\n/)) expect(line.length).toBeLessThan(2000);
   });
 
+  test('testkrogen for Pro findes kun i testbyggeriet (dist-test), aldrig i produktion (dist)', () => {
+    const text = (dir: string) =>
+      files(dir)
+        .filter((f) => /\.(js|html)$/.test(f))
+        .map((f) => readFileSync(f, 'utf8'))
+        .join('\n');
+    expect(text('dist')).not.toContain('__nocloudkitPro');
+    expect(text('dist-test')).toContain('__nocloudkitPro');
+  });
+
   test('robots.txt tillader alt og peger på sitemap.xml', () => {
     expect(readFileSync('dist/robots.txt', 'utf8')).toBe(`User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', SITE.url).href}\n`);
   });

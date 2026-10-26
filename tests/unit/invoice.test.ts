@@ -19,7 +19,7 @@ import { missingFields } from '../../src/lib/invoice/validate';
 import { BackupError, buildBackup, parseBackup, registerCsv, type InvoiceData } from '../../src/lib/invoice/backup';
 import { buildInvoicePdf, pdfFileName } from '../../src/lib/invoice/pdf';
 import { textWidth, wrapText } from '../../src/lib/pdf-text';
-import { FREE_LIMITS, canSaveMore, isPro, setProForTests } from '../../src/lib/pro';
+import { FREE_LIMITS, PRO_SALE_ACTIVE, canSaveMore, isPro, isSaleActive, setProForTests } from '../../src/lib/pro';
 
 const line = (o: Partial<Line>): Line => ({ description: 'Ydelse', quantity: 1, unit: 'stk.', unitPrice: 10000, discount: 0, vatRate: 25, ...o });
 
@@ -180,17 +180,28 @@ describe('CSV-oversigt over udstedte fakturaer', () => {
 
 describe('Pro-grænse', () => {
   afterEach(() => setProForTests(null));
-  it('gratis: 3 kunder og 5 produkter; Pro: ingen grænse', () => {
-    setProForTests(false);
+  it('salget er ikke aktivt: ingen grænser og ingen Pro', () => {
+    expect(PRO_SALE_ACTIVE).toBe(false);
+    expect(isSaleActive()).toBe(false);
+    expect(isPro()).toBe(false);
+    expect(canSaveMore('customers', 300)).toBe(true);
+    expect(canSaveMore('products', 300)).toBe(true);
+  });
+  it('med aktivt salg: gratis 3 kunder og 5 produkter; Pro: ingen grænse', () => {
+    setProForTests({ saleActive: true, pro: false });
     expect(isPro()).toBe(false);
     expect(FREE_LIMITS).toEqual({ customers: 3, products: 5 });
     expect(canSaveMore('customers', 2)).toBe(true);
     expect(canSaveMore('customers', 3)).toBe(false);
     expect(canSaveMore('products', 4)).toBe(true);
     expect(canSaveMore('products', 5)).toBe(false);
-    setProForTests(true);
+    setProForTests({ saleActive: true, pro: true });
     expect(canSaveMore('customers', 300)).toBe(true);
     expect(canSaveMore('products', 300)).toBe(true);
+  });
+  it('en licens uden aktivt salg giver ikke Pro', () => {
+    setProForTests({ saleActive: false, pro: true });
+    expect(isPro()).toBe(false);
   });
 });
 

@@ -35,9 +35,9 @@
   },
   "home": {
     "title": "NoCloudKit – gratis værktøjer, der kører i din browser",
-    "description": "Lav QR-koder, visitkort, stregkoder, favicons og e-mailsignaturer, og ryd op i CSV-filer – direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
+    "description": "Lav QR-koder, visitkort, stregkoder, fakturaer og e-mailsignaturer, og ryd op i CSV-filer – direkte i browseren. Intet uploades, ingen konto, ingen cookies.",
     "h1": "Værktøjer, der bliver på din enhed",
-    "lead": "Lav QR-koder, visitkort, stregkoder, favicons og e-mailsignaturer, og ryd op i CSV-filer – direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
+    "lead": "Lav QR-koder, visitkort, stregkoder, favicons, e-mailsignaturer, fakturaer og tilbud, og ryd op i CSV-filer – direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
     "benefits": [
       "Virker uden internet, når du først har besøgt siden",
       "Ingen vandmærker på det, du laver",
@@ -48,9 +48,9 @@
     "web-biz": {
       "name": "Web & Biz",
       "title": "Web & Biz – gratis værktøjer til små virksomheder | NoCloudKit",
-      "description": "QR-koder, visitkort, stregkoder, favicons, CSV-oprydning og e-mailsignaturer. Gratis og direkte i browseren – intet uploades.",
+      "description": "QR-koder, visitkort, stregkoder, favicons, CSV-oprydning, e-mailsignaturer, fakturaer og tilbud. Gratis og direkte i browseren – intet uploades.",
       "h1": "Web & Biz",
-      "lead": "Værktøjer til hjemmesiden og den daglige drift: QR-koder, visitkort, stregkoder, favicons, oprydning i CSV-filer og e-mailsignaturer."
+      "lead": "Værktøjer til hjemmesiden og den daglige drift: QR-koder, visitkort, stregkoder, favicons, oprydning i CSV-filer, e-mailsignaturer samt fakturaer og tilbud som PDF."
     }
   },
   "tools": {

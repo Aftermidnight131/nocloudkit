@@ -1,0 +1,74 @@
+# Suiterne – hvad de kan, og hvorfor de er bedre
+
+**Levende dokument.** Det er her, man ser hele produktet på én side. Vedligeholdes af Claude (chat) og Jakob; Claude Code retter ikke i det, men kan foreslå ændringer i rapporterne. Detaljerede værktøjslister og licensnoter: `docs/PWA-portefolje-2027.md` (historisk udgangspunkt fra 2026-10-24; dette dokument og `docs/BESLUTNINGER.md` går forud). Rækkefølge og status: `docs/ROADMAP.md`. Hver suite får sin egen spec i `docs/specs/` lige før den bygges.
+
+**Opdateret:** 2026-10-26
+
+## Ambitionen (Jakob, 2026-10-26)
+Hver suite skal være **den bedste i sin kategori** – ikke "endnu et godt gratis alternativ" – og have den bedst mulige chance for at give indtægt. Det betyder i praksis:
+- **Konkurrence-bar i hver spec:** de 3 stærkeste konkurrenter (trafik, pris, klager), hvad de gør dårligt, de 3–5 punkter vi *skal* vinde på (målbart: hastighed, ingen lofter, dansk kvalitet, garantier), og hvad vi bevidst ikke gør.
+- **Indtægtsvej i hver spec:** annoncer, Pro (engangskøb) eller begge, og hvad betalende brugere konkret får – også når salget først åbner senere.
+- **Gemini gennemgår hver spec, før den sendes til Claude Code**, og større rapporter undervejs (se `docs/OVERDRAGELSE.md`). Claude (chat) indarbejder forslagene, men siger fra, når et forslag er teknisk umuligt, ikke kan holdes som løfte eller strider mod en beslutning – og skriver hvorfor.
+- **Måling efter lancering:** Search Console og Cloudflare-statistik pr. værktøj efter 4–8 uger. "Bedst" bevises af placeringer og brug, ikke af specs; svage værktøjer forbedres eller fjernes.
+- **Bredde før dybde gælder stadig:** ambitionen hæver kvaliteten af hver første version, men gør dem ikke dobbelt så store. Ekstra funktioner, der ikke hjælper på placering eller indtægt i første version, skrives under "Senere".
+
+## Det fælles løfte (gælder alle suiter)
+Det er NoCloudKits forskel fra de store gratis værktøjssider. Skal holdes i hver suite:
+1. **Intet uploades.** Alt kører i brugerens browser; filer, navne og tal forlader ikke enheden. Undtagelser siges åbent (fx signaturens logo-URL).
+2. **Ingen abonnementsfælder.** Gratisversionen giver et rigtigt resultat uden vandmærke. Betaling er et engangskøb, og prisen vises, før brugeren går i gang.
+3. **Ingen udløb.** Det, man laver, virker for altid (statiske QR-koder, filer man selv ejer).
+4. **Ærlighed om grænser.** Siden siger, hvad værktøjet ikke kan, og hvor det er svagere end serverbaserede værktøjer.
+5. **Garantier vi kan stå inde for** (fx scan-tjek af QR-koder, tekst-PDF der kan læses af ATS).
+6. **Virker offline** efter første besøg, installérbar som app. Ingen cookies, ingen sporing ud over cookiefri Cloudflare-statistik.
+7. **Dansk og engelsk fra start**, og dansk der lyder dansk. Svag dansk konkurrence er en fordel i flere suiter.
+
+## Oversigt
+| # | Suite | Til hvem | Første version (5–6 værktøjer) | Vores forskel i én sætning | Indtægt | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Web & Biz | Små virksomheder | QR, vCard, stregkoder, favicon, CSV-renser, e-mailsignatur (+ faktura) | QR-koder der aldrig deaktiveres, med scan-garanti | Pro + annoncer | v1 færdig, faktura i gang |
+| 2 | ClassKit | Lærere, trænere, plejehjem | Navnehjul, holdinddeler, timer, terning/mønt, tilfældigt tal, bankoplader, ord-bingo | Elevnavne forlader aldrig lærerens computer; dansk banko | Annoncer; Pro (ca. 149 kr.) og skolelicens senere | Spec klar |
+| 3 | DevKit | Udviklere | JSON, Base64, JWT, hash, UUID/ULID, Unix-tidsstempel | Følsomme data (JWT, nøgler, certifikater) sendes aldrig til en server | Annoncer | Spec klar |
+| 4 | Beregner Norden | DK (senere NO/SE) | Moms/avance, nettoløn, lån, renters rente, procent, helligdage | Danske satser med "gældende pr."-dato og regneeksempel; svag dansk konkurrence | Annoncer | Planlagt |
+| 5 | CareerKit | Jobsøgere | CV-bygger, ansøgning, ATS-match, tracker, interviewforberedelse | Ærlig engangspris i stedet for 1,95 $-prøve, der bliver til 24,95 $/md | Pro ca. 149 kr. | Planlagt |
+| 6 | BrainBox | Puzzle-spillere | Sudoku, nonogram, ordsøgning, daglig udfordring | Opgaver med garanteret én løsning, ingen annoncer under spillet, offline | Annoncer | Planlagt |
+| 7 | TypeLab | Elever, kontorfolk | Hastighedstest, 10-finger-kursus på dansk, æøå-træning | Struktureret dansk kursus (Monkeytype har testen, ikke kurset) | Annoncer + Pro | Planlagt |
+| 8 | Fil & PDF | Alle | Saml/opdel, komprimér, PDF↔billeder, underskriv, overstregning | Dine dokumenter uploades ikke (iLovePDF m.fl. kræver upload) | Annoncer + Pro | Planlagt |
+| 9 | CreatorBox | Sælgere, SoMe | Baggrundsfjerner, screenshot-beautifier, resizer, komprimering | Baggrundsfjerning uden betaling pr. billede (remove.bg) | Pro | Planlagt |
+| 10 | AudioLab | Musikere, podcastere | Trimmer, pitch/tempo, BPM/toneart, støjfjerner (stems som Pro) | Lyd uploades ikke; hurtig og privat, ikke "bedst" | Pro | Planlagt (tung, AI) |
+| 11 | Text & Study | Studerende | Transskribering, OCR, LIX, flashcards | Tale og tekst behandles lokalt; LIX er sjældent gratis | Pro | Kandidat – valider søgeord først |
+
+Fravalgt: MakerKit, PrivacyVault som selvstændig suite (bedste værktøjer flyttet til Fil & PDF), pasfoto-PWA.
+
+## Hvor vi er bedre – og hvor vi ikke er
+Konkurrenceanalysen nedenfor er et udgangspunkt fra porteføljedokumentet. **Før hver suite bygges, undersøges konkurrenter, priser og klager konkret** (regel fra 2026-10-24) og skrives ind i suitens spec og her.
+
+**Web & Biz.** Bedre: konkurrenternes "gratis" dynamiske QR-koder deaktiveres efter prøveperioden (dokumenteret på Trustpilot); vores er statiske, scan-tjekkede og udløber aldrig. UTM-bygger fjerner argumentet for dynamiske koder (måling). Svagere: ingen scanningsstatistik i selve værktøjet; fakturaen er ikke et bogføringssystem.
+
+**ClassKit** (undersøgt 2026-10-26, se `docs/specs/classkit-spec.md`). Wordwall giver kun 3 egne aktiviteter gratis og ingen udskrift; Classroomscreen koster ca. 30 $ pr. lærer pr. år; dansk søgning på navnehjul domineres af maskinoversatte sider, og der er ingen god dansk bankoplade-generator. Bedre: elevnavne bliver på lærerens enhed (stærkt over for skoler og GDPR-bevidste lærere), tavletilstand i alle værktøjer, dansk bankoplade med opråber og pladetjek. Svagere: Wheel of Names og Wordwall er etablerede og har funktioner med flere enheder (elevernes egne telefoner), som kræver server – dem laver vi ikke.
+
+**DevKit** (undersøgt 2026-10-26, se `docs/specs/devkit-spec.md`). I nov. 2025 viste watchTowr, at jsonformatter.org og codebeautify.org havde lagt over 80.000 indsatte tekster med adgangskoder og nøgler frit tilgængeligt via deres gem-funktion. IT-Tools og CyberChef kører også i browseren og er stærke på funktioner (IT-Tools er GPL – ingen kode må kopieres). Bedre: JWT, certifikater og hemmeligheder indsættes ofte i online-værktøjer, der kan logge dem – hos os forlader de aldrig browseren (passer til NWS' sikkerhedsprofil). Vi har bevidst ingen gem- eller del-funktion. Svagere: kategorien er mættet og gratis, og lokale alternativer findes; vi konkurrerer på tillid, forklarende sider pr. værktøj og ingen reklamestøj, ikke på funktioner. Forventning: trafik og tillid, ikke salg.
+
+**Beregner Norden.** Bedre: danske regler og satser med dato for, hvornår de gælder, formel og regneeksempel; reklamefrit layout. Svagere: løn og skat er vejledende; satser skal vedligeholdes hver januar.
+
+**CareerKit.** Bedre: pris vist før start, rigtig PDF gratis, kun tekstbaserede PDF'er (ATS kan læse dem), CV'et ligger hos brugeren. Svagere: ingen AI-skrivehjælp fra server; færre skabeloner end de store.
+
+**BrainBox.** Bedre: entydige løsninger, daglig udfordring uden konto, offline, annoncer kun mellem opgaver. Svagere: sudoku.com m.fl. har enorm vanetrafik; vi skal vinde på dansk og på specifikke puzzletyper.
+
+**TypeLab.** Bedre: dansk 10-finger-kursus med æøå og nordisk layout; lærertilstand uden elevkonti. Svagere: Monkeytype ejer hastighedstesten; diplomet kan ikke verificeres og må ikke kaldes certifikat.
+
+**Fil & PDF.** Bedre: dokumenter uploades ikke; overstregning testes, så teksten ikke kan genskabes. Svagere: komprimering bliver svagere end hos serverbaserede værktøjer (Ghostscript er AGPL); "PDF til Word" kan ikke laves i god kvalitet lokalt – skrives ærligt.
+
+**CreatorBox.** Bedre: ingen betaling pr. billede, batch, intet upload. Svagere: modelkvalitet afhænger af licensfrie modeller (BiRefNet/U²-Net), og tunge modeller kræver en god computer.
+
+**AudioLab.** Bedre: intet upload, ingen ventekø. Svagere: vokal-opdeling i browseren skal kvalitetstestes mod vocalremover.org; er den dårligere, sælges den som "hurtig og privat".
+
+**Text & Study.** Bedre: tale behandles lokalt (ikke Web Speech, der sender lyd til Google). Svagere: små Whisper-modeller er svage på dansk; markedet er ikke målt.
+
+## Tværgående regler, der gælder ved hver ny suite
+- Kun MIT, Apache-2.0, BSD, ISC i det, der sendes til browseren. Licenstjek i CI.
+- Ét værktøj = én URL med egen tekst, "Sådan gør du", FAQ og JSON-LD. Krydslinks til beslægtede værktøjer i andre suiter.
+- Backup-fil (eksport/import) i alle værktøjer, der gemmer data.
+- Ingen andre sites' varemærker i navne eller URL'er (fx Camelot, Bionic Reading, Wheel of Names). Suitenavne tjekkes før lancering; ClassKit, AudioLab, CreatorBox og TypeLab er sandsynligvis i brug andre steder og bruges derfor kun som visningsnavne.
+- CSP og sikkerhedsheadere gælder; koden rettes, ikke politikken.
+- Ingen låse før Pro kan købes: grænser håndhæves ikke, og Pro-funktioner vises ikke, så længe salget ikke er aktivt (ét fælles flag).
+- Betaling bygges først, når der er trafik. Foreløbigt førstevalg: Stripe Managed Payments (sælger over for kunden og håndterer moms), Paddle som reserve, salg under NWS' CVR. Revisor konsulteres før første salg.

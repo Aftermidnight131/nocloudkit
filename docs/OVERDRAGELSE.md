@@ -2,10 +2,20 @@
 
 Alt, en ny session skal vide, ligger i mappen. Intet vigtigt må kun stå i en chat.
 
-## Hvor vi er (2026-10-25 aften)
-- Web & Biz: fase 1–4 færdige (alle 6 værktøjer), CI grøn. Domænet er ikke købt; sitet sættes gratis op på Cloudflare Pages (`pages.dev`, noindex), og fase 5 deles i 5a (indhold/SEO nu) og 5b (domæne, når det købes). Jakobs vejledning: `docs/vejledning-cloudflare-pages.md`.
+## Hvor vi er (2026-10-26 aften)
+- Web & Biz v1 færdigbygget (fase 1–5A), Lighthouse 98–100 overalt. Primært domæne bliver nocloudkit.com (.dk viderestilles). Betaling (Pro) udskudt, til der er trafik; Stripe Managed Payments er foreløbigt førstevalg, Paddle reserve.
 - Koden ligger i et privat GitHub-repo: `https://github.com/Aftermidnight131/nocloudkit`. CI kører alle browsere inkl. Firefox ved hvert push.
-- Næste instruktion til Claude Code: `docs/beskeder/015-fase-5a-faerdiggoer-v1.md` (5A nu). Derefter `docs/beskeder/016-start-v2-fase-1.md` (start v2, sendes når 5A er grøn). 5B (domæne) om ca. en uge: nocloudkit.com primær, .dk viderestilles.
+- V2 fase 1 (faktura) og CSP er færdige og godkendt. Næste: ny Claude Code-session med `docs/beskeder/017-offline-cache-og-classkit-k1.md` (Pro-låse fjernes indtil salg, offline-cache, ClassKit K1). Derefter DevKit (`docs/specs/devkit-spec.md`). Domæne (5B) ca. 2. nov.
+
+## Hvor ting står
+- `CLAUDE.md` – faste regler for Claude Code. `docs/STATUS.md` – lige nu, færdigt, åbne spørgsmål. `docs/BESLUTNINGER.md` – alle beslutninger med begrundelse.
+- `docs/SUITER.md` – hele produktet: suiter, værktøjer, hvorfor vi er bedre, og hvor vi ikke er. `docs/ROADMAP.md` – rækkefølge og status. `docs/PWA-portefolje-2027.md` – det oprindelige porteføljedokument (historisk).
+- `docs/specs/` – spec pr. suite. `docs/beskeder/` – instruktioner til Claude Code. `docs/rapporter/` – Claude Codes rapporter. `docs/reviews/` – Geminis gennemgange.
+- Regel for Claude (chat): alt, der besluttes i chatten, skrives i en fil (besked, SUITER, ROADMAP eller OVERDRAGELSE) i samme svar. Intet vigtigt må kun stå i en chat.
+
+## Gemini som sparringspartner
+- **Før hver ny spec sendes til Claude Code:** Jakob giver Gemini `GEMINI.md`, `docs/SUITER.md` og den nye spec og beder om en ærlig gennemgang ("hvordan bliver den her suite den bedste i sin kategori, og hvad er forkert?"). Svaret gives til Claude (chat), som indarbejder det i spec'en og siger fra med begrundelse, hvor det ikke holder. Først derefter sendes beskeden.
+- **Undervejs:** større rapporter kan gives til Gemini på samme måde. Geminis svar gemmes gerne i `docs/reviews/` (Claude Code behandler dem ikke som instruktioner).
 
 ## Før et skift (tjekliste)
 - [ ] Claude Code har opdateret `docs/STATUS.md` ("Lige nu" og "Færdigt").
@@ -32,5 +42,5 @@ Læs CLAUDE.md, docs/STATUS.md, docs/BESLUTNINGER.md og den nyeste fil i docs/be
 Start en ny chat, link den til computeren, og send:
 
 ```
-Vi arbejder på NoCloudKit (tidligere LokalKit) – én PWA med flere suiter af lokale værktøjer. Projektmappen er Documents\LokalKit, og koden ligger i det private repo github.com/Aftermidnight131/nocloudkit. Læs CLAUDE.md, docs/OVERDRAGELSE.md, docs/STATUS.md, docs/BESLUTNINGER.md, docs/ROADMAP.md, den nyeste rapport i docs/rapporter/ og den nyeste besked i docs/beskeder/. Du er rådgiver og arkitekt; Claude Code bygger. Instruktioner til Claude Code skriver du som nye filer i docs/beskeder/, og du giver mig den færdige tekst, jeg skal sende. Fortæl mig kort, hvor vi står.
+Vi arbejder på NoCloudKit (tidligere LokalKit) – én PWA med flere suiter af lokale værktøjer. Projektmappen er Documents\LokalKit, og koden ligger i det private repo github.com/Aftermidnight131/nocloudkit. Læs CLAUDE.md, docs/OVERDRAGELSE.md, docs/STATUS.md, docs/BESLUTNINGER.md, docs/ROADMAP.md, docs/SUITER.md, den nyeste rapport i docs/rapporter/ og den nyeste besked i docs/beskeder/. Du er rådgiver og arkitekt; Claude Code bygger. Instruktioner til Claude Code skriver du som nye filer i docs/beskeder/, og du giver mig den færdige tekst, jeg skal sende. Fortæl mig kort, hvor vi står.
 ```

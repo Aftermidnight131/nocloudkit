@@ -35,9 +35,9 @@
   },
   "home": {
     "title": "NoCloudKit – free tools that run in your browser",
-    "description": "Create QR codes, business cards, barcodes, favicons and email signatures, and clean up CSV files – right in your browser. Nothing is uploaded, no account and no cookies.",
+    "description": "Create QR codes, business cards, barcodes, invoices and email signatures, and clean up CSV files – right in your browser. Nothing uploaded, no account, no cookies.",
     "h1": "Tools that stay on your device",
-    "lead": "Create QR codes, business cards, barcodes, favicons and email signatures, and clean up CSV files – right in your browser. Nothing is uploaded, no account and no cookies.",
+    "lead": "Create QR codes, business cards, barcodes, favicons, email signatures, invoices and quotes, and clean up CSV files – right in your browser. Nothing is uploaded, no account and no cookies.",
     "benefits": [
       "Works offline once you have visited the site",
       "No watermarks on what you create",
@@ -48,9 +48,9 @@
     "web-biz": {
       "name": "Web & Biz",
       "title": "Web & Biz – free tools for small businesses | NoCloudKit",
-      "description": "QR codes, business cards, barcodes, favicons, CSV clean-up and email signatures. Free and right in your browser – nothing is uploaded.",
+      "description": "QR codes, business cards, barcodes, favicons, CSV clean-up, email signatures, invoices and quotes. Free and right in your browser – nothing is uploaded.",
       "h1": "Web & Biz",
-      "lead": "Tools for your website and day-to-day business: QR codes, business cards, barcodes, favicons, CSV clean-up and email signatures."
+      "lead": "Tools for your website and day-to-day business: QR codes, business cards, barcodes, favicons, CSV clean-up, email signatures, and invoices and quotes as PDF."
     }
   },
   "tools": {

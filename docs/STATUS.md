@@ -2,11 +2,11 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-10-26 af Claude Code (STOP efter V2 fase 1, besked 016)
+**Sidst opdateret:** 2026-10-26 af Claude Code (besked 017, punkt 0: Pro-flag og faktura i Web & Biz)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
-- **Suite i arbejde:** Web & Biz v2. v1 (6 værktøjer) er færdig og venter kun på domænet (5B, `docs/LANCERING.md`). V2 fase 1 er bygget: faktura og tilbud (`docs/rapporter/v2-fase-1.md`). Næste: V2 fase 2 (QR-skilte, UTM-bygger, etiketark) efter "fortsæt".
+- **Suite i arbejde:** Web & Biz' første version er færdig med 7 værktøjer (v1 + faktura og tilbud) og venter kun på domænet (5B, `docs/LANCERING.md`). Pro er ikke til salg (`PRO_SALE_ACTIVE = false`): ingen grænser og ingen Pro-funktioner vises. Ny rækkefølge (besked 017): offline-cache til mange suiter → ClassKit (K1–K3) → DevKit → Beregner Norden → CareerKit. Web & Biz v2 fase 2–4 venter, til der er trafik.
 - **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI-kørslerne efter 5A kendes ikke endnu. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
 - **Venter på Jakob (STOP efter V2 fase 1):** test af fakturaen med rigtige data, CI-resultatet, pages.dev-adressen og domænekøbet (`.com` primært, `.dk` viderestilles).
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
@@ -44,7 +44,7 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 12. pages.dev-adressen, så noindex, CSP og 200-svar kan kontrolleres på rigtig hosting.
 13. ~~CSP-forslaget~~ Godkendt og slået til (besked 016).
 14. Test af fakturaen med rigtige data (PDF i bogføringsprogrammet eller hos revisor).
-15. Testkrogen `window.__nocloudkitPro` skal fjernes i V2 fase 4.
+15. ~~Testkrogen `window.__nocloudkitPro` skal fjernes~~ Findes nu kun i testbyggeriet (besked 017).
 
 ## Åbne tekniske punkter (byg ikke nu)
 - **Workbox** precacher alle sider og al JS. Før suite nr. 2 skal HTML og værktøjsspecifik JS over på runtime-caching, så første besøg ikke henter hele sitet.

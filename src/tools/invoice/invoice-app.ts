@@ -29,7 +29,7 @@ import { missingFields, usedLines, type MissingField } from '../../lib/invoice/v
 import { BackupError, buildBackup, parseBackup, registerCsv, type InvoiceData } from '../../lib/invoice/backup';
 import { openStore, type InvoiceStore, type Meta } from '../../lib/invoice/store';
 import { buildInvoicePdf, pdfFileName, type Logo } from '../../lib/invoice/pdf';
-import { canSaveMore, isPro } from '../../lib/pro';
+import { canSaveMore, isPro, isSaleActive, revealProOnly } from '../../lib/pro';
 import { download, resetFields } from '../../lib/browser';
 import { readImageFile } from '../../lib/image-file';
 import { normalizeHex } from '../../lib/qr/contrast';
@@ -62,6 +62,7 @@ const today = () => {
 
 export function initInvoiceTool(root: HTMLElement): void {
   resetFields(root);
+  revealProOnly(root);
   const t = JSON.parse(root.dataset.strings ?? '{}') as Strings;
   const lang = (root.dataset.lang ?? 'da') as DocLang;
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
@@ -289,7 +290,7 @@ export function initInvoiceTool(root: HTMLElement): void {
     note('[data-register-count]', fmt(t.registerCount, { n: data.register.length }));
     const pro = isPro();
     registerButton.disabled = !pro || data.register.length === 0;
-    $<HTMLElement>('[data-register-locked]').hidden = pro;
+    $<HTMLElement>('[data-register-locked]').hidden = !isSaleActive() || pro;
   }
 
   function renderBackupReminder() {
@@ -351,7 +352,7 @@ export function initInvoiceTool(root: HTMLElement): void {
       r.checked = r.value === s.template;
       r.disabled = !!r.dataset.pro && !isPro();
     }
-    $<HTMLElement>('[data-template-locked]').hidden = isPro();
+    $<HTMLElement>('[data-template-locked]').hidden = !isSaleActive() || isPro();
     syncSettingsUi();
     renderLogo();
   }

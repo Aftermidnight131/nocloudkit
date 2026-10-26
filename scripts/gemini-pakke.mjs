@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync, mkdirSync, writeFileSync, existsSy
 import { join, relative, extname } from 'node:path';
 
 const root = process.cwd();
-const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.astro', 'test-results', 'playwright-report', 'gemini-pakke', '.claude']);
+const SKIP_DIRS = new Set(['node_modules', 'dist', 'dist-test', '.git', '.astro', 'test-results', 'playwright-report', 'gemini-pakke', '.claude']);
 const SKIP_FILES = new Set(['package-lock.json']);
 const TEXT_EXT = new Set(['.ts', '.mts', '.js', '.mjs', '.astro', '.json', '.css', '.md', '.svg', '.html', '.txt', '.webmanifest']);
 

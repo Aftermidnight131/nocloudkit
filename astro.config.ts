@@ -5,13 +5,19 @@ import da from './src/i18n/da.json';
 import { fileURLToPath } from 'node:url';
 import { writeHeaders } from './scripts/csp.mjs';
 
+// Testbyggeri (npm run build:test): samme site med testkroge (fx Pro-krogen i src/lib/pro.ts) i dist-test/.
+// Produktionsbyggeriet i dist/ har ingen testkroge; det sikrer e2e/dist.spec.ts.
+const testHooks = process.env.NOCLOUDKIT_TEST_HOOKS === '1';
+
 export default defineConfig({
   site: SITE.url,
   output: 'static',
+  outDir: testHooks ? './dist-test' : './dist',
   trailingSlash: 'always',
   build: { format: 'directory' },
   // Ingen billedoptimering ved build: sharp (LGPL) må ikke tages i brug.
   image: { service: passthroughImageService() },
+  vite: { define: { __NOCLOUDKIT_TEST_HOOKS__: JSON.stringify(testHooks) } },
   integrations: [
     // CSP og sikkerhedsheadere i dist/_headers (scripts/csp.mjs), beregnet af de færdige HTML-filer.
     {

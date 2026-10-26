@@ -209,11 +209,14 @@ const strings = { ...ui, limits: FREE_LIMITS };
     <ul class="docs" data-docs></ul>
     <p class="field-hint" data-docs-empty>{ui.docsEmpty}</p>
 
-    <h2 class="side-heading">{ui.registerHeading} <span class="pro-badge">{ui.pro.badge}</span></h2>
-    <p class="field-hint" data-register-count></p>
-    <button type="button" class="btn btn-secondary" data-register-csv aria-describedby="inv-register-hint">{ui.registerCsv}</button>
-    <p class="field-hint" id="inv-register-hint">{ui.registerHint}</p>
-    <p class="field-hint pro-text" data-register-locked hidden>{ui.pro.locked}. {ui.pro.text}</p>
+    <!-- Pro-funktion: vises først, når Pro kan købes (src/lib/pro.ts, besked 017). -->
+    <div data-pro-only hidden>
+      <h2 class="side-heading">{ui.registerHeading} <span class="pro-badge">{ui.pro.badge}</span></h2>
+      <p class="field-hint" data-register-count></p>
+      <button type="button" class="btn btn-secondary" data-register-csv aria-describedby="inv-register-hint">{ui.registerCsv}</button>
+      <p class="field-hint" id="inv-register-hint">{ui.registerHint}</p>
+      <p class="field-hint pro-text" data-register-locked hidden>{ui.pro.locked}. {ui.pro.text}</p>
+    </div>
   </section>
 
   <ToolSettings summary={s.summary} data-settings>
@@ -332,7 +335,7 @@ const strings = { ...ui, limits: FREE_LIMITS };
             <div class="seg">
               {
                 TEMPLATES.map((t) => (
-                  <label>
+                  <label data-pro-only={FREE_TEMPLATES.includes(t) ? undefined : true} hidden={!FREE_TEMPLATES.includes(t)}>
                     <input type="radio" name="template" value={t} checked={t === d.template} data-pro={FREE_TEMPLATES.includes(t) ? undefined : 'true'} autocomplete="off" />
                     <span>
                       {s.templates[t]}

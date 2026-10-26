@@ -120,3 +120,7 @@ Valider, at felterne er udfyldt, før PDF kan hentes, og fortæl tydeligt, hvad 
 - Landingstekster, "Sådan gør du" og FAQ for værktøj 7–9 på dansk og engelsk (samme mønster som de første 6).
 - Opdater suite-siden, menuen, footeren og sitemap.
 - Lighthouse ≥ 90 i alle fire kategorier på de nye sider.
+
+## Noteret efter V2 fase 1 (2026-10-26)
+- **Kreditnota** mangler og bør komme tidligt, når Web & Biz udbygges: en faktura må ikke rettes eller slettes, efter den er sendt – den krediteres. Registret har allerede feltet "Type".
+- Sletning/arkivering af gamle dokumenter.

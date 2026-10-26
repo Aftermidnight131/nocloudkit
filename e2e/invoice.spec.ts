@@ -1,5 +1,5 @@
 import { type Page } from '@playwright/test';
-import { expect, test } from './fixtures';
+import { TEST_BUILD_URL, expect, test } from './fixtures';
 import da from '../src/i18n/da.json' with { type: 'json' };
 import { downloadVia, readDownload } from './helpers';
 
@@ -58,8 +58,9 @@ async function pdfText(bytes: Buffer): Promise<string> {
   return out.join('\n');
 }
 
-/** Sætter testkrogen for Pro (svarer til isPro() = true), før siden indlæses. */
-const asPro = (page: Page) => page.addInitScript(() => ((window as unknown as { __nocloudkitPro: boolean }).__nocloudkitPro = true));
+/** Slår Pro-salget til via testkrogen (kun i testbyggeriet), før siden indlæses; `pro` svarer til en købt licens. */
+const withSale = (page: Page, pro: boolean) =>
+  page.addInitScript((p) => ((window as unknown as { __nocloudkitPro: object }).__nocloudkitPro = { saleActive: true, pro: p }), pro);
 
 test.describe('Faktura og tilbud', () => {
   test.beforeEach(async ({ page }) => {
@@ -158,31 +159,29 @@ test.describe('Faktura og tilbud', () => {
     expect(text).not.toContain('Moms 25 %');
   });
 
-  test('gratis: 3 gemte kunder og 5 gemte produkter; ved grænsen en rolig Pro-besked, og fakturaen kan stadig laves', async ({ page }) => {
-    for (const n of [1, 2, 3, 4]) {
+  test('Pro er ikke til salg: ingen grænser, ingen Pro-mærker og ingen Pro-funktioner', async ({ page }) => {
+    for (const n of [1, 2, 3, 4, 5]) {
       await page.locator('[data-customer-pick]').selectOption('');
       await fillCustomer(page, `Kunde ${n}`);
       await page.getByRole('button', { name: ui.saveCustomer }).click();
-      if (n < 4) await expect(page.locator('[data-customer-note]')).toHaveText(ui.customerSaved);
+      await expect(page.locator('[data-customer-note]')).toHaveText(ui.customerSaved);
     }
-    await expect(page.locator('[data-limit="customers"]')).toBeVisible();
-    await expect(page.locator('[data-limit="customers"]')).toContainText(ui.pro.customersLimit.replace('{n}', '3'));
-    await expect(page.locator('[data-customer-pick] option')).toHaveCount(4); // "Vælg …" + 3
-    for (let i = 0; i < 6; i++) {
+    await expect(page.locator('[data-customer-pick] option')).toHaveCount(6); // "Vælg …" + 5
+    for (let i = 0; i < 7; i++) {
       if (i > 0) await page.getByRole('button', { name: ui.addLine }).click();
       await fillLine(page, i, { description: `Produkt ${i + 1}`, unitPrice: '100' });
       await page.locator(`#inv-line-${i}-description`).locator('xpath=ancestor::*[@data-line]').getByRole('button', { name: ui.saveProduct }).click();
     }
-    await expect(page.locator('[data-limit="products"]')).toBeVisible();
-    await expect(page.locator('[data-product-pick] option')).toHaveCount(6); // "Indsæt …" + 5
-    // Kunden og linjerne står stadig på fakturaen; kun gemningen er begrænset.
-    await expect(page.locator('#inv-customer-name')).toHaveValue('Kunde 4');
-    await expect(page.locator('#inv-line-5-description')).toHaveValue('Produkt 6');
-    // En gemt kunde kan stadig redigeres.
-    await page.locator('[data-customer-pick]').selectOption({ label: 'Kunde 1' });
-    await page.locator('#inv-customer-address').fill('Ny adresse 2');
-    await page.getByRole('button', { name: ui.saveCustomer }).click();
-    await expect(page.locator('[data-customer-note]')).toHaveText(ui.customerSaved);
+    await expect(page.locator('[data-product-pick] option')).toHaveCount(8); // "Indsæt …" + 7
+    await expect(page.locator('[data-limit]')).toHaveCount(2);
+    for (const box of await page.locator('[data-limit]').all()) await expect(box).toBeHidden();
+    await openSettings(page);
+    // Kun de to gratis skabeloner, ingen CSV-oversigt og intet synligt Pro-mærke eller "kræver Pro".
+    await expect(page.locator('input[name="template"]:visible')).toHaveCount(2);
+    await expect(page.locator('input[name="template"][value="modern"]')).toBeHidden();
+    await expect(page.locator('[data-register-csv]')).toBeHidden();
+    await expect(page.locator('.pro-badge:visible')).toHaveCount(0);
+    await expect(page.locator('.pro-text:visible')).toHaveCount(0);
   });
 
   test('gemt produkt indsættes som linje', async ({ page }) => {
@@ -192,16 +191,6 @@ test.describe('Faktura og tilbud', () => {
     await page.locator('[data-product-pick]').selectOption({ label: 'Timepris – 650,00' });
     await expect(page.locator('#inv-line-1-description')).toHaveValue('Timepris');
     await expect(page.locator('#inv-line-1-unitPrice')).toHaveValue('650,00');
-  });
-
-  test('Pro-skabeloner og CSV-oversigten er låst med Pro-mærke uden Pro', async ({ page }) => {
-    await openSettings(page);
-    await expect(page.locator('input[name="template"][value="modern"]')).toBeDisabled();
-    await expect(page.locator('input[name="template"][value="compact"]')).toBeDisabled();
-    await expect(page.locator('input[name="template"][value="minimal"]')).toBeEnabled();
-    await expect(page.locator('[data-template-locked]')).toBeVisible();
-    await expect(page.locator('[data-register-csv]')).toBeDisabled();
-    await expect(page.locator('[data-register-locked]')).toBeVisible();
   });
 
   test('backup: gem → slet alt → indlæs giver identisk indhold; påmindelse før første backup', async ({ page, context }) => {
@@ -227,60 +216,110 @@ test.describe('Faktura og tilbud', () => {
     await fresh.close();
   });
 
-  test('backup med flere kunder end grænsen indlæses fuldt ud', async ({ page }) => {
-    const customers = Array.from({ length: 7 }, (_, i) => ({ id: `c${i}`, name: `Pro-kunde ${i}`, address: 'Vej 1', cvr: '', email: '', phone: '' }));
-    const backup = { format: 'nocloudkit-faktura', version: 1, createdAt: new Date().toISOString(), customers, products: [], docs: [], register: [] };
-    await page.locator('#inv-backup-file').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
-    await expect(page.locator('[data-customer-pick] option')).toHaveCount(8);
-    // Ingen nye ud over grænsen, men intet slettes.
-    await page.locator('[data-customer-pick]').selectOption('');
-    await fillCustomer(page, 'Ny kunde');
-    await page.getByRole('button', { name: ui.saveCustomer }).click();
-    await expect(page.locator('[data-limit="customers"]')).toBeVisible();
-    await expect(page.locator('[data-customer-pick] option')).toHaveCount(8);
-  });
-
   test('ugyldig backup giver en besked og ændrer intet', async ({ page }) => {
     await page.locator('#inv-backup-file').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"format":"andet"}') });
     await expect(page.locator('[data-backup-note]')).toContainText(ui.msg.backupError.replace(': {reason}', ''));
   });
 });
 
-test.describe('Faktura og tilbud med Pro (testkrog)', () => {
-  test('ingen grænse for kunder, Pro-skabeloner og CSV-oversigt med danske decimaler, datoer, æøå og totaler', async ({ page }) => {
-    await asPro(page);
-    await page.goto(PATH);
-    await ready(page);
-    for (const n of [1, 2, 3, 4, 5]) {
-      await page.locator('[data-customer-pick]').selectOption('');
-      await fillCustomer(page, `Kunde ${n}`);
+// Grænser og Pro-funktioner, som de bliver, når salget åbner. Kører mod testbyggeriet (dist-test), hvor testkrogen findes.
+test.describe('Faktura og tilbud med aktivt Pro-salg (testbyggeri)', () => {
+  test.use({ baseURL: TEST_BUILD_URL });
+
+  test.describe('uden Pro', () => {
+    test.beforeEach(async ({ page }) => {
+      await withSale(page, false);
+      await page.goto(PATH);
+      await ready(page);
+    });
+
+    test('gratis: 3 gemte kunder og 5 gemte produkter; ved grænsen en rolig Pro-besked, og fakturaen kan stadig laves', async ({ page }) => {
+      for (const n of [1, 2, 3, 4]) {
+        await page.locator('[data-customer-pick]').selectOption('');
+        await fillCustomer(page, `Kunde ${n}`);
+        await page.getByRole('button', { name: ui.saveCustomer }).click();
+        if (n < 4) await expect(page.locator('[data-customer-note]')).toHaveText(ui.customerSaved);
+      }
+      await expect(page.locator('[data-limit="customers"]')).toBeVisible();
+      await expect(page.locator('[data-limit="customers"]')).toContainText(ui.pro.customersLimit.replace('{n}', '3'));
+      await expect(page.locator('[data-customer-pick] option')).toHaveCount(4); // "Vælg …" + 3
+      for (let i = 0; i < 6; i++) {
+        if (i > 0) await page.getByRole('button', { name: ui.addLine }).click();
+        await fillLine(page, i, { description: `Produkt ${i + 1}`, unitPrice: '100' });
+        await page.locator(`#inv-line-${i}-description`).locator('xpath=ancestor::*[@data-line]').getByRole('button', { name: ui.saveProduct }).click();
+      }
+      await expect(page.locator('[data-limit="products"]')).toBeVisible();
+      await expect(page.locator('[data-product-pick] option')).toHaveCount(6); // "Indsæt …" + 5
+      // Kunden og linjerne står stadig på fakturaen; kun gemningen er begrænset.
+      await expect(page.locator('#inv-customer-name')).toHaveValue('Kunde 4');
+      await expect(page.locator('#inv-line-5-description')).toHaveValue('Produkt 6');
+      // En gemt kunde kan stadig redigeres.
+      await page.locator('[data-customer-pick]').selectOption({ label: 'Kunde 1' });
+      await page.locator('#inv-customer-address').fill('Ny adresse 2');
       await page.getByRole('button', { name: ui.saveCustomer }).click();
-    }
-    await expect(page.locator('[data-customer-pick] option')).toHaveCount(6);
-    await expect(page.locator('[data-limit="customers"]')).toBeHidden();
-    await openSettings(page);
-    await expect(page.locator('input[name="template"][value="modern"]')).toBeEnabled();
-    await page.locator('input[name="template"][value="modern"]').check({ force: true });
+      await expect(page.locator('[data-customer-note]')).toHaveText(ui.customerSaved);
+    });
 
-    await completeInvoice(page);
-    await fillCustomer(page, 'Åben Butik; "Ø"');
-    await page.locator('#inv-number').fill('2027-001');
-    await page.locator('#inv-date').fill('2027-01-15');
-    await Promise.all([page.waitForEvent('download'), pdfButton(page).click()]);
-    await page.getByRole('button', { name: ui.newInvoice }).click();
-    await fillCustomer(page, 'Ærø Café');
-    await fillLine(page, 0, { description: 'Kaffe', unitPrice: '1.000,50' });
-    await page.locator('#inv-number').fill('2027-002');
-    await page.locator('#inv-date').fill('2027-02-01');
-    await Promise.all([page.waitForEvent('download'), pdfButton(page).click()]);
+    test('Pro-skabeloner og CSV-oversigten er låst med Pro-mærke uden Pro', async ({ page }) => {
+      await openSettings(page);
+      await expect(page.locator('input[name="template"][value="modern"]')).toBeDisabled();
+      await expect(page.locator('input[name="template"][value="compact"]')).toBeDisabled();
+      await expect(page.locator('input[name="template"][value="minimal"]')).toBeEnabled();
+      await expect(page.locator('[data-template-locked]')).toBeVisible();
+      await expect(page.locator('[data-register-csv]')).toBeDisabled();
+      await expect(page.locator('[data-register-locked]')).toBeVisible();
+    });
 
-    await expect(page.locator('[data-register-csv]')).toBeEnabled();
-    const csv = (await downloadVia(page, page.locator('[data-register-csv]'))).toString('utf8');
-    const rows = csv.replace(/^﻿/, '').trim().split('\r\n');
-    expect(rows[0]).toBe('Fakturanr.;Dato;Kunde;Beløb ekskl. moms;Moms;I alt;Valuta;Type');
-    expect(rows[1]).toBe('2027-001;15-01-2027;"Åben Butik; ""Ø""";909,50;202,50;1112,00;DKK;Faktura');
-    expect(rows[2]).toMatch(/^2027-002;01-02-2027;Ærø Café;1000,50;250,13;1250,63;DKK;Faktura$/);
-    expect(rows[3]).toBe('I alt;;;1910,00;452,63;2362,63;DKK;');
+    test('backup med flere kunder end grænsen indlæses fuldt ud', async ({ page }) => {
+      const customers = Array.from({ length: 7 }, (_, i) => ({ id: `c${i}`, name: `Pro-kunde ${i}`, address: 'Vej 1', cvr: '', email: '', phone: '' }));
+      const backup = { format: 'nocloudkit-faktura', version: 1, createdAt: new Date().toISOString(), customers, products: [], docs: [], register: [] };
+      await page.locator('#inv-backup-file').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
+      await expect(page.locator('[data-customer-pick] option')).toHaveCount(8);
+      // Ingen nye ud over grænsen, men intet slettes.
+      await page.locator('[data-customer-pick]').selectOption('');
+      await fillCustomer(page, 'Ny kunde');
+      await page.getByRole('button', { name: ui.saveCustomer }).click();
+      await expect(page.locator('[data-limit="customers"]')).toBeVisible();
+      await expect(page.locator('[data-customer-pick] option')).toHaveCount(8);
+    });
+  });
+
+  test.describe('med Pro', () => {
+    test('ingen grænse for kunder, Pro-skabeloner og CSV-oversigt med danske decimaler, datoer, æøå og totaler', async ({ page }) => {
+      await withSale(page, true);
+      await page.goto(PATH);
+      await ready(page);
+      for (const n of [1, 2, 3, 4, 5]) {
+        await page.locator('[data-customer-pick]').selectOption('');
+        await fillCustomer(page, `Kunde ${n}`);
+        await page.getByRole('button', { name: ui.saveCustomer }).click();
+      }
+      await expect(page.locator('[data-customer-pick] option')).toHaveCount(6);
+      await expect(page.locator('[data-limit="customers"]')).toBeHidden();
+      await openSettings(page);
+      await expect(page.locator('input[name="template"][value="modern"]')).toBeEnabled();
+      await page.locator('input[name="template"][value="modern"]').check({ force: true });
+
+      await completeInvoice(page);
+      await fillCustomer(page, 'Åben Butik; "Ø"');
+      await page.locator('#inv-number').fill('2027-001');
+      await page.locator('#inv-date').fill('2027-01-15');
+      await Promise.all([page.waitForEvent('download'), pdfButton(page).click()]);
+      await page.getByRole('button', { name: ui.newInvoice }).click();
+      await fillCustomer(page, 'Ærø Café');
+      await fillLine(page, 0, { description: 'Kaffe', unitPrice: '1.000,50' });
+      await page.locator('#inv-number').fill('2027-002');
+      await page.locator('#inv-date').fill('2027-02-01');
+      await Promise.all([page.waitForEvent('download'), pdfButton(page).click()]);
+
+      await expect(page.locator('[data-register-csv]')).toBeEnabled();
+      const csv = (await downloadVia(page, page.locator('[data-register-csv]'))).toString('utf8');
+      const rows = csv.replace(/^﻿/, '').trim().split('\r\n');
+      expect(rows[0]).toBe('Fakturanr.;Dato;Kunde;Beløb ekskl. moms;Moms;I alt;Valuta;Type');
+      expect(rows[1]).toBe('2027-001;15-01-2027;"Åben Butik; ""Ø""";909,50;202,50;1112,00;DKK;Faktura');
+      expect(rows[2]).toMatch(/^2027-002;01-02-2027;Ærø Café;1000,50;250,13;1250,63;DKK;Faktura$/);
+      expect(rows[3]).toBe('I alt;;;1910,00;452,63;2362,63;DKK;');
+    });
   });
 });
 
