@@ -16,7 +16,7 @@ export interface ToolDef {
   id: string;
   suite: string;
   slug: Slugs;
-  /** Kun færdige værktøjer får en side; resten vises som "kommer snart". */
+  /** Kun færdige værktøjer findes på sitet; resten vises ingen steder (besked 018). */
   ready: boolean;
   /** schema.org applicationCategory */
   category: 'UtilitiesApplication' | 'BusinessApplication' | 'DesignApplication' | 'DeveloperApplication' | 'EducationalApplication';
@@ -42,9 +42,9 @@ export const TOOLS: ToolDef[] = [
   { id: 'signature', suite: 'web-biz', slug: { da: 'e-mailsignatur', en: 'email-signature-generator' }, ready: true, category: 'BusinessApplication' },
   { id: 'invoice', suite: 'web-biz', slug: { da: 'faktura-generator', en: 'invoice-generator' }, ready: true, category: 'BusinessApplication' },
   { id: 'wheel', suite: 'classkit', slug: { da: 'navnehjul', en: 'wheel-spinner' }, ready: true, category: 'EducationalApplication' },
-  { id: 'teams', suite: 'classkit', slug: { da: 'holdinddeler', en: 'team-generator' }, ready: false, category: 'EducationalApplication' },
-  { id: 'timer', suite: 'classkit', slug: { da: 'timer', en: 'classroom-timer' }, ready: false, category: 'EducationalApplication' },
-  { id: 'dice', suite: 'classkit', slug: { da: 'kast-terning', en: 'dice-roller' }, ready: false, category: 'EducationalApplication' },
+  { id: 'teams', suite: 'classkit', slug: { da: 'holdinddeler', en: 'team-generator' }, ready: true, category: 'EducationalApplication' },
+  { id: 'timer', suite: 'classkit', slug: { da: 'timer', en: 'classroom-timer' }, ready: true, category: 'EducationalApplication' },
+  { id: 'dice', suite: 'classkit', slug: { da: 'kast-terning', en: 'dice-roller' }, ready: true, category: 'EducationalApplication' },
   { id: 'random-number', suite: 'classkit', slug: { da: 'tilfaeldigt-tal', en: 'random-number-generator' }, ready: true, category: 'EducationalApplication' },
   { id: 'bingo', suite: 'classkit', slug: { da: 'bankoplader', en: 'bingo-card-generator' }, ready: false, category: 'EducationalApplication' },
   { id: 'word-bingo', suite: 'classkit', slug: { da: 'ordbingo', en: 'word-bingo-generator' }, ready: false, category: 'EducationalApplication' },
@@ -77,8 +77,14 @@ export function getSuite(id: string): SuiteDef {
   return suite;
 }
 
+/** De færdige værktøjer i en suite. Ikke-byggede værktøjer vises ingen steder på sitet (besked 018). */
 export function toolsInSuite(suiteId: string): ToolDef[] {
-  return TOOLS.filter((t) => t.suite === suiteId);
+  return TOOLS.filter((t) => t.suite === suiteId && t.ready);
+}
+
+/** Suiter med mindst ét færdigt værktøj. Kun de får en side og står i menu, forside, footer og sitemap. */
+export function visibleSuites(): SuiteDef[] {
+  return SUITES.filter((s) => toolsInSuite(s.id).length > 0);
 }
 
 function slugOf(ref: PageRef, lang: Lang): string | null {
@@ -107,7 +113,7 @@ export function alternatesFor(ref: PageRef): Record<Lang, string> {
 /** Alle sider under `/[lang]/[slug]/`, brugt af getStaticPaths. */
 export function slugRoutes(): { lang: Lang; slug: string; ref: PageRef }[] {
   return LANGS.flatMap((lang) => [
-    ...SUITES.map((s) => ({ lang, slug: s.slug[lang], ref: { kind: 'suite', id: s.id } as PageRef })),
+    ...visibleSuites().map((s) => ({ lang, slug: s.slug[lang], ref: { kind: 'suite', id: s.id } as PageRef })),
     ...TOOLS.filter((t) => t.ready).map((t) => ({ lang, slug: t.slug[lang], ref: { kind: 'tool', id: t.id } as PageRef })),
     ...STATIC_PAGES.map((p) => ({ lang, slug: p.slug[lang], ref: { kind: 'page', id: p.id } as PageRef })),
   ]);

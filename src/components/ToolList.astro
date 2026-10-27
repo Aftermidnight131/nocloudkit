@@ -19,16 +19,11 @@ const tools = toolsInSuite(suiteId).filter((t) => t.id !== exclude);
     tools.map((tool) => {
       const text = dict.tools[tool.id as ToolId];
       return (
-        <li class:list={['tool-card', { soon: !tool.ready }]}>
-          {tool.ready ? (
-            <a href={pathFor({ kind: 'tool', id: tool.id }, lang)}>
-              <span class="name">{text.name}</span>
-            </a>
-          ) : (
+        <li class="tool-card">
+          <a href={pathFor({ kind: 'tool', id: tool.id }, lang)}>
             <span class="name">{text.name}</span>
-          )}
+          </a>
           <span class="short">{text.short}</span>
-          {!tool.ready && <span class="tag">{dict.common.comingSoon}</span>}
         </li>
       );
     })
@@ -54,7 +49,7 @@ const tools = toolsInSuite(suiteId).filter((t) => t.id !== exclude);
     border-radius: var(--radius-lg);
     background: var(--bg);
   }
-  .tool-card:not(.soon):hover {
+  .tool-card:hover {
     border-color: var(--accent);
   }
   .tool-card a {
@@ -81,17 +76,5 @@ const tools = toolsInSuite(suiteId).filter((t) => t.id !== exclude);
   .short {
     color: var(--muted);
     font-size: 0.9375rem;
-  }
-  .soon {
-    background: var(--surface);
-  }
-  .tag {
-    align-self: flex-start;
-    margin-top: var(--space-1);
-    padding: 0 var(--space-2);
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    font-size: 0.8125rem;
-    color: var(--muted);
   }
 </style>

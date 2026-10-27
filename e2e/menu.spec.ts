@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { SUITES, TOOLS, pathFor } from '../src/config/routes';
+import { TOOLS, pathFor, visibleSuites } from '../src/config/routes';
 import da from '../src/i18n/da.json' with { type: 'json' };
 
 const qrHref = pathFor({ kind: 'tool', id: 'qr' }, 'da');
@@ -8,7 +8,7 @@ const suiteHref = pathFor({ kind: 'suite', id: 'web-biz' }, 'da');
 test.describe('menu på desktop', () => {
   test.skip(({ mobile }) => mobile, 'Desktop-menu');
 
-  test('dropdown viser værktøjer pr. suite; kommende værktøjer uden link', async ({ page }) => {
+  test('dropdown viser færdige værktøjer pr. suite; ikke-byggede værktøjer står der slet ikke', async ({ page }) => {
     await page.goto('/da/');
     const nav = page.locator('.nav-desktop');
     const menu = nav.locator('details[data-menu]');
@@ -17,9 +17,7 @@ test.describe('menu på desktop', () => {
     await expect(menu.getByRole('link', { name: da.suites['web-biz'].name })).toHaveAttribute('href', suiteHref);
     await expect(menu.getByRole('link', { name: da.tools.qr.name })).toHaveAttribute('href', qrHref);
     for (const t of TOOLS.filter((x) => !x.ready)) {
-      const name = da.tools[t.id as keyof typeof da.tools].name;
-      await expect(menu.getByText(name)).toBeVisible();
-      await expect(menu.getByRole('link', { name })).toHaveCount(0);
+      await expect(menu.getByText(da.tools[t.id as keyof typeof da.tools].name)).toHaveCount(0);
     }
     // Klik udenfor lukker.
     await page.locator('h1').click();
@@ -132,7 +130,7 @@ test.describe('menu på mobil', () => {
 test('footeren linker til alle færdige værktøjer pr. suite', async ({ page }) => {
   await page.goto('/da/');
   const footer = page.locator('footer');
-  for (const s of SUITES) {
+  for (const s of visibleSuites()) {
     await expect(footer.getByRole('link', { name: da.suites[s.id as keyof typeof da.suites].name })).toBeVisible();
   }
   for (const t of TOOLS.filter((x) => x.ready)) {

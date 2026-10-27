@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../config/site';
-import { SUITES, pathFor, toolsInSuite, type Lang } from '../config/routes';
+import { pathFor, toolsInSuite, visibleSuites, type Lang } from '../config/routes';
 import { getDict, type ToolId } from '../i18n';
 
 interface Props {
@@ -11,12 +11,10 @@ const { lang } = Astro.props;
 const dict = getDict(lang);
 const year = new Date().getFullYear();
 // Én kolonne pr. suite med links til de færdige værktøjer (intern linkning).
-const suites = SUITES.map((s) => ({
+const suites = visibleSuites().map((s) => ({
   name: dict.suites[s.id as keyof typeof dict.suites].name,
   href: pathFor({ kind: 'suite', id: s.id }, lang),
-  tools: toolsInSuite(s.id)
-    .filter((t) => t.ready)
-    .map((t) => ({ name: dict.tools[t.id as ToolId].name, href: pathFor({ kind: 'tool', id: t.id }, lang) })),
+  tools: toolsInSuite(s.id).map((t) => ({ name: dict.tools[t.id as ToolId].name, href: pathFor({ kind: 'tool', id: t.id }, lang) })),
 }));
 ---
 

@@ -2,15 +2,16 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-10-26 af Claude Code (STOP efter ClassKit K1, besked 017)
+**Sidst opdateret:** 2026-10-27 af Claude Code (STOP efter ClassKit K2, besked 017/018)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
-- **Suite i arbejde:** ClassKit. K1 er bygget: suite-side, `random.ts`, Mine klasser, navnehjul og tilfældigt tal (`docs/rapporter/classkit-fase-1.md`). Næste: K2 (holdinddeler, timer/stopur, terning/mønt) efter "fortsæt". Derefter K3, så DevKit → Beregner Norden → CareerKit.
+- **Suite i arbejde:** ClassKit. K1 og K2 er bygget: navnehjul, tilfældigt tal, holdinddeler, timer/stopur, terning/mønt, Mine klasser og tavletilstand (`docs/rapporter/classkit-fase-1.md`, `classkit-fase-2.md`). Næste: K3 (bankoplader, ord-bingo, tekster/FAQ, OG, Lighthouse, CI grøn) efter "fortsæt". Derefter DevKit → Beregner Norden → CareerKit.
+- **Synligt på sitet:** kun færdige værktøjer og suiter med mindst ét færdigt værktøj (besked 018).
 - **Web & Biz:** første version færdig med 7 værktøjer (v1 + faktura og tilbud); venter kun på domænet (5B, `docs/LANCERING.md`). Pro er ikke til salg (`PRO_SALE_ACTIVE = false`): ingen grænser, ingen Pro-funktioner vises. V2 fase 2–4 venter, til der er trafik.
 - **Offline:** kun skallen precaches; et værktøj gemmes, første gang det åbnes, og ellers vises offline-siden (besked 017).
 - **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI-kørslerne efter 5A kendes ikke endnu. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
-- **Venter på Jakob (STOP efter ClassKit K1):** "fortsæt" til K2, CI-resultatet (nu også service worker-tests i Firefox), test af navnehjulet på en smartboard/projektor, test af fakturaen med rigtige data, pages.dev-adressen og domænekøbet (`.com` primært, `.dk` viderestilles).
+- **Venter på Jakob (STOP efter ClassKit K2):** CI-resultatet for `b274a93` (CSP-headertest, besked 019) og K2-committen, "fortsæt" til K3, test af ClassKit på smartboard/projektor, test af fakturaen med rigtige data, pages.dev-adressen og domænekøbet. `019-efter-k2.md` (vCard) ligger som kladde til efter K2.
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -33,6 +34,9 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 | 2026-10-26 | Besked 017, punkt 0: `PRO_SALE_ACTIVE = false` (ingen grænser, ingen Pro-funktioner), testkrog kun i testbyggeriet, faktura i Web & Biz' tekster | Vitest 134/134, Playwright 654 ✓ |
 | 2026-10-26 | Besked 017, punkt 1: precache kun skallen (21 poster/112 KB), værktøjer gemmes ved første besøg, offline-side, opgraderingstest | Vitest 158/158, Playwright 673 ✓; opgradering 12/12 |
 | 2026-10-26 | ClassKit K1: suite, `random.ts`, Mine klasser, navnehjul, tilfældigt tal, tavletilstand, lyd | Vitest 161/161, Playwright 766 ✓ (1 enkeltstående vCard-timeout i WebKit, 5/5 ved genkørsel) |
+| 2026-10-27 | Besked 018: CI-rettelser (Firefox offline-tests sprunget over med begrundelse, CSP-header-test uden service worker, tavletilstand/fuld skærm i takt) | Berørte tests 109 ✓, tavle-tests 40/40 i WebKit |
+| 2026-10-27 | Besked 019: CSP-headertest via `request.get` (Firefox mobil gav `null` fra `page.goto('/')` pga. rodens sprog-omdirigering) | CSP-spec 26 ✓ |
+| 2026-10-27 | ClassKit K2: holdinddeler, timer/stopur, terning/mønt; kun færdige værktøjer vises | Vitest 173/173, Playwright 852 ✓ (1 enkeltstående QR-timeout i WebKit mobil, 8/8 ved genkørsel) |
 
 ## Åbne spørgsmål til Jakob
 1. Telefontest af QR, vCard (.vcf + QR) og stregkoder: importér `.vcf`, scan vCard-QR, scan EAN-13 og Code 128. Prøv også "Kopiér billede" i Safari på iPhone/Mac.
@@ -50,12 +54,14 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 13. ~~CSP-forslaget~~ Godkendt og slået til (besked 016).
 14. Test af fakturaen med rigtige data (PDF i bogføringsprogrammet eller hos revisor).
 15. ~~Testkrogen `window.__nocloudkitPro` skal fjernes~~ Findes nu kun i testbyggeriet (besked 017).
-16. ClassKit-værktøjer, der ikke er bygget endnu, står som "Kommer snart". Skal de skjules, hvis Web & Biz lanceres før K3?
-17. Test navnehjul og tilfældigt tal i fuld skærm på en smartboard eller projektor (læselighed fra bagerste række, lyd).
+16. ~~"Kommer snart"~~ Besvaret i besked 018: ikke-byggede værktøjer vises ingen steder. Lavet i K2.
+17. Test navnehjul, tilfældigt tal, holdinddeler, timer og terning i fuld skærm på en smartboard eller projektor (læselighed fra bagerste række, lyd).
+18. CI-resultat for `b274a93` og K2 (besked 018: rød CI rettes før næste fase).
+19. Skal timerens forvalg starte uret med det samme? Nu sætter de kun tiden.
 
 ## Åbne tekniske punkter (byg ikke nu)
 - **Privatlivsteksten** skal opdateres, før annoncer eller Pro-checkout tilføjes (noteret i `docs/specs/web-biz-v2-spec.md`, V2 fase 4).
-- **Ustabile tests:** to forbigående fejl i én fuld kørsel efter besked 006 (PWA-timeout og blur-test i WebKit mobil) og én download-timeout i vCard (WebKit desktop) efter K1; ingen af dem kan genskabes. Holdes øje med.
+- **Ustabile tests:** to forbigående fejl i én fuld kørsel efter besked 006 (PWA-timeout og blur-test i WebKit mobil) , én download-timeout i vCard (WebKit desktop) efter K1 og én QR-timeout med SVG-logo (WebKit mobil) efter K2; ingen af dem kan genskabes. Holdes øje med.
 
 ## Vigtige filer
 - Regler: `CLAUDE.md` · Plan: `docs/ROADMAP.md` · Beslutninger: `docs/BESLUTNINGER.md`

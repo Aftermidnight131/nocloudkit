@@ -56,3 +56,10 @@ export function playResult(): void {
   tone(660, t, 0.18, 0.25);
   tone(990, t + 0.15, 0.3, 0.25);
 }
+
+/** Alarm, når timeren rammer nul: tre korte bip, gentaget to gange. */
+export function playAlarm(): void {
+  if (!ctx || !soundEnabled()) return;
+  const t = ctx.currentTime;
+  for (let round = 0; round < 2; round++) for (let i = 0; i < 3; i++) tone(880, t + round * 1.2 + i * 0.25, 0.18, 0.3, 'square');
+}

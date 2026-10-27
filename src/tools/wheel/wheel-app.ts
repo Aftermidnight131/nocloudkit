@@ -4,7 +4,8 @@ import { fmt } from '../../i18n/format';
 import { resetFields } from '../../lib/browser';
 import { createBoardMode, isTyping } from '../../lib/board-mode';
 import { initClassPicker } from '../../lib/class-picker';
-import { MAX_NAMES, duplicateNames, parseNames } from '../../lib/classes';
+import { duplicateNames } from '../../lib/classes';
+import { initNamesField } from '../../lib/names-field';
 import { randomInt, randomIntBetween } from '../../lib/random';
 import { playResult, playTick, setSoundEnabled, soundEnabled, unlockAudio } from '../../lib/sound';
 import { boundariesPassed, easeOut, fitText, indexAtRotation, segmentAngle, targetRotation } from '../../lib/wheel';
@@ -74,14 +75,11 @@ export function initWheelTool(root: HTMLElement): void {
   const history: string[] = [];
 
   // ---------- Navne ----------
-  const example = textarea.value;
-  let exampleActive = true;
-  clearButton.hidden = false;
+  const field = initNamesField(textarea, clearButton, exampleNote, t.maxNames, readNames);
 
   function readNames() {
-    const all = parseNames(textarea.value);
-    $<HTMLElement>('[data-too-many]').hidden = all.length <= t.maxNames;
-    names = all.slice(0, t.maxNames);
+    $<HTMLElement>('[data-too-many]').hidden = field.total() <= t.maxNames;
+    names = field.names();
     $<HTMLElement>('[data-names-count]').textContent = fmt(t.namesCount, { n: names.length });
     const dupes = duplicateNames(names);
     const dupesEl = $<HTMLElement>('[data-duplicates]');
@@ -97,31 +95,6 @@ export function initWheelTool(root: HTMLElement): void {
     return names.map((name, index) => ({ name, index })).filter((e) => !removed.has(e.index));
   }
 
-  function setNames(list: string[]) {
-    exampleActive = false;
-    textarea.value = list.join('\n');
-    readNames();
-  }
-
-  textarea.addEventListener('input', () => {
-    if (exampleActive) {
-      exampleActive = false;
-      // Kun hvis eksemplet stadig står der uændret; ellers har brugeren selv skrevet videre i det.
-      if (textarea.value.startsWith(example) && textarea.value !== example) {
-        textarea.value = textarea.value.slice(example.length).replace(/^\n/, '');
-        exampleNote.hidden = false;
-      }
-    }
-    readNames();
-  });
-
-  clearButton.addEventListener('click', () => {
-    exampleActive = false;
-    exampleNote.hidden = true;
-    textarea.value = '';
-    readNames();
-    textarea.focus();
-  });
 
   // ---------- Tegning ----------
   function resize() {
@@ -305,7 +278,7 @@ export function initWheelTool(root: HTMLElement): void {
   });
 
   // ---------- Start ----------
-  initClassPicker($<HTMLElement>('[data-class-picker]'), { getNames: () => names, setNames });
+  initClassPicker($<HTMLElement>('[data-class-picker]'), { getNames: () => names, setNames: field.set });
   readNames();
   new ResizeObserver(resize).observe(canvas);
   resize();

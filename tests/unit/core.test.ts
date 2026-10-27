@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { LANGS, STATIC_PAGES, SUITES, TOOLS, alternatesFor, pathFor, slugRoutes } from '../../src/config/routes';
+import { LANGS, STATIC_PAGES, SUITES, TOOLS, alternatesFor, pathFor, slugRoutes, toolsInSuite, visibleSuites } from '../../src/config/routes';
 import { SITE } from '../../src/config/site';
 import { contrastRatio } from '../../src/lib/qr/contrast';
 import da from '../../src/i18n/da.json';
@@ -35,10 +35,13 @@ describe('ruter', () => {
     const toolSlugs = slugRoutes().filter((r) => r.ref.kind === 'tool').map((r) => r.slug);
     const expected = TOOLS.filter((t) => t.ready).flatMap((t) => LANGS.map((l) => t.slug[l]));
     expect(toolSlugs.sort()).toEqual(expected.sort());
-    // Web & Biz er færdig; i ClassKit mangler K2 og K3 endnu.
-    expect(TOOLS.filter((t) => !t.ready).map((t) => t.id)).toEqual(['teams', 'timer', 'dice', 'bingo', 'word-bingo']);
+    // Web & Biz er færdig; i ClassKit mangler K3 endnu.
+    expect(TOOLS.filter((t) => !t.ready).map((t) => t.id)).toEqual(['bingo', 'word-bingo']);
     expect(TOOLS.filter((t) => t.suite === 'web-biz' && !t.ready)).toEqual([]);
     for (const t of TOOLS.filter((x) => !x.ready)) expect(toolSlugs).not.toContain(t.slug.da);
+    // Ikke-byggede værktøjer står ikke i suitens liste, og en suite uden færdige værktøjer har ingen side (besked 018).
+    for (const s of SUITES) expect(toolsInSuite(s.id).every((t) => t.ready)).toBe(true);
+    expect(visibleSuites().every((s) => toolsInSuite(s.id).length > 0)).toBe(true);
   });
 });
 

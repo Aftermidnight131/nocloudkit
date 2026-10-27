@@ -19,7 +19,6 @@
     "howToHeading": "Sådan gør du",
     "faqHeading": "Ofte stillede spørgsmål",
     "moreToolsHeading": "Flere værktøjer i {suite}",
-    "comingSoon": "Kommer snart",
     "suitesHeading": "Værktøjssamlinger",
     "seeSuite": "Se alle værktøjer i {suite}",
     "footerNote": "Alle værktøjer kører lokalt i din browser. Ingen cookies, ingen konto.",
@@ -1081,15 +1080,229 @@
     },
     "teams": {
       "name": "Holdinddeler",
-      "short": "Del klassen i hold – med regler for, hvem der skal eller ikke må være sammen."
+      "short": "Del klassen i hold – med regler for, hvem der skal eller ikke må være sammen.",
+      "title": "Holdinddeler – del klassen i tilfældige hold | NoCloudKit",
+      "description": "Del klassen i tilfældige hold på få sekunder – med regler for, hvem der skal eller ikke må være sammen. Kopiér, print eller vis holdene på tavlen. Gratis, og navnene bliver på din computer.",
+      "h1": "Holdinddeler – del klassen i tilfældige hold",
+      "lead": "Vælg antal hold eller personer pr. hold, og fordel. Sæt regler for, hvem der skal eller ikke må være sammen.",
+      "notes": [
+        "Holdene bliver højst én person forskellige i størrelse. Reglerne overholdes altid; kan de ikke opfyldes, får du at vide hvilke regler der støder sammen.",
+        "Navnene bliver i din browser. De sendes ikke til os eller andre og gemmes kun, hvis du selv klikker \"Gem som klasse\"."
+      ],
+      "howTo": [
+        "Skriv navnene ét pr. linje, eller vælg en gemt klasse øverst.",
+        "Vælg antal hold eller antal personer pr. hold.",
+        "Tilføj eventuelt regler: to elever, der skal være sammen, eller to, der ikke må.",
+        "Klik \"Fordel på hold\". Er du ikke tilfreds, så klik \"Fordel igen\".",
+        "Kopiér holdene som tekst, print dem, eller vis dem i fuld skærm på tavlen."
+      ],
+      "faq": [
+        {
+          "q": "Hvordan bliver holdene lige store?",
+          "a": "Holdene afviger højst med én person. Vælger du personer pr. hold, og går det ikke op, får nogle hold én ekstra – ingen hold bliver mindre end det, du har valgt."
+        },
+        {
+          "q": "Kan jeg sørge for, at to elever ikke kommer på samme hold?",
+          "a": "Ja. Tilføj en regel \"må ikke være sammen\". Du kan også sige, at to skal være sammen, fx en ny elev og en makker."
+        },
+        {
+          "q": "Hvad hvis reglerne ikke kan lade sig gøre?",
+          "a": "Så vises de regler, der støder sammen, fx tre elever, der alle skal holdes adskilt, når der kun er to hold. Fjern en af dem, eller vælg flere hold."
+        },
+        {
+          "q": "Bliver navnene gemt?",
+          "a": "Kun hvis du klikker \"Gem som klasse\", og så kun i din egen browser. Klasserne deles med navnehjulet og de andre værktøjer i ClassKit."
+        },
+        {
+          "q": "Kan jeg printe holdene?",
+          "a": "Ja. \"Print holdene\" laver en ren side i A4 med stor skrift, uden menu og tekster."
+        }
+      ],
+      "example": [
+        "Alma",
+        "Noah",
+        "Ida",
+        "Oscar",
+        "Freja",
+        "William",
+        "Ella",
+        "Karl",
+        "Sofie",
+        "Malthe",
+        "Clara",
+        "Emil"
+      ],
+      "ui": {
+        "namesLabel": "Navne (ét pr. linje)",
+        "namesHint": "Indsæt gerne en kolonne fra et regneark. Højst {max} navne.",
+        "namesCount": "{n} navne",
+        "clearAll": "Ryd navnene",
+        "exampleCleared": "Eksemplets navne er ryddet.",
+        "modeLegend": "Fordeling",
+        "modeTeams": "Antal hold",
+        "modeSize": "Personer pr. hold",
+        "teamCount": "Antal hold",
+        "teamSize": "Personer pr. hold",
+        "namingLegend": "Holdnavne",
+        "namingNumbers": "Hold 1, 2, 3 …",
+        "namingColors": "Farver",
+        "team": "Hold {n}",
+        "colors": [
+          "Rød",
+          "Blå",
+          "Grøn",
+          "Gul",
+          "Orange",
+          "Lilla",
+          "Lyserød",
+          "Brun",
+          "Grå",
+          "Sort",
+          "Hvid",
+          "Turkis"
+        ],
+        "rulesLegend": "Regler (valgfrit)",
+        "ruleA": "Elev",
+        "ruleKind": "Regel",
+        "ruleB": "og",
+        "together": "skal være sammen med",
+        "apart": "må ikke være sammen med",
+        "addRule": "Tilføj regel",
+        "removeRule": "Fjern reglen: {rule}",
+        "rulesNone": "Ingen regler.",
+        "ruleSame": "Vælg to forskellige elever.",
+        "ruleExists": "Den regel findes allerede.",
+        "ruleRemovedNames": "Regler med navne, der ikke længere står på listen, er fjernet: {rules}",
+        "distribute": "Fordel på hold",
+        "again": "Fordel igen",
+        "resultHeading": "Holdene",
+        "teamCountLabel": "{n} hold",
+        "members": "{n} personer",
+        "copy": "Kopiér som tekst",
+        "copied": "Kopieret",
+        "copyFailed": "Kunne ikke kopiere. Markér holdene og kopiér dem selv.",
+        "print": "Print holdene",
+        "placeholder": "Klik \"Fordel på hold\".",
+        "err": {
+          "tooFewPeople": "Skriv mindst to navne.",
+          "tooManyTeams": "Der er flere hold end personer. Vælg færre hold.",
+          "badNumber": "Skriv et helt tal fra 1 til {max}.",
+          "unknownName": "Disse regler bruger navne, der ikke står på listen: {rules}",
+          "duplicateNames": "Navne i reglerne står flere gange på listen: {names}. Gør navnene forskellige, fx med efternavnets forbogstav.",
+          "conflict": "Reglerne kan ikke opfyldes med {n} hold. Disse regler støder sammen: {rules}. Fjern en af dem, eller vælg et andet antal hold."
+        }
+      }
     },
     "timer": {
       "name": "Timer og stopur",
-      "short": "Nedtælling og stopur i stor visning til tavlen."
+      "short": "Nedtælling og stopur i stor visning til tavlen.",
+      "title": "Timer og stopur – stor nedtælling til tavlen | NoCloudKit",
+      "description": "Nedtælling med alarm og stopur med omgange i stor visning til tavlen. Præcis, også i en baggrundsfane, og skærmen holdes tændt. Gratis og direkte i browseren.",
+      "h1": "Timer og stopur til klassen",
+      "lead": "Sæt en nedtælling til gruppearbejdet, eller tag tid med stopuret. Stort og tydeligt på tavlen.",
+      "notes": [
+        "Tiden beregnes ud fra computerens ur, så den passer, også når fanen ligger i baggrunden. Fanens titel viser resttiden.",
+        "Mens uret kører, beder siden browseren om at holde skærmen tændt, hvis browseren kan det."
+      ],
+      "howTo": [
+        "Vælg en af de faste tider, eller skriv din egen (fx 7:30 eller 1:15:00) og klik \"Sæt\".",
+        "Klik \"Start\" eller tryk mellemrum. Mellemrum igen sætter på pause, R nulstiller.",
+        "Når tiden er gået, blinker uret, og der lyder en alarm (kan slås fra).",
+        "Skift til \"Stopur\" for at tage tid; \"Omgang\" gemmer mellemtider.",
+        "Klik \"Fuld skærm\" (eller tast F) for at vise uret stort på tavlen."
+      ],
+      "faq": [
+        {
+          "q": "Går timeren i stå, hvis jeg skifter fane?",
+          "a": "Nej. Tiden regnes ud fra uret, ikke ved at tælle sekunder, så den passer, når du kommer tilbage. Alarmen lyder også i en baggrundsfane, hvis browseren tillader lyd."
+        },
+        {
+          "q": "Hvor lang kan nedtællingen være?",
+          "a": "Op til 3 timer. Skriv minutter (fx 25), minutter og sekunder (4:30) eller timer, minutter og sekunder (1:15:00)."
+        },
+        {
+          "q": "Slukker skærmen, mens uret kører?",
+          "a": "Ikke i browsere, der understøtter det (fx Chrome og Edge): siden beder om at holde skærmen tændt, så længe uret kører."
+        },
+        {
+          "q": "Kan jeg slå alarmen fra?",
+          "a": "Ja, med lydknappen. Valget huskes på denne enhed og gælder også navnehjulet."
+        }
+      ],
+      "ui": {
+        "modeLegend": "Visning",
+        "countdown": "Nedtælling",
+        "stopwatch": "Stopur",
+        "presets": "Faste tider",
+        "presetMin": "{n} min",
+        "custom": "Egen tid (mm:ss)",
+        "customHint": "Fx 7:30 eller 1:15:00. Højst 3 timer.",
+        "set": "Sæt",
+        "badDuration": "Skriv en tid som 7:30 eller 1:15:00 (højst 3 timer).",
+        "start": "Start",
+        "pause": "Pause",
+        "resume": "Fortsæt",
+        "reset": "Nulstil",
+        "lap": "Omgang",
+        "laps": "Omgange",
+        "lapRow": "Omgang {n}: {lap} (i alt {total})",
+        "done": "Tiden er gået!",
+        "titleRunning": "{time} – Timer",
+        "titleDone": "Tiden er gået! – Timer",
+        "keys": "Mellemrum: start/pause · R: nulstil · F: fuld skærm",
+        "wakeLock": "Skærmen holdes tændt, mens uret kører.",
+        "timeLabel": "Resttid",
+        "stopwatchLabel": "Tid"
+      }
     },
     "dice": {
       "name": "Terning og mønt",
-      "short": "Slå med 1–10 terninger eller kast en mønt."
+      "short": "Slå med 1–10 terninger eller kast en mønt.",
+      "title": "Kast terning og mønt – online terninger til klassen | NoCloudKit",
+      "description": "Slå med 1–10 terninger (d4, d6, d8, d10, d12 eller d20) og se summen, eller kast plat eller krone. Ægte tilfældigt og stort på tavlen. Gratis og direkte i browseren.",
+      "h1": "Kast terning – eller plat og krone",
+      "lead": "Slå med op til 10 terninger og se summen med det samme, eller kast en mønt.",
+      "notes": [
+        "Hvert slag trækkes med browserens kryptografiske tilfældighedsgenerator, så alle sider har nøjagtig samme chance."
+      ],
+      "howTo": [
+        "Vælg terning eller mønt.",
+        "Vælg antal terninger (1–10) og type – d6 er den almindelige sekssidede.",
+        "Klik \"Slå\" eller tryk mellemrum. Summen står under terningerne.",
+        "Historikken viser de sidste slag. \"Fuld skærm\" (F) viser terningerne stort på tavlen."
+      ],
+      "faq": [
+        {
+          "q": "Hvad betyder d4, d6 og d20?",
+          "a": "Tallet er antallet af sider. d6 er den almindelige terning med 1–6, d20 har 1–20 og bruges fx i rollespil og matematiklege."
+        },
+        {
+          "q": "Er terningerne virkelig tilfældige?",
+          "a": "Ja. Hvert slag trækkes med browserens kryptografiske tilfældighedsgenerator, og alle sider har lige stor chance."
+        },
+        {
+          "q": "Kan jeg bruge det til matematik?",
+          "a": "Ja, fx til sandsynlighed: slå mange gange og sammenlign med det, I forventer. Summen af flere terninger står med det samme."
+        }
+      ],
+      "ui": {
+        "modeLegend": "Kast med",
+        "modeDice": "Terninger",
+        "modeCoin": "Mønt",
+        "count": "Antal terninger",
+        "type": "Terningtype",
+        "roll": "Slå",
+        "flip": "Kast mønten",
+        "sum": "Sum: {sum}",
+        "die": "Terning {i}: {value}",
+        "heads": "Krone",
+        "tails": "Plat",
+        "historyHeading": "Historik (de sidste {n})",
+        "historyEmpty": "Ingen slag endnu.",
+        "historyDice": "{count}d{sides}: {values} = {sum}",
+        "historyCoin": "Mønt: {side}",
+        "resultLabel": "Resultat"
+      }
     },
     "bingo": {
       "name": "Bankoplader",

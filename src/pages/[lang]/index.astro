@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import LocalBadge from '../../components/LocalBadge.astro';
 import ToolList from '../../components/ToolList.astro';
-import { LANGS, SUITES, alternatesFor, pathFor, type Lang } from '../../config/routes';
+import { LANGS, alternatesFor, pathFor, visibleSuites, type Lang } from '../../config/routes';
 import { fmt, getDict } from '../../i18n';
 
 export function getStaticPaths() {
@@ -34,7 +34,7 @@ const dict = getDict(lang);
 
   <h2 class="visually-hidden">{dict.common.suitesHeading}</h2>
   {
-    SUITES.map((suite) => {
+    visibleSuites().map((suite) => {
       const s = dict.suites[suite.id as keyof typeof dict.suites];
       return (
         <section class="suite">

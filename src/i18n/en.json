@@ -19,7 +19,6 @@
     "howToHeading": "How it works",
     "faqHeading": "Frequently asked questions",
     "moreToolsHeading": "More tools in {suite}",
-    "comingSoon": "Coming soon",
     "suitesHeading": "Tool collections",
     "seeSuite": "See all tools in {suite}",
     "footerNote": "Every tool runs locally in your browser. No cookies, no account.",
@@ -1081,15 +1080,229 @@
     },
     "teams": {
       "name": "Team generator",
-      "short": "Split the class into teams – with rules for who must or must not be together."
+      "short": "Split the class into teams – with rules for who must or must not be together.",
+      "title": "Team generator – split the class into random teams | NoCloudKit",
+      "description": "Split the class into random teams in seconds – with rules for who must or must not be together. Copy, print or show the teams on the board. Free, and names stay on your computer.",
+      "h1": "Team generator – split the class into random teams",
+      "lead": "Choose the number of teams or people per team, and split. Set rules for who must or must not be together.",
+      "notes": [
+        "Team sizes differ by at most one person. The rules are always kept; if they cannot be met, you are told which rules clash.",
+        "The names stay in your browser. They are not sent to us or anyone else and are only stored if you click \"Save as class\"."
+      ],
+      "howTo": [
+        "Type the names one per line, or pick a saved class at the top.",
+        "Choose the number of teams or the number of people per team.",
+        "Optionally add rules: two students who must be together, or two who must not.",
+        "Click \"Make teams\". Not happy? Click \"Shuffle again\".",
+        "Copy the teams as text, print them, or show them full screen on the board."
+      ],
+      "faq": [
+        {
+          "q": "How are the teams kept even?",
+          "a": "Teams differ by at most one person. If you choose people per team and it does not divide evenly, some teams get one extra – no team is smaller than what you chose."
+        },
+        {
+          "q": "Can I keep two students apart?",
+          "a": "Yes. Add a \"must not be with\" rule. You can also say that two must be together, for example a new student and a buddy."
+        },
+        {
+          "q": "What if the rules are impossible?",
+          "a": "You are shown the rules that clash, for example three students who must all be kept apart when there are only two teams. Remove one, or choose more teams."
+        },
+        {
+          "q": "Are the names stored?",
+          "a": "Only if you click \"Save as class\", and then only in your own browser. Classes are shared with the wheel spinner and the other ClassKit tools."
+        },
+        {
+          "q": "Can I print the teams?",
+          "a": "Yes. \"Print the teams\" makes a clean A4 page in large type, without menus or text."
+        }
+      ],
+      "example": [
+        "Ava",
+        "Leo",
+        "Mia",
+        "Noah",
+        "Zoe",
+        "Max",
+        "Ruby",
+        "Sam",
+        "Lily",
+        "Jack",
+        "Grace",
+        "Theo"
+      ],
+      "ui": {
+        "namesLabel": "Names (one per line)",
+        "namesHint": "You can paste a column from a spreadsheet. Up to {max} names.",
+        "namesCount": "{n} names",
+        "clearAll": "Clear the names",
+        "exampleCleared": "The example names have been cleared.",
+        "modeLegend": "Split by",
+        "modeTeams": "Number of teams",
+        "modeSize": "People per team",
+        "teamCount": "Number of teams",
+        "teamSize": "People per team",
+        "namingLegend": "Team names",
+        "namingNumbers": "Team 1, 2, 3 …",
+        "namingColors": "Colours",
+        "team": "Team {n}",
+        "colors": [
+          "Red",
+          "Blue",
+          "Green",
+          "Yellow",
+          "Orange",
+          "Purple",
+          "Pink",
+          "Brown",
+          "Grey",
+          "Black",
+          "White",
+          "Turquoise"
+        ],
+        "rulesLegend": "Rules (optional)",
+        "ruleA": "Student",
+        "ruleKind": "Rule",
+        "ruleB": "and",
+        "together": "must be with",
+        "apart": "must not be with",
+        "addRule": "Add rule",
+        "removeRule": "Remove the rule: {rule}",
+        "rulesNone": "No rules.",
+        "ruleSame": "Choose two different students.",
+        "ruleExists": "That rule already exists.",
+        "ruleRemovedNames": "Rules with names no longer on the list have been removed: {rules}",
+        "distribute": "Make teams",
+        "again": "Shuffle again",
+        "resultHeading": "The teams",
+        "teamCountLabel": "{n} teams",
+        "members": "{n} people",
+        "copy": "Copy as text",
+        "copied": "Copied",
+        "copyFailed": "Could not copy. Select the teams and copy them yourself.",
+        "print": "Print the teams",
+        "placeholder": "Click \"Make teams\".",
+        "err": {
+          "tooFewPeople": "Type at least two names.",
+          "tooManyTeams": "There are more teams than people. Choose fewer teams.",
+          "badNumber": "Type a whole number from 1 to {max}.",
+          "unknownName": "These rules use names that are not on the list: {rules}",
+          "duplicateNames": "Names used in the rules appear more than once on the list: {names}. Make them different, for example with a surname initial.",
+          "conflict": "The rules cannot be met with {n} teams. These rules clash: {rules}. Remove one of them, or choose a different number of teams."
+        }
+      }
     },
     "timer": {
       "name": "Timer and stopwatch",
-      "short": "Countdown and stopwatch in large text for the board."
+      "short": "Countdown and stopwatch in large text for the board.",
+      "title": "Classroom timer and stopwatch – large countdown for the board | NoCloudKit",
+      "description": "Countdown with alarm and stopwatch with laps in large type for the board. Accurate even in a background tab, and the screen stays on. Free and right in your browser.",
+      "h1": "Classroom timer and stopwatch",
+      "lead": "Set a countdown for group work, or time it with the stopwatch. Large and clear on the board.",
+      "notes": [
+        "The time is calculated from the computer’s clock, so it is right even when the tab is in the background. The tab title shows the time left.",
+        "While the clock runs, the page asks the browser to keep the screen on, where the browser supports it."
+      ],
+      "howTo": [
+        "Pick one of the preset times, or type your own (e.g. 7:30 or 1:15:00) and click \"Set\".",
+        "Click \"Start\" or press space. Space again pauses, R resets.",
+        "When the time is up, the clock flashes and an alarm sounds (can be turned off).",
+        "Switch to \"Stopwatch\" to time something; \"Lap\" keeps split times.",
+        "Click \"Full screen\" (or press F) to show the clock large on the board."
+      ],
+      "faq": [
+        {
+          "q": "Does the timer stop if I switch tabs?",
+          "a": "No. The time is calculated from the clock, not by counting seconds, so it is right when you come back. The alarm also sounds in a background tab if the browser allows sound."
+        },
+        {
+          "q": "How long can the countdown be?",
+          "a": "Up to 3 hours. Type minutes (e.g. 25), minutes and seconds (4:30) or hours, minutes and seconds (1:15:00)."
+        },
+        {
+          "q": "Will the screen turn off while the clock runs?",
+          "a": "Not in browsers that support it (such as Chrome and Edge): the page asks to keep the screen on while the clock runs."
+        },
+        {
+          "q": "Can I turn the alarm off?",
+          "a": "Yes, with the sound button. Your choice is remembered on this device and also applies to the wheel spinner."
+        }
+      ],
+      "ui": {
+        "modeLegend": "Mode",
+        "countdown": "Countdown",
+        "stopwatch": "Stopwatch",
+        "presets": "Preset times",
+        "presetMin": "{n} min",
+        "custom": "Your own time (mm:ss)",
+        "customHint": "E.g. 7:30 or 1:15:00. Up to 3 hours.",
+        "set": "Set",
+        "badDuration": "Type a time like 7:30 or 1:15:00 (up to 3 hours).",
+        "start": "Start",
+        "pause": "Pause",
+        "resume": "Resume",
+        "reset": "Reset",
+        "lap": "Lap",
+        "laps": "Laps",
+        "lapRow": "Lap {n}: {lap} (total {total})",
+        "done": "Time is up!",
+        "titleRunning": "{time} – Timer",
+        "titleDone": "Time is up! – Timer",
+        "keys": "Space: start/pause · R: reset · F: full screen",
+        "wakeLock": "The screen stays on while the clock runs.",
+        "timeLabel": "Time left",
+        "stopwatchLabel": "Time"
+      }
     },
     "dice": {
       "name": "Dice and coin",
-      "short": "Roll 1–10 dice or flip a coin."
+      "short": "Roll 1–10 dice or flip a coin.",
+      "title": "Dice roller and coin flip – online dice for the classroom | NoCloudKit",
+      "description": "Roll 1–10 dice (d4, d6, d8, d10, d12 or d20) and see the total, or flip heads or tails. Truly random and large on the board. Free and right in your browser.",
+      "h1": "Dice roller – and heads or tails",
+      "lead": "Roll up to 10 dice and see the total straight away, or flip a coin.",
+      "notes": [
+        "Every roll is drawn with the browser’s cryptographic random number generator, so every side has exactly the same chance."
+      ],
+      "howTo": [
+        "Choose dice or coin.",
+        "Choose the number of dice (1–10) and the type – d6 is the ordinary six-sided die.",
+        "Click \"Roll\" or press space. The total is shown under the dice.",
+        "The history shows the latest rolls. \"Full screen\" (F) shows the dice large on the board."
+      ],
+      "faq": [
+        {
+          "q": "What do d4, d6 and d20 mean?",
+          "a": "The number is the number of sides. d6 is the ordinary die with 1–6, d20 has 1–20 and is used in role-playing and maths games."
+        },
+        {
+          "q": "Are the dice really random?",
+          "a": "Yes. Every roll is drawn with the browser’s cryptographic random number generator, and every side has the same chance."
+        },
+        {
+          "q": "Can I use it for maths?",
+          "a": "Yes, for example for probability: roll many times and compare with what you expect. The total of several dice is shown straight away."
+        }
+      ],
+      "ui": {
+        "modeLegend": "Throw",
+        "modeDice": "Dice",
+        "modeCoin": "Coin",
+        "count": "Number of dice",
+        "type": "Type of die",
+        "roll": "Roll",
+        "flip": "Flip the coin",
+        "sum": "Total: {sum}",
+        "die": "Die {i}: {value}",
+        "heads": "Heads",
+        "tails": "Tails",
+        "historyHeading": "History (last {n})",
+        "historyEmpty": "No rolls yet.",
+        "historyDice": "{count}d{sides}: {values} = {sum}",
+        "historyCoin": "Coin: {side}",
+        "resultLabel": "Result"
+      }
     },
     "bingo": {
       "name": "Bingo cards",

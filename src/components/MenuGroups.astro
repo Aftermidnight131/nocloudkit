@@ -1,6 +1,6 @@
 ---
 // Værktøjer grupperet pr. suite. Bygges ud fra routes.ts, så nye suiter kommer med automatisk.
-import { SUITES, pathFor, toolsInSuite, type Lang } from '../config/routes';
+import { pathFor, toolsInSuite, visibleSuites, type Lang } from '../config/routes';
 import { getDict, type ToolId } from '../i18n';
 
 interface Props {
@@ -14,7 +14,7 @@ const current = Astro.url.pathname;
 
 <div class="menu-groups">
   {
-    SUITES.map((suite) => {
+    visibleSuites().map((suite) => {
       const href = pathFor({ kind: 'suite', id: suite.id }, lang);
       return (
         <div class="menu-group">
@@ -24,13 +24,6 @@ const current = Astro.url.pathname;
           <ul>
             {toolsInSuite(suite.id).map((tool) => {
               const name = dict.tools[tool.id as ToolId].name;
-              if (!tool.ready) {
-                return (
-                  <li class="soon">
-                    <span>{name}</span> <span class="soon-tag">{dict.common.comingSoon}</span>
-                  </li>
-                );
-              }
               const toolHref = pathFor({ kind: 'tool', id: tool.id }, lang);
               return (
                 <li>
@@ -71,8 +64,7 @@ const current = Astro.url.pathname;
     margin: 0;
     padding: 0;
   }
-  li a,
-  li.soon {
+  li a {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -92,15 +84,5 @@ const current = Astro.url.pathname;
   }
   li a[aria-current='page'] {
     color: var(--accent);
-  }
-  li.soon {
-    color: var(--muted);
-  }
-  .soon-tag {
-    flex: none;
-    padding: 0 var(--space-2);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    font-size: 0.75rem;
   }
 </style>

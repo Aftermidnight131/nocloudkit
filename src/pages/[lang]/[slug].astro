@@ -12,6 +12,9 @@ import SignatureTool from '../../tools/signature/SignatureTool.astro';
 import InvoiceTool from '../../tools/invoice/InvoiceTool.astro';
 import WheelTool from '../../tools/wheel/WheelTool.astro';
 import RandomNumberTool from '../../tools/random-number/RandomNumberTool.astro';
+import TeamsTool from '../../tools/teams/TeamsTool.astro';
+import TimerTool from '../../tools/timer/TimerTool.astro';
+import DiceTool from '../../tools/dice/DiceTool.astro';
 import { CREDITS } from '../../config/credits';
 import { SITE } from '../../config/site';
 import { alternatesFor, slugRoutes, type Lang, type PageRef } from '../../config/routes';
@@ -97,6 +100,30 @@ const page = ref.kind === 'page' ? dict.pages[ref.id] : null;
   ref.kind === 'tool' && ref.id === 'random-number' && (
     <ToolPage lang={lang} toolId="random-number">
       <RandomNumberTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'teams' && (
+    <ToolPage lang={lang} toolId="teams">
+      <TeamsTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'timer' && (
+    <ToolPage lang={lang} toolId="timer">
+      <TimerTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'dice' && (
+    <ToolPage lang={lang} toolId="dice">
+      <DiceTool lang={lang} />
     </ToolPage>
   )
 }

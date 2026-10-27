@@ -42,11 +42,10 @@ test.describe('fælles sider', () => {
     for (const id of ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature', 'invoice'] as const) {
       await expect(webBiz.getByRole('link', { name: da.tools[id].name }).first()).toBeVisible();
     }
-    await expect(webBiz.getByText(da.common.comingSoon)).toHaveCount(0);
-    // ClassKit K1: navnehjul og tilfældigt tal er links; resten af suiten er "kommer snart" uden link.
+    // ClassKit K2: fem værktøjer er links; bankoplader og ord-bingo (K3) vises ingen steder endnu (besked 018).
     const classkit = main.locator('section.suite').filter({ has: page.getByRole('heading', { name: da.suites.classkit.name }) });
-    for (const id of ['wheel', 'random-number'] as const) await expect(classkit.getByRole('link', { name: da.tools[id].name })).toBeVisible();
-    await expect(classkit.getByText(da.common.comingSoon)).toHaveCount(5);
+    for (const id of ['wheel', 'teams', 'timer', 'dice', 'random-number'] as const) await expect(classkit.getByRole('link', { name: da.tools[id].name })).toBeVisible();
+    for (const id of ['bingo', 'word-bingo'] as const) await expect(page.getByText(da.tools[id].name)).toHaveCount(0);
     // Fordelene gentager ikke "intet uploades" fra lead og mærke.
     for (const b of da.home.benefits) expect(b.toLowerCase()).not.toContain('upload');
     await expect(main.locator('.benefits li')).toHaveCount(da.home.benefits.length);

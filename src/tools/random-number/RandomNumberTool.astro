@@ -103,7 +103,7 @@ const strings = { ...ui, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFulls
     list-style: none;
     font-variant-numeric: tabular-nums;
   }
-  .numbers li {
+  .numbers :global(li) {
     padding: var(--space-1) var(--space-2);
     border: 1px solid var(--border);
     border-radius: var(--radius);

@@ -1,0 +1,196 @@
+---
+// Timer og stopur (ClassKit): nedtælling med faste tider og egen tid, stopur med omgange. Stor visning med en cirkel,
+// der tømmes, og tavletilstand. Tiden beregnes af tidsstempler (src/lib/timer.ts).
+import type { Lang } from '../../config/routes';
+import { getDict, fmt } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const text = dict.tools.timer;
+const ui = text.ui;
+const ck = dict.classkit;
+const PRESETS = [1, 3, 5, 10, 15];
+const strings = { ...ui, soundOn: ck.soundOn, soundOff: ck.soundOff, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFullscreen };
+---
+
+<div class="tool-grid wide-preview timer-tool" data-timer-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <div class="tool-content">
+    <fieldset>
+      <legend>{ui.modeLegend}</legend>
+      <div class="seg">
+        <label><input type="radio" name="timer-mode" value="countdown" checked autocomplete="off" /><span>{ui.countdown}</span></label>
+        <label><input type="radio" name="timer-mode" value="stopwatch" autocomplete="off" /><span>{ui.stopwatch}</span></label>
+      </div>
+    </fieldset>
+    <div data-countdown-settings>
+      <p class="field-label" id="timer-presets-label">{ui.presets}</p>
+      <div class="presets" role="group" aria-labelledby="timer-presets-label">
+        {PRESETS.map((m) => <button type="button" class="btn btn-secondary" data-preset={m * 60_000}>{fmt(ui.presetMin, { n: m })}</button>)}
+      </div>
+      <form class="custom" data-custom novalidate autocomplete="off">
+        <div class="field">
+          <label for="timer-custom">{ui.custom}</label>
+          <input id="timer-custom" type="text" inputmode="numeric" value="5:00" spellcheck="false" aria-describedby="timer-custom-hint" />
+        </div>
+        <button type="submit" class="btn btn-secondary">{ui.set}</button>
+      </form>
+      <p class="field-hint" id="timer-custom-hint">{ui.customHint}</p>
+      <p class="notice notice-danger" data-duration-error role="alert" hidden>{ui.badDuration}</p>
+    </div>
+    <p class="field-hint">{ui.keys}</p>
+    <p class="field-hint" data-wakelock-note hidden>{ui.wakeLock}</p>
+  </div>
+
+  <section class="tool-preview timer-stage" data-stage aria-label={text.name}>
+    <div class="stage-bar">
+      <button type="button" class="btn btn-secondary stage-button" data-sound aria-pressed="true">{ck.soundOn}</button>
+      <button type="button" class="btn btn-secondary stage-button" data-board aria-keyshortcuts="F" title={ck.fullscreenHint}>{ck.fullscreen}</button>
+    </div>
+    <div class="dial">
+      <svg viewBox="0 0 100 100" aria-hidden="true" data-ring>
+        <circle class="track" cx="50" cy="50" r="45"></circle>
+        <circle class="progress" cx="50" cy="50" r="45" pathLength="1" data-progress></circle>
+      </svg>
+      <p class="time" data-time role="timer" aria-label={ui.timeLabel}>05:00</p>
+    </div>
+    <p class="done" data-done role="alert" hidden>{ui.done}</p>
+    <div class="controls">
+      <button type="button" class="btn start" data-start aria-keyshortcuts="Space">{ui.start}</button>
+      <button type="button" class="btn btn-secondary" data-lap hidden>{ui.lap}</button>
+      <button type="button" class="btn btn-secondary" data-reset aria-keyshortcuts="R">{ui.reset}</button>
+    </div>
+    <div class="laps" data-laps-box hidden>
+      <h2 class="laps-heading">{ui.laps}</h2>
+      <ol data-laps></ol>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { initTimerTool } from './timer-app';
+  document.querySelectorAll<HTMLElement>('[data-timer-tool]').forEach(initTimerTool);
+</script>
+
+<style>
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+  .custom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+  .custom .field {
+    margin: 0;
+  }
+  .custom input {
+    max-width: 9rem;
+  }
+  .timer-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .dial {
+    position: relative;
+    width: min(100%, 22rem);
+    aspect-ratio: 1;
+  }
+  .dial svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .track,
+  .progress {
+    fill: none;
+    stroke-width: 6;
+  }
+  .track {
+    stroke: var(--border);
+  }
+  .progress {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+  .time {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .done {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--danger-text);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+  .start {
+    min-width: 9rem;
+  }
+  .laps {
+    align-self: stretch;
+  }
+  .laps-heading {
+    margin: 0 0 var(--space-1);
+    font-size: 1rem;
+  }
+  .laps ol {
+    max-height: 12rem;
+    overflow: auto;
+    margin: 0;
+    padding-left: 1.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Tiden er gået: blinker (fast farve ved reduced motion). */
+  .timer-stage.finished .time {
+    color: var(--danger-text);
+    animation: blink 1s steps(2, start) infinite;
+  }
+  .timer-stage.finished .progress {
+    stroke: var(--danger-text);
+  }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .timer-stage.finished .time {
+      animation: none;
+    }
+  }
+  /* Tavletilstand */
+  .timer-stage.board-mode .dial {
+    width: min(90vw, 70vh);
+  }
+  .timer-stage.board-mode .time {
+    font-size: clamp(4rem, min(16vw, 18vh), 12rem);
+  }
+  .timer-stage.board-mode .controls .btn {
+    font-size: 1.25rem;
+  }
+  .timer-stage.board-mode .laps {
+    display: none;
+  }
+</style>

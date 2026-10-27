@@ -1,0 +1,241 @@
+---
+// Holdinddeler (ClassKit): navne eller gemt klasse, antal hold eller personer pr. hold, regler og holdnavne til
+// venstre; holdene til højre. Kopiér, print og tavletilstand.
+import type { Lang } from '../../config/routes';
+import { getDict, fmt } from '../../i18n';
+import ClassPicker from '../../components/ClassPicker.astro';
+import { MAX_NAMES } from '../../lib/classes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const text = dict.tools.teams;
+const ui = text.ui;
+const ck = dict.classkit;
+const strings = { ...ui, maxNames: MAX_NAMES, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFullscreen };
+---
+
+<div class="tool-grid wide-preview teams-tool" data-teams-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form novalidate autocomplete="off">
+    <ClassPicker lang={lang} idPrefix="teams" />
+    <div class="field">
+      <label for="teams-names">{ui.namesLabel}</label>
+      <textarea id="teams-names" rows="9" spellcheck="false" autocomplete="off" data-names aria-describedby="teams-names-hint">{text.example.join('\n')}</textarea>
+      <p class="field-hint" id="teams-names-hint">{fmt(ui.namesHint, { max: MAX_NAMES })} <span data-names-count></span></p>
+    </div>
+    <div class="example-bar">
+      <button type="button" class="btn btn-secondary" data-clear-all hidden>{ui.clearAll}</button>
+      <p class="example-note" data-example-note aria-live="polite" hidden>{ui.exampleCleared}</p>
+    </div>
+
+    <fieldset>
+      <legend>{ui.modeLegend}</legend>
+      <div class="row">
+        <div class="field">
+          <label class="check"><input type="radio" name="mode" value="teams" checked /><span>{ui.modeTeams}</span></label>
+          <label class="visually-hidden" for="teams-count">{ui.teamCount}</label>
+          <input id="teams-count" name="count" type="number" inputmode="numeric" min="1" max="100" value="3" />
+        </div>
+        <div class="field">
+          <label class="check"><input type="radio" name="mode" value="size" /><span>{ui.modeSize}</span></label>
+          <label class="visually-hidden" for="teams-size">{ui.teamSize}</label>
+          <input id="teams-size" name="size" type="number" inputmode="numeric" min="1" max="100" value="4" />
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{ui.namingLegend}</legend>
+      <div class="seg">
+        <label><input type="radio" name="naming" value="numbers" checked /><span>{ui.namingNumbers}</span></label>
+        <label><input type="radio" name="naming" value="colors" /><span>{ui.namingColors}</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{ui.rulesLegend}</legend>
+      <div class="rule-row">
+        <div class="field">
+          <label for="teams-rule-a">{ui.ruleA}</label>
+          <select id="teams-rule-a" data-rule-a></select>
+        </div>
+        <div class="field">
+          <label for="teams-rule-kind">{ui.ruleKind}</label>
+          <select id="teams-rule-kind" data-rule-kind>
+            <option value="apart">{ui.apart}</option>
+            <option value="together">{ui.together}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="teams-rule-b">{ui.ruleB}</label>
+          <select id="teams-rule-b" data-rule-b></select>
+        </div>
+        <button type="button" class="btn btn-secondary" data-rule-add>{ui.addRule}</button>
+      </div>
+      <p class="field-hint" data-rule-note role="status" hidden></p>
+      <ul class="rules" data-rules></ul>
+      <p class="field-hint" data-rules-empty>{ui.rulesNone}</p>
+    </fieldset>
+
+    <p class="notice notice-danger" data-error role="alert" hidden></p>
+    <button type="submit" class="btn distribute" data-distribute>{ui.distribute}</button>
+  </form>
+
+  <section class="tool-preview teams-stage" data-stage aria-labelledby="teams-result-heading">
+    <div class="stage-bar">
+      <button type="button" class="btn btn-secondary stage-button" data-board aria-keyshortcuts="F" title={ck.fullscreenHint}>{ck.fullscreen}</button>
+    </div>
+    <h2 id="teams-result-heading" class="result-heading">{ui.resultHeading}</h2>
+    <p class="field-hint" data-placeholder>{ui.placeholder}</p>
+    <ol class="teams" data-teams aria-live="polite"></ol>
+    <div class="result-actions" data-actions hidden>
+      <button type="button" class="btn" data-again>{ui.again}</button>
+      <button type="button" class="btn btn-secondary" data-copy>{ui.copy}</button>
+      <button type="button" class="btn btn-secondary" data-print>{ui.print}</button>
+      <span class="copied" data-copied role="status" hidden>{ui.copied}</span>
+    </div>
+    <p class="notice notice-warn" data-copy-failed hidden>{ui.copyFailed}</p>
+  </section>
+</div>
+
+<script>
+  import { initTeamsTool } from './teams-app';
+  document.querySelectorAll<HTMLElement>('[data-teams-tool]').forEach(initTeamsTool);
+</script>
+
+<style>
+  .example-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .example-bar:not(:has(:not([hidden]))) {
+    display: none;
+  }
+  .example-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  textarea {
+    width: 100%;
+    font: inherit;
+  }
+  input[type='number'] {
+    max-width: 7rem;
+  }
+  .rule-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-2) var(--space-3);
+  }
+  .rule-row .field {
+    flex: 1 1 9rem;
+    margin: 0;
+  }
+  .rules {
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rules :global(li) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .distribute {
+    justify-self: start;
+    min-width: 12rem;
+  }
+  .teams-stage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .result-heading {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .teams > :global(li) {
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-top: 0.375rem solid var(--team-color, var(--accent));
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+  }
+  .teams :global(h3) {
+    margin: 0 0 var(--space-1);
+    font-size: 1.0625rem;
+  }
+  .teams :global(ul) {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .teams :global(.team-size) {
+    margin: 0 0 var(--space-1);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  /* Tavletilstand: holdene stort, så de kan læses fra bagerste række. */
+  .teams-stage.board-mode .teams {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    font-size: clamp(1.25rem, 2.4vw, 2rem);
+  }
+  .teams-stage.board-mode .teams :global(h3) {
+    font-size: 1.2em;
+  }
+  .teams-stage.board-mode .result-actions > :not([data-again]),
+  .teams-stage.board-mode .result-heading,
+  .teams-stage.board-mode .teams :global(.team-size) {
+    display: none;
+  }
+  /* Print: kun holdene, A4, stor og læselig skrift. */
+  @media print {
+    :global(body *) {
+      visibility: hidden;
+    }
+    .teams-stage,
+    .teams-stage :global(*) {
+      visibility: visible;
+    }
+    .teams-stage {
+      position: absolute;
+      inset: 0;
+    }
+    .stage-bar,
+    .result-actions,
+    [data-placeholder],
+    [data-copy-failed] {
+      display: none !important;
+    }
+    .teams {
+      grid-template-columns: repeat(2, 1fr);
+      font-size: 14pt;
+    }
+    .teams > :global(li) {
+      break-inside: avoid;
+      border-color: #000;
+    }
+  }
+</style>
