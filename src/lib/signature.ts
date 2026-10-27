@@ -2,11 +2,16 @@
 // Mailprogrammer (især Outlook på Windows) viser kun det mest basale: tabeller, inline-styles, websikre skrifttyper
 // og billeder fra offentlige https-adresser. Derfor ingen <style>, ingen webfonte, ingen SVG og ingen data:-billeder.
 import { normalizeHex } from './qr/contrast';
+import { formatPhoneDisplay, telHref } from './phone';
+
+export { telHref };
 
 export const SOCIAL_KEYS = ['linkedin', 'facebook', 'instagram', 'x', 'github'] as const;
 export type SocialKey = (typeof SOCIAL_KEYS)[number];
 
 export interface SignatureInput {
+  /** Egen hilsen (kun når designets hilsen er "custom"); gemmes aldrig. */
+  greetingText: string;
   firstName: string;
   lastName: string;
   title: string;
@@ -25,6 +30,7 @@ export interface SignatureInput {
 }
 
 export const EMPTY_SIGNATURE: SignatureInput = {
+  greetingText: '',
   firstName: '',
   lastName: '',
   title: '',
@@ -48,22 +54,46 @@ export type Template = (typeof TEMPLATES)[number];
 export const FONT_SIZES = { small: 12, normal: 14, large: 16 } as const;
 export type FontSize = keyof typeof FONT_SIZES;
 
+/** Faste hilsner (teksten står i sprogfilen), egen tekst eller ingen. */
+export const GREETINGS = ['none', 'g1', 'g2', 'g3', 'g4', 'custom'] as const;
+export type Greeting = (typeof GREETINGS)[number];
+export const MAX_GREETING_LENGTH = 40;
+
+export const LABEL_STYLES = ['full', 'short', 'none'] as const;
+export type LabelStyle = (typeof LABEL_STYLES)[number];
+
 export interface SignatureDesign {
   template: Template;
   /** Accentfarve som #rrggbb. */
   accent: string;
   fontSize: FontSize;
+  greeting: Greeting;
+  /** Etiketter foran kontaktlinjerne: fulde ord, korte eller ingen. */
+  labelStyle: LabelStyle;
 }
 
-export const DEFAULT_DESIGN: SignatureDesign = { template: 'classic', accent: '#0b6b4e', fontSize: 'normal' };
+export const DEFAULT_DESIGN: SignatureDesign = { template: 'classic', accent: '#0b6b4e', fontSize: 'normal', greeting: 'none', labelStyle: 'full' };
 
-/** Tekster i selve signaturen (fx "Tlf."), så den følger sidens sprog. */
+export const CONTACT_KEYS = ['phone', 'mobile', 'email', 'website', 'address'] as const;
+export type ContactKey = (typeof CONTACT_KEYS)[number];
+
+/** Tekster i selve signaturen (fx "Telefon"/"Tlf."), så den følger sidens sprog. */
 export interface SignatureLabels {
-  phone: string;
-  mobile: string;
-  email: string;
-  website: string;
+  full: Record<ContactKey, string>;
+  short: Record<ContactKey, string>;
+  greetings: Record<Exclude<Greeting, 'none' | 'custom'>, string>;
   social: Record<SocialKey, string>;
+}
+
+/** Hilsenen, som den står i signaturen, eller ''. */
+export function greetingText(input: SignatureInput, design: SignatureDesign, labels: SignatureLabels): string {
+  if (design.greeting === 'none') return '';
+  if (design.greeting === 'custom') return input.greetingText.trim().slice(0, MAX_GREETING_LENGTH);
+  return labels.greetings[design.greeting] ?? '';
+}
+
+function contactLabels(design: SignatureDesign, labels: SignatureLabels): Record<ContactKey, string> | null {
+  return design.labelStyle === 'none' ? null : (labels[design.labelStyle] ?? labels.full);
 }
 
 const FONT = 'Arial, Helvetica, sans-serif';
@@ -110,13 +140,6 @@ export function checkImageUrl(value: string): ImageUrlCheck {
   }
 }
 
-/** `tel:`-adresse: kun cifre og et foranstillet +. */
-export function telHref(phone: string): string | null {
-  const v = phone.trim();
-  const digits = v.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
-  return digits.replace('+', '').length >= 3 ? `tel:${digits}` : null;
-}
-
 export function mailHref(email: string): string | null {
   const v = email.trim();
   return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v) ? `mailto:${v}` : null;
@@ -133,10 +156,11 @@ function fullName(input: SignatureInput): string {
 
 /** Der er noget at vise, når mindst ét felt (ud over logoet) er udfyldt. */
 export function hasContent(input: SignatureInput): boolean {
-  return (Object.keys(input) as (keyof SignatureInput)[]).some((k) => k !== 'logoUrl' && input[k].trim() !== '');
+  return (Object.keys(input) as (keyof SignatureInput)[]).some((k) => k !== 'logoUrl' && k !== 'greetingText' && input[k].trim() !== '');
 }
 
 interface Parts {
+  greeting: string;
   name: string;
   /** "Titel, Firma" eller det, der er udfyldt. */
   role: string;
@@ -151,25 +175,27 @@ function parts(input: SignatureInput, design: SignatureDesign, labels: Signature
   const accent = normalizeHex(design.accent) ?? DEFAULT_DESIGN.accent;
   const link = (href: string, text: string) =>
     `<a href="${escapeHtml(href)}" style="color:${accent};text-decoration:none;">${escapeHtml(text)}</a>`;
-  const label = (text: string) => `<span style="color:${MUTED_COLOR};">${escapeHtml(text)}</span> `;
+  // Etiketten skiller sig ud fra værdien: fed i Klassisk og Kompakt, accentfarve i Moderne.
+  const names = contactLabels(design, labels);
+  const labelCss = design.template === 'modern' ? `color:${accent};font-weight:bold;` : `color:${TEXT_COLOR};font-weight:bold;`;
+  const label = (key: ContactKey) => (names ? `<span style="${labelCss}">${escapeHtml(names[key])}</span> ` : '');
 
   const contacts: string[] = [];
-  for (const [key, value] of [
-    ['phone', input.phone],
-    ['mobile', input.mobile],
-  ] as const) {
-    const v = value.trim();
+  for (const key of ['phone', 'mobile'] as const) {
+    const v = input[key].trim();
     if (!v) continue;
+    // Pæn visning (22 22 19 66), men det rene nummer i linket (tel:+4522221966).
     const href = telHref(v);
-    contacts.push(label(labels[key]) + (href ? link(href, v) : escapeHtml(v)));
+    const shown = formatPhoneDisplay(v);
+    contacts.push(label(key) + (href ? link(href, shown) : escapeHtml(shown)));
   }
   const email = input.email.trim();
   if (email) {
     const href = mailHref(email);
-    contacts.push(label(labels.email) + (href ? link(href, email) : escapeHtml(email)));
+    contacts.push(label('email') + (href ? link(href, email) : escapeHtml(email)));
   }
   const site = webUrl(input.website);
-  if (site) contacts.push(label(labels.website) + link(site, displayUrl(site)));
+  if (site) contacts.push(label('website') + link(site, displayUrl(site)));
 
   const socials: string[] = [];
   for (const key of SOCIAL_KEYS) {
@@ -185,12 +211,14 @@ function parts(input: SignatureInput, design: SignatureDesign, labels: Signature
       ? `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(input.company.trim() || name)}" width="${width}" style="display:block;border:0;width:${width}px;max-width:${width}px;height:auto;">`
       : null;
 
+  const address = input.address.trim();
   return {
+    greeting: escapeHtml(greetingText(input, design, labels)),
     name: escapeHtml(name),
     role: escapeHtml([input.title, input.company].map((s) => s.trim()).filter(Boolean).join(', ')),
     contacts,
     socials,
-    address: escapeHtml(input.address.trim()),
+    address: address ? label('address') + `<span style="color:${MUTED_COLOR};">${escapeHtml(address)}</span>` : '',
     logo,
   };
 }
@@ -206,7 +234,11 @@ export function buildSignatureHtml(input: SignatureInput, design: SignatureDesig
   const accent = normalizeHex(design.accent) ?? DEFAULT_DESIGN.accent;
   const nameHtml = p.name ? `<strong style="font-size:${size + 4}px;color:${design.template === 'modern' ? accent : TEXT_COLOR};">${p.name}</strong>` : '';
   const roleHtml = p.role ? `<span style="color:${MUTED_COLOR};">${p.role}</span>` : '';
-  const addressHtml = p.address ? `<span style="color:${MUTED_COLOR};">${p.address}</span>` : '';
+  const addressHtml = p.address;
+  // Hilsenen står på sin egen linje over navnet, i accentfarven og aldrig større end navnet (kursiv undtagen i Kompakt).
+  const greetingHtml = p.greeting
+    ? `<span style="color:${accent};${design.template === 'compact' ? '' : 'font-style:italic;'}">${p.greeting}</span>`
+    : '';
   const socialHtml = p.socials.join(' &nbsp;|&nbsp; ');
   const td = (content: string, extra = '') => `<td style="padding:0;${extra}">${content}</td>`;
   const row = (content: string, extra = '') => `<tr>${td(content, extra)}</tr>`;
@@ -218,11 +250,11 @@ export function buildSignatureHtml(input: SignatureInput, design: SignatureDesig
   if (design.template === 'compact') {
     const head = [nameHtml, roleHtml].filter(Boolean).join(' &nbsp;·&nbsp; ');
     const contactLine = p.contacts.join(' &nbsp;|&nbsp; ');
-    return table(lines([head, contactLine, addressHtml, socialHtml]), outer);
+    return table(lines([greetingHtml, head, contactLine, addressHtml, socialHtml]), outer);
   }
 
   if (design.template === 'modern') {
-    const text = table(lines([nameHtml, roleHtml]));
+    const text = table(lines([greetingHtml, nameHtml, roleHtml]));
     const contacts = table(lines([...p.contacts, addressHtml, socialHtml]));
     return table(
       (p.logo ? row(p.logo, 'padding-bottom:8px;') : '') + row(text, 'padding-bottom:6px;') + row(contacts, `border-top:2px solid ${accent};padding-top:6px;`),
@@ -231,25 +263,29 @@ export function buildSignatureHtml(input: SignatureInput, design: SignatureDesig
   }
 
   // Klassisk: logo til venstre, tekst til højre bag en lodret streg i accentfarven.
-  const text = table(lines([nameHtml, roleHtml]) + (p.contacts.length || addressHtml || socialHtml ? row('&nbsp;', 'font-size:6px;line-height:6px;') : '') + lines([...p.contacts, addressHtml, socialHtml]));
+  const text = table(lines([greetingHtml, nameHtml, roleHtml]) + (p.contacts.length || addressHtml || socialHtml ? row('&nbsp;', 'font-size:6px;line-height:6px;') : '') + lines([...p.contacts, addressHtml, socialHtml]));
   const cells = (p.logo ? td(p.logo, 'vertical-align:top;padding-right:12px;') : '') + td(text, `vertical-align:top;border-left:2px solid ${accent};padding-left:12px;`);
   return table(`<tr>${cells}</tr>`, outer);
 }
 
 /** Signaturen som ren tekst (til text/plain og mailprogrammer, der ikke viser HTML). */
-export function buildSignatureText(input: SignatureInput, labels: SignatureLabels): string | null {
+export function buildSignatureText(input: SignatureInput, labels: SignatureLabels, design: SignatureDesign = DEFAULT_DESIGN): string | null {
   if (!hasContent(input)) return null;
   const out: string[] = [];
+  const names = contactLabels(design, labels);
+  const label = (key: ContactKey, value: string) => (names ? `${names[key]} ${value}` : value);
+  const greeting = greetingText(input, design, labels);
+  if (greeting) out.push(greeting);
   const name = fullName(input);
   if (name) out.push(name);
   const role = [input.title, input.company].map((s) => s.trim()).filter(Boolean).join(', ');
   if (role) out.push(role);
-  if (input.phone.trim()) out.push(`${labels.phone} ${input.phone.trim()}`);
-  if (input.mobile.trim()) out.push(`${labels.mobile} ${input.mobile.trim()}`);
-  if (input.email.trim()) out.push(`${labels.email} ${input.email.trim()}`);
+  if (input.phone.trim()) out.push(label('phone', formatPhoneDisplay(input.phone)));
+  if (input.mobile.trim()) out.push(label('mobile', formatPhoneDisplay(input.mobile)));
+  if (input.email.trim()) out.push(label('email', input.email.trim()));
   const site = webUrl(input.website);
-  if (site) out.push(`${labels.website} ${displayUrl(site)}`);
-  if (input.address.trim()) out.push(input.address.trim());
+  if (site) out.push(label('website', displayUrl(site)));
+  if (input.address.trim()) out.push(label('address', input.address.trim()));
   for (const key of SOCIAL_KEYS) {
     const href = webUrl(input[key]);
     if (href) out.push(`${labels.social[key]}: ${href}`);

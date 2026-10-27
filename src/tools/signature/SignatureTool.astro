@@ -4,7 +4,7 @@
 import ToolSettings from '../../components/ToolSettings.astro';
 import { pathFor, type Lang } from '../../config/routes';
 import { getDict } from '../../i18n';
-import { DEFAULT_DESIGN, FONT_SIZES, SOCIAL_KEYS, TEMPLATES } from '../../lib/signature';
+import { DEFAULT_DESIGN, FONT_SIZES, GREETINGS, LABEL_STYLES, MAX_GREETING_LENGTH, SOCIAL_KEYS, TEMPLATES } from '../../lib/signature';
 
 interface Props {
   lang: Lang;
@@ -36,6 +36,25 @@ const contact = [
     </div>
     <fieldset>
       <legend>{ui.personLegend}</legend>
+      <div class="row">
+        <div class="field">
+          <label for="sig-greeting">{ui.greeting.label}</label>
+          <select id="sig-greeting" name="greeting" data-greeting autocomplete="off">
+            {
+              GREETINGS.map((g) => (
+                <option value={g} selected={g === DEFAULT_DESIGN.greeting}>
+                  {g === 'none' ? ui.greeting.none : g === 'custom' ? ui.greeting.custom : ui.labels.greetings[g]}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+        <div class="field" data-greeting-custom hidden>
+          <label for="sig-greetingText">{ui.greeting.customLabel}</label>
+          <input id="sig-greetingText" name="greetingText" type="text" maxlength={MAX_GREETING_LENGTH} autocomplete="off" aria-describedby="sig-greeting-hint" />
+          <p class="field-hint" id="sig-greeting-hint">{ui.greeting.customHint}</p>
+        </div>
+      </div>
       <div class="row">
         {
           person.map(({ key, type }) => (
@@ -188,6 +207,19 @@ const contact = [
           </select>
         </div>
       </div>
+      <fieldset>
+        <legend>{d.labelStyle.legend}</legend>
+        <div class="seg">
+          {
+            LABEL_STYLES.map((s) => (
+              <label>
+                <input type="radio" name="labelStyle" value={s} checked={s === DEFAULT_DESIGN.labelStyle} autocomplete="off" />
+                <span>{d.labelStyle[s]}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
       <label class="check remember">
         <input id="sig-remember" type="checkbox" autocomplete="off" />
         {d.remember}

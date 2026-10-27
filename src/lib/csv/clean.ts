@@ -1,4 +1,5 @@
 // Rensning af en tabel: trim, tomme rækker, dubletter, e-mail, telefon (+45), CVR og postnumre. Ren logik uden DOM.
+import { normalizePhoneDK } from '../phone';
 
 export type IssueKind = 'email' | 'phone' | 'cvr' | 'postal';
 
@@ -49,21 +50,8 @@ export function isValidEmail(value: string): boolean {
   return EMAIL_RE.test(value);
 }
 
-/**
- * Danske numre til +45XXXXXXXX. Accepterer mellemrum, bindestreger, punktummer, parenteser og præfiks 0045/45/+45.
- * Udenlandske numre med + eller 00 beholdes (renset). Tomt felt er ikke en fejl.
- */
-export function normalizePhoneDK(value: string): { value: string; ok: boolean } {
-  const raw = value.trim();
-  if (!raw) return { value: '', ok: true };
-  let v = raw.replace(/[\s\-.()/]/g, '');
-  if (v.startsWith('00')) v = `+${v.slice(2)}`;
-  if (/^\d{8}$/.test(v)) return { value: `+45${v}`, ok: true };
-  if (/^45\d{8}$/.test(v)) return { value: `+${v}`, ok: true };
-  if (/^\+45\d{8}$/.test(v)) return { value: v, ok: true };
-  if (/^\+(?!45)\d{6,15}$/.test(v)) return { value: v, ok: true };
-  return { value: raw, ok: false };
-}
+// Den danske telefonregel deles med e-mailsignaturen (src/lib/phone.ts).
+export { normalizePhoneDK } from '../phone';
 
 /**
  * CVR-nummer til 8 cifre: fjerner mellemrum, punktummer, bindestreger og "DK"-præfiks.

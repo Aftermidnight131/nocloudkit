@@ -4,6 +4,8 @@ import {
   DEFAULT_DESIGN,
   EMPTY_SIGNATURE,
   FONT_SIZES,
+  GREETINGS,
+  LABEL_STYLES,
   SOCIAL_KEYS,
   TEMPLATES,
   buildSignatureDocument,
@@ -62,6 +64,8 @@ export function initSignatureTool(root: HTMLElement): void {
   const accentError = $<HTMLElement>('#sig-accent-hex-error');
   const fontSizeSelect = $<HTMLSelectElement>('#sig-font-size');
   const rememberInput = $<HTMLInputElement>('#sig-remember');
+  const greetingSelect = $<HTMLSelectElement>('[data-greeting]');
+  const greetingCustom = $<HTMLElement>('[data-greeting-custom]');
   const keys = Object.keys(EMPTY_SIGNATURE) as (keyof SignatureInput)[];
   const field = (key: keyof SignatureInput) => form.elements.namedItem(key) as HTMLInputElement | null;
 
@@ -73,10 +77,14 @@ export function initSignatureTool(root: HTMLElement): void {
 
   function readDesign(): SignatureDesign {
     const template = settings.querySelector<HTMLInputElement>('input[name="template"]:checked')?.value as SignatureDesign['template'];
+    const labelStyle = settings.querySelector<HTMLInputElement>('input[name="labelStyle"]:checked')?.value as SignatureDesign['labelStyle'];
+    const greeting = greetingSelect.value as SignatureDesign['greeting'];
     return {
       template: TEMPLATES.includes(template) ? template : DEFAULT_DESIGN.template,
       accent: normalizeHex(accentInput.value) ?? DEFAULT_DESIGN.accent,
       fontSize: fontSizeSelect.value in FONT_SIZES ? (fontSizeSelect.value as SignatureDesign['fontSize']) : DEFAULT_DESIGN.fontSize,
+      greeting: GREETINGS.includes(greeting) ? greeting : DEFAULT_DESIGN.greeting,
+      labelStyle: LABEL_STYLES.includes(labelStyle) ? labelStyle : DEFAULT_DESIGN.labelStyle,
     };
   }
 
@@ -161,7 +169,8 @@ export function initSignatureTool(root: HTMLElement): void {
     const input = read();
     const design = readDesign();
     html = buildSignatureHtml(input, design, t.labels);
-    text = buildSignatureText(input, t.labels);
+    text = buildSignatureText(input, t.labels, design);
+    greetingCustom.hidden = design.greeting !== 'custom';
     renderWarnings(input, design);
     const ready = !!html;
     for (const b of [copySignatureButton, copyHtmlButton, downloadButton, toVcardButton]) b.disabled = !ready;
@@ -246,7 +255,8 @@ export function initSignatureTool(root: HTMLElement): void {
     location.assign(toVcardButton.dataset.href!);
   }
 
-  // "Husk mit design": skabelon, farve og skriftstørrelse – aldrig personlige oplysninger. Lageret kan være blokeret.
+  // "Husk mit design": skabelon, farve, skriftstørrelse, hilsen-valg og etiketter – aldrig personlige oplysninger eller
+  // egen hilsen (den er en del af input). Lageret kan være blokeret.
   function saveDesign() {
     if (!rememberInput.checked) return;
     try {
@@ -269,11 +279,21 @@ export function initSignatureTool(root: HTMLElement): void {
     const accent = typeof saved.accent === 'string' ? normalizeHex(saved.accent) : null;
     if (accent) accentInput.value = accentHex.value = accent;
     if (typeof saved.fontSize === 'string' && saved.fontSize in FONT_SIZES) fontSizeSelect.value = saved.fontSize;
+    if (typeof saved.greeting === 'string' && (GREETINGS as readonly string[]).includes(saved.greeting)) greetingSelect.value = saved.greeting;
+    const labelRadio = settings.querySelector<HTMLInputElement>(`input[name="labelStyle"][value="${CSS.escape(String(saved.labelStyle))}"]`);
+    if (labelRadio) labelRadio.checked = true;
     rememberInput.checked = true;
   }
 
   function onEdit(e: Event) {
     if (e.target === clearButton) return;
+    // Hilsenen er ikke en del af eksemplet: at vælge eller skrive den rydder ikke eksemplets oplysninger.
+    // Valget er design (gemmes med "Husk mit design"); egen tekst gemmes aldrig.
+    if (e.target === greetingSelect || e.target === field('greetingText')) {
+      if (e.target === greetingSelect) saveDesign();
+      update();
+      return;
+    }
     endExample(e.target);
     update();
   }

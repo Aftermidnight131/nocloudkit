@@ -642,7 +642,8 @@
         "facebook": "",
         "instagram": "",
         "x": "",
-        "github": ""
+        "github": "",
+        "greetingText": ""
       },
       "ui": {
         "clearAll": "Clear all fields",
@@ -705,13 +706,35 @@
             "normal": "Normal",
             "large": "Large"
           },
-          "remember": "Remember my design on this device (template, colour and font size – never your details)"
+          "remember": "Remember my design on this device (template, colour, font size, greeting and labels – never your details or your own greeting)",
+          "labelStyle": {
+            "legend": "Labels",
+            "full": "Full words (Phone, Mobile …)",
+            "short": "Short (Tel., Mob. …)",
+            "none": "None"
+          }
         },
         "labels": {
-          "phone": "Tel.",
-          "mobile": "Mobile",
-          "email": "Email",
-          "website": "Web",
+          "full": {
+            "phone": "Phone",
+            "mobile": "Mobile",
+            "email": "Email",
+            "website": "Web",
+            "address": "Address"
+          },
+          "short": {
+            "phone": "Tel.",
+            "mobile": "Mob.",
+            "email": "Email",
+            "website": "Web",
+            "address": "Addr."
+          },
+          "greetings": {
+            "g1": "Kind regards",
+            "g2": "Best regards",
+            "g3": "Best wishes",
+            "g4": "Sincerely"
+          },
           "social": {
             "linkedin": "LinkedIn",
             "facebook": "Facebook",
@@ -736,7 +759,8 @@
               "Click \"Copy signature\".",
               "Open Gmail, click the gear icon in the top right and choose \"See all settings\".",
               "Find \"Signature\" on the \"General\" tab, click \"Create new\" and give the signature a name.",
-              "Paste the signature into the box (Ctrl+V or ⌘+V), set it as default and click \"Save changes\" at the bottom."
+              "Paste the signature into the box (Ctrl+V or ⌘+V), set it as default and click \"Save changes\" at the bottom.",
+              "Gmail puts \"--\" above the signature when you reply. To avoid it, tick the option just below the signature box to insert the signature before quoted text in replies and remove the \"--\" line, then click \"Save Changes\"."
             ]
           },
           {
@@ -770,7 +794,14 @@
         "toVcard": "Make a matching vCard with QR code",
         "toVcardHint": "Name, job title, company, phone, email, website and address move to the vCard page in this tab. Logo and social links are not included.",
         "darkPreview": "Preview on dark background",
-        "darkNote": "Approximate view: some email apps also change the colours in dark mode."
+        "darkNote": "Approximate view: some email apps also change the colours in dark mode.",
+        "greeting": {
+          "label": "Greeting",
+          "none": "None",
+          "custom": "Your own text",
+          "customLabel": "Your greeting",
+          "customHint": "Up to 40 characters. Not saved."
+        }
       }
     },
     "invoice": {

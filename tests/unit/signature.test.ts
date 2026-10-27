@@ -14,14 +14,11 @@ import {
   webUrl,
   type SignatureInput,
 } from '../../src/lib/signature';
+import { formatPhoneDisplay } from '../../src/lib/phone';
+import da from '../../src/i18n/da.json';
+import en from '../../src/i18n/en.json';
 
-const labels = {
-  phone: 'Tlf.',
-  mobile: 'Mobil',
-  email: 'E-mail',
-  website: 'Web',
-  social: { linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', x: 'X', github: 'GitHub' },
-};
+const labels = da.tools.signature.ui.labels;
 const sig = (over: Partial<SignatureInput>): SignatureInput => ({ ...EMPTY_SIGNATURE, ...over });
 const full = sig({
   firstName: 'Mette',
@@ -106,7 +103,7 @@ describe('e-mailsignatur', () => {
   });
 
   it('accentfarve og skriftstørrelse slår igennem; ugyldig farve falder tilbage', () => {
-    const html = buildSignatureHtml(full, { template: 'modern', accent: '#AA0000', fontSize: 'large' }, labels)!;
+    const html = buildSignatureHtml(full, { ...DEFAULT_DESIGN, template: 'modern', accent: '#AA0000', fontSize: 'large' }, labels)!;
     expect(html).toContain('font-size:16px');
     expect(html).toContain('color:#aa0000');
     expect(html).toContain('border-top:2px solid #aa0000');
@@ -124,11 +121,11 @@ describe('e-mailsignatur', () => {
       [
         'Mette Sørensen',
         'Indehaver, Sørensens Blomster ApS',
-        'Tlf. +45 33 12 34 56',
+        'Telefon +45 33 12 34 56',
         'Mobil +45 20 12 34 56',
         'E-mail mette@eksempel.dk',
         'Web eksempel.dk',
-        'Nørregade 12, 8000 Aarhus C',
+        'Adresse Nørregade 12, 8000 Aarhus C',
         'LinkedIn: https://www.linkedin.com/company/eksempel',
         'GitHub: https://github.com/eksempel',
       ].join('\n'),
@@ -142,5 +139,64 @@ describe('e-mailsignatur', () => {
     expect(doc).toContain('<title>Signatur &lt;x&gt;</title>');
     expect(doc).not.toContain('<style');
     expect(escapeHtml('&<>"\'')).toBe('&amp;&lt;&gt;&quot;&#39;');
+  });
+});
+
+describe('hilsen, etiketter og telefonformat (besked 021)', () => {
+  it('hilsenen står på sin egen linje over navnet i alle skabeloner og på begge sprog, aldrig større end navnet', () => {
+    for (const [dict, text] of [
+      [da, 'Med venlig hilsen'],
+      [en, 'Kind regards'],
+    ] as const) {
+      for (const template of TEMPLATES) {
+        const html = buildSignatureHtml(full, { ...DEFAULT_DESIGN, template, greeting: 'g1' }, dict.tools.signature.ui.labels)!;
+        const g = html.indexOf(text);
+        expect(g, template).toBeGreaterThan(-1);
+        expect(g, template).toBeLessThan(html.indexOf('Mette Sørensen'));
+        // Egen række (egen <tr>) og ingen egen skriftstørrelse.
+        expect(html.slice(html.lastIndexOf('<tr>', g), g)).not.toContain('Mette');
+        expect(html.slice(html.lastIndexOf('<span', g), g)).not.toContain('font-size');
+      }
+    }
+    expect(buildSignatureHtml(full, DEFAULT_DESIGN, labels)).not.toContain('Med venlig hilsen');
+    expect(buildSignatureText(full, labels, { ...DEFAULT_DESIGN, greeting: 'g4' })!.split('\n')[0]).toBe('Mvh.');
+  });
+
+  it('egen hilsen escapes og forkortes til 40 tegn', () => {
+    const evil = sig({ ...full, greetingText: '<script>alert(1)</script> "Hej" & farvel' });
+    const html = buildSignatureHtml(evil, { ...DEFAULT_DESIGN, greeting: 'custom' }, labels)!;
+    expect(html).not.toContain('<script>');
+    expect(html).toContain('&lt;script&gt;');
+    expect(html).toContain('&quot;Hej&quot; &amp; farvel'.slice(0, 20));
+    expect(buildSignatureText(sig({ ...full, greetingText: 'x'.repeat(60) }), labels, { ...DEFAULT_DESIGN, greeting: 'custom' })!.split('\n')[0]).toHaveLength(40);
+    // Egen hilsen alene er ikke en signatur.
+    expect(buildSignatureHtml(sig({ greetingText: 'Hej' }), { ...DEFAULT_DESIGN, greeting: 'custom' }, labels)).toBeNull();
+  });
+
+  it('etiketter: fulde ord, korte eller ingen – også foran adressen; fed eller i accentfarven', () => {
+    const lines = (labelStyle: 'full' | 'short' | 'none') => buildSignatureText(full, labels, { ...DEFAULT_DESIGN, labelStyle })!.split('\n');
+    expect(lines('full')).toContain('Adresse Nørregade 12, 8000 Aarhus C');
+    expect(lines('short')).toEqual(expect.arrayContaining(['Tlf. +45 33 12 34 56', 'Mob. +45 20 12 34 56', 'Mail mette@eksempel.dk', 'Adr. Nørregade 12, 8000 Aarhus C']));
+    expect(lines('none')).toEqual(expect.arrayContaining(['+45 33 12 34 56', 'mette@eksempel.dk', 'Nørregade 12, 8000 Aarhus C']));
+    const classic = buildSignatureHtml(full, DEFAULT_DESIGN, labels)!;
+    expect(classic).toContain('font-weight:bold;">Adresse</span>');
+    expect(classic).toContain('color:#222222;font-weight:bold;">Telefon</span>');
+    const modern = buildSignatureHtml(full, { ...DEFAULT_DESIGN, template: 'modern' }, labels)!;
+    expect(modern).toContain(`color:${DEFAULT_DESIGN.accent};font-weight:bold;">Telefon</span>`);
+    expect(buildSignatureHtml(full, { ...DEFAULT_DESIGN, labelStyle: 'none' }, labels)).not.toContain('>Telefon<');
+  });
+
+  it('telefonnumre vises i par, mens tel:-linket er det rene nummer; e-mail vises som skrevet', () => {
+    expect(formatPhoneDisplay('22221966')).toBe('22 22 19 66');
+    expect(formatPhoneDisplay('+4522221966')).toBe('+45 22 22 19 66');
+    expect(formatPhoneDisplay('0045 22 22 19 66')).toBe('+45 22 22 19 66');
+    expect(formatPhoneDisplay('+46  70 123 45 67')).toBe('+46 70 123 45 67');
+    expect(formatPhoneDisplay('ring på kontoret')).toBe('ring på kontoret');
+    expect(telHref('22 22 19 66')).toBe('tel:+4522221966');
+    expect(telHref('+46 70 123 45 67')).toBe('tel:+46701234567');
+    const html = buildSignatureHtml(sig({ firstName: 'A', phone: '22221966', email: 'Mette.Sorensen@Eksempel.DK' }), DEFAULT_DESIGN, labels)!;
+    expect(html).toContain('href="tel:+4522221966"');
+    expect(html).toContain('>22 22 19 66</a>');
+    expect(html).toContain('>Mette.Sorensen@Eksempel.DK</a>');
   });
 });

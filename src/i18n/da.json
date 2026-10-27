@@ -642,7 +642,8 @@
         "facebook": "",
         "instagram": "",
         "x": "",
-        "github": ""
+        "github": "",
+        "greetingText": ""
       },
       "ui": {
         "clearAll": "Ryd alle felter",
@@ -705,13 +706,35 @@
             "normal": "Normal",
             "large": "Stor"
           },
-          "remember": "Husk mit design på denne enhed (skabelon, farve og skriftstørrelse – aldrig dine oplysninger)"
+          "remember": "Husk mit design på denne enhed (skabelon, farve, skriftstørrelse, hilsen og etiketter – aldrig dine oplysninger eller egen hilsen)",
+          "labelStyle": {
+            "legend": "Etiketter",
+            "full": "Fulde ord (Telefon, Mobil …)",
+            "short": "Korte (Tlf., Mob. …)",
+            "none": "Ingen"
+          }
         },
         "labels": {
-          "phone": "Tlf.",
-          "mobile": "Mobil",
-          "email": "E-mail",
-          "website": "Web",
+          "full": {
+            "phone": "Telefon",
+            "mobile": "Mobil",
+            "email": "E-mail",
+            "website": "Web",
+            "address": "Adresse"
+          },
+          "short": {
+            "phone": "Tlf.",
+            "mobile": "Mob.",
+            "email": "Mail",
+            "website": "Web",
+            "address": "Adr."
+          },
+          "greetings": {
+            "g1": "Med venlig hilsen",
+            "g2": "Venlig hilsen",
+            "g3": "De bedste hilsner",
+            "g4": "Mvh."
+          },
           "social": {
             "linkedin": "LinkedIn",
             "facebook": "Facebook",
@@ -736,7 +759,8 @@
               "Klik på \"Kopiér signatur\".",
               "Åbn Gmail, klik på tandhjulet øverst til højre, og vælg \"Se alle indstillinger\".",
               "Find \"Signatur\" på fanen \"Generelt\", klik på \"Opret ny\", og giv signaturen et navn.",
-              "Sæt signaturen ind i feltet (Ctrl+V eller ⌘+V), vælg den som standard, og klik på \"Gem ændringer\" nederst."
+              "Sæt signaturen ind i feltet (Ctrl+V eller ⌘+V), vælg den som standard, og klik på \"Gem ændringer\" nederst.",
+              "Gmail sætter \"--\" over signaturen, når du svarer. Vil du undgå det, så sæt flueben ved indstillingen lige under signaturfeltet om at indsætte signaturen før citeret tekst i svar og fjerne linjen \"--\", og klik på \"Gem ændringer\"."
             ]
           },
           {
@@ -770,7 +794,14 @@
         "toVcard": "Lav matchende vCard med QR-kode",
         "toVcardHint": "Navn, titel, firma, telefon, e-mail, hjemmeside og adresse flyttes til vCard-siden i denne fane. Logo og sociale links kommer ikke med.",
         "darkPreview": "Vis på mørk baggrund",
-        "darkNote": "Omtrentlig visning: nogle mailprogrammer ændrer også farverne i mørkt tema."
+        "darkNote": "Omtrentlig visning: nogle mailprogrammer ændrer også farverne i mørkt tema.",
+        "greeting": {
+          "label": "Hilsen",
+          "none": "Ingen",
+          "custom": "Egen tekst",
+          "customLabel": "Din hilsen",
+          "customHint": "Højst 40 tegn. Gemmes ikke."
+        }
       }
     },
     "invoice": {

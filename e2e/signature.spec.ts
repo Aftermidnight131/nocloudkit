@@ -88,11 +88,11 @@ test.describe('E-mailsignatur', () => {
       };
     });
     expect(clip.types).toEqual(['text/html', 'text/plain']);
-    const design = { template: 'classic', accent: '#0b6b4e', fontSize: 'normal' } as const;
+    const design = { template: 'classic', accent: '#0b6b4e', fontSize: 'normal', greeting: 'none', labelStyle: 'full' } as const;
     // Chromium kan pakke HTML'en ind i <meta charset>; selve signaturen skal stå uændret.
     expect(clip.html).toContain(buildSignatureHtml(example, design, ui.labels)!);
     // Windows' udklipsholder gemmer linjeskift som \r\n.
-    expect(clip.plain.replace(/\r\n/g, '\n')).toBe(buildSignatureText(example, ui.labels));
+    expect(clip.plain.replace(/\r\n/g, '\n')).toBe(buildSignatureText(example, ui.labels, design));
   });
 
   test('"Kopiér HTML-kode" lægger koden i udklipsholderen', async ({ page, context, browserName }) => {
@@ -188,22 +188,31 @@ test.describe('E-mailsignatur', () => {
     await expect(warning(page, 'contrast')).toBeVisible();
   });
 
-  test('"Husk mit design" gemmer skabelon, farve og størrelse – aldrig personlige oplysninger', async ({ page }) => {
+  test('"Husk mit design" gemmer skabelon, farve, størrelse, hilsen-valg og etiketter – aldrig personlige oplysninger', async ({ page }) => {
     await page.goto(PATH);
     await openDesign(page);
     await page.locator('input[name="template"][value="modern"]').check({ force: true });
     await page.locator('#sig-accent-hex').fill('#123456');
     await page.locator('#sig-font-size').selectOption('small');
+    await page.locator('input[name="labelStyle"][value="short"]').check({ force: true });
     await field(page, 'firstName').fill('Hemmelig');
+    await page.locator('#sig-greeting').selectOption('custom');
+    await field(page, 'greetingText').fill('Hilsen fra os');
     await page.getByLabel(ui.design.remember).check();
     const saved = (await page.evaluate(() => localStorage.getItem('nocloudkit:signature-design')))!;
-    expect(JSON.parse(saved)).toEqual({ template: 'modern', accent: '#123456', fontSize: 'small' });
+    expect(JSON.parse(saved)).toEqual({ template: 'modern', accent: '#123456', fontSize: 'small', greeting: 'custom', labelStyle: 'short' });
+    // Egen hilsen og personlige oplysninger står ingen steder i lageret.
+    expect(saved).not.toContain('Hilsen fra os');
+    expect(saved).not.toContain('Hemmelig');
     await page.reload();
     await openDesign(page);
     await expect(page.locator('input[name="template"][value="modern"]')).toBeChecked();
     await expect(page.locator('#sig-accent')).toHaveValue('#123456');
     await expect(page.locator('#sig-accent-hex')).toHaveValue('#123456');
     await expect(page.locator('#sig-font-size')).toHaveValue('small');
+    await expect(page.locator('input[name="labelStyle"][value="short"]')).toBeChecked();
+    await expect(page.locator('#sig-greeting')).toHaveValue('custom');
+    await expect(field(page, 'greetingText')).toHaveValue('');
     // Personlige oplysninger gemmes ikke: eksemplet står der igen.
     await expect(field(page, 'firstName')).toHaveValue(example.firstName);
     await page.getByLabel(ui.design.remember).uncheck();
@@ -338,7 +347,45 @@ test.describe('E-mailsignatur', () => {
   test('engelsk side virker med engelske etiketter', async ({ page }) => {
     await page.goto('/en/email-signature-generator/');
     await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'ready');
-    await expect(preview(page)).toContainText('Tel.');
+    await expect(preview(page)).toContainText(en.tools.signature.ui.labels.full.phone);
     await expect(page.getByRole('button', { name: 'Copy signature' })).toBeEnabled();
+  });
+});
+
+test.describe('E-mailsignatur: hilsen, etiketter og telefonformat (besked 021)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(PATH);
+    await expect(status(page)).toHaveAttribute('data-state', 'ready');
+  });
+
+  test('hilsen vælges over navnet; egen tekst vises kun ved "Egen tekst" og escapes', async ({ page }) => {
+    await expect(field(page, 'greetingText')).toBeHidden();
+    await page.locator('#sig-greeting').selectOption('g1');
+    const html = (await htmlCode(page))!;
+    expect(html.indexOf(ui.labels.greetings.g1)).toBeGreaterThan(-1);
+    expect(html.indexOf(ui.labels.greetings.g1)).toBeLessThan(html.indexOf(example.firstName));
+    await page.locator('#sig-greeting').selectOption('custom');
+    await expect(field(page, 'greetingText')).toBeVisible();
+    await field(page, 'greetingText').fill('<script>x</script> "Hej" & tak');
+    await expect(preview(page)).toContainText('<script>x</script> "Hej" & tak');
+    expect(await page.locator('[data-preview] script').count()).toBe(0);
+    expect(await htmlCode(page)).toContain('&lt;script&gt;x&lt;/script&gt; &quot;Hej&quot; &amp; tak');
+  });
+
+  test('etiketter: fulde, korte og ingen – adressen får også en etiket', async ({ page }) => {
+    await expect(preview(page)).toContainText(`${ui.labels.full.address} ${example.address}`);
+    await openDesign(page);
+    await page.locator('input[name="labelStyle"][value="short"]').check({ force: true });
+    await expect(preview(page)).toContainText(`${ui.labels.short.address} ${example.address}`);
+    await page.locator('input[name="labelStyle"][value="none"]').check({ force: true });
+    await expect(preview(page)).not.toContainText(ui.labels.full.phone);
+    await expect(preview(page)).not.toContainText(ui.labels.short.address);
+  });
+
+  test('telefonnummeret vises i par, mens linket er det rene nummer', async ({ page }) => {
+    await field(page, 'phone').fill('22221966');
+    const link = page.locator('[data-preview] a[href^="tel:"]').first();
+    await expect(link).toHaveText('22 22 19 66');
+    await expect(link).toHaveAttribute('href', 'tel:+4522221966');
   });
 });
