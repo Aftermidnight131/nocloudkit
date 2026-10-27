@@ -35,8 +35,8 @@ describe('ruter', () => {
     const toolSlugs = slugRoutes().filter((r) => r.ref.kind === 'tool').map((r) => r.slug);
     const expected = TOOLS.filter((t) => t.ready).flatMap((t) => LANGS.map((l) => t.slug[l]));
     expect(toolSlugs.sort()).toEqual(expected.sort());
-    // Web & Biz er færdig; i ClassKit mangler K3 endnu.
-    expect(TOOLS.filter((t) => !t.ready).map((t) => t.id)).toEqual(['bingo', 'word-bingo']);
+    // Alle værktøjer i Web & Biz og ClassKit er færdige.
+    expect(TOOLS.filter((t) => !t.ready).map((t) => t.id)).toEqual([]);
     expect(TOOLS.filter((t) => t.suite === 'web-biz' && !t.ready)).toEqual([]);
     for (const t of TOOLS.filter((x) => !x.ready)) expect(toolSlugs).not.toContain(t.slug.da);
     // Ikke-byggede værktøjer står ikke i suitens liste, og en suite uden færdige værktøjer har ingen side (besked 018).

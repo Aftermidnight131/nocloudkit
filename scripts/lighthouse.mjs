@@ -16,6 +16,8 @@ const LIGHTHOUSE = 'lighthouse@13.5.0';
 const PREVIEW_PORT = 4329;
 const DEBUG_PORT = 9339;
 const MIN = 90;
+/** Valgfrit: kun disse sider, fx `npm run lighthouse -- /da/qr-kode-generator/`. */
+const ONLY = process.argv.slice(2).filter((a) => a.startsWith('/'));
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
 const PAGES = [
   '/da/qr-kode-generator/', '/en/qr-code-generator/',
@@ -25,6 +27,15 @@ const PAGES = [
   '/da/csv-renser/', '/en/csv-cleaner/',
   '/da/e-mailsignatur/', '/en/email-signature-generator/',
   '/da/faktura-generator/', '/en/invoice-generator/',
+  // ClassKit
+  '/da/undervisning/', '/en/classroom-tools/',
+  '/da/navnehjul/', '/en/wheel-spinner/',
+  '/da/holdinddeler/', '/en/team-generator/',
+  '/da/timer/', '/en/classroom-timer/',
+  '/da/kast-terning/', '/en/dice-roller/',
+  '/da/tilfaeldigt-tal/', '/en/random-number-generator/',
+  '/da/bankoplader/', '/en/bingo-card-generator/',
+  '/da/ordbingo/', '/en/word-bingo-generator/',
 ];
 
 /** Kører en fast kommando (ingen brugerinput) gennem skallen, så npx/npm også findes på Windows. */
@@ -74,7 +85,7 @@ const rows = [];
 try {
   await waitFor(`${base}/da/`);
   for (const formFactor of ['mobile', 'desktop']) {
-    for (const path of PAGES) {
+    for (const path of ONLY.length ? ONLY : PAGES) {
       const flags = { port: DEBUG_PORT, logLevel: 'error', onlyCategories: CATEGORIES };
       const { lhr } = await lighthouse(`${base}${path}`, flags, formFactor === 'desktop' ? desktop : undefined);
       const scores = Object.fromEntries(CATEGORIES.map((c) => [c, Math.round(lhr.categories[c].score * 100)]));

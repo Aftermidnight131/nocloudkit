@@ -1,0 +1,178 @@
+---
+// Ord-bingo (ClassKit): ordliste (eller gemt liste) og pladeindstillinger til venstre; opråber og pladetjek til højre.
+import type { Lang } from '../../config/routes';
+import { getDict, fmt } from '../../i18n';
+import ClassPicker from '../../components/ClassPicker.astro';
+import { GRID_SIZES, MAX_WORDS, MAX_WORD_CARDS, MIN_WORDS } from '../../lib/word-bingo';
+
+interface Props {
+  lang: Lang;
+}
+
+const MAX_WORD_LENGTH = 40;
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const text = dict.tools['word-bingo'];
+const ui = text.ui;
+const ck = dict.classkit;
+const strings = { ...ui, maxWords: MAX_WORDS, maxCards: MAX_WORD_CARDS, maxLength: MAX_WORD_LENGTH, title: text.name, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFullscreen };
+---
+
+<div class="tool-grid wide-preview word-bingo-tool" data-word-bingo-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form novalidate autocomplete="off">
+    <ClassPicker lang={lang} idPrefix="wb" kind="list" />
+    <div class="field">
+      <label for="wb-words">{ui.wordsLabel}</label>
+      <textarea id="wb-words" rows="9" spellcheck="false" autocomplete="off" data-names aria-describedby="wb-words-hint">{text.example.join('\n')}</textarea>
+      <p class="field-hint" id="wb-words-hint">{fmt(ui.wordsHint, { min: MIN_WORDS, max: MAX_WORDS, len: MAX_WORD_LENGTH })} <span data-words-count></span></p>
+    </div>
+    <div class="example-bar">
+      <button type="button" class="btn btn-secondary" data-clear-all hidden>{ui.clearAll}</button>
+      <p class="example-note" data-example-note aria-live="polite" hidden>{ui.exampleCleared}</p>
+    </div>
+    <fieldset>
+      <legend>{ui.sizeLegend}</legend>
+      <div class="seg">
+        {GRID_SIZES.map((s) => <label><input type="radio" name="size" value={s} checked={s === 5} /><span>{s} × {s}</span></label>)}
+      </div>
+      <label class="check"><input type="checkbox" name="free" checked /><span>{ui.freeCenter}</span></label>
+    </fieldset>
+    <div class="row">
+      <div class="field narrow">
+        <label for="wb-count">{ui.countLabel}</label>
+        <input id="wb-count" name="count" type="number" inputmode="numeric" min="1" max={MAX_WORD_CARDS} value="30" />
+      </div>
+      <div class="field">
+        <label for="wb-per-page">{ui.perPage}</label>
+        <select id="wb-per-page" name="perPage">
+          <option value="2" selected>2</option>
+          <option value="4">4</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="wb-heading">{ui.headingLabel}</label>
+      <input id="wb-heading" name="heading" type="text" maxlength="60" />
+    </div>
+    <p class="notice notice-warn" data-warning role="status" hidden></p>
+    <p class="notice notice-danger" data-error role="alert" hidden></p>
+    <button type="submit" class="btn" data-pdf>{ui.pdf}</button>
+    <p class="notice notice-ok" data-made role="status" hidden></p>
+  </form>
+
+  <section class="tool-preview caller-stage" data-stage aria-labelledby="wb-caller-heading">
+    <div class="stage-bar">
+      <button type="button" class="btn btn-secondary stage-button" data-board aria-keyshortcuts="F" title={ck.fullscreenHint}>{ck.fullscreen}</button>
+    </div>
+    <h2 id="wb-caller-heading" class="sub-heading">{ui.callerHeading}</h2>
+    <p class="current" data-current aria-live="assertive" aria-atomic="true">–</p>
+    <div class="caller-actions">
+      <button type="button" class="btn draw" data-draw aria-keyshortcuts="Space">{ui.draw}</button>
+      <button type="button" class="btn btn-secondary" data-new-round>{ui.newRound}</button>
+    </div>
+    <p class="field-hint" data-progress></p>
+    <ol class="called-list" data-called-board aria-label={ui.boardLabel}></ol>
+    <form class="card-check" data-check novalidate autocomplete="off">
+      <h2 class="sub-heading">{ui.checkHeading}</h2>
+      <div class="check-row">
+        <div class="field">
+          <label for="wb-check">{ui.checkLabel}</label>
+          <input id="wb-check" type="text" placeholder={ui.checkPlaceholder} spellcheck="false" />
+        </div>
+        <button type="submit" class="btn btn-secondary">{ui.check}</button>
+      </div>
+      <p class="check-result" data-check-result role="status" hidden></p>
+    </form>
+  </section>
+</div>
+
+<script>
+  import { initWordBingoTool } from './word-bingo-app';
+  document.querySelectorAll<HTMLElement>('[data-word-bingo-tool]').forEach(initWordBingoTool);
+</script>
+
+<style>
+  textarea {
+    width: 100%;
+    font: inherit;
+  }
+  .example-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .example-bar:not(:has(:not([hidden]))) {
+    display: none;
+  }
+  .example-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .sub-heading {
+    margin: var(--space-2) 0 0;
+    font-size: 1.0625rem;
+  }
+  .caller-stage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .current {
+    margin: 0;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .caller-actions,
+  .check-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+  .caller-actions {
+    justify-content: center;
+  }
+  .draw {
+    min-width: 10rem;
+    font-size: 1.125rem;
+  }
+  .check-row .field {
+    margin: 0;
+  }
+  .called-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .called-list :global(li) {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 0.875rem;
+  }
+  .called-list :global(li.last) {
+    outline: 3px solid var(--focus);
+  }
+  .check-result {
+    margin: var(--space-2) 0 0;
+    font-weight: 600;
+  }
+  .caller-stage.board-mode .current {
+    font-size: clamp(3rem, 14vh, 10rem);
+  }
+  .caller-stage.board-mode .called-list :global(li) {
+    font-size: clamp(1rem, 2.4vh, 1.6rem);
+  }
+  .caller-stage.board-mode .card-check,
+  .caller-stage.board-mode .sub-heading {
+    display: none;
+  }
+</style>

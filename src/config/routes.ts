@@ -46,8 +46,8 @@ export const TOOLS: ToolDef[] = [
   { id: 'timer', suite: 'classkit', slug: { da: 'timer', en: 'classroom-timer' }, ready: true, category: 'EducationalApplication' },
   { id: 'dice', suite: 'classkit', slug: { da: 'kast-terning', en: 'dice-roller' }, ready: true, category: 'EducationalApplication' },
   { id: 'random-number', suite: 'classkit', slug: { da: 'tilfaeldigt-tal', en: 'random-number-generator' }, ready: true, category: 'EducationalApplication' },
-  { id: 'bingo', suite: 'classkit', slug: { da: 'bankoplader', en: 'bingo-card-generator' }, ready: false, category: 'EducationalApplication' },
-  { id: 'word-bingo', suite: 'classkit', slug: { da: 'ordbingo', en: 'word-bingo-generator' }, ready: false, category: 'EducationalApplication' },
+  { id: 'bingo', suite: 'classkit', slug: { da: 'bankoplader', en: 'bingo-card-generator' }, ready: true, category: 'EducationalApplication' },
+  { id: 'word-bingo', suite: 'classkit', slug: { da: 'ordbingo', en: 'word-bingo-generator' }, ready: true, category: 'EducationalApplication' },
 ];
 
 export const STATIC_PAGES: StaticPageDef[] = [

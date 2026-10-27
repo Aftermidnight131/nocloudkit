@@ -35,9 +35,9 @@
   },
   "home": {
     "title": "NoCloudKit – gratis værktøjer, der kører i din browser",
-    "description": "Gratis værktøjer til arbejdet og klassen: QR-koder, fakturaer, visitkort, navnehjul og meget mere – direkte i browseren. Intet uploades, ingen konto, ingen cookies.",
+    "description": "Gratis værktøjer til arbejdet og klassen: QR-koder, fakturaer, visitkort, navnehjul og bankoplader – direkte i browseren. Intet uploades, ingen konto.",
     "h1": "Værktøjer, der bliver på din enhed",
-    "lead": "Gratis værktøjer til arbejdet og undervisningen: QR-koder, visitkort, stregkoder, fakturaer og e-mailsignaturer – og navnehjul og tilfældige tal til klassen. Alt sker direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
+    "lead": "Gratis værktøjer til arbejdet og undervisningen: QR-koder, visitkort, stregkoder, fakturaer og e-mailsignaturer – og navnehjul, holdinddeler, timer og bankoplader til klassen. Alt sker direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
     "benefits": [
       "Værktøjer, du har åbnet én gang, virker også uden internet",
       "Ingen vandmærker på det, du laver",
@@ -55,9 +55,9 @@
     "classkit": {
       "name": "ClassKit",
       "title": "ClassKit – gratis værktøjer til undervisningen | NoCloudKit",
-      "description": "Navnehjul, tilfældigt tal og flere værktøjer til klassen. Gratis, uden konto og uden loft – elevnavne bliver på din egen computer.",
+      "description": "Navnehjul, holdinddeler, timer, terning, tilfældigt tal, bankoplader og ord-bingo. Gratis og uden loft – elevnavne bliver på din egen computer.",
       "h1": "ClassKit – værktøjer til undervisningen",
-      "lead": "Til lærere, pædagoger, trænere og alle andre, der står foran en gruppe. Gratis og uden loft, med tavletilstand til smartboardet – og elevnavnene bliver på din egen computer."
+      "lead": "Til lærere, pædagoger, trænere og alle andre, der står foran en gruppe: navnehjul, holdinddeler, timer, terning, tilfældige tal, bankoplader og ord-bingo. Gratis og uden loft, med tavletilstand til smartboardet – og elevnavnene bliver på din egen computer."
     }
   },
   "tools": {
@@ -1354,11 +1354,193 @@
     },
     "bingo": {
       "name": "Bankoplader",
-      "short": "Danske bankoplader og bingo med opråber og pladetjek."
+      "short": "Danske bankoplader og bingo med opråber og pladetjek.",
+      "title": "Bankoplader – lav danske bankoplader og bingo gratis | NoCloudKit",
+      "description": "Lav op til 500 danske bankoplader (90 tal) eller bingoplader (75 tal) som PDF, med overskrift og nummer på hver plade. Med opråber og pladetjek. Gratis og uden upload.",
+      "h1": "Bankoplader – med opråber og pladetjek",
+      "lead": "Lav de klassiske danske bankoplader med 90 tal, eller bingo med 75 tal. Print dem, og brug opråberen og pladetjekket, når I spiller.",
+      "notes": [
+        "De danske plader følger de gængse regler: 3 rækker og 9 kolonner, 15 tal med 5 i hver række, mindst ét tal i hver kolonne (1–9, 10–19 … 80–90) og tallene stigende nedad. To plader i samme sæt er aldrig ens.",
+        "Hver plade har et nummer, fx A-017. Pladerne gemmes på denne enhed, så du kan tjekke en vinderplade under spillet. Bogstavet skifter fra sæt til sæt, så plader fra to udskrifter ikke blandes sammen."
+      ],
+      "howTo": [
+        "Vælg dansk banko (90 tal) eller bingo (75 tal), og hvor mange plader du skal bruge.",
+        "Skriv eventuelt en overskrift, fx \"Julebanko 2026\", og klik \"Hent plader som PDF\". Print i 100 %, og klip langs de stiplede linjer.",
+        "Under spillet: klik \"Træk næste\" (eller tryk mellemrum) for hvert tal. \"Fuld skærm\" viser tallet stort på tavlen.",
+        "Råber nogen banko, så skriv pladens nummer under \"Tjek plade\" og se, om rækkerne er fulde."
+      ],
+      "faq": [
+        {
+          "q": "Hvordan ser en dansk bankoplade ud?",
+          "a": "Den har 3 rækker og 9 kolonner med 15 tal: 5 i hver række. Første kolonne har 1–9, næste 10–19 og så videre, og sidste kolonne 80–90. Tallene står i stigende orden nedad i hver kolonne."
+        },
+        {
+          "q": "Hvad er forskellen på banko og bingo?",
+          "a": "Dansk banko bruger tal fra 1 til 90 og plader med 3 rækker; man spiller typisk om én række, to rækker og fuld plade. Amerikansk bingo bruger 1–75 og plader på 5 × 5 med en fri midte, og man vinder på en række, kolonne eller diagonal."
+        },
+        {
+          "q": "Kan to plader være ens?",
+          "a": "Nej. Alle plader i et sæt er forskellige, og hver har sit eget nummer."
+        },
+        {
+          "q": "Hvordan tjekker jeg en vinderplade?",
+          "a": "Skriv pladens nummer under \"Tjek plade\". Værktøjet viser, hvor mange rækker der er fulde, og hvilke tal der mangler. Det virker for de seneste sæt, du har lavet på samme enhed."
+        },
+        {
+          "q": "Kan jeg lave plader til et stort arrangement?",
+          "a": "Ja, op til 500 plader ad gangen, gratis og uden vandmærke. Har du brug for flere, så lav et sæt mere – det får et nyt bogstav."
+        }
+      ],
+      "ui": {
+        "kindLegend": "Spil",
+        "kindBanko": "Dansk banko (90 tal)",
+        "kindBingo": "Bingo (75 tal)",
+        "bankoPerPage": "Dansk banko: 3 plader pr. side.",
+        "headingPlaceholder": "fx Julebanko 2026",
+        "previewHeading": "Sådan ser en plade ud",
+        "fileBase": "bankoplader",
+        "result": {
+          "lines": "{id}: {n} hele rækker.",
+          "full": "{id}: Fuld plade!",
+          "none": "{id}: Ingen hele rækker endnu."
+        },
+        "callerHeading": "Opråber",
+        "draw": "Træk næste",
+        "drawn": "{n} af {total} trukket",
+        "newRound": "Ny runde",
+        "newRoundConfirm": "Klik igen for at starte forfra",
+        "allDrawn": "Alle er trukket.",
+        "boardLabel": "Trukne",
+        "checkHeading": "Tjek plade",
+        "checkLabel": "Pladens nummer",
+        "checkPlaceholder": "fx A-017",
+        "check": "Tjek",
+        "checkUnknown": "Pladen {id} findes ikke blandt de seneste plader, der er lavet på denne enhed.",
+        "checkMissing": "Mangler: {list}",
+        "pdf": "Hent plader som PDF",
+        "made": "{n} plader med numrene {first} til {last}. De er gemt på denne enhed, så du kan tjekke dem under spillet.",
+        "countLabel": "Antal plader",
+        "perPage": "Plader pr. side",
+        "headingLabel": "Overskrift på pladerne (valgfri)",
+        "pdfLabels": {
+          "card": "Plade",
+          "free": "FRI",
+          "callerList": "Opråberliste"
+        },
+        "badCount": "Skriv et helt tal fra 1 til {max}."
+      }
     },
     "word-bingo": {
       "name": "Ord-bingo",
-      "short": "Bingoplader med dine egne ord, gloser eller regnestykker."
+      "short": "Bingoplader med dine egne ord, gloser eller regnestykker.",
+      "title": "Ord-bingo – bingoplader med dine egne ord og gloser | NoCloudKit",
+      "description": "Lav bingoplader med dine egne ord, gloser, begreber eller regnestykker – 3×3, 4×4 eller 5×5 – som PDF med opråberliste. Gratis, til hele klassen og uden upload.",
+      "h1": "Ord-bingo med dine egne ord",
+      "lead": "Skriv ordene, gloserne eller regnestykkerne, vælg størrelse, og print en plade til hver elev. Opråberen trækker ordene for dig.",
+      "notes": [
+        "Hver plade får sit eget tilfældige udvalg og sin egen rækkefølge, og to plader er aldrig ens. Er der for få ord til, at alle plader kan få forskellige ord, får du besked.",
+        "Ordene bliver på din computer. Gem listen, hvis du vil bruge den igen; den ligger sammen med dine klasser og kommer med i samme backup."
+      ],
+      "howTo": [
+        "Skriv ét ord pr. linje – mindst så mange, som pladen har felter (9, 16 eller 24/25).",
+        "Vælg størrelse og antal plader (standard 30 – én til hver i klassen).",
+        "Klik \"Hent plader som PDF\". Til sidst i filen ligger en opråberliste, du kan krydse af på.",
+        "Under spillet: klik \"Træk næste\" (eller tryk mellemrum), og vis ordet stort med \"Fuld skærm\"."
+      ],
+      "faq": [
+        {
+          "q": "Hvor mange ord skal jeg bruge?",
+          "a": "Mindst lige så mange som felterne: 9 til 3×3, 16 til 4×4 og 25 til 5×5 (24 med fri midte). Jo flere ord, jo mere forskellige bliver pladerne – med få ord får alle de samme ord i forskellig rækkefølge."
+        },
+        {
+          "q": "Kan jeg bruge regnestykker?",
+          "a": "Ja. Skriv fx \"7 × 8\" på pladen og lad opråberen sige resultatet, eller omvendt. Alt, hvad du skriver på en linje, står i et felt."
+        },
+        {
+          "q": "Passer lange ord i felterne?",
+          "a": "Ja. Teksten brydes og gøres mindre, så den passer i feltet – også æ, ø og å. Meget lange sætninger bliver dog små; hold dig gerne til få ord pr. felt."
+        },
+        {
+          "q": "Kan jeg gemme mine gloser?",
+          "a": "Ja, med \"Gem som liste\". Listen gemmes kun i din browser og kommer med i backup-filen sammen med dine klasser."
+        }
+      ],
+      "example": [
+        "æble",
+        "banan",
+        "pære",
+        "blomme",
+        "kirsebær",
+        "jordbær",
+        "hindbær",
+        "blåbær",
+        "citron",
+        "appelsin",
+        "mango",
+        "ananas",
+        "melon",
+        "kiwi",
+        "drue",
+        "fersken",
+        "abrikos",
+        "figen",
+        "dadel",
+        "kokosnød",
+        "lime",
+        "papaya",
+        "granatæble",
+        "solbær",
+        "stikkelsbær",
+        "brombær",
+        "rabarber",
+        "tranebær",
+        "nektarin",
+        "passionsfrugt"
+      ],
+      "ui": {
+        "wordsLabel": "Ord (ét pr. linje)",
+        "wordsHint": "{min}–{max} ord, højst {len} tegn pr. ord.",
+        "wordsCount": "{n} ord",
+        "clearAll": "Ryd ordene",
+        "exampleCleared": "Eksemplets ord er ryddet.",
+        "sizeLegend": "Pladens størrelse",
+        "freeCenter": "Fri midte (kun 5 × 5)",
+        "tooFew": "Skriv mindst {need} ord til den størrelse plade.",
+        "tooMany": "Højst {max} ord. De første {max} bruges.",
+        "tooLong": "Nogle ord er over {len} tegn og forkortes: {words}",
+        "sameWords": "Med præcis så mange ord får alle plader de samme ord, kun i forskellig rækkefølge – alle får fuld plade samtidig. Skriv flere ord, hvis det skal være et spil om at blive først.",
+        "sharedSets": "Ordene rækker til {possible} plader med hver sit udvalg. De andre plader deler ord med nogen, men står i en anden rækkefølge.",
+        "fileBase": "ordbingo",
+        "result": {
+          "lines": "{id}: {n} hele rækker.",
+          "full": "{id}: Fuld plade!",
+          "none": "{id}: Ingen hele rækker endnu."
+        },
+        "callerHeading": "Opråber",
+        "draw": "Træk næste",
+        "drawn": "{n} af {total} trukket",
+        "newRound": "Ny runde",
+        "newRoundConfirm": "Klik igen for at starte forfra",
+        "allDrawn": "Alle er trukket.",
+        "boardLabel": "Trukne",
+        "checkHeading": "Tjek plade",
+        "checkLabel": "Pladens nummer",
+        "checkPlaceholder": "fx A-017",
+        "check": "Tjek",
+        "checkUnknown": "Pladen {id} findes ikke blandt de seneste plader, der er lavet på denne enhed.",
+        "checkMissing": "Mangler: {list}",
+        "pdf": "Hent plader som PDF",
+        "made": "{n} plader med numrene {first} til {last}. De er gemt på denne enhed, så du kan tjekke dem under spillet.",
+        "countLabel": "Antal plader",
+        "perPage": "Plader pr. side",
+        "headingLabel": "Overskrift på pladerne (valgfri)",
+        "pdfLabels": {
+          "card": "Plade",
+          "free": "FRI",
+          "callerList": "Opråberliste"
+        },
+        "badCount": "Skriv et helt tal fra 1 til {max}."
+      }
     }
   },
   "classkit": {
@@ -1396,7 +1578,29 @@
     "exitFullscreen": "Luk fuld skærm",
     "sound": "Lyd",
     "soundOn": "Lyd til",
-    "soundOff": "Lyd fra"
+    "soundOff": "Lyd fra",
+    "lists": {
+      "classLabel": "Ordliste",
+      "noClass": "Ingen – skriv ordene selv",
+      "saveAsClass": "Gem som liste",
+      "className": "Listens navn",
+      "classNamePlaceholder": "fx Gloser uge 12",
+      "saved": "Listen {name} er gemt.",
+      "updated": "Listen {name} er opdateret.",
+      "deleteClass": "Slet listen",
+      "deleteClassConfirm": "Klik igen for at slette {name}",
+      "deleted": "Listen {name} er slettet.",
+      "manage": "Mine klasser og lister: backup og sletning",
+      "privacy": "Lister og klasser gemmes kun i denne browser på denne enhed, og først når du klikker \"Gem\". De sendes aldrig nogen steder hen.",
+      "namesMissing": "Skriv mindst ét ord, før du gemmer listen.",
+      "nameMissing": "Skriv et navn til listen.",
+      "deleteAll": "Slet alle klasser og lister",
+      "deleteAllConfirm": "Klik igen for at slette alle klasser og lister",
+      "allDeleted": "Alle klasser og lister er slettet fra denne enhed.",
+      "noneSaved": "Ingen klasser eller lister gemt på denne enhed endnu.",
+      "savedCount": "{n} klasser og lister gemt på denne enhed.",
+      "backupLoaded": "{n} klasser og lister er indlæst. Dem med samme navn er erstattet; de andre er bevaret."
+    }
   },
   "pages": {
     "privacy": {
@@ -1425,6 +1629,7 @@
             "Bruger du \"Lav matchende vCard med QR-kode\" på signatursiden, lægges oplysningerne et øjeblik i browserens sessionslager (sessionStorage) for at flytte dem til vCard-siden. De slettes, så snart vCard-siden har læst dem, og forlader aldrig browseren.",
             "Faktura og tilbud gemmer dine fakturaer, tilbud, kunder, produkter og indstillinger i browserens lokale database (IndexedDB) på enheden. De sendes aldrig nogen steder hen, men forsvinder, hvis du rydder browserens data. Derfor tilbyder værktøjet en backup, som er én fil, du selv opbevarer.",
             "Mine klasser (ClassKit): klikker du \"Gem som klasse\", gemmes klassens navn og elevnavnene i browserens lokale lager (localStorage) på enheden, sammen med hvilken klasse du sidst valgte. Intet gemmes, før du selv klikker. Navnene sendes aldrig nogen steder hen – heller ikke til os – og du kan slette dem under \"Mine klasser\". Valget af lyd til eller fra huskes også her.",
+            "Bankoplader og ord-bingo: de seneste sæt plader og opråberens runde gemmes i browserens lokale lager, så du kan tjekke plader og fortsætte spillet efter en genindlæsning. Det er kun tal og ord fra pladerne – ingen oplysninger om dig.",
             "Valgene slettes, når du fjerner fluebenet, eller når du sletter webstedsdata i browseren. De sendes aldrig nogen steder hen."
           ]
         },

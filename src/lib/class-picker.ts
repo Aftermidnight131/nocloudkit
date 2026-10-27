@@ -2,7 +2,21 @@
 import { fmt } from '../i18n/format';
 import { download } from './browser';
 import { canSaveMore } from './pro';
-import { BackupError, CLASSES_KEY, buildBackup, mergeBackup, parseStore, removeClass, upsertClass, type ClassStore, type SavedClass } from './classes';
+import {
+  BackupError,
+  CLASSES_KEY,
+  buildBackup,
+  kindOf,
+  mergeBackup,
+  parseStore,
+  removeClass,
+  selectedOf,
+  upsertClass,
+  withSelected,
+  type ClassStore,
+  type ListKind,
+  type SavedClass,
+} from './classes';
 
 interface Strings {
   noClass: string;
@@ -23,6 +37,7 @@ interface Strings {
   namesMissing: string;
   classesLimit: string;
   limit: number;
+  kind: ListKind;
 }
 
 export interface ClassPickerOptions {
@@ -84,17 +99,22 @@ export function initClassPicker(root: HTMLElement, options: ClassPickerOptions):
     note.hidden = false;
   }
 
+  // Klasser (elevnavne) eller ordlister (ord-bingo); begge ligger i samme lager og backup.
+  const kind: ListKind = t.kind ?? 'class';
+  const mine = () => store.classes.filter((c) => kindOf(c) === kind);
+
   function current(): SavedClass | null {
-    return store.classes.find((c) => c.id === select.value) ?? null;
+    return mine().find((c) => c.id === select.value) ?? null;
   }
 
   function render() {
-    const selected = store.selected;
-    select.replaceChildren(new Option(t.noClass, ''), ...store.classes.map((c) => new Option(`${c.name} (${c.names.length})`, c.id)));
+    const selected = selectedOf(store, kind);
+    select.replaceChildren(new Option(t.noClass, ''), ...mine().map((c) => new Option(`${c.name} (${c.names.length})`, c.id)));
     select.value = selected ?? '';
     deleteButton.hidden = !current();
     disarm(deleteButton, t.deleteClass);
     disarm(deleteAll, t.deleteAll);
+    // Antallet tæller alt i lageret, fordi backup og "Slet alle" gælder både klasser og ordlister.
     countEl.textContent = store.classes.length ? fmt(t.savedCount, { n: store.classes.length }) : t.noneSaved;
   }
 
@@ -114,7 +134,7 @@ export function initClassPicker(root: HTMLElement, options: ClassPickerOptions):
 
   select.addEventListener('change', () => {
     const c = current();
-    store = { ...store, selected: c?.id ?? null };
+    store = withSelected(store, kind, c?.id ?? null);
     persist();
     if (c) options.setNames(c.names);
     note.hidden = true;
@@ -136,9 +156,9 @@ export function initClassPicker(root: HTMLElement, options: ClassPickerOptions):
     const names = options.getNames();
     if (!name) return say(t.nameMissing);
     if (!names.length) return say(t.namesMissing);
-    const exists = store.classes.some((c) => c.name.toLocaleLowerCase() === name.toLocaleLowerCase());
+    const exists = mine().some((c) => c.name.toLocaleLowerCase() === name.toLocaleLowerCase());
     if (!exists && !canSaveMore('classes', store.classes.length)) return say(fmt(t.classesLimit, { n: t.limit }));
-    const result = upsertClass(store, name, names);
+    const result = upsertClass(store, name, names, kind);
     store = result.store;
     persist();
     saveForm.hidden = true;
@@ -194,7 +214,7 @@ export function initClassPicker(root: HTMLElement, options: ClassPickerOptions):
   });
 
   render();
-  const initial = store.classes.find((c) => c.id === store.selected) ?? null;
+  const initial = mine().find((c) => c.id === selectedOf(store, kind)) ?? null;
   if (initial) options.setNames(initial.names);
   return { initial };
 }

@@ -9,14 +9,17 @@ interface Props {
   lang: Lang;
   /** Unikt præfiks til id'er, fx "wheel". */
   idPrefix: string;
+  /** Klasser (elevnavne) eller ordlister (ord-bingo); samme lager og backup. */
+  kind?: 'class' | 'list';
 }
 
-const { lang, idPrefix } = Astro.props;
-const t = getDict(lang).classkit;
+const { lang, idPrefix, kind = 'class' } = Astro.props;
+const dict = getDict(lang).classkit;
+const t = kind === 'list' ? { ...dict, ...dict.lists } : dict;
 const id = (s: string) => `${idPrefix}-${s}`;
 ---
 
-<div class="class-picker" data-class-picker data-strings={JSON.stringify({ ...t, limit: FREE_LIMITS.classes })}>
+<div class="class-picker" data-class-picker data-strings={JSON.stringify({ ...t, limit: FREE_LIMITS.classes, kind })}>
   <div class="picker-row">
     <div class="field">
       <label for={id('class')}>{t.classLabel}</label>

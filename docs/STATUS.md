@@ -2,16 +2,16 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-10-27 af Claude Code (STOP efter ClassKit K2, besked 017/018)
+**Sidst opdateret:** 2026-10-27 af Claude Code (STOP efter ClassKit K3, besked 020/021)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
-- **Suite i arbejde:** ClassKit. K1 og K2 er bygget: navnehjul, tilfældigt tal, holdinddeler, timer/stopur, terning/mønt, Mine klasser og tavletilstand (`docs/rapporter/classkit-fase-1.md`, `classkit-fase-2.md`). Næste: K3 (bankoplader, ord-bingo, tekster/FAQ, OG, Lighthouse, CI grøn) efter "fortsæt". Derefter DevKit → Beregner Norden → CareerKit.
+- **ClassKit:** første version færdig med 7 værktøjer: navnehjul, tilfældigt tal, holdinddeler, timer/stopur, terning/mønt, bankoplader og ord-bingo, plus Mine klasser/lister og tavletilstand (`docs/rapporter/classkit-fase-1.md` … `classkit-fase-3.md`). Næste suite efter planen: DevKit (`docs/specs/devkit-spec.md`), men besked 022 (faktura-forhåndsvisning og hurtige linjer) ligger klar og venter på "fortsæt".
 - **Synligt på sitet:** kun færdige værktøjer og suiter med mindst ét færdigt værktøj (besked 018).
 - **Web & Biz:** første version færdig med 7 værktøjer (v1 + faktura og tilbud); venter kun på domænet (5B, `docs/LANCERING.md`). Pro er ikke til salg (`PRO_SALE_ACTIVE = false`): ingen grænser, ingen Pro-funktioner vises. V2 fase 2–4 venter, til der er trafik.
 - **Offline:** kun skallen precaches; et værktøj gemmes, første gang det åbnes, og ellers vises offline-siden (besked 017).
 - **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI-kørslerne efter 5A kendes ikke endnu. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
-- **Venter på Jakob (STOP efter ClassKit K2):** CI-resultatet for `b274a93` (CSP-headertest, besked 019) og K2-committen, "fortsæt" til K3, test af ClassKit på smartboard/projektor, test af fakturaen med rigtige data, pages.dev-adressen og domænekøbet. `019-efter-k2.md` (vCard) ligger som kladde til efter K2.
+- **Venter på Jakob (STOP efter ClassKit K3):** CI-resultatet (kørsel #17 og de nye commits), test af vCard-testfilerne (`docs/test-filer/vcard/`, afgør `CHARSET`), print af bankoplader og ord-bingo i 100 %, test af ClassKit på smartboard/projektor, test af fakturaen med rigtige data, pages.dev-adressen og domænekøbet. Besked 022 er ikke påbegyndt.
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -37,6 +37,8 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 | 2026-10-27 | Besked 018: CI-rettelser (Firefox offline-tests sprunget over med begrundelse, CSP-header-test uden service worker, tavletilstand/fuld skærm i takt) | Berørte tests 109 ✓, tavle-tests 40/40 i WebKit |
 | 2026-10-27 | Besked 019: CSP-headertest via `request.get` (Firefox mobil gav `null` fra `page.goto('/')` pga. rodens sprog-omdirigering) | CSP-spec 26 ✓ |
 | 2026-10-27 | ClassKit K2: holdinddeler, timer/stopur, terning/mønt; kun færdige værktøjer vises | Vitest 173/173, Playwright 852 ✓ (1 enkeltstående QR-timeout i WebKit mobil, 8/8 ved genkørsel) |
+| 2026-10-27 | Besked 020/021: timerens forvalg starter uret, vCard-vejledning og "Del kortet", signatur med hilsen, etiketter og telefonformat | Berørte specs grønne; Vitest 177 ✓ |
+| 2026-10-27 | ClassKit K3: bankoplader (90/75) med PDF, opråber og pladetjek; ord-bingo med PDF, opråberliste og gemte ordlister | Vitest 189/189, Playwright 941 ✓ (2 enkeltstående timeouts i favicon og QR, bestået ved genkørsel); Lighthouse 100 på alle 32 ClassKit-målinger |
 
 ## Åbne spørgsmål til Jakob
 1. Telefontest af QR, vCard (.vcf + QR) og stregkoder: importér `.vcf`, scan vCard-QR, scan EAN-13 og Code 128. Prøv også "Kopiér billede" i Safari på iPhone/Mac.
@@ -56,12 +58,14 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 15. ~~Testkrogen `window.__nocloudkitPro` skal fjernes~~ Findes nu kun i testbyggeriet (besked 017).
 16. ~~"Kommer snart"~~ Besvaret i besked 018: ikke-byggede værktøjer vises ingen steder. Lavet i K2.
 17. Test navnehjul, tilfældigt tal, holdinddeler, timer og terning i fuld skærm på en smartboard eller projektor (læselighed fra bagerste række, lyd).
-18. CI-resultat for `b274a93` og K2 (besked 018: rød CI rettes før næste fase).
+18. CI-resultat for K2 og K3 (kørsel #17 og senere; besked 018: rød CI rettes før næste fase).
 19. ~~Timerens forvalg~~ Starter nu uret med det samme (besked 020).
+20. vCard: test `docs/test-filer/vcard/` (med og uden `CHARSET=UTF-8`) i Outlook, iPhone, Android og Google Kontakter.
+21. Print en side bankoplader og en side ord-bingo i 100 % (skærelinjer, læsbarhed, lange ord).
 
 ## Åbne tekniske punkter (byg ikke nu)
 - **Privatlivsteksten** skal opdateres, før annoncer eller Pro-checkout tilføjes (noteret i `docs/specs/web-biz-v2-spec.md`, V2 fase 4).
-- **Ustabile tests:** to forbigående fejl i én fuld kørsel efter besked 006 (PWA-timeout og blur-test i WebKit mobil) , én download-timeout i vCard (WebKit desktop) efter K1 og én QR-timeout med SVG-logo (WebKit mobil) efter K2; ingen af dem kan genskabes. Holdes øje med.
+- **Ustabile tests:** to forbigående fejl i én fuld kørsel efter besked 006 (PWA-timeout og blur-test i WebKit mobil) , én download-timeout i vCard (WebKit desktop) efter K1 , én QR-timeout med SVG-logo (WebKit mobil) efter K2 og efter K3 én favicon-ZIP-timeout (Chromium mobil), én QR-med-logo-timeout (WebKit mobil) og sjældne timeouts i signatur→vCard (WebKit desktop); ingen kan genskabes ved gentagelse. Fuld kørsel tager nu ca. 18 min lokalt. Holdes øje med.
 
 ## Vigtige filer
 - Regler: `CLAUDE.md` · Plan: `docs/ROADMAP.md` · Beslutninger: `docs/BESLUTNINGER.md`

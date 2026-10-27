@@ -111,6 +111,18 @@ export class PdfPage {
     this.ops.push(`${n(width)} w ${color(c)} RG ${n(x1)} ${n(A4.height - top1)} m ${n(x2)} ${n(A4.height - top2)} l S`);
   }
 
+  /** Stiplet linje (fx skærelinje mellem plader). */
+  dashedLine(x1: number, top1: number, x2: number, top2: number, width = 0.5, c: Rgb = [0.5, 0.5, 0.5], dash: [number, number] = [4, 3]) {
+    this.ops.push(`[${n(dash[0])} ${n(dash[1])}] 0 d`);
+    this.line(x1, top1, x2, top2, width, c);
+    this.ops.push('[] 0 d');
+  }
+
+  /** Ramme uden fyld. */
+  strokeRect(x: number, top: number, w: number, h: number, width = 0.75, c: Rgb = [0, 0, 0]) {
+    this.ops.push(`${n(width)} w ${color(c)} RG ${n(x)} ${n(A4.height - top - h)} ${n(w)} ${n(h)} re S`);
+  }
+
   rect(x: number, top: number, w: number, h: number, c: Rgb) {
     this.ops.push(`${color(c)} rg ${n(x)} ${n(A4.height - top - h)} ${n(w)} ${n(h)} re f`);
   }

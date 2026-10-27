@@ -15,6 +15,8 @@ import RandomNumberTool from '../../tools/random-number/RandomNumberTool.astro';
 import TeamsTool from '../../tools/teams/TeamsTool.astro';
 import TimerTool from '../../tools/timer/TimerTool.astro';
 import DiceTool from '../../tools/dice/DiceTool.astro';
+import BingoTool from '../../tools/bingo/BingoTool.astro';
+import WordBingoTool from '../../tools/word-bingo/WordBingoTool.astro';
 import { CREDITS } from '../../config/credits';
 import { SITE } from '../../config/site';
 import { alternatesFor, slugRoutes, type Lang, type PageRef } from '../../config/routes';
@@ -124,6 +126,22 @@ const page = ref.kind === 'page' ? dict.pages[ref.id] : null;
   ref.kind === 'tool' && ref.id === 'dice' && (
     <ToolPage lang={lang} toolId="dice">
       <DiceTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'bingo' && (
+    <ToolPage lang={lang} toolId="bingo">
+      <BingoTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'word-bingo' && (
+    <ToolPage lang={lang} toolId="word-bingo">
+      <WordBingoTool lang={lang} />
     </ToolPage>
   )
 }

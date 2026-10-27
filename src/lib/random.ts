@@ -17,10 +17,20 @@ export function setRandomSourceForTests(next: RandomSource | null): void {
 
 const RANGE = 2 ** 32;
 const word = new Uint32Array(1);
+/** crypto-tal hentes i portioner; ét kald pr. tal er langsomt, når der laves hundredvis af plader. */
+const pool = new Uint32Array(256);
+let poolIndex = pool.length;
 
 function nextUint32(): number {
-  source(word);
-  return word[0];
+  if (source !== cryptoSource) {
+    source(word);
+    return word[0];
+  }
+  if (poolIndex === pool.length) {
+    crypto.getRandomValues(pool);
+    poolIndex = 0;
+  }
+  return pool[poolIndex++];
 }
 
 /** Største antal udfald, randomInt kan håndtere (2^32). */
