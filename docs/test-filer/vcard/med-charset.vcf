@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:Ærø-Test;Søren MED;;;
+FN;CHARSET=UTF-8:Søren MED Ærø-Test
+ORG;CHARSET=UTF-8:Østergård & Co
+TITLE;CHARSET=UTF-8:Indehaver – æøå
+TEL;TYPE=CELL:+45 12 34 56 78
+ADR;TYPE=WORK;CHARSET=UTF-8:;;Åboulevarden 1;Århus C;;8000;Danmark
+END:VCARD

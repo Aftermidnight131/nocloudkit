@@ -131,3 +131,47 @@ test.describe('vCard-visitkort', () => {
     await expect(page.getByRole('button', { name: da.tools.qr.ui.exportPng })).toBeEnabled();
   });
 });
+
+test.describe('vCard: modtageren og deling (besked 020)', () => {
+  const vui = da.tools.vcard.ui;
+
+  test('vejledningen "Sådan åbner modtageren kortet" ligger ved download-knappen og nævner Windows uden Outlook', async ({ page }) => {
+    await page.goto('/da/vcard-visitkort/');
+    const help = page.locator('[data-open-help]');
+    await help.locator('summary').click();
+    await expect(help.locator('li')).toHaveCount(vui.openHelp.items.length);
+    await expect(help).toContainText('contacts.google.com');
+    await expect(help).toContainText('Windows uden Outlook');
+    await expect(page.getByRole('heading', { name: da.tools.vcard.faq[1].q })).toBeVisible();
+  });
+
+  test('"Del kortet" vises kun, hvor browseren kan dele filer, og deler en .vcf-fil', async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { __shared: { name: string; type: string; text: string }[] };
+      w.__shared = [];
+      Object.assign(navigator, {
+        canShare: (d: { files?: File[] }) => !!d.files?.length,
+        share: async (d: { files: File[] }) => {
+          for (const f of d.files) w.__shared.push({ name: f.name, type: f.type, text: await f.text() });
+        },
+      });
+    });
+    await page.goto('/da/vcard-visitkort/');
+    const share = page.getByRole('button', { name: vui.share });
+    await expect(share).toBeEnabled();
+    await share.click();
+    // share() læser filen asynkront; vent på den.
+    const read = () => page.evaluate(() => (window as unknown as { __shared: { name: string; type: string; text: string }[] }).__shared);
+    await expect.poll(async () => (await read()).length).toBe(1);
+    const shared = await read();
+    expect(shared[0].name).toMatch(/[.]vcf$/);
+    expect(shared[0].type).toBe('text/vcard');
+    expect(shared[0].text).toContain('BEGIN:VCARD');
+  });
+
+  test('uden fildeling i browseren er "Del kortet" skjult', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true }));
+    await page.goto('/da/vcard-visitkort/');
+    await expect(page.locator('[data-share]')).toBeHidden();
+  });
+});

@@ -31,6 +31,8 @@ export function initVcardTool(root: HTMLElement): void {
   resetFields(root);
   const form = root.querySelector<HTMLFormElement>('[data-form]')!;
   const vcfButton = root.querySelector<HTMLButtonElement>('[data-vcf]')!;
+  const shareButton = root.querySelector<HTMLButtonElement>('[data-share]')!;
+  const shareFailed = root.querySelector<HTMLElement>('[data-share-failed]')!;
   const clearButton = root.querySelector<HTMLButtonElement>('[data-clear-all]')!;
   const exampleNote = root.querySelector<HTMLElement>('[data-example-note]')!;
   const fallbackName = root.dataset.vcfFallback ?? 'contact';
@@ -79,14 +81,14 @@ export function initVcardTool(root: HTMLElement): void {
     // QR-koden bruger ufoldede linjer for at spare plads; .vcf-filen foldes efter standarden.
     getPayload: () => buildVCard(read()),
     onUpdate: (payload) => {
-      vcfButton.disabled = !payload;
+      setCardReady(!!payload);
     },
   });
 
   function onEdit(e: Event) {
     endExample(e.target);
     // Med det samme, ikke først efter QR-tjekkets pause: et klik på .vcf må aldrig ramme en tom formular.
-    vcfButton.disabled = !buildVCard(read());
+    setCardReady(!!buildVCard(read()));
     studio.schedule();
   }
 
@@ -102,13 +104,45 @@ export function initVcardTool(root: HTMLElement): void {
     field('firstName')?.focus();
   });
 
-  vcfButton.addEventListener('click', () => {
+  /** Den færdige .vcf-fil, eller null hvis formularen er tom. */
+  function cardFile(): File | null {
     const input = read();
     const text = buildVCard(input, { fold: true });
+    return text ? new File([text], vcardFileName(input, fallbackName), { type: 'text/vcard' }) : null;
+  }
+
+  vcfButton.addEventListener('click', () => {
+    const file = cardFile();
     // Knappen er slået fra, når formularen er tom (onEdit/onUpdate), så her går intet klik tabt.
-    if (!text) return;
-    download(new Blob([text], { type: 'text/vcard;charset=utf-8' }), vcardFileName(input, fallbackName));
+    if (!file) return;
+    download(new Blob([file], { type: 'text/vcard;charset=utf-8' }), file.name);
   });
+
+  // "Del kortet" (Web Share API med filen) vises kun, hvor browseren kan dele en .vcf-fil – typisk på mobil.
+  const canShareFiles = (() => {
+    try {
+      return typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File(['BEGIN:VCARD'], 'x.vcf', { type: 'text/vcard' })] });
+    } catch {
+      return false;
+    }
+  })();
+  shareButton.hidden = !canShareFiles;
+  shareButton.addEventListener('click', async () => {
+    const file = cardFile();
+    if (!file) return;
+    shareFailed.hidden = true;
+    try {
+      await navigator.share({ files: [file], title: file.name.replace(/\.vcf$/, '') });
+    } catch (e) {
+      // Brugeren lukkede delingsmenuen: ingen besked. Andre fejl: forklar, at filen kan hentes i stedet.
+      if (!(e instanceof DOMException && e.name === 'AbortError')) shareFailed.hidden = false;
+    }
+  });
+
+  function setCardReady(ready: boolean) {
+    vcfButton.disabled = !ready;
+    shareButton.disabled = !ready;
+  }
 
   form.addEventListener('submit', (e) => e.preventDefault());
   // `change` fanger også browserens autofyld, som ikke altid udløser `input`.

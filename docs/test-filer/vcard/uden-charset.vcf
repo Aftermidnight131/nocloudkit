@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Ærø-Test;Søren UDEN;;;
+FN:Søren UDEN Ærø-Test
+ORG:Østergård & Co
+TITLE:Indehaver – æøå
+TEL;TYPE=CELL:+45 12 34 56 78
+ADR;TYPE=WORK:;;Åboulevarden 1;Århus C;;8000;Danmark
+END:VCARD

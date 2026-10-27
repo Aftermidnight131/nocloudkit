@@ -223,6 +223,10 @@
           "a": "A .vcf file is the standard format for contact cards. When opened, the phone or email app offers to save the contact with name, number, email and address filled in."
         },
         {
+          "q": "Why can’t I open the .vcf file on my PC?",
+          "a": "Windows has no app that opens business cards unless Outlook is installed, and Gmail in the browser does not show the contents. The file is fine: open it on your phone, import it in Google Contacts (contacts.google.com → Import), or double-click it with Outlook installed."
+        },
+        {
           "q": "Does the QR code need internet?",
           "a": "No. The whole contact card is stored in the QR code itself. The phone reads it directly, without visiting a website."
         },
@@ -275,6 +279,18 @@
           "note": "Note"
         },
         "downloadVcf": "Download contact card (.vcf)",
+        "share": "Share the card",
+        "shareFailed": "The card could not be shared. Download the file and send it as an attachment.",
+        "openHelp": {
+          "summary": "How the recipient opens the card",
+          "items": [
+            "iPhone: tap the file in the email or message and choose \"Create New Contact\".",
+            "Android: tap the file. If the mail app cannot open it, save it, open Contacts and choose Import.",
+            "Gmail or Google Contacts on a computer: save the file, go to contacts.google.com and choose Import.",
+            "Outlook on Windows or Mac: double-click the file, or drag it into Contacts.",
+            "Windows without Outlook has no app that opens .vcf files. Import it in Google Contacts or on the phone instead."
+          ]
+        },
         "vcfFallbackName": "contact",
         "qrHeading": "QR code for the card",
         "msg": {

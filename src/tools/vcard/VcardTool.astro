@@ -118,7 +118,18 @@ const msg = { ...dict.tools.qr.ui.msg, ...ui.msg };
   </form>
 
   <QrPreview lang={lang} exportHeading={ui.qrHeading} pngPrimary={false}>
-    <button slot="primary" type="button" class="btn vcf-button" data-vcf disabled>{ui.downloadVcf}</button>
+    <div slot="primary" class="vcf-actions">
+      <button type="button" class="btn vcf-button" data-vcf disabled>{ui.downloadVcf}</button>
+      <!-- Vises kun, hvor browseren kan dele filer (Web Share API), typisk på mobil. -->
+      <button type="button" class="btn btn-secondary vcf-button" data-share hidden disabled>{ui.share}</button>
+      <p class="notice notice-warn" data-share-failed role="status" hidden>{ui.shareFailed}</p>
+      <details class="open-help" data-open-help>
+        <summary>{ui.openHelp.summary}</summary>
+        <ul>
+          {ui.openHelp.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </details>
+    </div>
   </QrPreview>
   <QrDesign lang={lang} />
 </div>
@@ -132,6 +143,24 @@ const msg = { ...dict.tools.qr.ui.msg, ...ui.msg };
   .vcf-button {
     width: 100%;
     margin-top: var(--space-2);
+  }
+  .vcf-actions .notice {
+    margin: var(--space-2) 0 0;
+  }
+  .open-help {
+    margin-top: var(--space-2);
+    font-size: 0.9375rem;
+  }
+  .open-help summary {
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .open-help ul {
+    margin: var(--space-2) 0 0;
+    padding-left: 1.25rem;
+  }
+  .open-help li {
+    margin-bottom: var(--space-1);
   }
   .example-bar {
     display: flex;

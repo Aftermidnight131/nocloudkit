@@ -223,6 +223,10 @@
           "a": "En .vcf-fil er standardformatet for kontaktkort. Når man åbner den, tilbyder telefonen eller mailprogrammet at gemme kontakten med navn, nummer, e-mail og adresse udfyldt."
         },
         {
+          "q": "Hvorfor kan jeg ikke åbne .vcf-filen på min pc?",
+          "a": "Windows har ingen app, der åbner visitkort, medmindre Outlook er installeret, og Gmail i browseren viser ikke indholdet. Filen er i orden: åbn den på telefonen, importér den i Google Kontakter (contacts.google.com → Importér), eller dobbeltklik på den med Outlook installeret."
+        },
+        {
           "q": "Kræver QR-koden internet?",
           "a": "Nej. Hele kontaktkortet ligger i selve QR-koden. Telefonen læser det direkte, uden at besøge en hjemmeside."
         },
@@ -275,6 +279,18 @@
           "note": "Note"
         },
         "downloadVcf": "Hent kontaktkort (.vcf)",
+        "share": "Del kortet",
+        "shareFailed": "Kortet kunne ikke deles. Hent filen og send den som vedhæftning.",
+        "openHelp": {
+          "summary": "Sådan åbner modtageren kortet",
+          "items": [
+            "iPhone: tryk på filen i mailen eller beskeden, og vælg \"Opret ny kontakt\".",
+            "Android: tryk på filen. Kan mail-appen ikke åbne den, så gem den, åbn Kontakter, og vælg Importér.",
+            "Gmail eller Google Kontakter på en computer: gem filen, gå til contacts.google.com, og vælg Importér.",
+            "Outlook på Windows eller Mac: dobbeltklik på filen, eller træk den ind under Kontakter.",
+            "Windows uden Outlook har ingen app, der åbner .vcf-filer. Importér den i stedet i Google Kontakter eller på telefonen."
+          ]
+        },
         "vcfFallbackName": "kontakt",
         "qrHeading": "QR-kode til visitkortet",
         "msg": {
