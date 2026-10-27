@@ -123,6 +123,8 @@ test.describe('Navnehjul', () => {
     await expect(page.locator('header').first()).toHaveJSProperty('inert', true);
     await page.locator('body').press('Space');
     await expect(page.locator('[data-winner]')).not.toBeEmpty();
+    // Esc lige mens browserens fuld skærm starter, kan sluges af browseren; en lærer når ikke at trykke så hurtigt.
+    await expect(page.locator('html')).not.toHaveAttribute('data-fullscreen', 'pending');
     await page.keyboard.press('Escape');
     await expect(stage).not.toHaveClass(/board-mode/);
     await expect(page.locator('header').first()).toHaveJSProperty('inert', false);
@@ -296,6 +298,8 @@ test.describe('Tilfældigt tal', () => {
     await expect(page.locator('[data-position]')).toHaveText('1 af 3');
     await page.locator('body').press('Space');
     await expect(page.locator('[data-big]')).toHaveText(String(nums[1]));
+    // Esc lige mens browserens fuld skærm starter, kan sluges af browseren; en lærer når ikke at trykke så hurtigt.
+    await expect(page.locator('html')).not.toHaveAttribute('data-fullscreen', 'pending');
     await page.keyboard.press('Escape');
     await expect(page.locator('[data-stage]')).not.toHaveClass(/board-mode/);
   });

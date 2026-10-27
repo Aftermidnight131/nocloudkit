@@ -8,19 +8,24 @@ import { SITE } from '../src/config/site';
 const pages = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 
 test.describe('CSP og sikkerhedsheadere', () => {
-  test('alle sider sendes med CSP og sikkerhedsheadere og vises uden overtrædelser', async ({ page }) => {
-    expect(pages.length).toBeGreaterThan(20);
-    for (const path of [...pages, '/findes-ikke/']) {
-      const res = (await page.goto(path))!;
-      const h = res.headers();
-      expect(h['content-security-policy'], path).toContain("default-src 'self'");
-      expect(h['content-security-policy'], path).toContain("frame-ancestors 'none'");
-      expect(h['x-content-type-options'], path).toBe('nosniff');
-      expect(h['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
-      expect(h['permissions-policy'], path).toContain('camera=()');
-      // Noindex gælder kun pages.dev, ikke det rigtige domæne.
-      expect(h['x-robots-tag'], path).toBeUndefined();
-    }
+  // Headerne skal komme fra serveren. Med service workeren aktiv kan svaret komme fra dens cache, og Firefox giver så
+  // intet svarobjekt fra page.goto (CI-kørsel #14). Service workeren under CSP testes nedenfor.
+  test.describe('fra serveren', () => {
+    test.use({ serviceWorkers: 'block' });
+    test('alle sider sendes med CSP og sikkerhedsheadere og vises uden overtrædelser', async ({ page }) => {
+      expect(pages.length).toBeGreaterThan(20);
+      for (const path of [...pages, '/findes-ikke/']) {
+        const res = (await page.goto(path))!;
+        const h = res.headers();
+        expect(h['content-security-policy'], path).toContain("default-src 'self'");
+        expect(h['content-security-policy'], path).toContain("frame-ancestors 'none'");
+        expect(h['x-content-type-options'], path).toBe('nosniff');
+        expect(h['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
+        expect(h['permissions-policy'], path).toContain('camera=()');
+        // Noindex gælder kun pages.dev, ikke det rigtige domæne.
+        expect(h['x-robots-tag'], path).toBeUndefined();
+      }
+    });
   });
 
   test('scan-workeren og service workeren kører under politikken', async ({ page }) => {

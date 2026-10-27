@@ -45,10 +45,24 @@ export function createBoardMode(stage: HTMLElement, focusTarget: () => HTMLEleme
     if (on) focusTarget()?.focus();
   }
 
+  /** Browserens fuld skærm: 'pending' mens den startes, ellers 'on'/'off'. Står på <html data-fullscreen> (tests). */
+  function setFullscreenState(state: 'pending' | 'on' | 'off') {
+    document.documentElement.dataset.fullscreen = state;
+  }
+
   function enter() {
     apply(true);
     // Fuld skærm skjuler også browserens egne bjælker. Afvises det (iPhone, indlejret visning), dækker tavlen vinduet.
-    document.documentElement.requestFullscreen?.().catch(() => undefined);
+    const request = document.documentElement.requestFullscreen?.();
+    if (!request) return;
+    setFullscreenState('pending');
+    request.then(
+      () => {
+        // Lukkede brugeren tavlen, mens fuld skærm var ved at starte, forlades fuld skærm igen.
+        if (!active) void document.exitFullscreen().catch(() => undefined);
+      },
+      () => setFullscreenState(document.fullscreenElement ? 'on' : 'off'),
+    );
   }
 
   function exit() {
@@ -56,13 +70,22 @@ export function createBoardMode(stage: HTMLElement, focusTarget: () => HTMLEleme
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
   }
 
-  document.addEventListener('fullscreenchange', () => {
-    if (document.fullscreenElement) inFullscreen = active;
-    else if (inFullscreen) {
-      inFullscreen = false;
-      apply(false);
+  function onFullscreenChange() {
+    if (document.fullscreenElement) {
+      inFullscreen = active;
+      setFullscreenState('on');
+      if (!active) void document.exitFullscreen().catch(() => undefined);
+    } else {
+      setFullscreenState('off');
+      if (inFullscreen) {
+        inFullscreen = false;
+        apply(false);
+      }
     }
-  });
+  }
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  // Ældre Safari/WebKit sender kun den præfiksede hændelse.
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && active) exit();
   });

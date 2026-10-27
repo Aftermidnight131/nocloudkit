@@ -30,3 +30,10 @@
 2. Lighthouse er ikke målt på de nye sider (står i K3).
 3. Firefox' service worker-tests er ikke kørt lokalt; første CI-kørsel viser dem.
 4. Forslag til `docs/SUITER.md`: ClassKit-status "K1 bygget"; Web & Biz-rækken "v1 + faktura færdig".
+
+## Efter besked 018: CI rød i #13 og #14
+Tre fejl i kørsel #14 (rapport i `docs/ci/`); #13 havde de samme Firefox-fejl.
+- **Firefox, offline-side vises ikke** (`pwa.spec.ts`, desktop og mobil): Playwrights `setOffline` afbryder ikke service workerens netværk i Firefox, så siden blev hentet fra serveren. Ingen fejl i sitet. De to offline-tests springes nu **eksplicit over i Firefox** med begrundelse (`skipOfflineInFirefox`); de kører stadig i Chromium og WebKit. Manifest-, skipWaiting- og første-besøg-testene kører fortsat i Firefox.
+- **CSP, Firefox mobil:** `page.goto` gav intet svarobjekt, fordi service workeren kunne svare fra sin cache. Header-testen skal måle serverens svar, så den kører nu med `serviceWorkers: 'block'`. Service workeren under CSP testes stadig i den næste test.
+- **WebKit desktop, Esc lukkede ikke tavletilstanden** (tilfældigt tal): en rigtig fejl. Blev Esc trykket, mens browserens fuld skærm var ved at starte, kunne tavlen og fuld skærm komme ud af takt. `board-mode.ts` forlader nu fuld skærm igen, hvis tavlen er lukket imens, lytter også efter `webkitfullscreenchange` og viser tilstanden i `<html data-fullscreen>`. Testene venter, til fuld skærm er startet, før Esc trykkes.
+- Svar fra besked 018: ikke-byggede værktøjer og tomme suiter skjules overalt – laves i K2.

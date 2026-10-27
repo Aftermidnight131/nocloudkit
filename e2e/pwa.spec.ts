@@ -7,6 +7,13 @@ import { pageAssets, shellAssets } from '../scripts/pwa-shell.mjs';
 
 // Service worker og offline testes i Chromium og WebKit (Firefox i CI).
 
+/**
+ * Playwrights setOffline afbryder ikke service workerens netværk i Firefox: siden hentes stadig fra serveren (CI-kørsel
+ * #14), så offline kan ikke måles dér. De to offline-tests springes derfor over i Firefox – ikke i Chromium/WebKit.
+ */
+const skipOfflineInFirefox = (browserName: string) =>
+  test.skip(browserName === 'firefox', 'Playwrights setOffline gælder ikke service workerens netværk i Firefox');
+
 const QR = '/da/qr-kode-generator/';
 
 /** Venter, til service workeren styrer siden, og siden og alle dens filer ligger i cachen (src/lib/offline-cache.ts). */
@@ -41,7 +48,8 @@ test('ny service worker tager over uden at vente', async ({ request }) => {
   expect(sw).toContain('clientsClaim()');
 });
 
-test('et værktøj, der er åbnet én gang, virker offline – også eksport', async ({ page, context }) => {
+test('et værktøj, der er åbnet én gang, virker offline – også eksport', async ({ page, context, browserName }) => {
+  skipOfflineInFirefox(browserName);
   await page.goto(QR);
   await waitForOfflineReady(page);
 
@@ -60,7 +68,8 @@ test('et værktøj, der er åbnet én gang, virker offline – også eksport', a
   await expect(page.locator('[data-local-badge]')).toHaveText(en.common.offlineBadgeSite);
 });
 
-test('et værktøj, der aldrig er åbnet, viser offline-siden med links til de gemte værktøjer', async ({ page, context }) => {
+test('et værktøj, der aldrig er åbnet, viser offline-siden med links til de gemte værktøjer', async ({ page, context, browserName }) => {
+  skipOfflineInFirefox(browserName);
   await page.goto(QR);
   await waitForOfflineReady(page);
   await context.setOffline(true);

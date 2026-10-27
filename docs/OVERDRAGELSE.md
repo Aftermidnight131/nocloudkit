@@ -5,7 +5,7 @@ Alt, en ny session skal vide, ligger i mappen. Intet vigtigt må kun stå i en c
 ## Hvor vi er (2026-10-26 aften)
 - Web & Biz v1 færdigbygget (fase 1–5A), Lighthouse 98–100 overalt. Primært domæne bliver nocloudkit.com (.dk viderestilles). Betaling (Pro) udskudt, til der er trafik; Stripe Managed Payments er foreløbigt førstevalg, Paddle reserve.
 - Koden ligger i et privat GitHub-repo: `https://github.com/Aftermidnight131/nocloudkit`. CI kører alle browsere inkl. Firefox ved hvert push.
-- V2 fase 1 (faktura) og CSP er færdige og godkendt. Næste: ny Claude Code-session med `docs/beskeder/017-offline-cache-og-classkit-k1.md` (Pro-låse fjernes indtil salg, offline-cache, ClassKit K1). Derefter DevKit (`docs/specs/devkit-spec.md`). Domæne (5B) ca. 2. nov.
+- V2 fase 1 (faktura), CSP, offline-cache og ClassKit K1 er bygget. CI er rød siden "PWA: precache kun skallen" (kørsel 13 og 14) – besked 018 retter det, før K2 fortsætter. Derefter DevKit (`docs/specs/devkit-spec.md`). Domæne (5B) ca. 2. nov. Mappen omdøbes til NoCloudKit ved næste STOP.
 
 ## Hvor ting står
 - `CLAUDE.md` – faste regler for Claude Code. `docs/STATUS.md` – lige nu, færdigt, åbne spørgsmål. `docs/BESLUTNINGER.md` – alle beslutninger med begrundelse.

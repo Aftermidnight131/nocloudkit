@@ -120,3 +120,7 @@
 | 2026-10-26 | Navnehjulet trækker vinderen før animationen og beregner slutvinklen (`src/lib/wheel.ts`); med "Fjern vinderen" bliver vinderen stående på hjulet til næste spin, så resultatet ikke flytter sig | Spec'en: animationen lander præcist på vinderen |
 | 2026-10-26 | Tavletilstand (`src/lib/board-mode.ts`): scenen dækker vinduet, resten af siden gøres `inert`, og browserens fuld skærm bruges, hvor den tillades; F åbner/lukker, Esc lukker | Virker også, hvor fuld skærm ikke findes (iPhone) |
 | 2026-10-26 | Lyd i ClassKit laves med Web Audio, er til som standard, starter først ved lærerens klik og huskes i `localStorage` `nocloudkit:sound` (kun "off" gemmes) | Spec'en: ingen lydfiler eller tredjepart |
+| 2026-10-27 | Et push med rød CI rettes, før næste fase starter; CI-resultatet efterspørges ved hvert STOP | Jakob, besked 018 |
+| 2026-10-27 | Ikke-byggede værktøjer vises ikke nogen steder på det offentlige site (forside, suite-side, menu, sitemap); en suite vises først, når mindst ét værktøj er færdigt | Jakob, besked 018 (svar på K1-spørgsmål 1) |
+| 2026-10-27 | Offline-testene (setOffline) springes eksplicit over i Firefox, fordi Playwrights setOffline ikke gælder service workerens netværk dér; de kører i Chromium og WebKit | CI-kørsel #14; besked 018 tillader det med begrundelse |
+| 2026-10-27 | CSP-header-testen kører uden service worker (`serviceWorkers: 'block'`), så den måler serverens svar | CI-kørsel #14 (Firefox mobil) |
