@@ -654,6 +654,7 @@
         "socialLegend": "Sociale links",
         "socialHint": "Vises kun, hvis de er udfyldt. Indsæt hele adressen til din profil.",
         "fields": {
+          "greetingText": "Din hilsen",
           "firstName": "Fornavn",
           "lastName": "Efternavn",
           "title": "Titel",
