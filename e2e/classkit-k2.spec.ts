@@ -137,9 +137,10 @@ test.describe('Timer og stopur', () => {
   const time = (page: Page) => page.locator('[data-time]');
 
   test('nedtælling: start, pause, fortsæt og alarm ved nul; titlen viser resttiden', async ({ page }) => {
+    // Forvalget starter uret med det samme (besked 020).
     await page.getByRole('button', { name: cui.presetMin.replace('{n}', '1'), exact: true }).click();
     await expect(time(page)).toHaveText('01:00');
-    await page.getByRole('button', { name: cui.start }).click();
+    await expect(page.locator('[data-timer-tool]')).toHaveAttribute('data-state', 'running');
     await page.clock.runFor(30_000);
     await expect(time(page)).toHaveText('00:30');
     await expect(page).toHaveTitle(cui.titleRunning.replace('{time}', '00:30'));
@@ -156,6 +157,7 @@ test.describe('Timer og stopur', () => {
     await expect(page).toHaveTitle(cui.titleDone);
     await page.keyboard.press('r');
     await expect(time(page)).toHaveText('01:00');
+    await expect(page.locator('[data-timer-tool]')).toHaveAttribute('data-state', 'idle');
     await expect(page.locator('[data-done]')).toBeHidden();
   });
 
@@ -163,6 +165,8 @@ test.describe('Timer og stopur', () => {
     await page.locator('#timer-custom').fill('7:30');
     await page.getByRole('button', { name: cui.set }).click();
     await expect(time(page)).toHaveText('07:30');
+    // Egen tid kræver Start.
+    await expect(page.locator('[data-timer-tool]')).toHaveAttribute('data-state', 'idle');
     await page.locator('h1').click();
     await page.keyboard.press('Space');
     // Spring 4 minutter frem på én gang, som når en baggrundsfane vågner: ingen intervaller er "talt".

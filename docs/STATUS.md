@@ -57,7 +57,7 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 16. ~~"Kommer snart"~~ Besvaret i besked 018: ikke-byggede værktøjer vises ingen steder. Lavet i K2.
 17. Test navnehjul, tilfældigt tal, holdinddeler, timer og terning i fuld skærm på en smartboard eller projektor (læselighed fra bagerste række, lyd).
 18. CI-resultat for `b274a93` og K2 (besked 018: rød CI rettes før næste fase).
-19. Skal timerens forvalg starte uret med det samme? Nu sætter de kun tiden.
+19. ~~Timerens forvalg~~ Starter nu uret med det samme (besked 020).
 
 ## Åbne tekniske punkter (byg ikke nu)
 - **Privatlivsteksten** skal opdateres, før annoncer eller Pro-checkout tilføjes (noteret i `docs/specs/web-biz-v2-spec.md`, V2 fase 4).

@@ -131,3 +131,4 @@
 | 2026-10-27 | Terning og mønt: resultatet trækkes før en 600 ms rulleanimation (ingen ved reduced motion); ingen lyd | Spec'en nævner kun lyd til hjul, timer og opråber |
 | 2026-10-27 | Elementer, som JavaScript laver, styles med `:global()` i komponentens CSS (Astro giver dem ikke scope-attributten) | Fundet i K2; rettede også talboksene i "Tilfældigt tal" |
 | 2026-10-27 | CSP-headere tjekkes med Playwrights `request.get` (ingen browser eller service worker) og CSP-overtrædelser i en separat test, der viser hver side | Besked 019: `page.goto('/')` giver `null` i Firefox, fordi roden sender videre efter sprog |
+| 2026-10-27 | Timerens forvalg (1/3/5/10/15 min) starter uret med det samme; "Egen tid" kræver stadig Start. Erstatter linjen om, at forvalg kun sætter tiden | Jakob, besked 020 |

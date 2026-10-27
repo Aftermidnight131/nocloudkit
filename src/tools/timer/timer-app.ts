@@ -174,9 +174,11 @@ export function initTimerTool(root: HTMLElement): void {
   $<HTMLButtonElement>('[data-reset]').addEventListener('click', reset);
   lapButton.addEventListener('click', lap);
   for (const b of root.querySelectorAll<HTMLButtonElement>('[data-preset]')) {
+    // Et forvalg starter uret med det samme (ét klik foran klassen); egen tid kræver Start (besked 020).
     b.addEventListener('click', () => {
       setDuration(Number(b.dataset.preset));
       customInput.value = formatCountdown(duration);
+      toggle();
       startButton.focus();
     });
   }

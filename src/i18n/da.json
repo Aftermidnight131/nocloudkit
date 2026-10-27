@@ -1205,8 +1205,8 @@
         "Mens uret kører, beder siden browseren om at holde skærmen tændt, hvis browseren kan det."
       ],
       "howTo": [
-        "Vælg en af de faste tider, eller skriv din egen (fx 7:30 eller 1:15:00) og klik \"Sæt\".",
-        "Klik \"Start\" eller tryk mellemrum. Mellemrum igen sætter på pause, R nulstiller.",
+        "Klik på en af de faste tider – uret starter med det samme. Eller skriv din egen tid (fx 7:30 eller 1:15:00), klik \"Sæt\" og derefter \"Start\".",
+        "Mellemrum sætter på pause og starter igen, R nulstiller.",
         "Når tiden er gået, blinker uret, og der lyder en alarm (kan slås fra).",
         "Skift til \"Stopur\" for at tage tid; \"Omgang\" gemmer mellemtider.",
         "Klik \"Fuld skærm\" (eller tast F) for at vise uret stort på tavlen."
