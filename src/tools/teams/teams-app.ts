@@ -62,6 +62,7 @@ export function initTeamsTool(root: HTMLElement): void {
     if (gone.length) {
       rules = rules.filter((r) => !gone.includes(r));
       ruleNote.textContent = fmt(t.ruleRemovedNames, { rules: gone.map(ruleText).join('; ') });
+      $<HTMLDetailsElement>('[data-rules-box]').open = true;
       ruleNote.hidden = false;
       renderRules();
     }
@@ -95,6 +96,7 @@ export function initTeamsTool(root: HTMLElement): void {
       }),
     );
     $<HTMLElement>('[data-rules-empty]').hidden = rules.length > 0;
+    $<HTMLElement>('[data-rules-summary]').textContent = rules.length ? ` · ${rules.length}` : '';
   }
 
   $<HTMLButtonElement>('[data-rule-add]').addEventListener('click', () => {

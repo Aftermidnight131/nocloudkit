@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BackupError, EMPTY_STORE, buildBackup, duplicateNames, mergeBackup, parseNames, parseStore, removeClass, upsertClass } from '../../src/lib/classes';
-import { boundariesPassed, easeOut, fitText, indexAtRotation, segmentAngle, targetRotation } from '../../src/lib/wheel';
+import { boundariesPassed, easeOut, fitText, indexAtRotation, segmentAngle, targetRotation, labelFlipped } from '../../src/lib/wheel';
 import { randomInt } from '../../src/lib/random';
 
 describe('Mine klasser', () => {
@@ -134,5 +134,17 @@ describe('tilfældigt tal', () => {
     const big = drawNumbers({ from: -1_000_000_000, to: 1_000_000_000, count: 1000, unique: true, sort: true });
     expect(new Set(big).size).toBe(1000);
     expect(big).toEqual([...big].sort((a, b) => a - b));
+  });
+});
+
+describe('navnehjul: navne på venstre halvdel vendes', () => {
+  it('4 felter uden drejning: felt 0 og 1 til højre, 2 og 3 til venstre', () => {
+    expect([0, 1, 2, 3].map((i) => labelFlipped(0, i, 4))).toEqual([false, false, true, true]);
+  });
+  it('en halv omgang bytter siderne', () => {
+    expect([0, 1, 2, 3].map((i) => labelFlipped(Math.PI, i, 4))).toEqual([true, true, false, false]);
+  });
+  it('præcis halvdelen vendes ved mange felter', () => {
+    for (const rot of [0, 0.3, 2, 5.5]) expect(Array.from({ length: 30 }, (_, i) => labelFlipped(rot, i, 30)).filter(Boolean)).toHaveLength(15);
   });
 });

@@ -21,19 +21,9 @@ const strings = { ...ui, maxNames: MAX_NAMES, fullscreen: ck.fullscreen, exitFul
 <div class="tool-grid wide-preview teams-tool" data-teams-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
   <form class="tool-content" data-form novalidate autocomplete="off">
     <ClassPicker lang={lang} idPrefix="teams" />
-    <div class="field">
-      <label for="teams-names">{ui.namesLabel}</label>
-      <textarea id="teams-names" rows="9" spellcheck="false" autocomplete="off" data-names aria-describedby="teams-names-hint">{text.example.join('\n')}</textarea>
-      <p class="field-hint" id="teams-names-hint">{fmt(ui.namesHint, { max: MAX_NAMES })} <span data-names-count></span></p>
-    </div>
-    <div class="example-bar">
-      <button type="button" class="btn btn-secondary" data-clear-all hidden>{ui.clearAll}</button>
-      <p class="example-note" data-example-note aria-live="polite" hidden>{ui.exampleCleared}</p>
-    </div>
-
     <fieldset>
       <legend>{ui.modeLegend}</legend>
-      <div class="row">
+      <div class="row mode-row">
         <div class="field">
           <label class="check"><input type="radio" name="mode" value="teams" checked /><span>{ui.modeTeams}</span></label>
           <label class="visually-hidden" for="teams-count">{ui.teamCount}</label>
@@ -47,6 +37,19 @@ const strings = { ...ui, maxNames: MAX_NAMES, fullscreen: ck.fullscreen, exitFul
       </div>
     </fieldset>
 
+    <p class="notice notice-danger" data-error role="alert" hidden></p>
+    <button type="submit" class="btn distribute" data-distribute>{ui.distribute}</button>
+
+    <div class="field">
+      <label for="teams-names">{ui.namesLabel}</label>
+      <textarea id="teams-names" rows="8" spellcheck="false" autocomplete="off" data-names aria-describedby="teams-names-hint">{text.example.join('\n')}</textarea>
+      <p class="field-hint" id="teams-names-hint">{fmt(ui.namesHint, { max: MAX_NAMES })} <span data-names-count></span></p>
+    </div>
+    <div class="example-bar">
+      <button type="button" class="btn btn-secondary" data-clear-all hidden>{ui.clearAll}</button>
+      <p class="example-note" data-example-note aria-live="polite" hidden>{ui.exampleCleared}</p>
+    </div>
+
     <fieldset>
       <legend>{ui.namingLegend}</legend>
       <div class="seg">
@@ -55,8 +58,8 @@ const strings = { ...ui, maxNames: MAX_NAMES, fullscreen: ck.fullscreen, exitFul
       </div>
     </fieldset>
 
-    <fieldset>
-      <legend>{ui.rulesLegend}</legend>
+    <details class="rules-box" data-rules-box>
+      <summary>{ui.rulesLegend}<span data-rules-summary></span></summary>
       <div class="rule-row">
         <div class="field">
           <label for="teams-rule-a">{ui.ruleA}</label>
@@ -78,10 +81,7 @@ const strings = { ...ui, maxNames: MAX_NAMES, fullscreen: ck.fullscreen, exitFul
       <p class="field-hint" data-rule-note role="status" hidden></p>
       <ul class="rules" data-rules></ul>
       <p class="field-hint" data-rules-empty>{ui.rulesNone}</p>
-    </fieldset>
-
-    <p class="notice notice-danger" data-error role="alert" hidden></p>
-    <button type="submit" class="btn distribute" data-distribute>{ui.distribute}</button>
+    </details>
   </form>
 
   <section class="tool-preview teams-stage" data-stage aria-labelledby="teams-result-heading">
@@ -107,6 +107,20 @@ const strings = { ...ui, maxNames: MAX_NAMES, fullscreen: ck.fullscreen, exitFul
 </script>
 
 <style>
+  .mode-row .field {
+    flex: 1 1 8rem;
+  }
+  .rules-box > summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+  }
+  .rules-box[open] {
+    display: grid;
+    gap: var(--space-2);
+  }
   .example-bar {
     display: flex;
     align-items: center;

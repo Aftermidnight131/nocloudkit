@@ -18,7 +18,7 @@ const HISTORY = 20;
 const strings = { ...ui, maxNames: MAX_NAMES, historySize: HISTORY, soundOn: ck.soundOn, soundOff: ck.soundOff, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFullscreen };
 ---
 
-<div class="tool-grid wide-preview wheel-tool" data-wheel-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+<div class="tool-grid wide-preview stage-first wheel-tool" data-wheel-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
   <div class="tool-content">
     <ClassPicker lang={lang} idPrefix="wheel" />
     <div class="field">
@@ -91,7 +91,8 @@ const strings = { ...ui, maxNames: MAX_NAMES, historySize: HISTORY, soundOn: ck.
   }
   .wheel-wrap {
     position: relative;
-    width: min(100%, 30rem);
+    /* Så "Drej hjulet" kan ses uden at rulle, også på en laptop (1280 × 800). */
+    width: min(100%, 30rem, max(16rem, calc(100vh - 24rem)));
     aspect-ratio: 1;
   }
   canvas {

@@ -113,6 +113,12 @@ input[type='email'],
 input[type='tel'],
 input[type='number'],
 input[type='password'],
+input[type='search'],
+input[type='date'],
+input[type='time'],
+input[type='datetime-local'],
+input[type='month'],
+input[type='week'],
 select,
 textarea {
   width: 100%;
@@ -128,6 +134,27 @@ textarea {
 textarea {
   min-height: 6rem;
   resize: vertical;
+}
+
+/* Dato- og tidsfelter: samme højde og venstrestillet tekst som de andre felter (iOS centrerer og krymper tomme felter). */
+input[type='date'],
+input[type='time'],
+input[type='datetime-local'],
+input[type='month'],
+input[type='week'] {
+  display: block;
+  line-height: 1.5;
+}
+input::-webkit-date-and-time-value {
+  text-align: left;
+}
+@supports (-webkit-touch-callout: none) {
+  input[type='date'],
+  input[type='time'],
+  input[type='datetime-local'] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
 }
 
 input[type='color'] {

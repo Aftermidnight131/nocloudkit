@@ -2,6 +2,12 @@ import { type Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import da from '../src/i18n/da.json' with { type: 'json' };
 
+/** Reglerne er foldet sammen som standard (besked 023). */
+async function openRules(page: import('@playwright/test').Page) {
+  const box = page.locator('[data-rules-box]');
+  if (!(await box.evaluate((el: HTMLDetailsElement) => el.open))) await box.locator('summary').click();
+}
+
 const tui = da.tools.teams.ui;
 const cui = da.tools.timer.ui;
 const dui = da.tools.dice.ui;
@@ -42,10 +48,12 @@ test.describe('Holdinddeler', () => {
   });
 
   test('regler overholdes hver gang; "fordel igen" giver nye hold', async ({ page }) => {
+    await openRules(page);
     await page.locator('#teams-rule-a').selectOption('Alma');
     await page.locator('#teams-rule-kind').selectOption('apart');
     await page.locator('#teams-rule-b').selectOption('Noah');
     await page.getByRole('button', { name: tui.addRule }).click();
+    await openRules(page);
     await page.locator('#teams-rule-a').selectOption('Ida');
     await page.locator('#teams-rule-kind').selectOption('together');
     await page.locator('#teams-rule-b').selectOption('Oscar');
@@ -65,6 +73,7 @@ test.describe('Holdinddeler', () => {
     await page.locator('#teams-names').fill('A\nB\nC\nD');
     await page.locator('#teams-count').fill('2');
     for (const [a, b] of [['A', 'B'], ['B', 'C'], ['A', 'C']]) {
+      await openRules(page);
       await page.locator('#teams-rule-a').selectOption(a);
       await page.locator('#teams-rule-kind').selectOption('apart');
       await page.locator('#teams-rule-b').selectOption(b);
@@ -79,6 +88,7 @@ test.describe('Holdinddeler', () => {
   });
 
   test('regler med navne, der fjernes fra listen, fjernes med en besked', async ({ page }) => {
+    await openRules(page);
     await page.locator('#teams-rule-a').selectOption('Alma');
     await page.locator('#teams-rule-b').selectOption('Noah');
     await page.getByRole('button', { name: tui.addRule }).click();

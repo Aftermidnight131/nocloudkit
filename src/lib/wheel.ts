@@ -52,3 +52,11 @@ export function fitText(text: string, maxWidth: number, measure: (s: string) => 
   }
   return lo === 0 ? '' : chars.slice(0, lo).join('').trimEnd() + '…';
 }
+
+/**
+ * Står felt i's navn på venstre halvdel af hjulet (set på skærmen)? Så skal teksten vendes en halv omgang, ellers står
+ * den på hovedet. Felt 0 starter ved viseren øverst; hjulet er drejet `rotation` med uret.
+ */
+export function labelFlipped(rotation: number, i: number, n: number): boolean {
+  return Math.cos(rotation - Math.PI / 2 + (i + 0.5) * segmentAngle(n)) < -1e-9;
+}

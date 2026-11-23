@@ -284,6 +284,16 @@
   background: var(--surface);
 }
 
+/* Værktøjer, hvor scenen (hjul, ur) er hovedsagen: på smalle skærme står den før formularen (besked 023). */
+@media (max-width: 51.99rem) {
+  .tool-grid.stage-first {
+    grid-template-areas:
+      'preview'
+      'content'
+      'settings';
+  }
+}
+
 /* ClassKit: hjul, tal og ure fylder mere end en forhåndsvisning, så højre kolonne er lige så bred som formularen. */
 @media (min-width: 52rem) {
   .tool-grid.wide-preview {

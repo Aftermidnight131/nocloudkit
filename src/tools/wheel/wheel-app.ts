@@ -8,7 +8,7 @@ import { duplicateNames } from '../../lib/classes';
 import { initNamesField } from '../../lib/names-field';
 import { randomInt, randomIntBetween } from '../../lib/random';
 import { playResult, playTick, setSoundEnabled, soundEnabled, unlockAudio } from '../../lib/sound';
-import { boundariesPassed, easeOut, fitText, indexAtRotation, segmentAngle, targetRotation } from '../../lib/wheel';
+import { boundariesPassed, easeOut, fitText, indexAtRotation, segmentAngle, targetRotation, labelFlipped } from '../../lib/wheel';
 
 interface Strings {
   namesCount: string;
@@ -149,7 +149,14 @@ export function initWheelTool(root: HTMLElement): void {
         ctx.save();
         ctx.rotate((i + 0.5) * s);
         ctx.fillStyle = fg;
-        ctx.fillText(fitText(drawn[i].name, r * 0.8, (x) => ctx.measureText(x).width), r * 0.94, 0);
+        const label = fitText(drawn[i].name, r * 0.8, (x) => ctx.measureText(x).width);
+        // Felter på venstre halvdel (set på skærmen) vendes en halv omgang, så ingen navne står på hovedet.
+        if (labelFlipped(rotation, i, n)) {
+          ctx.rotate(Math.PI);
+          ctx.textAlign = 'left';
+          ctx.fillText(label, -r * 0.94, 0);
+          ctx.textAlign = 'right';
+        } else ctx.fillText(label, r * 0.94, 0);
         ctx.restore();
       }
     }
