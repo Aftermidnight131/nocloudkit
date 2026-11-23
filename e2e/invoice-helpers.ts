@@ -17,7 +17,14 @@ export async function openSettings(page: Page) {
   if (!(await settings.evaluate((el: HTMLDetailsElement) => el.open))) await settings.locator('summary').click();
 }
 
+/** Dine oplysninger står øverst og er foldet sammen, når de er gemt (besked 023). */
+export async function openSeller(page: Page) {
+  const box = page.locator('[data-seller-box]');
+  if (!(await box.evaluate((el: HTMLDetailsElement) => el.open))) await box.locator('summary').click();
+}
+
 export async function fillSeller(page: Page) {
+  await openSeller(page);
   await openSettings(page);
   await page.locator('#inv-seller-name').fill('Sørensens Blomster ApS');
   await page.locator('#inv-seller-address').fill('Nørregade 12\n8000 Aarhus C');

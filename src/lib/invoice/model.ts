@@ -35,6 +35,10 @@ export interface Payment {
   accountNo: string;
   iban: string;
   bic: string;
+  /** MobilePay-nummer (vises på fakturaen, når det er udfyldt). */
+  mobilePay: string;
+  /** Tekst under betalingsoplysningerne; standardteksten oversættes til dokumentets sprog, tom = ingen tekst. */
+  reference: string;
   /** Betalingsfrist i dage. */
   termsDays: number;
   note: string;
@@ -115,7 +119,7 @@ export const EMPTY_PARTY: Party = { name: '', address: '', cvr: '', email: '', p
 
 export const DEFAULT_SETTINGS: Settings = {
   seller: { ...EMPTY_PARTY },
-  payment: { regNo: '', accountNo: '', iban: '', bic: '', termsDays: 14, note: '' },
+  payment: { regNo: '', accountNo: '', iban: '', bic: '', mobilePay: '', reference: 'Angiv fakturanummeret ved betaling.', termsDays: 14, note: '' },
   numbering: { prefix: '', yearPrefix: true, start: 1, digits: 3 },
   vatRegistered: true,
   vatExemptText: '',
@@ -125,6 +129,13 @@ export const DEFAULT_SETTINGS: Settings = {
   currency: 'DKK',
   docLang: 'da',
 };
+
+/** Gemte indstillinger fra en ældre version får standardværdier for nye felter. */
+export function withDefaults(s: Partial<Settings> | undefined): Settings {
+  const d = structuredClone(DEFAULT_SETTINGS);
+  if (!s) return d;
+  return { ...d, ...s, seller: { ...d.seller, ...s.seller }, payment: { ...d.payment, ...s.payment }, numbering: { ...d.numbering, ...s.numbering } };
+}
 
 export const emptyLine = (): Line => ({ description: '', quantity: 1, unit: '', unitPrice: 0, discount: 0, vatRate: 25 });
 

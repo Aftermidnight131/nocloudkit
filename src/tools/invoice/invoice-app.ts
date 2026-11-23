@@ -44,7 +44,11 @@ interface Strings {
   productSaved: string;
   removeLine: string;
   missing: Record<MissingField, string>;
-  msg: Record<'ready' | 'incomplete' | 'downloaded' | 'quoteDownloaded' | 'converted' | 'pdfError' | 'backupSaved' | 'backupLoaded' | 'backupError' | 'logoError', string>;
+  msg: Record<
+    'ready' | 'incomplete' | 'downloaded' | 'quoteDownloaded' | 'shared' | 'quoteShared' | 'shareFailed' | 'converted' | 'pdfError' | 'backupSaved' | 'backupLoaded' | 'backupError' | 'logoError',
+    string
+  >;
+  settings: { seller: string; sellerSummary: string };
   backupReminder: Record<'never' | 'old' | 'many', string>;
   lastBackup: string;
   open: string;
@@ -99,6 +103,17 @@ export function initInvoiceTool(root: HTMLElement): void {
   const sheetInput = $<HTMLTextAreaElement>('[data-sheet-input]');
   const sheetAdd = $<HTMLButtonElement>('[data-sheet-add]');
   const productList = $<HTMLDataListElement>('[data-product-list]');
+  const sellerBox = $<HTMLDetailsElement>('[data-seller-box]');
+  const shareButton = $<HTMLButtonElement>('[data-share-pdf]');
+  /** Kan browseren dele en PDF-fil (telefonens delemenu)? Ellers er "Del PDF" skjult. */
+  const canSharePdf = (() => {
+    try {
+      return typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File(['%PDF'], 'x.pdf', { type: 'application/pdf' })] });
+    } catch {
+      return false;
+    }
+  })();
+  shareButton.hidden = !canSharePdf;
   const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
   let store: InvoiceStore;
@@ -493,6 +508,7 @@ export function initInvoiceTool(root: HTMLElement): void {
     );
     missingEl.hidden = !missing.length;
     pdfButton.disabled = missing.length > 0;
+    shareButton.disabled = missing.length > 0;
     if (statusEl.dataset.state === 'ready' || statusEl.dataset.state === 'incomplete' || !statusEl.dataset.state) {
       if (missing.length) setStatus('neutral', t.msg.incomplete, 'incomplete');
       else setStatus('ok', t.msg.ready, 'ready');
@@ -613,7 +629,7 @@ export function initInvoiceTool(root: HTMLElement): void {
   // ---------- Indstillinger ----------
   function renderSettings() {
     const s = data.settings;
-    for (const el of settingsEl.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-s]')) {
+    for (const el of root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-s]')) {
       const value = el.dataset.s!.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown>)[k], s);
       if (el instanceof HTMLInputElement && el.type === 'checkbox') el.checked = !!value;
       else el.value = String(value ?? '');
@@ -626,6 +642,15 @@ export function initInvoiceTool(root: HTMLElement): void {
     $<HTMLElement>('[data-template-locked]').hidden = !isSaleActive() || isPro();
     syncSettingsUi();
     renderLogo();
+    renderSellerSummary();
+    // Dine oplysninger står åbne øverst, til firmanavn, adresse og CVR er gemt; derefter kun som en opsummering.
+    sellerBox.open = !(s.seller.name.trim() && s.seller.address.trim() && s.seller.cvr.trim());
+  }
+
+  function renderSellerSummary() {
+    const s = data.settings.seller;
+    const parts = [s.name.trim(), s.cvr.trim() && `CVR ${s.cvr.trim()}`].filter(Boolean).join(' · ');
+    $<HTMLElement>('[data-seller-summary]').textContent = parts ? fmt(t.settings.sellerSummary, { seller: parts }) : t.settings.seller;
   }
 
   function syncSettingsUi() {
@@ -648,6 +673,7 @@ export function initInvoiceTool(root: HTMLElement): void {
       target[last] = hex;
       accentHex.value = hex;
     } else target[last] = el.value;
+    if (path[0] === 'seller') renderSellerSummary();
     syncSettingsUi();
     refresh();
     clearTimeout(settingsTimer);
@@ -689,7 +715,7 @@ export function initInvoiceTool(root: HTMLElement): void {
   }
 
   // ---------- Handlinger ----------
-  async function onPdf() {
+  async function onPdf(share = false) {
     readDoc();
     if (missingFields(doc, data.settings).length) {
       refresh();
@@ -697,7 +723,19 @@ export function initInvoiceTool(root: HTMLElement): void {
     }
     try {
       const bytes = await buildInvoicePdf(doc, data.settings, await logoPixels(data.settings.logo));
-      download(new Blob([bytes as BlobPart], { type: 'application/pdf' }), pdfFileName(doc));
+      const blob = new Blob([bytes as BlobPart], { type: 'application/pdf' });
+      if (share) {
+        try {
+          const file = new File([blob], pdfFileName(doc), { type: 'application/pdf' });
+          await navigator.share({ files: [file], title: file.name.replace(/\.pdf$/, '') });
+        } catch (e) {
+          // Fortrudt i delemenuen: intet er udstedt. Andre fejl (fx for lang tid siden klikket): sig det, og hent i stedet.
+          if (e instanceof DOMException && e.name === 'AbortError') return;
+          setStatus('danger', t.msg.shareFailed, 'error');
+          download(blob, pdfFileName(doc));
+          share = false;
+        }
+      } else download(blob, pdfFileName(doc));
       await saveDoc();
       if (doc.kind === 'invoice') {
         const entry = registerEntry(doc, data.settings.vatRegistered);
@@ -711,9 +749,9 @@ export function initInvoiceTool(root: HTMLElement): void {
         await store.saveMeta(data.meta);
         renderRegister();
         renderBackupReminder();
-        setStatus('ok', t.msg.downloaded, 'downloaded');
+        setStatus('ok', share ? t.msg.shared : t.msg.downloaded, 'downloaded');
       } else {
-        setStatus('ok', t.msg.quoteDownloaded, 'downloaded');
+        setStatus('ok', share ? t.msg.quoteShared : t.msg.quoteDownloaded, 'downloaded');
       }
     } catch (err) {
       console.error(err);
@@ -826,6 +864,7 @@ export function initInvoiceTool(root: HTMLElement): void {
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('input', (e) => {
     const target = e.target as HTMLInputElement | HTMLSelectElement;
+    if (target.dataset.s) return; // Dine oplysninger: håndteres som indstillinger nedenfor.
     if (target.closest('[data-line]')) return onLineInput(target, (e as InputEvent).inputType);
     if ((target as Element) === sheetInput) return onSheetInput();
     if (target === customerPick || target === productPick) return;
@@ -835,6 +874,7 @@ export function initInvoiceTool(root: HTMLElement): void {
   });
   form.addEventListener('change', (e) => {
     const target = e.target as HTMLInputElement | HTMLSelectElement;
+    if (target.dataset.s) return;
     if (target.closest('[data-line]')) return onLineInput(target, 'change');
     if (target === customerPick) {
       const c = data.customers.find((x) => x.id === customerPick.value);
@@ -895,6 +935,7 @@ export function initInvoiceTool(root: HTMLElement): void {
     else if (target.matches('[data-save-product]') && row) void onSaveProduct(row);
     else if (target.matches('[data-save-customer]')) void onSaveCustomer();
     else if (target.matches('[data-pdf]')) void onPdf();
+    else if (target.matches('[data-share-pdf]')) void onPdf(true);
     else if (target.matches('[data-to-invoice]')) void onToInvoice();
     else if (target.matches('[data-new]')) void switchTo(() => newDoc(target.dataset.new as DocKind));
     else if (target.matches('[data-open-doc]')) {
@@ -959,10 +1000,11 @@ export function initInvoiceTool(root: HTMLElement): void {
   });
   new ResizeObserver(() => fitPreview()).observe(frame);
 
-  settingsEl.addEventListener('input', (e) => {
-    const el = e.target as HTMLInputElement;
-    if (el.dataset.s) onSettingInput(el);
-  });
+  for (const box of [settingsEl, sellerBox])
+    box.addEventListener('input', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.dataset.s) onSettingInput(el);
+    });
   settingsEl.addEventListener('change', (e) => {
     const el = e.target as HTMLInputElement;
     if (el.dataset.s && el.type === 'checkbox') onSettingInput(el);

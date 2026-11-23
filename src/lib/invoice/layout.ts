@@ -47,6 +47,12 @@ export interface InvoiceLayout {
 /** Enheden afkortes til 14 tegn i begge visninger, så den passer i kolonnen. */
 export const UNIT_MAX = 14;
 
+/** Standardteksten om fakturanummeret står på dokumentets sprog; en egen tekst står, som den er skrevet. */
+export function paymentReference(text: string | undefined, lang: DocLang): string {
+  const t = (text ?? DOC_LABELS.da.paymentRef).trim();
+  return Object.values(DOC_LABELS).some((l) => l.paymentRef === t) ? DOC_LABELS[lang].paymentRef : t;
+}
+
 export function buildLayout(doc: Doc, settings: Settings): InvoiceLayout {
   const L = DOC_LABELS[doc.lang];
   const lang = doc.lang;
@@ -96,7 +102,9 @@ export function buildLayout(doc: Doc, settings: Settings): InvoiceLayout {
     if (p.regNo || p.accountNo) payLines.push(`${L.regAccount}: ${[p.regNo, p.accountNo].filter(Boolean).join(' ')}`);
     if (p.iban) payLines.push(`${L.iban}: ${p.iban}`);
     if (p.bic) payLines.push(`${L.bic}: ${p.bic}`);
-    if (payLines.length) payLines.push(L.paymentRef);
+    if (p.mobilePay?.trim()) payLines.push(`${L.mobilePay}: ${p.mobilePay.trim()}`);
+    const ref = paymentReference(p.reference, lang);
+    if (payLines.length && ref) payLines.push(ref);
     if (p.note) payLines.push(...p.note.split(/\r?\n/));
   }
 

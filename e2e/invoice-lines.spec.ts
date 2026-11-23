@@ -248,3 +248,65 @@ test.describe('Faktura på mobil (390 px)', () => {
     await expect(page.locator('[data-doc-frame]')).toBeHidden();
   });
 });
+
+test.describe('Faktura: dine oplysninger, MobilePay og deling (besked 023)', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(PATH);
+    await ready(page);
+  });
+
+  test('dine oplysninger står først, når de er tomme, og er foldet sammen med en opsummering, når de er gemt', async ({ page }) => {
+    const box = page.locator('[data-seller-box]');
+    await expect(box).toHaveAttribute('open', '');
+    const first = await page.locator('#inv-form input:visible, #inv-form textarea:visible').first().getAttribute('id');
+    expect(first).toBe('inv-seller-name');
+    await fillSeller(page);
+    await page.waitForTimeout(400); // gemmes efter en kort pause
+    await page.reload();
+    await ready(page);
+    await expect(box).not.toHaveAttribute('open', '');
+    await expect(box.locator('summary')).toHaveText(ui.settings.sellerSummary.replace('{seller}', 'Sørensens Blomster ApS · CVR 12345678'));
+    await expect(page.locator('#inv-seller-name')).toBeHidden();
+  });
+
+  test('MobilePay-nummer og betalingsteksten står på fakturaen; teksten kan slettes', async ({ page }) => {
+    await completeInvoice(page);
+    await page.locator('#inv-mobilepay').fill('12345');
+    const frame = page.locator('[data-doc-frame]');
+    const tab = page.getByRole('tab', { name: ui.tabs.preview });
+    if (await tab.isVisible()) await tab.click();
+    await expect(frame.locator('.ip-pay')).toContainText('MobilePay: 12345');
+    await expect(frame.locator('.ip-pay')).toContainText('Angiv fakturanummeret ved betaling.');
+    if (await tab.isVisible()) await page.getByRole('tab', { name: ui.tabs.form }).click();
+    await page.locator('#inv-reference').fill('');
+    if (await tab.isVisible()) await tab.click();
+    await expect(frame.locator('.ip-pay')).not.toContainText('Angiv fakturanummeret');
+    const [download] = await Promise.all([page.waitForEvent('download'), pdfButton(page).click()]);
+    const text = await pdfText(await readDownload(download));
+    expect(text).toContain('MobilePay: 12345');
+    expect(text).not.toContain('Angiv fakturanummeret');
+  });
+
+  test('"Del PDF" deler filen, hvor browseren kan dele filer, og er ellers skjult', async ({ page }) => {
+    const share = page.getByRole('button', { name: ui.sharePdf });
+    await expect(share).toBeHidden();
+    await page.addInitScript(() => {
+      const w = window as unknown as { shared: { name: string; type: string; size: number }[] };
+      w.shared = [];
+      Object.assign(navigator, {
+        canShare: () => true,
+        share: async (d: { files: File[] }) => void w.shared.push(...d.files.map((f) => ({ name: f.name, type: f.type, size: f.size }))),
+      });
+    });
+    await page.reload();
+    await ready(page);
+    await completeInvoice(page);
+    await page.locator('#inv-number').fill('2027-007');
+    await share.click();
+    await expect(page.locator('[data-status]')).toHaveText(ui.msg.shared);
+    const shared = await page.evaluate(() => (window as unknown as { shared: { name: string; type: string; size: number }[] }).shared);
+    expect(shared).toEqual([{ name: 'faktura-2027-007.pdf', type: 'application/pdf', size: expect.any(Number) }]);
+    expect(shared[0].size).toBeGreaterThan(1000);
+    await expect(page.locator('[data-register-count]')).toHaveText(ui.registerCount.replace('{n}', '1'));
+  });
+});

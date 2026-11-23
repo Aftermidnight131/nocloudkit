@@ -932,7 +932,10 @@
           "backupSaved": "Backuppen er hentet.",
           "backupLoaded": "Backuppen er indlæst: {docs} dokumenter, {customers} kunder og {products} produkter.",
           "backupError": "Filen kunne ikke indlæses: {reason}",
-          "logoError": "Logoet kunne ikke indlæses. Brug PNG, JPG eller SVG."
+          "logoError": "Logoet kunne ikke indlæses. Brug PNG, JPG eller SVG.",
+          "shared": "PDF'en er delt, og fakturaen står i oversigten over udstedte fakturaer.",
+          "quoteShared": "PDF'en er delt.",
+          "shareFailed": "PDF'en kunne ikke deles herfra, så den er hentet i stedet."
         },
         "dataHeading": "Dine data",
         "dataNote": "Fakturaer, kunder og produkter gemmes kun i denne browser på denne enhed. Rydder du browserens data, forsvinder de – tag derfor en backup.",
@@ -961,7 +964,7 @@
           "locked": "Kræver Pro"
         },
         "settings": {
-          "summary": "Dine oplysninger og indstillinger",
+          "summary": "Indstillinger: moms, betaling, nummerserie og udseende",
           "seller": "Dine oplysninger",
           "sellerName": "Firmanavn",
           "sellerAddress": "Adresse",
@@ -996,7 +999,11 @@
             "minimal": "Minimal",
             "modern": "Moderne",
             "compact": "Kompakt"
-          }
+          },
+          "sellerSummary": "Dine oplysninger: {seller}",
+          "mobilePay": "MobilePay-nummer (valgfrit)",
+          "reference": "Tekst under betalingsoplysningerne",
+          "referenceHint": "Står på fakturaen, når der er betalingsoplysninger. Slet teksten, hvis den ikke skal med."
         },
         "keyboardHint": "Tip: Enter i prisfeltet (eller Ctrl+Enter i en linje) giver en ny linje.",
         "undo": {
@@ -1031,7 +1038,8 @@
           "form": "Udfyld",
           "preview": "Vis faktura",
           "previewQuote": "Vis tilbud"
-        }
+        },
+        "sharePdf": "Del PDF"
       }
     },
     "wheel": {

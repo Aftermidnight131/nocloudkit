@@ -932,7 +932,10 @@
           "backupSaved": "The backup is downloaded.",
           "backupLoaded": "The backup is loaded: {docs} documents, {customers} customers and {products} products.",
           "backupError": "The file could not be loaded: {reason}",
-          "logoError": "The logo could not be loaded. Use PNG, JPG or SVG."
+          "logoError": "The logo could not be loaded. Use PNG, JPG or SVG.",
+          "shared": "The PDF has been shared, and the invoice is in the list of issued invoices.",
+          "quoteShared": "The PDF has been shared.",
+          "shareFailed": "The PDF could not be shared from here, so it was downloaded instead."
         },
         "dataHeading": "Your data",
         "dataNote": "Invoices, customers and products are stored only in this browser on this device. If you clear the browser data, they are gone – so make a backup.",
@@ -961,7 +964,7 @@
           "locked": "Requires Pro"
         },
         "settings": {
-          "summary": "Your details and settings",
+          "summary": "Settings: VAT, payment, numbering and look",
           "seller": "Your details",
           "sellerName": "Company name",
           "sellerAddress": "Address",
@@ -996,7 +999,11 @@
             "minimal": "Minimal",
             "modern": "Modern",
             "compact": "Compact"
-          }
+          },
+          "sellerSummary": "Your details: {seller}",
+          "mobilePay": "MobilePay number (optional)",
+          "reference": "Text below the payment details",
+          "referenceHint": "Shown on the invoice when there are payment details. Delete the text if you do not want it."
         },
         "keyboardHint": "Tip: Enter in the price field (or Ctrl+Enter in a line) adds a new line.",
         "undo": {
@@ -1031,7 +1038,8 @@
           "form": "Fill in",
           "preview": "Show invoice",
           "previewQuote": "Show quote"
-        }
+        },
+        "sharePdf": "Share PDF"
       }
     },
     "wheel": {

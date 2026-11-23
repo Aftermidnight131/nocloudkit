@@ -26,6 +26,35 @@ const strings = { ...ui, limits: FREE_LIMITS };
     <button type="button" role="tab" id="inv-tab-preview" aria-selected="false" aria-controls="inv-preview" data-tab="preview" tabindex="-1">{ui.tabs.preview}</button>
   </div>
   <form class="tool-content" id="inv-form" data-form autocomplete="off">
+    <details class="seller-box" data-seller-box open>
+      <summary><span data-seller-summary>{s.seller}</span></summary>
+      <div class="panel seller-panel">
+        <div class="row">
+          <div class="field">
+            <label for="inv-seller-name">{s.sellerName}</label>
+            <input id="inv-seller-name" data-s="seller.name" type="text" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="inv-seller-cvr">{s.sellerCvr}</label>
+            <input id="inv-seller-cvr" data-s="seller.cvr" type="text" autocomplete="off" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="inv-seller-address">{s.sellerAddress}</label>
+          <textarea id="inv-seller-address" data-s="seller.address" rows="3" autocomplete="off"></textarea>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="inv-seller-email">{s.sellerEmail}</label>
+            <input id="inv-seller-email" data-s="seller.email" type="email" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="inv-seller-phone">{s.sellerPhone}</label>
+            <input id="inv-seller-phone" data-s="seller.phone" type="tel" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+    </details>
     <fieldset>
       <legend>{ui.kindLegend}</legend>
       <div class="seg">
@@ -40,7 +69,7 @@ const strings = { ...ui, limits: FREE_LIMITS };
       </div>
     </fieldset>
 
-    <div class="row">
+    <div class="row top">
       <div class="field">
         <label for="inv-number">{ui.fields.number}</label>
         <input id="inv-number" name="number" type="text" spellcheck="false" autocomplete="off" aria-describedby="inv-number-warning" />
@@ -225,21 +254,26 @@ const strings = { ...ui, limits: FREE_LIMITS };
 
   <section class="tool-preview" id="inv-preview" aria-label={ui.preview.heading}>
     <div class="sticky">
-      <div class="doc-frame" data-doc-frame></div>
-      <button type="button" class="link-button enlarge" data-preview-open>{ui.preview.enlarge}</button>
+      <div class="frame-wrap">
+        <div class="doc-frame" data-doc-frame></div>
+        <button type="button" class="enlarge" data-preview-open aria-label={ui.preview.enlarge} title={ui.preview.enlarge}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </div>
       <dl class="totals">
         <div><dt>{ui.totals.net}</dt><dd data-total="net">0,00</dd></div>
         <div><dt>{ui.totals.vat}</dt><dd data-total="vat">0,00</dd></div>
         <div class="grand"><dt>{ui.totals.total}</dt><dd data-total="total">0,00</dd></div>
       </dl>
-      <div class="missing" data-missing hidden>
-        <p>{ui.missingHeading}</p>
-        <ul></ul>
-      </div>
       <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.incomplete}</p>
       <div class="export">
         <button type="button" class="btn" data-pdf disabled>{ui.downloadPdf}</button>
+        <button type="button" class="btn btn-secondary" data-share-pdf hidden disabled>{ui.sharePdf}</button>
         <button type="button" class="btn btn-secondary" data-to-invoice hidden>{ui.toInvoice}</button>
+        <div class="missing" data-missing hidden>
+          <p>{ui.missingHeading}</p>
+          <ul></ul>
+        </div>
         <div class="export-row">
           <button type="button" class="btn btn-secondary" data-new="invoice">{ui.newInvoice}</button>
           <button type="button" class="btn btn-secondary" data-new="quote">{ui.newQuote}</button>
@@ -290,36 +324,6 @@ const strings = { ...ui, limits: FREE_LIMITS };
   <ToolSettings summary={s.summary} data-settings>
     <div class="settings-body">
       <fieldset>
-        <legend>{s.seller}</legend>
-        <div class="panel">
-          <div class="row">
-            <div class="field">
-              <label for="inv-seller-name">{s.sellerName}</label>
-              <input id="inv-seller-name" data-s="seller.name" type="text" autocomplete="off" />
-            </div>
-            <div class="field">
-              <label for="inv-seller-cvr">{s.sellerCvr}</label>
-              <input id="inv-seller-cvr" data-s="seller.cvr" type="text" autocomplete="off" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="inv-seller-address">{s.sellerAddress}</label>
-            <textarea id="inv-seller-address" data-s="seller.address" rows="3" autocomplete="off"></textarea>
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="inv-seller-email">{s.sellerEmail}</label>
-              <input id="inv-seller-email" data-s="seller.email" type="email" autocomplete="off" />
-            </div>
-            <div class="field">
-              <label for="inv-seller-phone">{s.sellerPhone}</label>
-              <input id="inv-seller-phone" data-s="seller.phone" type="tel" autocomplete="off" />
-            </div>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
         <legend>{s.vat}</legend>
         <label class="check"><input id="inv-vat-registered" data-s="vatRegistered" type="checkbox" checked autocomplete="off" />{s.vatRegistered}</label>
         <div class="field" data-vat-exempt-field hidden>
@@ -354,6 +358,17 @@ const strings = { ...ui, limits: FREE_LIMITS };
               <label for="inv-bic">{s.bic}</label>
               <input id="inv-bic" data-s="payment.bic" type="text" spellcheck="false" autocomplete="off" />
             </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="inv-mobilepay">{s.mobilePay}</label>
+              <input id="inv-mobilepay" data-s="payment.mobilePay" type="text" inputmode="numeric" autocomplete="off" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="inv-reference">{s.reference}</label>
+            <input id="inv-reference" data-s="payment.reference" type="text" autocomplete="off" aria-describedby="inv-reference-hint" />
+            <p class="field-hint" id="inv-reference-hint">{s.referenceHint}</p>
           </div>
           <div class="field">
             <label for="inv-pay-note">{s.payNote}</label>
@@ -430,6 +445,26 @@ const strings = { ...ui, limits: FREE_LIMITS };
   .invoice textarea {
     resize: vertical;
   }
+  .seller-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 var(--space-3);
+    background: var(--bg);
+  }
+  .seller-box > summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+  }
+  .seller-box[open] {
+    padding-bottom: var(--space-3);
+  }
+  /* Nummer og datoer: labels på samme linje, også når et felt har en hjælpetekst under sig. */
+  .row.top {
+    align-items: start;
+  }
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -472,8 +507,7 @@ const strings = { ...ui, limits: FREE_LIMITS };
   .invoice-data {
     grid-area: data;
   }
-  .invoice[data-view='form'] .doc-frame,
-  .invoice[data-view='form'] .enlarge,
+  .invoice[data-view='form'] .frame-wrap,
   .invoice[data-view='preview'] .tool-content,
   .invoice[data-view='preview'] :global(.tool-settings),
   .invoice[data-view='preview'] .invoice-data {
@@ -503,8 +537,7 @@ const strings = { ...ui, limits: FREE_LIMITS };
     .inv-tabs {
       display: none;
     }
-    .invoice[data-view] .doc-frame,
-    .invoice[data-view] .enlarge {
+    .invoice[data-view] .frame-wrap {
       display: block;
     }
     .invoice[data-view] .tool-content {
@@ -524,7 +557,8 @@ const strings = { ...ui, limits: FREE_LIMITS };
       overflow-y: auto;
     }
     .doc-frame {
-      width: min(100%, calc((100vh - 21rem) * 0.7071));
+      /* Så "Hent PDF" kan ses uden at rulle på en laptop (1280 × 800). */
+      width: min(100%, calc((100vh - 28.5rem) * 0.7071));
       min-width: 12rem;
     }
   }
@@ -540,9 +574,24 @@ const strings = { ...ui, limits: FREE_LIMITS };
     box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
     cursor: zoom-in;
   }
+  .frame-wrap {
+    position: relative;
+    margin-bottom: var(--space-2);
+  }
   .enlarge {
-    display: block;
-    margin: 0 auto var(--space-2);
+    position: absolute;
+    top: var(--space-1);
+    right: var(--space-1);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+    cursor: pointer;
   }
   .doc-frame :global(.ip-doc),
   .dialog-doc :global(.ip-doc) {

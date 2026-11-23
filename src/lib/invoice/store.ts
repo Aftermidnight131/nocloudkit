@@ -1,7 +1,7 @@
 // Lager for faktura og tilbud i browserens IndexedDB. Data ligger kun i denne browser på denne enhed.
 // Kan IndexedDB ikke åbnes (fx blokeret lager), bruges et midlertidigt lager i hukommelsen, og siden siger det.
 import type { InvoiceData } from './backup';
-import { DEFAULT_SETTINGS, type Customer, type Doc, type Product, type RegisterEntry, type Settings } from './model';
+import { DEFAULT_SETTINGS, withDefaults, type Customer, type Doc, type Product, type RegisterEntry, type Settings } from './model';
 
 export const DB_NAME = 'nocloudkit-faktura';
 const VERSION = 1;
@@ -78,7 +78,7 @@ function idbStore(db: IDBDatabase): InvoiceStore {
         all<Doc>('docs'),
         all<RegisterEntry>('register'),
       ]);
-      return { settings: settings ?? structuredClone(DEFAULT_SETTINGS), meta: { ...DEFAULT_META, ...meta }, customers, products, docs, register };
+      return { settings: withDefaults(settings), meta: { ...DEFAULT_META, ...meta }, customers, products, docs, register };
     },
     async put(name: StoreName, value: unknown) {
       const t = tx(name, 'readwrite');

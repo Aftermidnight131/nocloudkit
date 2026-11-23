@@ -28,7 +28,7 @@ const line = (o: Partial<Line>): Line => ({ description: 'Ydelse', quantity: 1, 
 const settings: Settings = {
   ...DEFAULT_SETTINGS,
   seller: { name: 'Sørensens Blomster ApS', address: 'Nørregade 12\n8000 Aarhus C', cvr: '12345678', email: 'mette@eksempel.dk', phone: '+45 33 12 34 56' },
-  payment: { regNo: '1234', accountNo: '0001234567', iban: 'DK5000400440116243', bic: 'NDEADKKK', termsDays: 8, note: '' },
+  payment: { ...DEFAULT_SETTINGS.payment, regNo: '1234', accountNo: '0001234567', iban: 'DK5000400440116243', bic: 'NDEADKKK', termsDays: 8, note: '' },
 };
 
 const doc = (o: Partial<Doc> = {}): Doc => ({

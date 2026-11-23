@@ -32,6 +32,7 @@ export interface DocLabels {
   regAccount: string;
   iban: string;
   bic: string;
+  mobilePay: string;
   paymentRef: string;
   fromQuote: string;
   amountsExclVat: string;
@@ -70,6 +71,7 @@ export const DOC_LABELS: Record<DocLang, DocLabels> = {
     regAccount: 'Reg.nr. og konto',
     iban: 'IBAN',
     bic: 'BIC/SWIFT',
+    mobilePay: 'MobilePay',
     paymentRef: 'Angiv fakturanummeret ved betaling.',
     fromQuote: 'Jf. tilbud',
     amountsExclVat: 'Priser er ekskl. moms.',
@@ -106,6 +108,7 @@ export const DOC_LABELS: Record<DocLang, DocLabels> = {
     regAccount: 'Sort code and account',
     iban: 'IBAN',
     bic: 'BIC/SWIFT',
+    mobilePay: 'MobilePay',
     paymentRef: 'Please quote the invoice number with your payment.',
     fromQuote: 'Ref. quote',
     amountsExclVat: 'Prices exclude VAT.',
