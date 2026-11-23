@@ -38,9 +38,13 @@ export interface BigNumber {
 
 export type Indent = 2 | 4 | 'tab' | 'min';
 
+export type JsonPhase = 'parse' | 'sort' | 'write';
+
 export interface FormatOptions {
   indent: Indent;
   sortKeys?: boolean;
+  /** Fremskridt (0–1) pr. fase; kaldes ca. for hver 64.000 dele (bruges af Workeren). */
+  onProgress?: (phase: JsonPhase, fraction: number) => void;
 }
 
 export interface JsonStats {
@@ -144,7 +148,7 @@ class Stop {
  * Gennemgår JSON uden rekursion og kalder `handler` for hver del. Returnerer en fejl eller statistik.
  * Store heltal (uden for ±2^53) registreres, men deres tekst sendes uændret videre.
  */
-function walk(text: string, handler: Handler): { error: JsonError } | { stats: Omit<JsonStats, 'lines'> } {
+function walk(text: string, handler: Handler, progress?: (fraction: number) => void): { error: JsonError } | { stats: Omit<JsonStats, 'lines'> } {
   const n = text.length;
   let i = text.charCodeAt(0) === 0xfeff ? 1 : 0;
   const stack: number[] = []; // LBRACE eller LBRACKET
@@ -252,7 +256,9 @@ function walk(text: string, handler: Handler): { error: JsonError } | { stats: O
     if (i >= n) return { error: makeError(text, i, 'empty') };
     // Tilstande: forventer værdi; forventer nøgle (efter { eller ,); efter værdi.
     let expectValue = true;
+    let steps = 0;
     for (;;) {
+      if (progress && (++steps & 0xffff) === 0) progress(i / n);
       if (expectValue) {
         skipWs();
         if (i >= n) fail(n, 'unexpectedEnd');
@@ -526,16 +532,19 @@ function writeTree(node: JsonNode, w: Handler) {
 /** Formaterer, minificerer og validerer. Sortering kræver et træ; ellers skrives direkte. */
 export function formatJson(text: string, opts: FormatOptions): FormatResult {
   const writer = new Writer(opts.indent);
+  const on = opts.onProgress;
   if (opts.sortKeys) {
     const tree = new TreeBuilder();
-    const r = walk(text, tree);
+    const r = walk(text, tree, on && ((f) => on('parse', f)));
     if ('error' in r) return { ok: false, error: r.error };
+    on?.('sort', 0);
     sortTree(tree.root!);
+    on?.('write', 0);
     writeTree(tree.root!, writer);
     const output = writer.out;
     return { ok: true, output, stats: { ...r.stats, lines: countLines(output) } };
   }
-  const r = walk(text, writer);
+  const r = walk(text, writer, on && ((f) => on('parse', f)));
   if ('error' in r) return { ok: false, error: r.error };
   const output = writer.out;
   return { ok: true, output, stats: { ...r.stats, lines: countLines(output) } };

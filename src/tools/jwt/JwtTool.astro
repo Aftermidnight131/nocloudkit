@@ -19,6 +19,7 @@ const strings = { ...ui, cleared: dk.cleared, clearedClipboard: dk.clearedClipbo
 <div class="tool-grid dev-grid" data-jwt-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
   <form class="tool-content" data-form autocomplete="off" novalidate>
     <DevEditor lang={lang} id="jwt-input" label={ui.inputLabel} placeholder={ui.inputPlaceholder} paste rows={7} />
+    <p class="notice notice-neutral" data-example-note hidden>{ui.exampleNote}</p>
     <p class="notice notice-neutral" data-found hidden></p>
     <p class="notice notice-danger" data-decode-error hidden></p>
 

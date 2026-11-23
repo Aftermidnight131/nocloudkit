@@ -2,6 +2,7 @@
 // Base64 og Base64URL (DevKit): tekst og filer, begge retninger, gæt af retning og filtype. Logik: base64-app.ts.
 import DevEditor from '../../components/devkit/DevEditor.astro';
 import DevClear from '../../components/devkit/DevClear.astro';
+import DevProgress from '../../components/devkit/DevProgress.astro';
 import type { Lang } from '../../config/routes';
 import { getDict } from '../../i18n';
 
@@ -40,8 +41,8 @@ const strings = { ...ui, cleared: dk.cleared, clearedClipboard: dk.clearedClipbo
     <div class="dev-run">
       <button type="button" class="btn" data-run>{ui.run}</button>
       <span class="dev-hint">{dk.runHint}</span>
-      <span class="dev-hint" data-busy hidden>{dk.working}</span>
     </div>
+    <DevProgress lang={lang} />
     <DevClear lang={lang} />
   </form>
 

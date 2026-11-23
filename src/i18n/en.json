@@ -1832,6 +1832,7 @@
       "ui": {
         "inputLabel": "JWT",
         "inputPlaceholder": "Paste a token, a \"Bearer …\" line or a JSON response …",
+        "exampleNote": "Example: the token and the secret \"demo-hemmelighed\" are only for trying the tool. Paste your own token and both disappear.",
         "found": {
           "bearer": "Found the token after \"Bearer\".",
           "json": "Found the token in the field \"{field}\".",
@@ -2093,6 +2094,21 @@
       "line": "1 line · {size}",
       "pasteFailed": "The browser did not allow access to the clipboard. Use Ctrl+V in the field.",
       "copyFailed": "Could not copy. Select the text and press Ctrl+C."
+    },
+    "progress": {
+      "cancel": "Cancel",
+      "cancelled": "Cancelled – no result.",
+      "status": "{phase} {pct}{secs} s",
+      "sortHint": "Large files can take up to about 20 seconds.",
+      "phases": {
+        "read": "Reading the file …",
+        "parse": "Parsing JSON …",
+        "sort": "Sorting keys …",
+        "write": "Writing the result …",
+        "encode": "Encoding …",
+        "decode": "Decoding …",
+        "hash": "Calculating hash …"
+      }
     }
   }
 }

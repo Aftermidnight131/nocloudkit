@@ -1,0 +1,20 @@
+---
+// Fremskridt og "Annullér" for Worker-opgaver, der tager mere end ca. 1 s (besked 025). Styres af src/lib/devkit/progress.ts.
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const p = getDict(Astro.props.lang).devkit.progress;
+---
+
+<div class="dev-progress" data-progress data-strings={JSON.stringify(p)} hidden>
+  <div class="dev-progress-row">
+    <progress max="100" data-progress-bar></progress>
+    <button type="button" class="btn btn-secondary" data-cancel>{p.cancel}</button>
+  </div>
+  <p class="dev-hint" data-progress-text role="status"></p>
+</div>
+<p class="dev-hint" data-cancelled hidden role="status">{p.cancelled}</p>

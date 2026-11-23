@@ -4,6 +4,7 @@ import { fmt } from '../../i18n/format';
 import { guessDirection, type Direction } from '../../lib/devkit/base64';
 import { Editor, downloadBlob, formatBytes, LARGE } from '../../lib/devkit/editor';
 import { DevSession } from '../../lib/devkit/session';
+import { attachProgress } from '../../lib/devkit/progress';
 import { DevWorker, Superseded } from '../../lib/devkit/worker-client';
 
 type Strings = Record<string, string> & { errors: Record<string, string>; cleared: string; clearedClipboard: string };
@@ -18,8 +19,7 @@ export function initBase64Tool(root: HTMLElement) {
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
 
   const worker = new DevWorker();
-  const busy = $<HTMLElement>('[data-busy]');
-  worker.onBusy = (b) => (busy.hidden = !b);
+  attachProgress(root, worker, () => resetOutput());
   const session = new DevSession(root, () => clearAll(), s);
 
   /** En valgt fil, der skal kodes (eller afkodes) som den er. */

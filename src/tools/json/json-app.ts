@@ -5,6 +5,7 @@ import { Editor } from '../../lib/devkit/editor';
 import { TREE_LIMIT, decodeString, REPAIRABLE, repairJson, scalarKind, type Indent, type JsonError, type JsonNode } from '../../lib/devkit/json';
 import type { JsonReply } from '../../lib/devkit/devkit-worker';
 import { DevSession } from '../../lib/devkit/session';
+import { attachProgress } from '../../lib/devkit/progress';
 import { DevWorker, Superseded } from '../../lib/devkit/worker-client';
 
 type Strings = Record<string, string> & { errors: Record<string, string>; cleared: string; clearedClipboard: string };
@@ -26,8 +27,7 @@ export function initJsonTool(root: HTMLElement) {
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
 
   const worker = new DevWorker();
-  const busy = $<HTMLElement>('[data-busy]');
-  worker.onBusy = (b) => (busy.hidden = !b);
+  attachProgress(root, worker, () => showEmpty());
 
   const session = new DevSession(root, () => clearAll(), s);
   const input = new Editor($('#json-input').closest<HTMLElement>('[data-editor]')!, {

@@ -182,6 +182,29 @@ test.describe('DevKit: JSON', () => {
     expect(file.length).toBeGreaterThan(buffer.length);
     expect(file.subarray(0, 30).toString()).toBe('[\n  {\n    "id": 0,\n    "navn":');
   });
+
+  test('lange opgaver viser fremskridt og kan annulleres (besked 025)', async ({ page }, testInfo) => {
+    test.setTimeout(120_000);
+    await page.goto(PATH);
+    await page.getByLabel(J.sortKeys).check();
+    const rows = [];
+    for (let i = 0; i < 400_000; i++) rows.push({ id: i, navn: `Person ${i}`, tags: ['a', 'b'], ok: true });
+    const path = testInfo.outputPath('sorter.json');
+    writeFileSync(path, JSON.stringify(rows));
+    await page.locator('[data-ed-file]').first().setInputFiles(path);
+    const progress = page.locator('[data-progress]');
+    await expect(progress).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('[data-progress-text]')).toContainText(/\d+ s$|sekunder\.$/);
+    await page.getByRole('button', { name: DK.progress.cancel }).click();
+    await expect(progress).toBeHidden();
+    await expect(page.locator('[data-cancelled]')).toHaveText(DK.progress.cancelled);
+    await expect(page.locator('#json-output')).toHaveValue('');
+    // Workeren virker igen bagefter.
+    await page.locator('[data-ed-chip-remove]').first().click();
+    await page.locator('#json-input').fill('{"b":1,"a":2}');
+    await expect(page.locator('#json-output')).toHaveValue('{\n  "a": 2,\n  "b": 1\n}');
+    await expect(page.locator('[data-cancelled]')).toBeHidden();
+  });
 });
 
 test.describe('DevKit: Base64', () => {
@@ -265,11 +288,18 @@ test.describe('DevKit: JWT', () => {
     await expect(page.locator('[data-claims] tr')).toHaveCount(2);
     await expect(page.locator('[data-claims] tr').first()).toContainText(/CES?T/);
     await expect(page.locator('[data-claims] tr').first()).toContainText('UTC');
-    // Eksemplet er signeret med "demo-hemmelighed".
-    await page.locator('[data-verify] summary').click();
-    await page.locator('#jwt-key').fill('demo-hemmelighed');
-    await page.getByRole('button', { name: W.verify }).click();
+    // Eksemplet står som eksempel, med "demo-hemmelighed" udfyldt og grøn verifikation (besked 025).
+    await expect(page.locator('[data-example-note]')).toHaveText(W.exampleNote);
+    await expect(page.locator('#jwt-key')).toHaveValue('demo-hemmelighed');
     await expect(page.locator('[data-verify-result]')).toHaveText(W.verifyValid);
+    await expect(page.locator('[data-verify-result]')).toHaveClass(/notice-ok/);
+    // Første ændring rydder token, hemmelighed og resultat.
+    await page.locator('#jwt-input').click();
+    await page.keyboard.type('x');
+    await expect(page.locator('#jwt-input')).toHaveValue('x');
+    await expect(page.locator('#jwt-key')).toHaveValue('');
+    await expect(page.locator('[data-example-note]')).toBeHidden();
+    await expect(page.locator('[data-verify-result]')).toBeHidden();
   });
 
   test('finder tokenet efter Bearer og i JSON; udløbet og endnu ikke gyldig; advarer om følsomme felter', async ({ page }) => {
@@ -300,7 +330,7 @@ test.describe('DevKit: JWT', () => {
     await page.goto(PATH);
     await input(page).fill(`${b64u('{"alg":"none"}')}.${b64u('{"admin":true}')}.`);
     await expect(page.locator('[data-unsecured]')).toHaveText(fill(W.unsecured, { alg: 'none' }));
-    await page.locator('[data-verify] summary').click();
+    await page.locator('[data-verify]').evaluate((d: HTMLDetailsElement) => (d.open = true));
     await page.locator('#jwt-key').fill('hvad som helst');
     await page.getByRole('button', { name: W.verify }).click();
     await expect(page.locator('[data-verify-result]')).toHaveText(W.verifyErrors.unsecured);
@@ -308,7 +338,7 @@ test.describe('DevKit: JWT', () => {
 
   test('HS256 med forkert hemmelighed og RS256 med offentlig PEM-nøgle; en privat nøgle afvises', async ({ page }) => {
     await page.goto(PATH);
-    await page.locator('[data-verify] summary').click();
+    await page.locator('[data-verify]').evaluate((d: HTMLDetailsElement) => (d.open = true));
     await input(page).fill(hsToken({ sub: '1' }, 'rigtig'));
     await expect(page.locator('[data-key-label]')).toHaveText(W.secretLabel);
     await page.locator('#jwt-key').fill('forkert');
@@ -350,7 +380,7 @@ test.describe('DevKit: indholdet sendes aldrig, og intet bliver liggende', () =>
       } else {
         await page.locator('#jwt-input').fill(hsToken({ key: SECRET }, SECRET));
         await expect(page.locator('[data-payload]')).toContainText(SECRET);
-        await page.locator('[data-verify] summary').click();
+        await page.locator('[data-verify]').evaluate((d: HTMLDetailsElement) => (d.open = true));
         await page.locator('#jwt-key').fill(SECRET);
         await page.getByRole('button', { name: W.verify }).click();
         await expect(page.locator('[data-verify-result]')).toHaveText(W.verifyValid);

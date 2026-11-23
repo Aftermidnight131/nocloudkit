@@ -31,13 +31,15 @@ type Strings = Dict & {
   clearedClipboard: string;
 };
 
+const EXAMPLE_SECRET = 'demo-hemmelighed';
+
 /** Eksempel: et HS256-token, der udløber om en time, signeret med hemmeligheden "demo-hemmelighed". */
 async function exampleToken(lang: string): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   const header = encodeText(JSON.stringify({ alg: 'HS256', typ: 'JWT' }), { url: true });
   const body = lang === 'da' ? { sub: 'demo-123', rolle: 'læser', iat: now, exp: now + 3600 } : { sub: 'demo-123', role: 'reader', iat: now, exp: now + 3600 };
   const payload = encodeText(JSON.stringify(body), { url: true });
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('demo-hemmelighed'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(EXAMPLE_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${header}.${payload}`)));
   let bin = '';
   for (const b of sig) bin += String.fromCharCode(b);
@@ -52,7 +54,10 @@ export function initJwtTool(root: HTMLElement) {
   const session = new DevSession(root, () => clearAll(), s);
   const input = new Editor($('#jwt-input').closest<HTMLElement>('[data-editor]')!, {
     lang,
-    onChange: () => decode(),
+    onChange: () => {
+      endExample();
+      decode();
+    },
     onRun: () => void verify(),
   });
 
@@ -219,16 +224,32 @@ export function initJwtTool(root: HTMLElement) {
   }
 
   function clearAll() {
+    endExample();
     clearInterval(tick);
     input.clear();
     keyField.value = '';
     decode();
   }
 
-  void exampleToken(lang).then((t) => {
-    if (input.isEmpty) {
-      input.setExample(t);
-      decode();
-    }
+  // Eksempel ved første visning: token og hemmelighed er udfyldt, så verifikationen er grøn med det samme (besked 025).
+  // Det hele ryddes ved første ændring af tokenet.
+  const exampleNote = $<HTMLElement>('[data-example-note]');
+  let exampleActive = false;
+  function endExample() {
+    if (!exampleActive) return;
+    exampleActive = false;
+    exampleNote.hidden = true;
+    keyField.value = '';
+    resetVerify();
+  }
+  void exampleToken(lang).then(async (t) => {
+    if (!input.isEmpty) return;
+    input.setExample(t);
+    decode();
+    exampleActive = true;
+    exampleNote.hidden = false;
+    keyField.value = EXAMPLE_SECRET;
+    $<HTMLDetailsElement>('[data-verify]').open = true;
+    await verify();
   });
 }

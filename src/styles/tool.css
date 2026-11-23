@@ -447,3 +447,21 @@ html.board-open {
 .dev-status > * {
   margin: 0;
 }
+.dev-progress {
+  display: grid;
+  gap: var(--space-1);
+}
+.dev-progress-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.dev-progress progress {
+  flex: 1;
+  height: 0.75rem;
+  accent-color: var(--accent);
+}
+.dev-progress p,
+[data-cancelled] {
+  margin: 0;
+}

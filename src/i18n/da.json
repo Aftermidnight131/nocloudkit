@@ -1832,6 +1832,7 @@
       "ui": {
         "inputLabel": "JWT",
         "inputPlaceholder": "Indsæt et token, en \"Bearer …\"-linje eller et JSON-svar …",
+        "exampleNote": "Eksempel: tokenet og hemmeligheden \"demo-hemmelighed\" er kun til at prøve værktøjet. Indsæt dit eget token, så forsvinder begge.",
         "found": {
           "bearer": "Fandt tokenet efter \"Bearer\".",
           "json": "Fandt tokenet i feltet \"{field}\".",
@@ -2093,6 +2094,21 @@
       "line": "1 linje · {size}",
       "pasteFailed": "Browseren gav ikke adgang til udklipsholderen. Brug Ctrl+V i feltet.",
       "copyFailed": "Kunne ikke kopiere. Markér teksten og brug Ctrl+C."
+    },
+    "progress": {
+      "cancel": "Annullér",
+      "cancelled": "Annulleret – intet resultat.",
+      "status": "{phase} {pct}{secs} s",
+      "sortHint": "Store filer kan tage op til ca. 20 sekunder.",
+      "phases": {
+        "read": "Læser filen …",
+        "parse": "Gennemgår JSON …",
+        "sort": "Sorterer nøgler …",
+        "write": "Skriver resultatet …",
+        "encode": "Koder …",
+        "decode": "Afkoder …",
+        "hash": "Beregner hash …"
+      }
     }
   }
 }

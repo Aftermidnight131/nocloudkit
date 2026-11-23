@@ -50,8 +50,24 @@ export type WorkerResponse =
   | { id: number; type: 'b64-guess'; direction: 'encode' | 'decode' }
   | { id: number; type: 'error'; message: string };
 
+/** Faser, der vises med fremskridt, når en opgave tager mere end ca. 1 s (besked 025). */
+export type ProgressPhase = 'read' | 'parse' | 'sort' | 'write' | 'encode' | 'decode' | 'hash';
+export type WorkerProgress = { id: number; type: 'progress'; phase: ProgressPhase; fraction: number };
+
+let current = 0;
+let lastReport = 0;
+/** Sender fremskridt højst ca. 6 gange i sekundet (og altid ved faseskift). */
+let lastPhase: ProgressPhase | null = null;
+function report(phase: ProgressPhase, fraction: number) {
+  const now = performance.now();
+  if (phase === lastPhase && now - lastReport < 150) return;
+  lastReport = now;
+  lastPhase = phase;
+  (self as unknown as Worker).postMessage({ id: current, type: 'progress', phase, fraction } satisfies WorkerProgress);
+}
+
 function runJson(req: Extract<WorkerRequest, { type: 'json' }>, text: string): Omit<JsonReply, 'id' | 'type'> {
-  const opts = { indent: req.indent, sortKeys: req.sortKeys };
+  const opts = { indent: req.indent, sortKeys: req.sortKeys, onProgress: (phase: 'parse' | 'sort' | 'write', f: number) => report(phase, f) };
   let detected: Detected = null;
   let source = text;
   if (req.detect) {
@@ -90,6 +106,7 @@ function runJson(req: Extract<WorkerRequest, { type: 'json' }>, text: string): O
 async function handle(req: WorkerRequest): Promise<{ reply: WorkerResponse; transfer?: Transferable[] }> {
   switch (req.type) {
     case 'json': {
+      if (req.file) report('read', 0);
       const text = req.text ?? (await req.file!.text());
       return { reply: { id: req.id, type: 'json', ...runJson(req, text) } };
     }
@@ -97,18 +114,21 @@ async function handle(req: WorkerRequest): Promise<{ reply: WorkerResponse; tran
       let bytes: Uint8Array;
       let mime: string | null = null;
       if (req.file) {
+        report('read', 0);
         bytes = new Uint8Array(await req.file.arrayBuffer());
         mime = req.file.type || sniffType(bytes).mime;
       } else bytes = new TextEncoder().encode(req.text ?? '');
-      const b64 = encodeBytes(bytes, { url: req.url && !req.asDataUri, wrap: req.wrap && !req.asDataUri });
+      const b64 = encodeBytes(bytes, { url: req.url && !req.asDataUri, wrap: req.wrap && !req.asDataUri }, (f) => report('encode', f));
       const output = req.asDataUri ? dataUri(mime ?? 'text/plain;charset=utf-8', b64) : b64;
       return { reply: { id: req.id, type: 'b64-encoded', output, inputBytes: bytes.length, mime } };
     }
     case 'b64-decode': {
+      if (req.file) report('read', 0);
       const text = req.text ?? (await req.file!.text());
+      report('decode', 0);
       const c = cleanBase64(text);
       if (!c.ok) return { reply: { id: req.id, type: 'b64-decoded', ok: false, error: c.error } };
-      const bytes = decodeClean(c.value.data);
+      const bytes = decodeClean(c.value.data, (f) => report('decode', f));
       const sniffed = sniffType(bytes, c.value.mime);
       const asText = sniffed.mime === 'text/plain' || sniffed.mime === 'application/json' || sniffed.mime === 'text/html' ? utf8OrNull(bytes) : null;
       return {
@@ -122,6 +142,8 @@ async function handle(req: WorkerRequest): Promise<{ reply: WorkerResponse; tran
 }
 
 self.onmessage = async (e: MessageEvent<WorkerRequest>) => {
+  current = e.data.id;
+  lastPhase = null;
   try {
     const { reply, transfer } = await handle(e.data);
     (self as unknown as Worker).postMessage(reply, transfer ?? []);

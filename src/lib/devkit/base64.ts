@@ -29,9 +29,10 @@ export interface Base64Clean {
 // Bidder af 3 byte → 4 tegn, så bidderne kan sættes sammen uden fyld i midten.
 const CHUNK_BYTES = 3 * 8192;
 
-export function encodeBytes(bytes: Uint8Array, opts: EncodeOptions = {}): string {
+export function encodeBytes(bytes: Uint8Array, opts: EncodeOptions = {}, onProgress?: (fraction: number) => void): string {
   const parts: string[] = [];
   for (let i = 0; i < bytes.length; i += CHUNK_BYTES) {
+    if (onProgress && (i / CHUNK_BYTES) % 64 === 0) onProgress(i / bytes.length);
     const sub = bytes.subarray(i, i + CHUNK_BYTES);
     let bin = '';
     for (let j = 0; j < sub.length; j += 4096) bin += String.fromCharCode.apply(null, sub.subarray(j, j + 4096) as unknown as number[]);
@@ -138,12 +139,13 @@ function lineCol(text: string, offset: number) {
 }
 
 /** Afkoder renset Base64 (fra `cleanBase64`) til bytes, i bidder. */
-export function decodeClean(data: string): Uint8Array {
+export function decodeClean(data: string, onProgress?: (fraction: number) => void): Uint8Array {
   const chunk = 4 * 8192;
   const total = (data.length / 4) * 3 - (data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0);
   const out = new Uint8Array(total);
   let pos = 0;
   for (let i = 0; i < data.length; i += chunk) {
+    if (onProgress && (i / chunk) % 64 === 0) onProgress(i / data.length);
     const bin = atob(data.slice(i, i + chunk));
     for (let j = 0; j < bin.length; j++) out[pos++] = bin.charCodeAt(j);
   }
