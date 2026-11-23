@@ -148,3 +148,19 @@ describe('navnehjul: navne på venstre halvdel vendes', () => {
     for (const rot of [0, 0.3, 2, 5.5]) expect(Array.from({ length: 30 }, (_, i) => labelFlipped(rot, i, 30)).filter(Boolean)).toHaveLength(15);
   });
 });
+
+describe('tilfældigt tal: træk ét ad gangen', () => {
+  it('alle tal i intervallet trækkes præcis én gang, derefter null', async () => {
+    const { drawNext } = await import('../../src/lib/random-number');
+    const drawn: number[] = [];
+    for (let i = 0; i < 20; i++) drawn.push(drawNext(-5, 14, drawn)!);
+    expect([...drawn].sort((a, b) => a - b)).toEqual(Array.from({ length: 20 }, (_, i) => i - 5));
+    expect(drawNext(-5, 14, drawn)).toBeNull();
+  });
+  it('store intervaller: aldrig et tal, der allerede er trukket', async () => {
+    const { drawNext } = await import('../../src/lib/random-number');
+    const drawn: number[] = [];
+    for (let i = 0; i < 200; i++) drawn.push(drawNext(1, 1_000_000_000, drawn)!);
+    expect(new Set(drawn).size).toBe(200);
+  });
+});

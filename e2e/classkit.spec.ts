@@ -234,6 +234,33 @@ test.describe('Tilfældigt tal', () => {
 
   const results = async (page: Page) => ((await page.locator('[data-random-tool]').getAttribute('data-results')) ?? '').split(',').map(Number);
 
+  test('træk ét ad gangen: ingen gentagelser på tværs af træk, liste over trukne og "Start forfra" (besked 023)', async ({ page }) => {
+    await page.getByRole('radio', { name: rui.modeOne }).check({ force: true });
+    await expect(page.locator('#rn-count')).toBeHidden();
+    await page.locator('#rn-to').fill('5');
+    const draw = page.getByRole('button', { name: rui.drawOne });
+    for (let i = 1; i <= 5; i++) {
+      await draw.click();
+      await expect(page.locator('[data-numbers] li')).toHaveCount(i);
+    }
+    const drawn = await results(page);
+    expect([...drawn].sort()).toEqual([1, 2, 3, 4, 5]);
+    await expect(page.locator('[data-big]')).toHaveText(String(drawn[4]));
+    await expect(page.locator('[data-drawn-count]')).toHaveText(rui.allDrawn.replace('{from}', '1').replace('{to}', '5'));
+    // Alle er trukket: et klik mere trækker ikke noget nyt.
+    await draw.click();
+    await expect(page.locator('[data-numbers] li')).toHaveCount(5);
+    // Serien overlever en genindlæsning.
+    await page.reload();
+    await ready(page, '[data-random-tool]');
+    await page.getByRole('radio', { name: rui.modeOne }).check({ force: true });
+    await expect(page.locator('[data-numbers] li')).toHaveCount(5);
+    await page.getByRole('button', { name: rui.restart }).click();
+    await expect(page.locator('[data-numbers]')).toBeHidden();
+    await draw.click();
+    await expect(page.locator('[data-numbers] li')).toHaveCount(1);
+  });
+
   test('ét tal mellem 1 og 100 som standard', async ({ page }) => {
     await page.getByRole('button', { name: rui.draw }).click();
     const [n] = await results(page);

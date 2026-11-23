@@ -1171,7 +1171,14 @@
           "order": "\"Fra\" må ikke være større end \"Til\".",
           "count": "Antal skal være et helt tal fra 1 til 1.000.",
           "tooFewUnique": "Der er kun {size} forskellige tal fra {from} til {to}, så du kan ikke trække {count} uden gentagelser."
-        }
+        },
+        "modeLegend": "Trækning",
+        "modeSet": "Flere på én gang",
+        "modeOne": "Træk ét ad gangen",
+        "drawOne": "Træk næste",
+        "restart": "Start forfra",
+        "drawnCount": "{n} af {size} tal er trukket.",
+        "allDrawn": "Alle tal fra {from} til {to} er trukket. Klik på \"Start forfra\" for en ny runde."
       }
     },
     "teams": {

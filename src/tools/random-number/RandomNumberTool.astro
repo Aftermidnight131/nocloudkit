@@ -17,6 +17,13 @@ const strings = { ...ui, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFulls
 
 <div class="tool-grid wide-preview random-tool" data-random-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
   <form class="tool-content" data-form novalidate autocomplete="off">
+    <fieldset>
+      <legend>{ui.modeLegend}</legend>
+      <div class="seg">
+        <label><input type="radio" name="mode" value="set" checked /><span>{ui.modeSet}</span></label>
+        <label><input type="radio" name="mode" value="one" /><span>{ui.modeOne}</span></label>
+      </div>
+    </fieldset>
     <div class="row">
       <div class="field">
         <label for="rn-from">{ui.from}</label>
@@ -27,22 +34,24 @@ const strings = { ...ui, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFulls
         <input id="rn-to" name="to" type="text" inputmode="numeric" value="100" spellcheck="false" />
       </div>
     </div>
-    <div class="row">
+    <div class="row" data-set-only>
       <div class="field narrow">
         <label for="rn-count">{ui.count}</label>
         <input id="rn-count" name="count" type="text" inputmode="numeric" value="1" spellcheck="false" />
       </div>
     </div>
-    <label class="check">
+    <label class="check" data-set-only>
       <input type="checkbox" name="unique" checked />
       <span>{ui.unique}</span>
     </label>
-    <label class="check">
+    <label class="check" data-set-only>
       <input type="checkbox" name="sort" />
       <span>{ui.sort}</span>
     </label>
     <p class="notice notice-danger" id="rn-error" data-error role="alert" hidden></p>
     <button type="submit" class="btn draw-button" data-draw>{ui.draw}</button>
+    <button type="button" class="btn btn-secondary" data-restart hidden>{ui.restart}</button>
+    <p class="field-hint" data-drawn-count role="status" hidden></p>
   </form>
 
   <section class="tool-preview number-stage" data-stage aria-label={ui.resultLabel}>

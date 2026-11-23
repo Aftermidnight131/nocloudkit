@@ -1171,7 +1171,14 @@
           "order": "\"From\" must not be greater than \"To\".",
           "count": "How many must be a whole number from 1 to 1,000.",
           "tooFewUnique": "There are only {size} different numbers from {from} to {to}, so you cannot draw {count} without repeats."
-        }
+        },
+        "modeLegend": "Drawing",
+        "modeSet": "Several at once",
+        "modeOne": "Draw one at a time",
+        "drawOne": "Draw next",
+        "restart": "Start over",
+        "drawnCount": "{n} of {size} numbers drawn.",
+        "allDrawn": "All numbers from {from} to {to} have been drawn. Click \"Start over\" for a new round."
       }
     },
     "teams": {

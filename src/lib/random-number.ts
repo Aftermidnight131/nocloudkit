@@ -1,5 +1,5 @@
 // Tilfældigt tal (ClassKit): læsning og tjek af felterne, og selve trækningen med random.ts.
-import { randomIntBetween, uniqueInts } from './random';
+import { randomInt, randomIntBetween, uniqueInts } from './random';
 
 export const LIMIT = 1_000_000_000;
 export const MAX_COUNT = 1000;
@@ -54,4 +54,23 @@ export function drawNumbers(input: DrawInput): number[] {
   const { from, to, count, unique, sort } = input;
   const out = unique ? uniqueInts(from, to, count) : Array.from({ length: count }, () => randomIntBetween(from, to));
   return sort ? out.sort((a, b) => a - b) : out;
+}
+
+/**
+ * "Træk ét ad gangen": ét nyt tal mellem from og to, som ikke er trukket før (lotteri, oplæsning). null, når alle tal i
+ * intervallet er trukket. Små intervaller trækkes fra listen over de resterende; store med omtræk (få er trukket).
+ */
+export function drawNext(from: number, to: number, drawn: readonly number[]): number | null {
+  const size = to - from + 1;
+  const taken = new Set(drawn.filter((n) => n >= from && n <= to));
+  if (taken.size >= size) return null;
+  if (size <= 100_000) {
+    const left: number[] = [];
+    for (let n = from; n <= to; n++) if (!taken.has(n)) left.push(n);
+    return left[randomInt(left.length)];
+  }
+  for (;;) {
+    const n = randomIntBetween(from, to);
+    if (!taken.has(n)) return n;
+  }
 }
