@@ -334,3 +334,21 @@
 html.board-open {
   overflow: hidden;
 }
+
+/* "Gå til resultatet ↓" (ResultJump.astro): kun når resultatet står under formularen. */
+.result-jump {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+@media (min-width: 52rem) {
+  .result-jump {
+    display: none;
+  }
+}
+[data-result-target] {
+  scroll-margin-top: var(--space-3);
+}

@@ -1,4 +1,5 @@
 ---
+import ResultJump from '../../components/ResultJump.astro';
 import ToolSettings from '../../components/ToolSettings.astro';
 import type { Lang } from '../../config/routes';
 import { BARCODE_FORMATS, ITF14_PDF_SCALES, PDF_SCALES } from '../../lib/barcode';
@@ -42,6 +43,7 @@ const strings = { msg: ui.msg, formats: ui.formats, hints: ui.hints, pdfScaleOpt
       <p class="notice" data-check hidden></p>
       <button type="button" class="btn btn-secondary" data-fix hidden></button>
     </div>
+    <ResultJump lang={lang} target="tool-result" />
     <div class="field">
       <label for="bc-caption">{ui.captionLabel}</label>
       <input id="bc-caption" name="caption" type="text" maxlength="40" spellcheck="false" aria-describedby="bc-caption-hint" />
@@ -53,7 +55,7 @@ const strings = { msg: ui.msg, formats: ui.formats, hints: ui.hints, pdfScaleOpt
     </label>
   </form>
 
-  <section class="tool-preview" aria-label={ui.previewLabel}>
+  <section class="tool-preview" id="tool-result" data-result-target aria-label={ui.previewLabel}>
     <div class="barcode-wrap">
       <svg data-barcode role="img" aria-label={ui.previewLabel}></svg>
     </div>

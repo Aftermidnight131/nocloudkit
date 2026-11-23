@@ -1,0 +1,16 @@
+---
+// "Gå til resultatet ↓" under første felt (besked 024). Vises kun, når resultatet står under formularen (< 52rem).
+import type { Lang } from '../config/routes';
+import { getDict } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** id på elementet med resultatet (forhåndsvisningen). */
+  target: string;
+}
+
+const { lang, target } = Astro.props;
+const label = getDict(lang).common.resultJump;
+---
+
+<a class="result-jump" href={`#${target}`} data-result-jump>{label} <span aria-hidden="true">↓</span></a>

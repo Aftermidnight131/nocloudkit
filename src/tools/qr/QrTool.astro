@@ -5,6 +5,7 @@ import { QR_TYPES } from '../../lib/qr/payload';
 import { getDict } from '../../i18n';
 import QrPreview from './QrPreview.astro';
 import QrDesign from './QrDesign.astro';
+import ResultJump from '../../components/ResultJump.astro';
 
 interface Props {
   lang: Lang;
@@ -105,6 +106,7 @@ const f = ui.fields;
         <textarea id="qr-sms-message" name="message" rows="3"></textarea>
       </div>
     </div>
+    <ResultJump lang={lang} target="tool-result" />
   </form>
 
   <QrPreview lang={lang} />

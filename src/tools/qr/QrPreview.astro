@@ -17,7 +17,7 @@ const PNG_SIZES = [512, 1024, 2048];
 const DEFAULT_PNG_SIZE = 1024;
 ---
 
-<section class="tool-preview" aria-label={ui.previewLabel}>
+<section class="tool-preview" id="tool-result" data-result-target aria-label={ui.previewLabel}>
   <div class="canvas-wrap" data-preview role="img" aria-label={ui.previewLabel}></div>
   <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.empty}</p>
   <p class="print-size" data-print-size hidden></p>

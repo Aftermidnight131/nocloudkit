@@ -26,7 +26,8 @@
     "offlineReady": "Klar til brug uden internet.",
     "homeLink": "Forside",
     "offlineBadge": "Offline – værktøjet virker stadig",
-    "offlineBadgeSite": "Offline – værktøjer, du har åbnet før, virker stadig"
+    "offlineBadgeSite": "Offline – værktøjer, du har åbnet før, virker stadig",
+    "resultJump": "Gå til resultatet"
   },
   "root": {
     "title": "NoCloudKit – vælg sprog",

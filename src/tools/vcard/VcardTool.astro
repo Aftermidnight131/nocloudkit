@@ -4,6 +4,7 @@ import type { Lang } from '../../config/routes';
 import { getDict } from '../../i18n';
 import QrPreview from '../qr/QrPreview.astro';
 import QrDesign from '../qr/QrDesign.astro';
+import ResultJump from '../../components/ResultJump.astro';
 
 interface Props {
   lang: Lang;
@@ -48,6 +49,7 @@ const msg = { ...dict.tools.qr.ui.msg, ...ui.msg };
             <input id="vc-lastName" name="lastName" type="text" autocomplete="family-name" value={ex.lastName} />
           </div>
         </div>
+        <ResultJump lang={lang} target="tool-result" />
         <div class="row">
           <div class="field">
             <label for="vc-title">{f.title}</label>

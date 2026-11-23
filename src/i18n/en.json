@@ -26,7 +26,8 @@
     "offlineReady": "Ready to use offline.",
     "homeLink": "Home",
     "offlineBadge": "Offline – the tool still works",
-    "offlineBadgeSite": "Offline – tools you have opened before still work"
+    "offlineBadgeSite": "Offline – tools you have opened before still work",
+    "resultJump": "Go to the result"
   },
   "root": {
     "title": "NoCloudKit – choose language",
