@@ -28,7 +28,8 @@
     "offlineBadge": "Offline – the tool still works",
     "offlineBadgeSite": "Offline – tools you have opened before still work",
     "resultJump": "Go to the result",
-    "sourcesLabel": "Source:"
+    "sourcesLabel": "Source:",
+    "relatedHeading": "See also"
   },
   "root": {
     "title": "NoCloudKit – choose language",
@@ -64,9 +65,9 @@
     "devkit": {
       "name": "DevKit",
       "title": "DevKit – developer tools that stay in your browser | NoCloudKit",
-      "description": "JSON formatter, Base64 and JWT decoder with no save or share feature. What you paste never leaves your browser and is never stored.",
+      "description": "JSON formatter, Base64, JWT decoder, hash generator, UUID and Unix time with no save or share feature. What you paste never leaves your browser and is never stored.",
       "h1": "DevKit – developer tools without a save button",
-      "lead": "Format JSON, encode and decode Base64 and read JWTs right in your browser. There is no save or share feature, and what you paste is never sent anywhere – API keys and tokens included."
+      "lead": "Format JSON, encode Base64, read JWTs, calculate hashes, generate UUIDs and convert Unix time – right in your browser. There is no save or share feature, and what you paste is sent nowhere – API keys and tokens included."
     }
   },
   "tools": {
@@ -1631,10 +1632,10 @@
       "title": "JSON formatter and validator – no save button | NoCloudKit",
       "description": "Format, minify, sort and validate JSON in your browser. Errors with line and column, tree view, and big numbers kept exact. Nothing is sent or stored.",
       "h1": "JSON formatter and validator",
-      "lead": "Paste JSON and have it formatted, minified or validated instantly. Errors show line, column and an explanation – and what you paste is never sent anywhere.",
+      "lead": "Paste JSON and have it formatted, minified or validated instantly. Errors show line, column and a plain explanation – and what you paste stays in your browser.",
       "notes": [
-        "Online formatters with save and share buttons have leaked thousands of API keys, passwords and tokens: in November 2025 watchTowr found more than 80,000 saved snippets that anyone could download. DevKit has no save feature, and what you paste is never sent anywhere.",
-        "Formatting runs in a Web Worker in your browser, so even 50 MB files can be formatted without freezing the page. Numbers too large for JavaScript (above 2^53) are written out exactly as they were."
+        "Online formatters with save and share buttons have leaked thousands of API keys, passwords and tokens: in November 2025 watchTowr found more than 80,000 saved JSON snippets that anyone could download. There is no save button here, and what you paste is sent nowhere.",
+        "Formatting runs in a Web Worker, so even a 50 MB file gets formatted without the page hanging. Numbers too large for JavaScript (above 2^53) are written out exactly as in the input – they are never rounded."
       ],
       "sources": [
         {
@@ -1647,27 +1648,27 @@
         }
       ],
       "howTo": [
-        "Paste JSON into the field, choose a file, or drag it in.",
-        "Choose Format (2 or 4 spaces or tab) or Minify, and optionally Sort keys.",
-        "On errors: see the line, column and explanation. Trailing commas, single quotes and comments can be fixed with one click.",
+        "Paste JSON, choose a file, or drag it into the field.",
+        "Choose Format (2 or 4 spaces or tab) or Minify – and optionally Sort keys.",
+        "If there is an error, you see the line, column and cause. Trailing commas, single quotes and comments can be fixed with one click.",
         "Copy or download the result, and press Clear all when you are done."
       ],
       "faq": [
         {
           "q": "Is my JSON sent to a server?",
-          "a": "No. Formatting happens in your browser, and the content is sent nowhere – this is tested automatically. The site has cookie-free visitor statistics and fetches updates to the page itself, but what you paste is never part of either."
+          "a": "No. Everything happens in your browser, and an automated test fails if the tool sends anything while you use it. The site has cookie-free visitor statistics and updates itself, but what you paste is never part of either."
         },
         {
           "q": "Why is there no save or share button?",
-          "a": "Because that is how secrets leak. Save and share links on online formatters have made thousands of keys and tokens public. Here the content lives only in the tab and disappears when you close it."
+          "a": "Because that is how secrets leak. Saved and shared links on online formatters have made thousands of keys and tokens public. Here the content lives only in the tab and disappears when you close it."
         },
         {
-          "q": "What happens to very large numbers?",
-          "a": "JavaScript cannot handle integers above 2^53 (9,007,199,254,740,991) exactly. The tool warns you when such a number is in your JSON and writes it out exactly as it was instead of rounding it."
+          "q": "What happens to very large numbers, such as database IDs?",
+          "a": "JavaScript cannot handle integers above 2^53 (9,007,199,254,740,991) exactly, so JSON.parse rounds them. This tool uses its own parser, warns you about such numbers and writes them out unchanged."
         },
         {
           "q": "What can \"Fix automatically\" fix?",
-          "a": "Only three common mistakes: trailing commas, text in single quotes, and comments (// and /* */). The tool tells you what was changed. Anything else you fix yourself."
+          "a": "Only three common mistakes: trailing commas, single-quoted strings and comments (// and /* */). You are told exactly what was changed. Anything else you fix yourself."
         }
       ],
       "ui": {
@@ -1733,27 +1734,31 @@
       "h1": "Base64 – encode and decode",
       "lead": "Encode text or files to Base64, or decode Base64 to text or a file. The tool guesses the direction and file type itself, handles accents and emoji correctly – and nothing leaves your browser.",
       "notes": [
-        "Base64 is not encryption: anyone can decode it. So rather paste keys and tokens here than on a site with a save button – what you paste is sent nowhere.",
-        "Large files (50 MB and more) are encoded and decoded in a Web Worker so the page does not freeze."
+        "Base64 is not encryption – anyone can decode it. So rather decode a Basic Auth header or a key here than on a site with a save button: what you paste is sent nowhere.",
+        "Large files (50 MB and more) are encoded and decoded in a Web Worker with progress and Cancel, so the page does not hang."
       ],
       "howTo": [
         "Paste text or Base64, or choose a file.",
         "The tool guesses whether to encode or decode. Choose the direction yourself if the guess is wrong.",
         "Optionally choose Base64URL, line breaks after 76 characters or data URI.",
-        "Copy or download the result. Decoded files can be downloaded with the guessed file type."
+        "Copy or download the result. A decoded file gets the file type the tool recognised."
       ],
       "faq": [
         {
-          "q": "Why do accented letters turn into odd characters on other sites?",
-          "a": "The browser's built-in btoa() only handles characters up to ÿ. This tool encodes the text as UTF-8 first, so accents, emoji and every other character come back correctly."
+          "q": "Why do accented letters turn into odd characters elsewhere?",
+          "a": "The browser's built-in btoa() only handles characters up to ÿ, so accents beyond that and emoji break. Here the text is encoded as UTF-8 first, so every character comes back correctly."
         },
         {
           "q": "What is Base64URL?",
-          "a": "A variant where + and / are replaced by - and _, and the trailing = is left out, so the result can go in a URL or a file name. JWTs use Base64URL."
+          "a": "A variant where + and / are replaced by - and _, and the trailing = is dropped, so the result can go in a URL or a file name. JWTs use Base64URL."
+        },
+        {
+          "q": "When does a data URI make sense?",
+          "a": "For small images and icons directly in CSS or HTML, such as a logo in an email template. For large files a normal file is better: Base64 is a third larger."
         },
         {
           "q": "Are my files uploaded?",
-          "a": "No. The file is read and encoded in your browser. Nothing is sent or stored."
+          "a": "No. The file is read and encoded in your browser, and nothing is sent or stored."
         }
       ],
       "ui": {
@@ -1794,10 +1799,10 @@
       "title": "JWT decoder – read and verify tokens locally | NoCloudKit",
       "description": "Decode the JWT header and payload, see exp, iat and nbf in local time and UTC, and verify the signature locally with WebCrypto. The token is never sent anywhere.",
       "h1": "JWT decoder",
-      "lead": "Paste a JWT and see the header, payload and expiry. Verify the signature with a secret or public key – everything happens in your browser, and the token is never sent anywhere.",
+      "lead": "Paste a JWT and see the header, payload and expiry. Verify the signature with a secret or a public key – everything happens in your browser, and the token is sent nowhere.",
       "notes": [
-        "A JWT is an access key: whoever has the token can often use it. Online tools with save and share buttons have leaked thousands of tokens and API keys (watchTowr, Nov 2025). DevKit has no save feature, and what you paste is never sent anywhere.",
-        "Verification uses the browser's own WebCrypto. Tokens with alg: none or without a signature are shown as insecure and never accepted."
+        "A JWT is an access key: whoever has the token can often use it. Online tools with save and share buttons have leaked thousands of tokens and API keys (watchTowr, Nov 2025). There is no save feature here, and the token is sent nowhere.",
+        "Verification uses the browser's own WebCrypto. Tokens with alg: none or without a signature are shown as insecure and are never accepted."
       ],
       "sources": [
         {
@@ -1817,16 +1822,20 @@
       ],
       "faq": [
         {
-          "q": "Is it safe to paste a real token here?",
-          "a": "The token stays in your browser and is sent nowhere – this is tested automatically, and the test fails on any request while the tool is used. It disappears when you close the tab or press Clear all."
+          "q": "Is it safe to paste a real token?",
+          "a": "The token stays in your browser and is sent nowhere – an automated test fails on any request while the tool is used. It disappears when you close the tab or press Clear all."
         },
         {
           "q": "Is the content of a JWT secret?",
-          "a": "No. The header and payload are only Base64URL-encoded, not encrypted, so anyone with the token can read them. Never put national ID numbers or other sensitive data in a JWT. The tool warns you if the payload seems to contain such data."
+          "a": "No. The header and payload are just Base64URL-encoded, not encrypted, so anyone with the token can read them. Never put national ID numbers or other sensitive data in a JWT – the tool warns you if the payload seems to contain such data."
         },
         {
           "q": "Which algorithms can be verified?",
           "a": "HS256, HS384 and HS512 with a secret; RS256–RS512, PS256–PS512, ES256–ES512 and EdDSA (Ed25519, if the browser supports it) with a public key as PEM, JWK, JWKS or certificate."
+        },
+        {
+          "q": "Why does it say \"Valid\" when the signature has not been checked?",
+          "a": "The status is only about time (exp and nbf). Whether the token is genuine you only know once the signature is verified with the right key."
         }
       ],
       "ui": {
@@ -1905,6 +1914,234 @@
           "signature": "The signature"
         },
         "notFound": "There is nothing that looks like a JWT in the field."
+      }
+    },
+    "hash": {
+      "name": "Hash generator",
+      "short": "Hash generator",
+      "title": "Hash generator – SHA-256, MD5, HMAC and checksum check | NoCloudKit",
+      "description": "Calculate SHA-256, SHA-512, SHA-1 and MD5 of text and files – HMAC too – and check a download against the expected checksum. Files are hashed in chunks in your browser.",
+      "h1": "Hash generator and checksum check",
+      "lead": "Calculate SHA-256, SHA-384, SHA-512, SHA-1 and MD5 of text or files, with or without an HMAC key, and check a download against the checksum the publisher provides. The file never leaves your computer.",
+      "notes": [
+        "Large files are hashed in 4 MB chunks in a Web Worker, so even a multi-GB ISO can be checked without filling up memory. You can follow the progress and cancel.",
+        "MD5 and SHA-1 are no longer collision-resistant. Use them only for checksums and legacy systems – for anything new use SHA-256 or better."
+      ],
+      "howTo": [
+        "Type or paste text, or choose a file.",
+        "Pick the algorithms you want and whether to show the result as hex or Base64. Optionally turn on HMAC and enter the key.",
+        "Paste the expected hash from the download page into Compare – you see instantly whether it matches.",
+        "Copy the hash, and press Clear all when you are done."
+      ],
+      "faq": [
+        {
+          "q": "How do I check that a download has not been altered?",
+          "a": "Choose the file and paste the SHA-256 (or other hash) the publisher provides into Compare. Green means the file is exactly the same. Red means it has been changed or damaged – or you copied the hash for another version."
+        },
+        {
+          "q": "Why do I get a different hash than in the terminal?",
+          "a": "Usually a line break: echo adds a trailing \\n, which is hashed too. Here the text is hashed exactly as it is in the field. Use echo -n (or printf) in the terminal to compare."
+        },
+        {
+          "q": "What is HMAC?",
+          "a": "A hash with a secret key, so only someone who knows the key can produce the same value. Used for signing webhooks and API calls, for example. The key stays in your browser."
+        },
+        {
+          "q": "Are MD5 and SHA-1 secure?",
+          "a": "Not against attacks: two different files with the same MD5 or SHA-1 can be crafted. They are fine as quick checksums against accidental errors, but use SHA-256 or SHA-512 for anything security-related."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Text or file",
+        "inputPlaceholder": "Type or paste text here, or choose a file …",
+        "textNote": "The text is hashed as UTF-8 exactly as it is – including spaces and trailing line breaks.",
+        "algsLegend": "Algorithms",
+        "weak": "not secure – checksums only",
+        "formatLegend": "Show as",
+        "hexLower": "hex",
+        "hexUpper": "HEX",
+        "base64": "Base64",
+        "hmac": "HMAC with key",
+        "keyLabel": "Key",
+        "keyBase64": "The key is Base64-encoded",
+        "keyInvalid": "The key is not valid Base64.",
+        "resultsHeading": "Hashes",
+        "hashed": "{size} hashed",
+        "hashedHmac": "{size} hashed with HMAC",
+        "compareLabel": "Compare with expected hash",
+        "comparePlaceholder": "Paste e.g. the SHA-256 from the download page",
+        "match": "Matches {alg} ✓",
+        "noMatch": "Matches none of the calculated hashes ✗",
+        "noMatchHint": "The length fits {algs} – is it turned on?",
+        "notHash": "That does not look like a hash (hex or Base64).",
+        "run": "Calculate",
+        "algNames": {
+          "md5": "MD5",
+          "sha1": "SHA-1",
+          "sha256": "SHA-256",
+          "sha384": "SHA-384",
+          "sha512": "SHA-512"
+        }
+      }
+    },
+    "uuid": {
+      "name": "UUID and ULID generator",
+      "short": "UUID generator",
+      "title": "UUID generator – v4, v7 and ULID, up to 10,000 at once | NoCloudKit",
+      "description": "Generate UUID v4, time-ordered UUID v7 and ULIDs – up to 10,000 at once – and inspect the version, variant and timestamp of a UUID or ULID.",
+      "h1": "UUID and ULID generator",
+      "lead": "Generate UUID v4, time-ordered UUID v7 or ULIDs – one or 10,000 at once – with or without hyphens. And paste a UUID or ULID to see its version, variant and when it was created.",
+      "notes": [
+        "Randomness comes from the browser's cryptographic generator (crypto.getRandomValues), and nothing is sent anywhere. UUID v7 and ULID increase even when many are created in the same millisecond, so they work as sortable primary keys."
+      ],
+      "howTo": [
+        "Choose UUID v4, UUID v7 or ULID and how many (1–10,000).",
+        "Choose upper or lower case and – for UUIDs – with or without hyphens.",
+        "Copy or download the list as a text file.",
+        "To see what a UUID or ULID contains, paste it under Inspect."
+      ],
+      "faq": [
+        {
+          "q": "When should I use v7 instead of v4?",
+          "a": "When the ID is a primary key in a database. v7 starts with a timestamp, so new rows land at the end of the index – fewer page splits and faster inserts than random v4. Use v4 when the ID must not reveal when it was created."
+        },
+        {
+          "q": "What is the difference between UUID v7 and ULID?",
+          "a": "Both are 128 bits with milliseconds first and randomness after. A ULID is written as 26 characters in Crockford Base32 (shorter, no hyphens); UUID v7 is the standard (RFC 9562) and fits databases' uuid type."
+        },
+        {
+          "q": "Can two UUIDs be the same?",
+          "a": "In practice no: v4 has 122 random bits. You would have to create billions per second for many years before a collision becomes likely."
+        },
+        {
+          "q": "What does Inspect show?",
+          "a": "The version (1–8), the variant and – for v1, v6, v7 and ULID – when the ID was created, in Danish time and UTC. Nil and max UUIDs are recognised too."
+        }
+      ],
+      "ui": {
+        "kindLegend": "Type",
+        "v4": "UUID v4",
+        "v7": "UUID v7",
+        "ulid": "ULID",
+        "v4Hint": "random",
+        "v7Hint": "time-ordered",
+        "ulidHint": "time-ordered, 26 characters",
+        "count": "How many (1–10,000)",
+        "upper": "Upper case",
+        "hyphens": "With hyphens",
+        "generate": "Generate new",
+        "outputLabel": "IDs",
+        "generated": "{n} IDs generated",
+        "inspectHeading": "Inspect a UUID or ULID",
+        "inspectLabel": "UUID or ULID",
+        "inspectPlaceholder": "e.g. 017f22e2-79b0-7cc3-98c4-dc0c0c07398f",
+        "type": "Type",
+        "version": "Version",
+        "variant": "Variant",
+        "time": "Time",
+        "normalized": "Normalised",
+        "noTime": "This version contains no timestamp.",
+        "invalid": "That is not a valid UUID or ULID.",
+        "nil": "Nil UUID (all zeros)",
+        "max": "Max UUID (all F)",
+        "variants": {
+          "ncs": "NCS (obsolete)",
+          "rfc": "RFC 9562 (standard)",
+          "microsoft": "Microsoft GUID (obsolete)",
+          "future": "reserved"
+        },
+        "versions": {
+          "1": "1 – time and MAC address",
+          "2": "2 – DCE security",
+          "3": "3 – name (MD5)",
+          "4": "4 – random",
+          "5": "5 – name (SHA-1)",
+          "6": "6 – time, sortable",
+          "7": "7 – Unix time, sortable",
+          "8": "8 – custom"
+        },
+        "downloadName": "ids.txt"
+      }
+    },
+    "unix-time": {
+      "name": "Unix timestamp converter",
+      "short": "Unix timestamp",
+      "title": "Unix timestamp to date – and back – in any time zone | NoCloudKit",
+      "description": "Convert Unix timestamps (seconds, milliseconds, microseconds) to dates in UTC, Danish time or any time zone and back. Guesses the unit and handles daylight saving time.",
+      "h1": "Unix timestamp ↔ date",
+      "lead": "Paste a timestamp or a date – seconds, milliseconds, microseconds, ISO 8601 or \"23/11/2026 14:30\" – and see it in Danish time, UTC, a time zone of your choice and relative time. The tool guesses the unit itself.",
+      "notes": [
+        "Daylight saving time is handled: a time inside the spring gap does not exist, and the repeated hour in autumn is shown with a note. Timestamps after 19 January 2038 get a warning, because 32-bit systems cannot store them."
+      ],
+      "howTo": [
+        "Paste a timestamp or a date. The tool guesses whether it is seconds, milliseconds, microseconds or a date.",
+        "Choose the unit yourself if the guess is wrong, and optionally an extra time zone.",
+        "Copy the value you need – Danish time, UTC, ISO 8601 or Unix time.",
+        "To go the other way, pick a date and time under Date → timestamp."
+      ],
+      "faq": [
+        {
+          "q": "How does the tool know whether it is seconds or milliseconds?",
+          "a": "From the size: below 100 billion is read as seconds (enough until the year 5138), then milliseconds, microseconds and nanoseconds. You can always choose the unit yourself."
+        },
+        {
+          "q": "What is the year 2038 problem?",
+          "a": "Many older systems store Unix time as a signed 32-bit integer. It overflows on 19 January 2038 at 03:14:07 UTC. The tool warns you when a time is outside that range."
+        },
+        {
+          "q": "Why does it say the time does not exist?",
+          "a": "On the last Sunday of March, Danish time jumps from 02:00 to 03:00, so 02:30 that day does not exist. On the last Sunday of October, 02:00–03:00 happens twice; the tool uses the first (summer time) and says so."
+        },
+        {
+          "q": "Is Unix time in local time or UTC?",
+          "a": "Unix time is always seconds since 1 January 1970 00:00 UTC – it has no time zone. The time zone only comes in when the time is shown as a date and clock time."
+        }
+      ],
+      "ui": {
+        "nowHeading": "Right now",
+        "nowSeconds": "Seconds",
+        "nowMs": "Milliseconds",
+        "inputLabel": "Timestamp or date",
+        "inputPlaceholder": "e.g. 1730000000, 1730000000000, 2026-11-23T14:30Z or 23/11/2026 14:30",
+        "unitLegend": "Unit",
+        "auto": "Guess",
+        "units": {
+          "s": "Seconds",
+          "ms": "Milliseconds",
+          "us": "Microseconds",
+          "ns": "Nanoseconds"
+        },
+        "guessed": "Guessed: {kind}.",
+        "read": "Read as {kind}.",
+        "kinds": {
+          "s": "seconds",
+          "ms": "milliseconds",
+          "us": "microseconds",
+          "ns": "nanoseconds",
+          "iso": "ISO 8601 date",
+          "date": "date (day first)",
+          "http": "HTTP date"
+        },
+        "zoneLabel": "Time zone for dates and extra display",
+        "rows": {
+          "local": "Danish time",
+          "utc": "UTC",
+          "zone": "Chosen time zone",
+          "relative": "Relative",
+          "iso": "ISO 8601 (UTC)",
+          "seconds": "Unix seconds",
+          "ms": "Unix milliseconds"
+        },
+        "ambiguous": "That clock time happens twice that day (end of summer time); the first (summer time) was used.",
+        "y2038": "Outside 32-bit timestamps (after 19 Jan 2038 03:14:07 UTC or before 1901) – older systems cannot store it.",
+        "errors": {
+          "invalid": "That could not be read as a timestamp or date. Try e.g. 1730000000 or 23/11/2026 14:30.",
+          "gap": "That clock time does not exist in the chosen time zone: the clock jumps an hour ahead for summer time.",
+          "range": "The number is outside the range a date can have."
+        },
+        "pickerHeading": "Date → timestamp",
+        "pickerLabel": "Date and time",
+        "pickerZone": "Time zone"
       }
     }
   },

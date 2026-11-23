@@ -53,9 +53,9 @@ export const TOOLS: ToolDef[] = [
   { id: 'json', suite: 'devkit', slug: { da: 'json-formatter', en: 'json-formatter' }, ready: true, category: 'DeveloperApplication' },
   { id: 'base64', suite: 'devkit', slug: { da: 'base64', en: 'base64-encode-decode' }, ready: true, category: 'DeveloperApplication' },
   { id: 'jwt', suite: 'devkit', slug: { da: 'jwt-decoder', en: 'jwt-decoder' }, ready: true, category: 'DeveloperApplication' },
-  { id: 'hash', suite: 'devkit', slug: { da: 'hash-generator', en: 'hash-generator' }, ready: false, category: 'DeveloperApplication' },
-  { id: 'uuid', suite: 'devkit', slug: { da: 'uuid-generator', en: 'uuid-generator' }, ready: false, category: 'DeveloperApplication' },
-  { id: 'unix-time', suite: 'devkit', slug: { da: 'unix-timestamp', en: 'unix-timestamp-converter' }, ready: false, category: 'DeveloperApplication' },
+  { id: 'hash', suite: 'devkit', slug: { da: 'hash-generator', en: 'hash-generator' }, ready: true, category: 'DeveloperApplication' },
+  { id: 'uuid', suite: 'devkit', slug: { da: 'uuid-generator', en: 'uuid-generator' }, ready: true, category: 'DeveloperApplication' },
+  { id: 'unix-time', suite: 'devkit', slug: { da: 'unix-timestamp', en: 'unix-timestamp-converter' }, ready: true, category: 'DeveloperApplication' },
 ];
 
 export const STATIC_PAGES: StaticPageDef[] = [

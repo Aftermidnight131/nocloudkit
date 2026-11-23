@@ -2,18 +2,18 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-11-23 af Claude Code (STOP efter DevKit D1, besked 024)
+**Sidst opdateret:** 2026-11-23 af Claude Code (STOP efter DevKit D2, besked 025)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
-- **Seneste arbejde (besked 024):** svarene på 022/023 er udført (genvej "Gå til resultatet", ITF-14 i 62,5 %, SVG-note), og DevKit fase D1 er færdig: suite-side, fælles editor og Web Worker, JSON-formatering, Base64 og JWT-dekoder (`docs/rapporter/devkit-fase-1.md`). Før det: faktura-UX og gennemgangen (`faktura-ux.md`, `gennemgang-1.md`).
+- **Seneste arbejde (besked 025):** DevKit D2 er færdig: hash-generator, UUID/ULID-generator og Unix-tidsstempel, tekster for alle 6 værktøjer, OG-billeder, krydslinks og Lighthouse ≥ 93 (`docs/rapporter/devkit-fase-2.md`). Desuden fremskridt og Annullér for lange Worker-opgaver og et tydeligt JWT-eksempel med grøn verifikation.
 - **ClassKit:** første version færdig med 7 værktøjer (`docs/rapporter/classkit-fase-1.md` … `classkit-fase-3.md`). 
-- **DevKit:** D1 færdig (JSON, Base64, JWT). D2 venter på "fortsæt": hash, UUID/ULID, Unix-tid, finpudsning af tekster/FAQ, Lighthouse ≥ 90 (`docs/specs/devkit-spec.md`).
+- **DevKit:** første version færdig med 6 værktøjer (JSON, Base64, JWT, hash, UUID/ULID, Unix-tid). "Senere"-listen i `docs/specs/devkit-spec.md` venter på en besked.
 - **Synligt på sitet:** kun færdige værktøjer og suiter med mindst ét færdigt værktøj (besked 018).
 - **Web & Biz:** første version færdig med 7 værktøjer (v1 + faktura og tilbud); venter kun på domænet (5B, `docs/LANCERING.md`). Pro er ikke til salg (`PRO_SALE_ACTIVE = false`): ingen grænser, ingen Pro-funktioner vises. V2 fase 2–4 venter, til der er trafik.
 - **Offline:** kun skallen precaches; et værktøj gemmes, første gang det åbnes, og ellers vises offline-siden (besked 017).
-- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI: #16–#20 blev annulleret (nyere push overtog), #21 (4ce761c) var rød men er overhalet, og #22 for 9434de2 (ClassKit K3) er grøn og dækker alle commits til og med K3. #23 (a26e3e3, 022/023) var rød (kun CI-forskelle); #24 (0e0c2f3) med rettelsen er grøn. CI læses nu med `gh` (CLAUDE.md). #25 (5dd7dd8, D1) rød (2 Firefox-kapløb i ældre tests, rettet); #26 (3f679cd) grøn og dækker alt til og med D1. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
-- **Venter på Jakob (STOP efter DevKit D1):** "fortsæt" til D2, svar på spørgsmålene i `docs/rapporter/devkit-fase-1.md`, test af vCard-testfilerne, print af bankoplader/ord-bingo og ITF-14, ClassKit på smartboard, fakturaen med rigtige data, pages.dev-adressen og domænekøbet.
+- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI: #16–#20 blev annulleret (nyere push overtog), #21 (4ce761c) var rød men er overhalet, og #22 for 9434de2 (ClassKit K3) er grøn og dækker alle commits til og med K3. #23 (a26e3e3, 022/023) var rød (kun CI-forskelle); #24 (0e0c2f3) med rettelsen er grøn. CI læses nu med `gh` (CLAUDE.md). #25 (5dd7dd8, D1) rød (2 Firefox-kapløb i ældre tests, rettet); #26 (3f679cd) grøn og dækker alt til og med D1. #27 (21e76c1) rød (fremskridtstest for hurtig på CI, JWT-eksempel-kapløb i Firefox) → rettet; CI for D2: se `docs/rapporter/devkit-fase-2.md`. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
+- **Venter på Jakob (STOP efter DevKit D2):** næste besked, svar på spørgsmålene i `docs/rapporter/devkit-fase-2.md`, test af vCard-testfilerne, print af bankoplader/ord-bingo og ITF-14, ClassKit på smartboard, fakturaen med rigtige data, pages.dev-adressen og domænekøbet.
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -45,6 +45,8 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 | 2026-11-23 | Besked 023: feltstil, mobil-rækkefølge, navnehjul, hovedhandling-test; signatur som tekst, faktura (dine oplysninger, MobilePay, Del PDF), kompakt vCard-QR, ITF-14 og tekst over stregkoden, træk ét ad gangen, timer-overtid | Vitest 203/203, Playwright 1.187 ✓ i fuld kørsel (79 sprunget over); 6 forbigående (5 WebKit "Target page closed", 1 CSV-tidsmåling under belastning) bestod ved genkørsel |
 | 2026-11-23 | Besked 024: "Gå til resultatet ↓" i QR, vCard og stregkoder; ITF-14 i 62,5 %; note om skrifttype ved SVG | Berørte specs grønne |
 | 2026-11-23 | DevKit D1: suite, fælles editor og Worker, JSON-formatering/validering, Base64, JWT-dekoder med WebCrypto-verifikation | Vitest 239/239, Playwright 1.354 ✓ (7 fejl bestod ved genkørsel; menu-test rettet) |
+| 2026-11-23 | Besked 025: fremskridt og Annullér for Worker-opgaver; JWT-eksempel med udfyldt hemmelighed og grøn verifikation | Berørte specs grønne |
+| 2026-11-23 | DevKit D2: hash (egen MD5/SHA/HMAC, filer i bidder, sammenlign), UUID v4/v7/ULID med undersøg, Unix-tid med sommertid og 2038; tekster, OG, krydslinks | Vitest 257/257, Playwright 1.450 ✓ (3 bestod ved genkørsel), Lighthouse ≥ 93 |
 
 ## Åbne spørgsmål til Jakob
 1. Telefontest af QR, vCard (.vcf + QR) og stregkoder: importér `.vcf`, scan vCard-QR, scan EAN-13 og Code 128. Prøv også "Kopiér billede" i Safari på iPhone/Mac.
@@ -72,7 +74,8 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 23. ~~Faktura: tabelrækker fra 1024 px~~ OK (besked 024).
 24. ~~Hovedhandling på mobil; ITF-14-forstørrelser~~ Besvaret i besked 024 (genvej til resultatet; 62,5 % tilføjet).
 25. Print en ITF-14-PDF i 100 %, og mål bredden (ca. 168 mm inkl. bærestænger) og højden (mindst 32 mm streger).
-26. DevKit: sortering af en 50 MB-JSON tager 15–20 s (uden sortering ca. 3 s) – OK? JWT-eksempel signeret ved sidevisning – OK? (`docs/rapporter/devkit-fase-1.md`)
+26. ~~DevKit: sortering 15–20 s og JWT-eksempel~~ Besvaret i besked 025 (fremskridt/Annullér og udfyldt eksempel lavet).
+27. Hash: alle fem algoritmer som standard (1 GB ≈ 30 s) eller kun SHA-256? Unix-tid: ms-tidsstempler før 1973 skal vælges manuelt – OK? (`docs/rapporter/devkit-fase-2.md`)
 
 ## Åbne tekniske punkter (byg ikke nu)
 - **Faktura:** opdeling i A4-sider i forhåndsvisningen (i dag én lang side; PDF'en deles korrekt) – besked 024.

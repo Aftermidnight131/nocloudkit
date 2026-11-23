@@ -35,9 +35,8 @@ describe('ruter', () => {
     const toolSlugs = slugRoutes().filter((r) => r.ref.kind === 'tool').map((r) => r.slug);
     const expected = TOOLS.filter((t) => t.ready).flatMap((t) => LANGS.map((l) => t.slug[l]));
     expect(toolSlugs.sort()).toEqual(expected.sort());
-    // Web & Biz og ClassKit er færdige; i DevKit kommer hash, UUID og Unix-tid i fase D2.
-    expect(TOOLS.filter((t) => !t.ready).map((t) => t.id)).toEqual(['hash', 'uuid', 'unix-time']);
-    expect(TOOLS.filter((t) => t.suite !== 'devkit' && !t.ready)).toEqual([]);
+    // Alle værktøjer i Web & Biz, ClassKit og DevKit er færdige.
+    expect(TOOLS.filter((t) => !t.ready).map((t) => t.id)).toEqual([]);
     for (const t of TOOLS.filter((x) => !x.ready)) expect(toolSlugs).not.toContain(t.slug.da);
     // Ikke-byggede værktøjer står ikke i suitens liste, og en suite uden færdige værktøjer har ingen side (besked 018).
     for (const s of SUITES) expect(toolsInSuite(s.id).every((t) => t.ready)).toBe(true);

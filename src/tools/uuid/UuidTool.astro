@@ -1,0 +1,104 @@
+---
+// UUID- og ULID-generator (DevKit): v4, v7 og ULID, 1–10.000 ad gangen, og "Undersøg". Logik: uuid-app.ts.
+import DevEditor from '../../components/devkit/DevEditor.astro';
+import DevClear from '../../components/devkit/DevClear.astro';
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+import { MAX_COUNT } from '../../lib/devkit/uuid';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const ui = dict.tools.uuid.ui;
+const dk = dict.devkit;
+const strings = { ...ui, cleared: dk.cleared, clearedClipboard: dk.clearedClipboard };
+---
+
+<div class="tool-grid dev-grid" data-uuid-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form autocomplete="off" novalidate>
+    <fieldset>
+      <legend>{ui.kindLegend}</legend>
+      <div class="seg">
+        <label><input type="radio" name="uuid-kind" value="v4" checked /><span>{ui.v4} <small>{ui.v4Hint}</small></span></label>
+        <label><input type="radio" name="uuid-kind" value="v7" /><span>{ui.v7} <small>{ui.v7Hint}</small></span></label>
+        <label><input type="radio" name="uuid-kind" value="ulid" /><span>{ui.ulid} <small>{ui.ulidHint}</small></span></label>
+      </div>
+    </fieldset>
+    <div class="dev-options">
+      <div class="field">
+        <label for="uuid-count">{ui.count}</label>
+        <input id="uuid-count" type="number" min="1" max={MAX_COUNT} step="1" value="5" inputmode="numeric" autocomplete="off" />
+      </div>
+      <label class="check"><input type="checkbox" data-upper autocomplete="off" />{ui.upper}</label>
+      <label class="check" data-hyphens-field><input type="checkbox" data-hyphens checked autocomplete="off" />{ui.hyphens}</label>
+    </div>
+    <div class="dev-run">
+      <button type="button" class="btn" data-generate>{ui.generate}</button>
+      <span class="dev-hint" data-generated role="status"></span>
+    </div>
+
+    <section class="inspect" aria-labelledby="uuid-inspect-heading">
+      <h2 id="uuid-inspect-heading">{ui.inspectHeading}</h2>
+      <div class="field">
+        <label for="uuid-inspect">{ui.inspectLabel}</label>
+        <input id="uuid-inspect" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder={ui.inspectPlaceholder} />
+      </div>
+      <p class="notice notice-danger" data-inspect-error hidden>{ui.invalid}</p>
+      <dl class="inspect-result" data-inspect-result hidden></dl>
+    </section>
+    <DevClear lang={lang} />
+  </form>
+
+  <section class="tool-preview" aria-label={ui.outputLabel}>
+    <DevEditor lang={lang} id="uuid-output" label={ui.outputLabel} readonly copy download rows={18} />
+  </section>
+</div>
+
+<script>
+  import { initUuidTool } from './uuid-app';
+  document.querySelectorAll<HTMLElement>('[data-uuid-tool]').forEach(initUuidTool);
+</script>
+
+<style>
+  small {
+    font-weight: 400;
+    opacity: 0.8;
+  }
+  .dev-options .field {
+    flex: 0 1 12rem;
+  }
+  .inspect {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+  .inspect h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .inspect p {
+    margin: 0;
+  }
+  .inspect-result {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .inspect-result :global(dt) {
+    font-weight: 600;
+  }
+  .inspect-result :global(dd) {
+    margin: 0;
+    word-break: break-word;
+  }
+  .inspect-result :global(code) {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+</style>

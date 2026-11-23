@@ -1,5 +1,5 @@
 // DevKit D1: JSON, Base64 og JWT. Indholdet sendes aldrig, intet gemmes, "Ryd alt" og store inddata uden frys.
-import { generateKeyPairSync, createHmac, sign as nodeSign } from 'node:crypto';
+import { createHash, generateKeyPairSync, createHmac, sign as nodeSign } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { type Page } from '@playwright/test';
 import da from '../src/i18n/da.json' with { type: 'json' };
@@ -11,6 +11,9 @@ const J = da.tools.json.ui;
 const B = da.tools.base64.ui;
 const W = da.tools.jwt.ui;
 const DK = da.devkit;
+const H = da.tools.hash.ui;
+const U = da.tools.uuid.ui;
+const T = da.tools['unix-time'].ui;
 
 const b64u = (s: string | Buffer) => Buffer.from(s).toString('base64url');
 function hsToken(payload: object, secret: string, header: object = { alg: 'HS256', typ: 'JWT' }) {
@@ -361,11 +364,185 @@ test.describe('DevKit: JWT', () => {
   });
 });
 
+test.describe('DevKit: hash', () => {
+  const PATH = '/da/hash-generator/';
+  const value = (page: Page, alg: string) => page.locator(`[data-results] li[data-alg="${alg}"] code`);
+
+  test('tekst: alle algoritmer, hex/HEX/Base64, HMAC og sammenligning grøn/rød', async ({ page }) => {
+    await page.goto(PATH);
+    const text = 'Hej æøå 🙂';
+    await page.locator('#hash-input').fill(text);
+    for (const alg of ['md5', 'sha1', 'sha256', 'sha384', 'sha512']) await expect(value(page, alg)).toHaveText(createHash(alg).update(text).digest('hex'));
+    await expect(page.locator('[data-results] li[data-alg="md5"]')).toBeVisible();
+    await page.getByRole('radio', { name: H.hexUpper, exact: true }).check({ force: true });
+    await expect(value(page, 'sha256')).toHaveText(createHash('sha256').update(text).digest('hex').toUpperCase());
+    await page.getByRole('radio', { name: H.base64 }).check({ force: true });
+    await expect(value(page, 'sha256')).toHaveText(createHash('sha256').update(text).digest('base64'));
+    // Sammenlign: hex med store bogstaver og filnavn som i sha256sum.
+    await page.locator('#hash-expected').fill(`${createHash('sha512').update(text).digest('hex').toUpperCase()}  fil.txt`);
+    await expect(page.locator('[data-compare]')).toHaveText(fill(H.match, { alg: 'SHA-512' }));
+    await expect(page.locator('[data-results] li[data-alg="sha512"]')).toHaveClass(/match/);
+    await page.locator('#hash-expected').fill('0'.repeat(64));
+    await expect(page.locator('[data-compare]')).toHaveText(H.noMatch);
+    // Slås SHA-256 fra, foreslås den, når længden passer.
+    await page.getByLabel('SHA-256', { exact: true }).uncheck();
+    await expect(page.locator('[data-compare]')).toHaveText(`${H.noMatch} ${fill(H.noMatchHint, { algs: 'SHA-256' })}`);
+    // HMAC med Base64-nøgle.
+    await page.getByLabel('SHA-256', { exact: true }).check();
+    await page.getByRole('radio', { name: H.hexLower, exact: true }).check({ force: true });
+    await page.getByLabel(H.hmac).check();
+    await page.locator('#hash-key').fill(Buffer.from('nøgle').toString('base64'));
+    await page.getByLabel(H.keyBase64).check();
+    await expect(value(page, 'sha256')).toHaveText(createHmac('sha256', 'nøgle').update(text).digest('hex'));
+    await expect(page.locator('[data-results] li[data-alg="sha256"] .hash-head')).toContainText('HMAC-SHA-256');
+  });
+
+  test('stor fil hashes i bidder i Web Worker uden at siden fryser', async ({ page }, testInfo) => {
+    test.setTimeout(180_000);
+    await page.goto(PATH);
+    const buffer = Buffer.alloc(80 * 1024 * 1024);
+    for (let i = 0; i < buffer.length; i += 4096) buffer[i] = i % 251;
+    const path = testInfo.outputPath('stor.iso');
+    writeFileSync(path, buffer);
+    const sha = createHash('sha256').update(buffer).digest('hex');
+    const { gap, elapsed } = await longestGap(page, async () => {
+      await page.locator('[data-ed-file]').first().setInputFiles(path);
+      await expect(value(page, 'sha256')).toHaveText(sha, { timeout: 150_000 });
+    });
+    expect(gap, `længste hul ${Math.round(gap)} ms af ${Math.round(elapsed)} ms`).toBeLessThan(Math.max(1000, elapsed / 2));
+    await expect(page.locator('[data-hashed]')).toHaveText(fill(H.hashed, { size: '80 MB' }));
+    await page.locator('#hash-expected').fill(sha);
+    await expect(page.locator('[data-compare]')).toHaveText(fill(H.match, { alg: 'SHA-256' }));
+  });
+});
+
+test.describe('DevKit: UUID og ULID', () => {
+  const PATH = '/da/uuid-generator/';
+  const ids = async (page: Page) => (await page.locator('#uuid-output').inputValue()).split('\n');
+
+  test('v4, v7 og ULID: format, antal, unikke, v7/ULID stigende; bogstaver og bindestreger', async ({ page }) => {
+    await page.goto(PATH);
+    expect(await ids(page)).toHaveLength(5);
+    await page.locator('#uuid-count').fill('10000');
+    await page.getByRole('button', { name: U.generate }).click();
+    let list = await ids(page);
+    expect(list).toHaveLength(10_000);
+    expect(new Set(list).size).toBe(10_000);
+    expect(list.every((id) => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id))).toBe(true);
+    await page.getByRole('radio', { name: new RegExp(`^${U.v7}`) }).check({ force: true });
+    list = await ids(page);
+    expect(list.every((id) => id[14] === '7')).toBe(true);
+    expect([...list].sort()).toEqual(list);
+    await page.getByLabel(U.upper).check();
+    await page.getByLabel(U.hyphens).uncheck();
+    list = await ids(page);
+    expect(list.every((id) => /^[0-9A-F]{12}7[0-9A-F]{19}$/.test(id))).toBe(true);
+    await page.getByRole('radio', { name: new RegExp(`^${U.ulid}`) }).check({ force: true });
+    await expect(page.getByLabel(U.hyphens)).toBeHidden();
+    list = await ids(page);
+    expect(list.every((id) => /^[0-9A-HJKMNP-TV-Z]{26}$/.test(id))).toBe(true);
+    expect([...list].sort()).toEqual(list);
+    // Antal over 10.000 rettes.
+    await page.locator('#uuid-count').fill('20000');
+    await page.getByRole('button', { name: U.generate }).click();
+    await expect(page.locator('#uuid-count')).toHaveValue('10000');
+  });
+
+  test('undersøg v7 med tidspunkt, v4, ULID og ugyldig værdi', async ({ page }) => {
+    await page.goto(PATH);
+    const field = page.locator('#uuid-inspect');
+    const result = page.locator('[data-inspect-result]');
+    await field.fill('017F22E2-79B0-7CC3-98C4-DC0C0C07398F');
+    await expect(result).toContainText(U.versions['7']);
+    await expect(result).toContainText(U.variants.rfc);
+    await expect(result).toContainText('22.02.2022, 20.22.22 CET');
+    await expect(result).toContainText('22.02.2022, 19.22.22 UTC');
+    await field.fill('{919108F7-52D1-4320-9BAC-F847DB4148A8}');
+    await expect(result).toContainText(U.versions['4']);
+    await expect(result).toContainText(U.noTime);
+    await expect(result).toContainText('919108f7-52d1-4320-9bac-f847db4148a8');
+    await field.fill('01ARZ3NDEKTSV4RRFFQ69G5FAV');
+    await expect(result).toContainText('ULID');
+    await expect(result).toContainText('30.07.2016');
+    await field.fill('ikke-et-id');
+    await expect(page.locator('[data-inspect-error]')).toHaveText(U.invalid);
+    await expect(result).toBeHidden();
+  });
+});
+
+test.describe('DevKit: Unix-tidsstempel', () => {
+  const PATH = '/da/unix-timestamp/';
+  const row = (page: Page, r: string) => page.locator(`[data-row="${r}"] [data-value]`);
+
+  test('gætter sekunder og millisekunder; enheden kan vælges; dansk tid, UTC og ISO', async ({ page }) => {
+    await page.goto(PATH);
+    await expect(page.locator('[data-now="s"]')).toHaveText(/^\d{10}$/);
+    // Eksemplet er "lige nu".
+    await expect(page.locator('[data-guess]')).toHaveText(fill(T.guessed, { kind: T.kinds.s }));
+    await page.locator('#unix-input').fill('1730000000');
+    await expect(row(page, 'local')).toHaveText('27.10.2024, 04.33.20 CET');
+    await expect(row(page, 'utc')).toHaveText('27.10.2024, 03.33.20 UTC');
+    await expect(row(page, 'iso')).toHaveText('2024-10-27T03:33:20.000Z');
+    await expect(row(page, 'ms')).toHaveText('1730000000000');
+    await page.locator('#unix-input').fill('1730000000123');
+    await expect(page.locator('[data-guess]')).toHaveText(fill(T.guessed, { kind: T.kinds.ms }));
+    await expect(row(page, 'utc')).toHaveText(/^27\.10\.2024, 03\.33\.20[.,]123 UTC$/);
+    // Valgt enhed vinder over gættet: som sekunder ligger det langt ude i fremtiden.
+    await page.getByRole('radio', { name: T.units.s, exact: true }).check({ force: true });
+    await expect(page.locator('[data-guess]')).toHaveText(fill(T.read, { kind: T.kinds.s }));
+    await expect(row(page, 'iso')).toHaveText(/^\+05\d{4}-/);
+    await page.locator('#unix-input').fill('99999999999999999999');
+    await expect(page.locator('[data-error]')).toHaveText(T.errors.range);
+    await page.getByRole('radio', { name: T.auto }).check({ force: true });
+    await page.locator('#unix-input').fill('-86400');
+    await expect(row(page, 'iso')).toHaveText('1969-12-31T00:00:00.000Z');
+  });
+
+  test('datoer, sommertid, år 2038 og ekstra tidszone; dato → tidsstempel', async ({ page }) => {
+    await page.goto(PATH);
+    const input = page.locator('#unix-input');
+    await input.fill('01.07.2026 14.00');
+    await expect(row(page, 'seconds')).toHaveText(String(Date.UTC(2026, 6, 1, 12) / 1000));
+    await expect(row(page, 'local')).toHaveText('01.07.2026, 14.00.00 CEST');
+    await input.fill('29.03.2026 02.30');
+    await expect(page.locator('[data-error]')).toHaveText(T.errors.gap);
+    await input.fill('25.10.2026 02.30');
+    await expect(page.locator('[data-ambiguous]')).toBeVisible();
+    await input.fill('2147483648');
+    await expect(page.locator('[data-y2038]')).toBeVisible();
+    await input.fill('2147483647');
+    await expect(page.locator('[data-y2038]')).toBeHidden();
+    await expect(row(page, 'iso')).toHaveText('2038-01-19T03:14:07.000Z');
+    // Ekstra tidszone
+    await input.fill('2026-07-01T12:00:00Z');
+    await page.locator('#unix-zone').selectOption('America/New_York');
+    await expect(page.locator('[data-row="zone"]')).toBeVisible();
+    await expect(row(page, 'zone')).toContainText('01.07.2026, 08.00.00');
+    // Dato → tidsstempel i den valgte tidszone
+    await page.locator('#unix-zone').selectOption('Europe/Copenhagen');
+    await page.locator('#unix-date').fill('2026-01-01T00:00');
+    await expect(input).toHaveValue(String(Date.UTC(2025, 11, 31, 23) / 1000));
+    await expect(row(page, 'utc')).toHaveText('31.12.2025, 23.00.00 UTC');
+  });
+});
+
+test('krydslinks: "Se også" mellem DevKit-værktøjerne og fra Web & Biz', async ({ page }) => {
+  const related = (p: Page) => p.locator('section[aria-labelledby="related-heading"]');
+  await page.goto('/da/jwt-decoder/');
+  for (const href of ['/da/base64/', '/da/json-formatter/', '/da/unix-timestamp/']) await expect(related(page).locator(`a[href="${href}"]`)).toHaveCount(1);
+  await page.goto('/da/hash-generator/');
+  await expect(related(page).locator('a[href="/da/base64/"]')).toHaveText(da.tools.base64.name);
+  await page.goto('/da/favicon-generator/');
+  await expect(related(page).locator('a[href="/da/base64/"]')).toHaveCount(1);
+  await page.goto('/en/csv-cleaner/');
+  await expect(related(page).locator('a[href="/en/json-formatter/"]')).toHaveCount(1);
+});
+
 test.describe('DevKit: indholdet sendes aldrig, og intet bliver liggende', () => {
   const SECRET = 'HEMMELIG-NØGLE-sk_live_abc123';
 
-  test('ingen forespørgsler, mens værktøjerne bruges (JSON, Base64, JWT inkl. verifikation)', async ({ page }) => {
-    for (const path of ['/da/json-formatter/', '/da/base64/', '/da/jwt-decoder/']) {
+  test('ingen forespørgsler og intet gemt, mens alle seks værktøjer bruges', async ({ page }) => {
+    for (const path of ['/da/json-formatter/', '/da/base64/', '/da/jwt-decoder/', '/da/hash-generator/', '/da/uuid-generator/', '/da/unix-timestamp/']) {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
       const requests = recordRequests(page);
@@ -379,6 +556,23 @@ test.describe('DevKit: indholdet sendes aldrig, og intet bliver liggende', () =>
         await expect(page.locator('#b64-output')).toHaveValue(Buffer.from(SECRET).toString('base64'));
         await page.locator('#b64-input').fill(Buffer.from(SECRET).toString('base64'));
         await expect(page.locator('#b64-output')).toHaveValue(SECRET);
+      } else if (path.includes('hash')) {
+        await page.locator('#hash-input').fill(SECRET);
+        await expect(page.locator('[data-results] li[data-alg="sha256"] code')).toHaveText(createHash('sha256').update(SECRET).digest('hex'));
+        await page.getByLabel(H.hmac).check();
+        await page.locator('#hash-key').fill(SECRET);
+        await expect(page.locator('[data-results] li[data-alg="sha256"] code')).toHaveText(createHmac('sha256', SECRET).update(SECRET).digest('hex'));
+        await page.locator('#hash-expected').fill(createHmac('sha256', SECRET).update(SECRET).digest('hex'));
+        await expect(page.locator('[data-compare]')).toHaveText(fill(H.match, { alg: 'SHA-256' }));
+      } else if (path.includes('uuid')) {
+        await page.locator('#uuid-count').fill('1000');
+        await page.getByRole('button', { name: U.generate }).click();
+        await expect(page.locator('[data-generated]')).toHaveText(fill(U.generated, { n: '1.000' }));
+        await page.locator('#uuid-inspect').fill('017F22E2-79B0-7CC3-98C4-DC0C0C07398F');
+        await expect(page.locator('[data-inspect-result]')).toBeVisible();
+      } else if (path.includes('unix')) {
+        await page.locator('#unix-input').fill('1730000000');
+        await expect(page.locator('[data-row="utc"] [data-value]')).toHaveText('27.10.2024, 03.33.20 UTC');
       } else {
         await page.locator('#jwt-input').fill(hsToken({ key: SECRET }, SECRET));
         await expect(page.locator('[data-payload]')).toContainText(SECRET);
@@ -388,6 +582,12 @@ test.describe('DevKit: indholdet sendes aldrig, og intet bliver liggende', () =>
         await expect(page.locator('[data-verify-result]')).toHaveText(W.verifyValid);
       }
       expect(requests, path).toEqual([]);
+      // Intet af det indtastede i localStorage, sessionStorage, cookies eller IndexedDB (kun indstillinger).
+      const stored = await page.evaluate(async () => {
+        const dbs = indexedDB.databases ? await indexedDB.databases() : [];
+        return JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }) + document.cookie + JSON.stringify(dbs);
+      });
+      for (const needle of [SECRET, '1730000000', '017F22E2', Buffer.from(SECRET).toString('base64')]) expect(stored, `${path}: ${needle}`).not.toContain(needle);
     }
   });
 

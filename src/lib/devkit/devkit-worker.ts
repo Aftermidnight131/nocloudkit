@@ -1,6 +1,7 @@
 // Web Worker for DevKit: JSON og Base64 behandles her, så siden ikke fryser ved store inddata (50 MB+).
 // Intet sendes ud af browseren; Workeren har ingen netværkskald.
 import { cleanBase64, dataUri, decodeClean, encodeBytes, guessDirection, sniffType, utf8OrNull, type Base64Error, type Sniffed } from './base64';
+import { createHasher, createHmac, type HashAlg } from './hash';
 import { TREE_LIMIT, findJwtInTree, formatJson, looksLikeJwt, parseJsonTree, unwrapJsonString, type FormatResult, type Indent, type JsonNode } from './json';
 
 
@@ -20,7 +21,8 @@ export type WorkerRequest =
     }
   | { id: number; type: 'b64-encode'; text?: string; file?: File; url: boolean; wrap: boolean; asDataUri: boolean }
   | { id: number; type: 'b64-decode'; text?: string; file?: File }
-  | { id: number; type: 'b64-guess'; text: string };
+  | { id: number; type: 'b64-guess'; text: string }
+  | { id: number; type: 'hash'; text?: string; file?: File; algs: HashAlg[]; key: Uint8Array | null };
 
 export type JsonReply = {
   id: number;
@@ -48,12 +50,14 @@ export type WorkerResponse =
     }
   | { id: number; type: 'b64-decoded'; ok: false; error: Base64Error }
   | { id: number; type: 'b64-guess'; direction: 'encode' | 'decode' }
+  | { id: number; type: 'hashed'; digests: Partial<Record<HashAlg, Uint8Array>>; bytes: number }
   | { id: number; type: 'error'; message: string };
 
 /** Faser, der vises med fremskridt, når en opgave tager mere end ca. 1 s (besked 025). */
 export type ProgressPhase = 'read' | 'parse' | 'sort' | 'write' | 'encode' | 'decode' | 'hash';
 export type WorkerProgress = { id: number; type: 'progress'; phase: ProgressPhase; fraction: number };
 
+const HASH_CHUNK = 4 * 1024 * 1024;
 let current = 0;
 let lastReport = 0;
 /** Sender fremskridt højst ca. 6 gange i sekundet (og altid ved faseskift). */
@@ -138,6 +142,27 @@ async function handle(req: WorkerRequest): Promise<{ reply: WorkerResponse; tran
     }
     case 'b64-guess':
       return { reply: { id: req.id, type: 'b64-guess', direction: guessDirection(req.text) } };
+    case 'hash': {
+      const hashers = req.algs.map((a) => [a, req.key ? createHmac(a, req.key) : createHasher(a)] as const);
+      let bytes = 0;
+      if (req.file) {
+        // I bidder: filen ligger aldrig i hukommelsen på én gang.
+        const size = req.file.size;
+        for (let o = 0; o < size; o += HASH_CHUNK) {
+          report('hash', o / size);
+          const chunk = new Uint8Array(await req.file.slice(o, o + HASH_CHUNK).arrayBuffer());
+          for (const [, h] of hashers) h.update(chunk);
+        }
+        bytes = size;
+      } else {
+        const data = new TextEncoder().encode(req.text ?? '');
+        for (const [, h] of hashers) h.update(data);
+        bytes = data.length;
+      }
+      const digests: Partial<Record<HashAlg, Uint8Array>> = {};
+      for (const [a, h] of hashers) digests[a] = h.digest();
+      return { reply: { id: req.id, type: 'hashed', digests, bytes } };
+    }
   }
 }
 

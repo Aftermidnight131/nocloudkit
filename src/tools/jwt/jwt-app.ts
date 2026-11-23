@@ -1,7 +1,8 @@
 // JWT-dekoder (DevKit): finder tokenet, dekoder, viser tidsstatus live, advarer om usikre tokens og følsomme
 // felter og verificerer signaturen lokalt med WebCrypto. Intet sendes eller gemmes.
 import { fmt } from '../../i18n/format';
-import { encodeText } from '../../lib/devkit/base64';
+import { encodeBytes, encodeText } from '../../lib/devkit/base64';
+import { hashBytes } from '../../lib/devkit/hash';
 import { Editor } from '../../lib/devkit/editor';
 import {
   decodeJwt,
@@ -34,16 +35,14 @@ type Strings = Dict & {
 const EXAMPLE_SECRET = 'demo-hemmelighed';
 
 /** Eksempel: et HS256-token, der udløber om en time, signeret med hemmeligheden "demo-hemmelighed". */
-async function exampleToken(lang: string): Promise<string> {
+/** Synkront (egen HMAC), så eksemplet står der fra første visning uden layoutskift. */
+function exampleToken(lang: string): string {
   const now = Math.floor(Date.now() / 1000);
   const header = encodeText(JSON.stringify({ alg: 'HS256', typ: 'JWT' }), { url: true });
   const body = lang === 'da' ? { sub: 'demo-123', rolle: 'læser', iat: now, exp: now + 3600 } : { sub: 'demo-123', role: 'reader', iat: now, exp: now + 3600 };
   const payload = encodeText(JSON.stringify(body), { url: true });
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(EXAMPLE_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${header}.${payload}`)));
-  let bin = '';
-  for (const b of sig) bin += String.fromCharCode(b);
-  return `${header}.${payload}.${btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+  const sig = hashBytes('sha256', new TextEncoder().encode(`${header}.${payload}`), new TextEncoder().encode(EXAMPLE_SECRET));
+  return `${header}.${payload}.${encodeBytes(sig, { url: true })}`;
 }
 
 export function initJwtTool(root: HTMLElement) {
@@ -242,14 +241,10 @@ export function initJwtTool(root: HTMLElement) {
     keyField.value = '';
     resetVerify();
   }
-  void exampleToken(lang).then(async (t) => {
-    if (!input.isEmpty) return;
-    input.setExample(t);
-    decode();
-    exampleActive = true;
-    exampleNote.hidden = false;
-    keyField.value = EXAMPLE_SECRET;
-    $<HTMLDetailsElement>('[data-verify]').open = true;
-    await verify();
-  });
+  input.setExample(exampleToken(lang));
+  decode();
+  exampleActive = true;
+  exampleNote.hidden = false;
+  keyField.value = EXAMPLE_SECRET;
+  void verify();
 }

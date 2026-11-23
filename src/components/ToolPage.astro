@@ -4,12 +4,13 @@ import Base from '../layouts/Base.astro';
 import LocalBadge from './LocalBadge.astro';
 import ToolList from './ToolList.astro';
 import { SITE } from '../config/site';
-import { alternatesFor, getTool, type Lang } from '../config/routes';
+import { alternatesFor, getTool, pathFor, TOOLS, type Lang } from '../config/routes';
+import { RELATED } from '../config/related';
 import { fmt, getDict } from '../i18n';
 
 interface Props {
   lang: Lang;
-  toolId: 'qr' | 'vcard' | 'barcode' | 'favicon' | 'csv' | 'signature' | 'invoice' | 'wheel' | 'random-number' | 'teams' | 'timer' | 'dice' | 'bingo' | 'word-bingo' | 'json' | 'base64' | 'jwt';
+  toolId: 'qr' | 'vcard' | 'barcode' | 'favicon' | 'csv' | 'signature' | 'invoice' | 'wheel' | 'random-number' | 'teams' | 'timer' | 'dice' | 'bingo' | 'word-bingo' | 'json' | 'base64' | 'jwt' | 'hash' | 'uuid' | 'unix-time';
 }
 
 const { lang, toolId } = Astro.props;
@@ -20,6 +21,7 @@ const suiteName = dict.suites[tool.suite as keyof typeof dict.suites].name;
 const alternates = alternatesFor({ kind: 'tool', id: toolId });
 // DevKit lover mere end "intet uploades": det indsatte forlader ikke browseren og gemmes ikke (devkit-spec).
 const badgeText = tool.suite === 'devkit' ? dict.devkit.badge : undefined;
+const related = (RELATED[toolId] ?? []).filter((id) => TOOLS.some((t) => t.id === id && t.ready));
 const sources = 'sources' in text ? (text.sources as { label: string; href: string }[]) : [];
 
 const jsonLd = {
@@ -97,6 +99,24 @@ const jsonLd = {
       </div>
     </section>
 
+    {
+      related.length > 0 && (
+        <section aria-labelledby="related-heading">
+          <h2 id="related-heading">{dict.common.relatedHeading}</h2>
+          <ul class="related">
+            {related.map((id) => {
+              const t = dict.tools[id as keyof typeof dict.tools];
+              return (
+                <li>
+                  <a href={pathFor({ kind: 'tool', id }, lang)}>{t.name}</a> – {t.description}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )
+    }
+
     <section aria-labelledby="more-heading">
       <h2 id="more-heading">{fmt(dict.common.moreToolsHeading, { suite: suiteName })}</h2>
       <ToolList lang={lang} suiteId={tool.suite} exclude={toolId} />
@@ -119,6 +139,13 @@ const jsonLd = {
   .notes {
     margin-top: var(--space-5);
     max-width: 46rem;
+  }
+  .related {
+    padding-left: 1.25rem;
+    max-width: 46rem;
+  }
+  .related li {
+    margin-bottom: var(--space-2);
   }
   .sources {
     font-size: 0.9375rem;

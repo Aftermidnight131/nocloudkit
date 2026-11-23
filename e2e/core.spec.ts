@@ -45,10 +45,10 @@ test.describe('fælles sider', () => {
     // ClassKit: alle 7 værktøjer er links.
     const classkit = main.locator('section.suite').filter({ has: page.getByRole('heading', { name: da.suites.classkit.name }) });
     for (const id of ['wheel', 'teams', 'timer', 'dice', 'random-number', 'bingo', 'word-bingo'] as const) await expect(classkit.getByRole('link', { name: da.tools[id].name })).toBeVisible();
-    // DevKit D1: JSON, Base64 og JWT er links; hash, UUID og Unix-tid (D2) vises ikke.
+    // DevKit: alle 6 værktøjer er links.
     const devkit = main.locator('section.suite').filter({ has: page.getByRole('heading', { name: da.suites.devkit.name }) });
-    for (const id of ['json', 'base64', 'jwt'] as const) await expect(devkit.getByRole('link', { name: da.tools[id].name })).toBeVisible();
-    await expect(devkit.locator('a[href*="hash-generator"], a[href*="uuid-generator"], a[href*="unix-timestamp"]')).toHaveCount(0);
+    for (const id of ['json', 'base64', 'jwt', 'hash', 'uuid', 'unix-time'] as const)
+      await expect(devkit.getByRole('link', { name: da.tools[id].name })).toBeVisible();
     // Fordelene gentager ikke "intet uploades" fra lead og mærke.
     for (const b of da.home.benefits) expect(b.toLowerCase()).not.toContain('upload');
     await expect(main.locator('.benefits li')).toHaveCount(da.home.benefits.length);

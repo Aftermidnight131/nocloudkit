@@ -1,0 +1,161 @@
+---
+// Unix-tidsstempel ↔ dato (DevKit): gæt af enhed, dansk tid/UTC/valgfri tidszone/relativ, sommertid og 2038.
+// Logik: unix-time-app.ts og src/lib/devkit/time.ts.
+import DevClear from '../../components/devkit/DevClear.astro';
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const ui = dict.tools['unix-time'].ui;
+const dk = dict.devkit;
+const strings = { ...ui, cleared: dk.cleared, clearedClipboard: dk.clearedClipboard, copy: dk.editor.copy, copied: dk.editor.copied };
+const ROWS = ['local', 'utc', 'zone', 'relative', 'iso', 'seconds', 'ms'] as const;
+---
+
+<div class="tool-grid dev-grid" data-unix-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form autocomplete="off" novalidate>
+    <section class="now" aria-labelledby="unix-now-heading">
+      <h2 id="unix-now-heading">{ui.nowHeading}</h2>
+      <dl>
+        <dt>{ui.nowSeconds}</dt>
+        <dd><code data-now="s"></code> <button type="button" class="link-button" data-copy-now="s">{dk.editor.copy}</button></dd>
+        <dt>{ui.nowMs}</dt>
+        <dd><code data-now="ms"></code> <button type="button" class="link-button" data-copy-now="ms">{dk.editor.copy}</button></dd>
+      </dl>
+    </section>
+
+    <div class="field">
+      <label for="unix-input">{ui.inputLabel}</label>
+      <input id="unix-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="text" placeholder={ui.inputPlaceholder} />
+    </div>
+    <fieldset>
+      <legend>{ui.unitLegend}</legend>
+      <div class="seg">
+        <label><input type="radio" name="unix-unit" value="auto" checked /><span>{ui.auto}</span></label>
+        {
+          (['s', 'ms', 'us', 'ns'] as const).map((u) => (
+            <label>
+              <input type="radio" name="unix-unit" value={u} />
+              <span>{ui.units[u]}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="unix-zone">{ui.zoneLabel}</label>
+      <select id="unix-zone" autocomplete="off" data-zone></select>
+    </div>
+
+    <section class="picker" aria-labelledby="unix-picker-heading">
+      <h2 id="unix-picker-heading">{ui.pickerHeading}</h2>
+      <div class="dev-options">
+        <div class="field">
+          <label for="unix-date">{ui.pickerLabel}</label>
+          <input id="unix-date" type="datetime-local" step="1" autocomplete="off" />
+        </div>
+      </div>
+      <p class="dev-hint" data-picker-zone></p>
+    </section>
+    <DevClear lang={lang} />
+  </form>
+
+  <section class="tool-preview" aria-labelledby="unix-input">
+    <div class="dev-status" aria-live="polite">
+      <p class="notice notice-neutral" data-guess hidden></p>
+      <p class="notice notice-danger" data-error hidden></p>
+      <p class="notice notice-warn" data-ambiguous hidden>{ui.ambiguous}</p>
+      <p class="notice notice-warn" data-y2038 hidden>{ui.y2038}</p>
+    </div>
+    <table class="out" data-out hidden>
+      <tbody>
+        {
+          ROWS.map((r) => (
+            <tr data-row={r}>
+              <th scope="row" data-row-label>
+                {ui.rows[r]}
+              </th>
+              <td>
+                <code data-value />
+              </td>
+              <td class="copy-cell">
+                {r !== 'relative' && (
+                  <button type="button" class="link-button" data-copy-row={r}>
+                    {dk.editor.copy}
+                  </button>
+                )}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+  import { initUnixTimeTool } from './unix-time-app';
+  document.querySelectorAll<HTMLElement>('[data-unix-tool]').forEach(initUnixTimeTool);
+</script>
+
+<style>
+  .now,
+  .picker {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .picker {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+  .now h2,
+  .picker h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .picker p {
+    margin: 0;
+  }
+  .now dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+  }
+  .now dt {
+    font-weight: 600;
+  }
+  .now dd {
+    margin: 0;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    word-break: break-all;
+  }
+  .out {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .out th,
+  .out td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.45rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .out th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .copy-cell {
+    text-align: right;
+    width: 1%;
+  }
+</style>

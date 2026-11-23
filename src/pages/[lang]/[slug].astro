@@ -20,6 +20,9 @@ import WordBingoTool from '../../tools/word-bingo/WordBingoTool.astro';
 import JsonTool from '../../tools/json/JsonTool.astro';
 import Base64Tool from '../../tools/base64/Base64Tool.astro';
 import JwtTool from '../../tools/jwt/JwtTool.astro';
+import HashTool from '../../tools/hash/HashTool.astro';
+import UuidTool from '../../tools/uuid/UuidTool.astro';
+import UnixTimeTool from '../../tools/unix-time/UnixTimeTool.astro';
 import { CREDITS } from '../../config/credits';
 import { SITE } from '../../config/site';
 import { alternatesFor, slugRoutes, type Lang, type PageRef } from '../../config/routes';
@@ -169,6 +172,30 @@ const page = ref.kind === 'page' ? dict.pages[ref.id] : null;
   ref.kind === 'tool' && ref.id === 'jwt' && (
     <ToolPage lang={lang} toolId="jwt">
       <JwtTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'hash' && (
+    <ToolPage lang={lang} toolId="hash">
+      <HashTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'uuid' && (
+    <ToolPage lang={lang} toolId="uuid">
+      <UuidTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'unix-time' && (
+    <ToolPage lang={lang} toolId="unix-time">
+      <UnixTimeTool lang={lang} />
     </ToolPage>
   )
 }

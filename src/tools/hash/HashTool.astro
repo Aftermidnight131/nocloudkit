@@ -1,0 +1,147 @@
+---
+// Hash-generator (DevKit): MD5, SHA-1/256/384/512 og HMAC af tekst og filer, sammenlign med forventet hash.
+// Logik: hash-app.ts; hashing i Web Worker i bidder (src/lib/devkit/hash.ts).
+import DevEditor from '../../components/devkit/DevEditor.astro';
+import DevClear from '../../components/devkit/DevClear.astro';
+import DevProgress from '../../components/devkit/DevProgress.astro';
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+import { HASH_ALGS, WEAK_ALGS } from '../../lib/devkit/hash';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const ui = dict.tools.hash.ui;
+const dk = dict.devkit;
+const strings = { ...ui, cleared: dk.cleared, clearedClipboard: dk.clearedClipboard, copy: dk.editor.copy, copied: dk.editor.copied };
+---
+
+<div class="tool-grid dev-grid" data-hash-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form autocomplete="off" novalidate>
+    <DevEditor lang={lang} id="hash-input" label={ui.inputLabel} placeholder={ui.inputPlaceholder} paste upload="" rows={8} />
+    <p class="dev-hint" data-text-note>{ui.textNote}</p>
+
+    <fieldset class="algs">
+      <legend>{ui.algsLegend}</legend>
+      {
+        HASH_ALGS.map((a) => (
+          <label class="check">
+            <input type="checkbox" name="alg" value={a} checked autocomplete="off" />
+            <span>
+              {ui.algNames[a]}
+              {WEAK_ALGS.includes(a) && <span class="weak"> – {ui.weak}</span>}
+            </span>
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <div class="dev-options">
+      <fieldset>
+        <legend>{ui.formatLegend}</legend>
+        <div class="seg">
+          <label><input type="radio" name="hash-format" value="hex" checked /><span>{ui.hexLower}</span></label>
+          <label><input type="radio" name="hash-format" value="HEX" /><span>{ui.hexUpper}</span></label>
+          <label><input type="radio" name="hash-format" value="base64" /><span>{ui.base64}</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <label class="check"><input type="checkbox" data-hmac autocomplete="off" />{ui.hmac}</label>
+    <div class="hmac" data-hmac-fields hidden>
+      <div class="field">
+        <label for="hash-key">{ui.keyLabel}</label>
+        <input id="hash-key" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" />
+      </div>
+      <label class="check"><input type="checkbox" data-key-b64 autocomplete="off" />{ui.keyBase64}</label>
+      <p class="notice notice-danger" data-key-error hidden>{ui.keyInvalid}</p>
+    </div>
+
+    <div class="dev-run">
+      <button type="button" class="btn" data-run>{ui.run}</button>
+      <span class="dev-hint">{dk.runHint}</span>
+    </div>
+    <DevProgress lang={lang} />
+    <DevClear lang={lang} />
+  </form>
+
+  <section class="tool-preview" aria-labelledby="hash-results-heading">
+    <h2 id="hash-results-heading" class="results-heading">{ui.resultsHeading}</h2>
+    <p class="dev-hint" data-hashed role="status"></p>
+    <ul class="hash-list" data-results></ul>
+    <div class="field compare">
+      <label for="hash-expected">{ui.compareLabel}</label>
+      <input id="hash-expected" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder={ui.comparePlaceholder} />
+    </div>
+    <p class="notice" data-compare role="status" hidden></p>
+  </section>
+</div>
+
+<script>
+  import { initHashTool } from './hash-app';
+  document.querySelectorAll<HTMLElement>('[data-hash-tool]').forEach(initHashTool);
+</script>
+
+<style>
+  .algs {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .weak {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .hmac {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .hmac p,
+  [data-text-note] {
+    margin: 0;
+  }
+  .results-heading {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .hash-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .hash-list :global(li) {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .hash-list :global(li.match) {
+    border-color: var(--ok-text);
+    background: var(--ok-bg);
+  }
+  .hash-list :global(.hash-head) {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .hash-list :global(code) {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    word-break: break-all;
+  }
+  .compare {
+    margin-top: var(--space-2);
+  }
+</style>

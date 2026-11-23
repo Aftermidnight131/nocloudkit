@@ -148,45 +148,8 @@ export function tokenStatus(payload: Record<string, unknown>, now: number): Toke
   return { state: 'noExp' };
 }
 
-const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
-  ['second', 1000],
-  ['minute', 60_000],
-  ['hour', 3_600_000],
-  ['day', 86_400_000],
-  ['month', 30 * 86_400_000],
-  ['year', 365 * 86_400_000],
-];
-
-/** "om 42 min." / "for 3 dage siden" (positiv `ms` = i fremtiden). */
-export function relativeTime(ms: number, lang: string): string {
-  const abs = Math.abs(ms);
-  let unit: Intl.RelativeTimeFormatUnit = 'second';
-  let size = 1000;
-  if (abs >= 60_000) [unit, size] = UNITS[1]!;
-  if (abs >= 3_600_000) [unit, size] = UNITS[2]!;
-  if (abs >= 48 * 3_600_000) [unit, size] = UNITS[3]!;
-  if (abs >= 60 * 86_400_000) [unit, size] = UNITS[4]!;
-  if (abs >= 2 * 365 * 86_400_000) [unit, size] = UNITS[5]!;
-  const value = Math.round(ms / size);
-  return new Intl.RelativeTimeFormat(lang, { numeric: 'always', style: unit === 'minute' || unit === 'second' ? 'short' : 'long' }).format(
-    value === 0 ? 0 : value,
-    unit,
-  );
-}
-
-/** Dato og klokkeslæt i dansk tid (CET/CEST) eller UTC, med tidszonens forkortelse. */
-export function formatClaimDate(date: Date, lang: string, timeZone: 'Europe/Copenhagen' | 'UTC'): string {
-  return new Intl.DateTimeFormat(lang === 'da' ? 'da-DK' : 'en-GB', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    timeZone,
-    timeZoneName: 'short',
-  }).format(date);
-}
+// Relativ tid og datoformat bor i time.ts (deles med Unix-tidsstempel).
+export { formatClaimDate, relativeTime } from './time';
 
 // ——— Følsomme felter ———
 

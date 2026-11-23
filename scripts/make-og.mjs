@@ -5,8 +5,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const LANGS = ['da', 'en'];
-const DEVKIT = ['json', 'base64', 'jwt'];
-const TOOL_IDS = ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature', 'invoice', 'wheel', 'random-number', 'teams', 'timer', 'dice', 'bingo', 'word-bingo', 'json', 'base64', 'jwt'];
+const DEVKIT = ['json', 'base64', 'jwt', 'hash', 'uuid', 'unix-time'];
+const TOOL_IDS = ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature', 'invoice', 'wheel', 'random-number', 'teams', 'timer', 'dice', 'bingo', 'word-bingo', 'json', 'base64', 'jwt', 'hash', 'uuid', 'unix-time'];
 const icon = readFileSync('public/icons/icon.svg', 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 

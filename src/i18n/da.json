@@ -28,7 +28,8 @@
     "offlineBadge": "Offline – værktøjet virker stadig",
     "offlineBadgeSite": "Offline – værktøjer, du har åbnet før, virker stadig",
     "resultJump": "Gå til resultatet",
-    "sourcesLabel": "Kilde:"
+    "sourcesLabel": "Kilde:",
+    "relatedHeading": "Se også"
   },
   "root": {
     "title": "NoCloudKit – vælg sprog",
@@ -64,9 +65,9 @@
     "devkit": {
       "name": "DevKit",
       "title": "DevKit – udviklerværktøjer, der bliver i browseren | NoCloudKit",
-      "description": "JSON-formatering, Base64 og JWT-dekoder uden gem- og del-funktion. Det, du indsætter, forlader ikke din browser og gemmes ikke.",
+      "description": "JSON-formatering, Base64, JWT-dekoder, hash-generator, UUID og Unix-tid uden gem- og del-funktion. Det, du indsætter, forlader ikke din browser og gemmes ikke.",
       "h1": "DevKit – udviklerværktøjer uden gem-knap",
-      "lead": "Formatér JSON, kod og afkod Base64 og læs JWT-tokens direkte i browseren. Der er ingen gem- eller del-funktion, og det, du indsætter, sendes aldrig nogen steder – heller ikke API-nøgler og tokens."
+      "lead": "Formatér JSON, kod Base64, læs JWT'er, beregn hashes, lav UUID'er og omregn Unix-tid – direkte i browseren. Der er ingen gem- eller del-funktion, og det, du indsætter, sendes ingen steder – heller ikke API-nøgler og tokens."
     }
   },
   "tools": {
@@ -1631,10 +1632,10 @@
       "title": "JSON-formatering og validering – uden gem-knap | NoCloudKit",
       "description": "Formatér, minificér, sortér og validér JSON i browseren. Fejl med linje og kolonne, trævisning og store tal bevares. Intet sendes eller gemmes.",
       "h1": "JSON-formatering og validering",
-      "lead": "Indsæt JSON og få den formateret, minificeret eller valideret med det samme. Fejl vises med linje, kolonne og en forklaring – og det, du indsætter, sendes aldrig nogen steder.",
+      "lead": "Indsæt JSON, og få den formateret, minificeret eller valideret med det samme. Fejl vises med linje, kolonne og en forklaring på dansk – og det, du indsætter, bliver i din browser.",
       "notes": [
-        "Online-formattere med gem- og del-knapper har lækket tusindvis af API-nøgler, adgangskoder og tokens: i november 2025 fandt watchTowr over 80.000 gemte tekster, som alle kunne hente. DevKit har ingen gem-funktion, og det, du indsætter, sendes aldrig nogen steder.",
-        "Formateringen sker i en Web Worker i din browser, så også filer på 50 MB kan formateres, uden at siden fryser. Tal, der er for store til JavaScript (over 2^53), skrives ud præcis, som de stod."
+        "Online-formattere med gem- og del-knapper har lækket tusindvis af API-nøgler, passwords og tokens: I november 2025 fandt watchTowr over 80.000 gemte JSON-snippets, som alle kunne hente. Her er der ingen gem-knap, og det, du indsætter, sendes ingen steder.",
+        "Formateringen kører i en Web Worker, så selv en fil på 50 MB bliver formateret, uden at siden hænger. Tal, der er for store til JavaScript (over 2^53), skrives ud præcis som i input – de bliver ikke rundet."
       ],
       "sources": [
         {
@@ -1647,27 +1648,27 @@
         }
       ],
       "howTo": [
-        "Indsæt JSON i feltet, vælg en fil, eller træk den ind.",
-        "Vælg Formatér (2 eller 4 mellemrum eller tab) eller Minificér, og evt. Sortér nøgler.",
-        "Ved fejl: se linje, kolonne og forklaring. Efterstillede kommaer, enkelt-anførselstegn og kommentarer kan rettes med ét klik.",
+        "Indsæt JSON, vælg en fil, eller træk den ind i feltet.",
+        "Vælg Formatér (2 eller 4 mellemrum eller tab) eller Minificér – og evt. Sortér nøgler.",
+        "Er der en fejl, ser du linje, kolonne og årsag. Efterstillede kommaer, enkelt-anførselstegn og kommentarer kan rettes med ét klik.",
         "Kopiér eller hent resultatet, og tryk Ryd alt, når du er færdig."
       ],
       "faq": [
         {
           "q": "Bliver min JSON sendt til en server?",
-          "a": "Nej. Formateringen sker i din browser, og indholdet sendes ingen steder – det er testet automatisk. Siden har cookiefri besøgsstatistik og henter opdateringer af selve siden, men det, du indsætter, indgår aldrig i nogen af delene."
+          "a": "Nej. Alt sker i din browser, og vi har en automatisk test, der fejler, hvis værktøjet sender noget, mens du bruger det. Siden har cookiefri besøgsstatistik og henter opdateringer af sig selv, men det, du indsætter, er aldrig en del af det."
         },
         {
           "q": "Hvorfor er der ingen gem- eller del-knap?",
-          "a": "Fordi det er sådan, hemmeligheder lækker. Gem- og del-links hos online-formattere har gjort tusindvis af nøgler og tokens offentlige. Her ligger indholdet kun i fanen og forsvinder, når du lukker den."
+          "a": "Fordi det er sådan, hemmeligheder lækker. Gemte og delte links hos online-formattere har gjort tusindvis af nøgler og tokens offentlige. Her ligger indholdet kun i fanen og forsvinder, når du lukker den."
         },
         {
-          "q": "Hvad sker der med meget store tal?",
-          "a": "JavaScript kan ikke regne præcist med heltal over 2^53 (9.007.199.254.740.991). Værktøjet advarer, når sådan et tal står i din JSON, og skriver det ud præcis, som det stod, i stedet for at runde det."
+          "q": "Hvad sker der med meget store tal, fx id'er fra en database?",
+          "a": "JavaScript kan ikke regne præcist med heltal over 2^53 (9.007.199.254.740.991), så JSON.parse runder dem. Værktøjet bruger sin egen parser, advarer om tallene og skriver dem ud uændret."
         },
         {
           "q": "Hvad kan \"Ret automatisk\" rette?",
-          "a": "Kun tre almindelige fejl: efterstillede kommaer, tekst i enkelt-anførselstegn og kommentarer (// og /* */). Værktøjet skriver, hvad der blev ændret. Alt andet skal du selv rette."
+          "a": "Kun tre almindelige fejl: efterstillede kommaer, tekst i enkelt-anførselstegn og kommentarer (// og /* */). Du får at vide, præcis hvad der blev ændret. Alt andet retter du selv."
         }
       ],
       "ui": {
@@ -1731,29 +1732,33 @@
       "title": "Base64 kod og afkod – tekst, filer og Base64URL | NoCloudKit",
       "description": "Kod og afkod Base64 og Base64URL med korrekt UTF-8 (æøå og emoji). Filer til Base64 og data-URI og tilbage. Intet uploades eller gemmes.",
       "h1": "Base64 – kod og afkod",
-      "lead": "Kod tekst eller filer til Base64, eller afkod Base64 til tekst eller fil. Værktøjet gætter selv retningen og filtypen, håndterer æøå og emoji korrekt – og intet forlader din browser.",
+      "lead": "Kod tekst eller filer til Base64, eller afkod Base64 til tekst eller en fil. Værktøjet gætter selv retningen og filtypen, håndterer æøå og emoji korrekt – og intet forlader din browser.",
       "notes": [
-        "Base64 er ikke kryptering: alle kan afkode det. Indsæt derfor gerne nøgler og tokens her frem for på en side med gem-knap – det, du indsætter, sendes ingen steder.",
-        "Store filer (50 MB og mere) kodes og afkodes i en Web Worker, så siden ikke fryser."
+        "Base64 er ikke kryptering – alle kan afkode det. Afkod derfor hellere en Basic Auth-header eller en nøgle her end på en side med gem-knap: Det, du indsætter, sendes ingen steder.",
+        "Store filer (50 MB og mere) kodes og afkodes i en Web Worker med fremskridt og Annullér, så siden ikke hænger."
       ],
       "howTo": [
         "Indsæt tekst eller Base64, eller vælg en fil.",
         "Værktøjet gætter, om der skal kodes eller afkodes. Vælg selv retningen, hvis gættet er forkert.",
         "Vælg evt. Base64URL, linjeskift efter 76 tegn eller data-URI.",
-        "Kopiér eller hent resultatet. Afkodede filer kan hentes med den gættede filtype."
+        "Kopiér eller hent resultatet. En afkodet fil får den filtype, værktøjet har genkendt."
       ],
       "faq": [
         {
-          "q": "Hvorfor bliver æøå til mærkelige tegn på andre sider?",
-          "a": "Browserens indbyggede btoa() kan kun kode tegn op til ÿ. Værktøjet koder teksten som UTF-8 først, så æøå, emoji og alle andre tegn kommer rigtigt tilbage."
+          "q": "Hvorfor bliver æøå til mærkelige tegn andre steder?",
+          "a": "Browserens indbyggede btoa() kan kun kode tegn op til ÿ, så æøå og emoji går galt. Her kodes teksten som UTF-8 først, så alle tegn kommer rigtigt tilbage."
         },
         {
           "q": "Hvad er Base64URL?",
-          "a": "En variant, hvor + og / er erstattet af - og _, og = i slutningen udelades, så resultatet kan stå i en URL eller et filnavn. JWT-tokens bruger Base64URL."
+          "a": "En variant, hvor + og / er skiftet ud med - og _, og = i slutningen er droppet, så resultatet kan stå i en URL eller et filnavn. JWT'er bruger Base64URL."
+        },
+        {
+          "q": "Hvornår giver en data-URI mening?",
+          "a": "Til små billeder og ikoner direkte i CSS eller HTML, fx et favicon i en mailskabelon. Til store filer er en almindelig fil bedre: Base64 fylder en tredjedel mere."
         },
         {
           "q": "Bliver mine filer uploadet?",
-          "a": "Nej. Filen læses i din browser og kodes der. Intet sendes eller gemmes."
+          "a": "Nej. Filen læses og kodes i din browser, og intet sendes eller gemmes."
         }
       ],
       "ui": {
@@ -1794,10 +1799,10 @@
       "title": "JWT-dekoder – læs og verificér tokens lokalt | NoCloudKit",
       "description": "Dekod JWT-header og -payload, se exp, iat og nbf i dansk tid og verificér signaturen lokalt med WebCrypto. Tokenet sendes aldrig nogen steder.",
       "h1": "JWT-dekoder",
-      "lead": "Indsæt et JWT og se header, payload og udløb i dansk tid. Verificér signaturen med en hemmelighed eller offentlig nøgle – alt sker i din browser, og tokenet sendes aldrig nogen steder.",
+      "lead": "Indsæt et JWT, og se header, payload og udløb i dansk tid. Verificér signaturen med en hemmelighed eller en public key – alt sker i din browser, og tokenet sendes ingen steder.",
       "notes": [
-        "Et JWT er en adgangsnøgle: den, der har tokenet, kan ofte bruge det. Online-værktøjer med gem- og del-knapper har lækket tusindvis af tokens og API-nøgler (watchTowr, nov. 2025). DevKit har ingen gem-funktion, og det, du indsætter, sendes aldrig nogen steder.",
-        "Verifikationen bruger browserens egen WebCrypto. Tokens med alg: none eller uden signatur vises som usikre og godkendes aldrig."
+        "Et JWT er en adgangsnøgle: Den, der har tokenet, kan ofte bruge det. Online-værktøjer med gem- og del-knapper har lækket tusindvis af tokens og API-nøgler (watchTowr, nov. 2025). Her er der ingen gem-funktion, og tokenet sendes ingen steder.",
+        "Verifikationen bruger browserens egen WebCrypto. Tokens med alg: none eller uden signatur vises som usikre og bliver aldrig godkendt."
       ],
       "sources": [
         {
@@ -1812,21 +1817,25 @@
       "howTo": [
         "Indsæt tokenet – rent, som \"Bearer …\"-linje eller i et JSON-svar. Værktøjet finder det selv.",
         "Læs header og payload, og se exp, iat og nbf i dansk tid, UTC og relativ tid.",
-        "Vil du kontrollere signaturen, så indsæt hemmeligheden (HS256 m.fl.) eller den offentlige nøgle (PEM, JWK eller certifikat).",
+        "Vil du tjekke signaturen, så indsæt hemmeligheden (HS256 m.fl.) eller public key (PEM, JWK eller certifikat).",
         "Tryk Ryd alt, når du er færdig."
       ],
       "faq": [
         {
-          "q": "Er det sikkert at indsætte et rigtigt token her?",
-          "a": "Tokenet bliver i din browser og sendes ingen steder – det er testet automatisk, så testen fejler ved enhver forespørgsel, mens værktøjet bruges. Det forsvinder, når du lukker fanen eller trykker Ryd alt."
+          "q": "Kan jeg trygt indsætte et rigtigt token?",
+          "a": "Tokenet bliver i din browser og sendes ingen steder – en automatisk test fejler ved enhver forespørgsel, mens værktøjet bruges. Det forsvinder, når du lukker fanen eller trykker Ryd alt."
         },
         {
           "q": "Er indholdet af et JWT hemmeligt?",
-          "a": "Nej. Header og payload er kun Base64URL-kodet, ikke krypteret, så alle med tokenet kan læse dem. Læg aldrig CPR-numre eller andre følsomme oplysninger i et JWT. Værktøjet advarer, hvis payload ser ud til at indeholde den slags."
+          "a": "Nej. Header og payload er bare Base64URL-kodet, ikke krypteret, så alle med tokenet kan læse dem. Læg aldrig CPR-numre eller andre følsomme data i et JWT – værktøjet advarer, hvis payload ser ud til at indeholde den slags."
         },
         {
           "q": "Hvilke algoritmer kan verificeres?",
-          "a": "HS256, HS384 og HS512 med en hemmelighed; RS256–RS512, PS256–PS512, ES256–ES512 og EdDSA (Ed25519, hvis browseren understøtter det) med en offentlig nøgle som PEM, JWK, JWKS eller certifikat."
+          "a": "HS256, HS384 og HS512 med en hemmelighed; RS256–RS512, PS256–PS512, ES256–ES512 og EdDSA (Ed25519, hvis browseren understøtter det) med en public key som PEM, JWK, JWKS eller certifikat."
+        },
+        {
+          "q": "Hvorfor står der \"Gyldig\", når signaturen ikke er tjekket?",
+          "a": "Statussen handler kun om tid (exp og nbf). Om tokenet er ægte, ved du først, når signaturen er verificeret med den rigtige nøgle."
         }
       ],
       "ui": {
@@ -1905,6 +1914,234 @@
           "signature": "Signaturen"
         },
         "notFound": "Der er ikke noget, der ligner et JWT, i feltet."
+      }
+    },
+    "hash": {
+      "name": "Hash-generator",
+      "short": "Hash-generator",
+      "title": "Hash-generator – SHA-256, MD5, HMAC og checksum-tjek | NoCloudKit",
+      "description": "Beregn SHA-256, SHA-512, SHA-1 og MD5 af tekst og filer – også HMAC – og tjek en download mod den forventede checksum. Filer hashes i bidder i browseren.",
+      "h1": "Hash-generator og checksum-tjek",
+      "lead": "Beregn SHA-256, SHA-384, SHA-512, SHA-1 og MD5 af tekst eller filer, med eller uden HMAC-nøgle, og tjek en download mod den checksum, udgiveren har lagt op. Filen forlader ikke din computer.",
+      "notes": [
+        "Store filer hashes i bidder på 4 MB i en Web Worker, så selv en ISO-fil på flere GB kan tjekkes uden at fylde hukommelsen. Du kan følge med og annullere undervejs.",
+        "MD5 og SHA-1 er ikke længere sikre mod kollisioner. Brug dem kun til checksummer og gamle systemer – til alt nyt bør du bruge SHA-256 eller bedre."
+      ],
+      "howTo": [
+        "Skriv eller indsæt tekst, eller vælg en fil.",
+        "Vælg de algoritmer, du vil se, og om resultatet skal vises som hex eller Base64. Slå evt. HMAC til og indsæt nøglen.",
+        "Indsæt den forventede hash fra download-siden i Sammenlign – du ser med det samme, om den matcher.",
+        "Kopiér hashen, og tryk Ryd alt, når du er færdig."
+      ],
+      "faq": [
+        {
+          "q": "Hvordan tjekker jeg, at en download ikke er ændret?",
+          "a": "Vælg filen, og indsæt den SHA-256 (eller anden hash), som udgiveren har lagt op, i Sammenlign. Grønt betyder, at filen er præcis den samme. Rødt betyder, at den er ændret eller beskadiget – eller at du har kopieret hashen for en anden version."
+        },
+        {
+          "q": "Hvorfor får jeg en anden hash end i terminalen?",
+          "a": "Oftest et linjeskift: echo tilføjer et \\n til sidst, som også bliver hashet. Her hashes teksten præcis som den står i feltet. Brug echo -n (eller printf) i terminalen for at sammenligne."
+        },
+        {
+          "q": "Hvad er HMAC?",
+          "a": "En hash med en hemmelig nøgle, så kun den, der kender nøglen, kan lave den samme værdi. Bruges fx til at signere webhooks og API-kald. Nøglen bliver i din browser."
+        },
+        {
+          "q": "Er MD5 og SHA-1 sikre?",
+          "a": "Nej, ikke mod angreb: Man kan lave to forskellige filer med samme MD5 eller SHA-1. De er fine som hurtige checksummer mod tilfældige fejl, men brug SHA-256 eller SHA-512 til alt, der handler om sikkerhed."
+        }
+      ],
+      "ui": {
+        "inputLabel": "Tekst eller fil",
+        "inputPlaceholder": "Skriv eller indsæt tekst her, eller vælg en fil …",
+        "textNote": "Teksten hashes som UTF-8 præcis som den står – også mellemrum og linjeskift til sidst.",
+        "algsLegend": "Algoritmer",
+        "weak": "ikke sikker – kun til checksummer",
+        "formatLegend": "Vis som",
+        "hexLower": "hex",
+        "hexUpper": "HEX",
+        "base64": "Base64",
+        "hmac": "HMAC med nøgle",
+        "keyLabel": "Nøgle",
+        "keyBase64": "Nøglen er Base64-kodet",
+        "keyInvalid": "Nøglen er ikke gyldig Base64.",
+        "resultsHeading": "Hashes",
+        "hashed": "{size} hashet",
+        "hashedHmac": "{size} hashet med HMAC",
+        "compareLabel": "Sammenlign med forventet hash",
+        "comparePlaceholder": "Indsæt fx SHA-256 fra download-siden",
+        "match": "Matcher {alg} ✓",
+        "noMatch": "Matcher ingen af de beregnede hashes ✗",
+        "noMatchHint": "Længden passer til {algs} – er den slået til?",
+        "notHash": "Det ligner ikke en hash (hex eller Base64).",
+        "run": "Beregn",
+        "algNames": {
+          "md5": "MD5",
+          "sha1": "SHA-1",
+          "sha256": "SHA-256",
+          "sha384": "SHA-384",
+          "sha512": "SHA-512"
+        }
+      }
+    },
+    "uuid": {
+      "name": "UUID- og ULID-generator",
+      "short": "UUID-generator",
+      "title": "UUID-generator – v4, v7 og ULID, op til 10.000 ad gangen | NoCloudKit",
+      "description": "Generér UUID v4, tidsordnede UUID v7 og ULID'er – op til 10.000 ad gangen – og undersøg version, variant og tidspunkt for en UUID eller ULID.",
+      "h1": "UUID- og ULID-generator",
+      "lead": "Generér UUID v4, tidsordnede UUID v7 eller ULID'er – én eller 10.000 ad gangen – med eller uden bindestreger. Og indsæt en UUID eller ULID for at se version, variant og hvornår den blev lavet.",
+      "notes": [
+        "Tilfældigheden kommer fra browserens kryptografiske generator (crypto.getRandomValues), og intet sendes nogen steder. UUID v7 og ULID stiger, også når mange laves i samme millisekund, så de kan bruges som sorterbare primærnøgler."
+      ],
+      "howTo": [
+        "Vælg UUID v4, UUID v7 eller ULID og antal (1–10.000).",
+        "Vælg store eller små bogstaver og – for UUID – med eller uden bindestreger.",
+        "Kopiér eller hent listen som tekstfil.",
+        "Vil du vide, hvad en UUID eller ULID indeholder, så indsæt den under Undersøg."
+      ],
+      "faq": [
+        {
+          "q": "Hvornår skal jeg bruge v7 i stedet for v4?",
+          "a": "Når id'et skal være primærnøgle i en database. v7 starter med et tidsstempel, så nye rækker lander sidst i indekset – det giver færre sideopdelinger og hurtigere inserts end tilfældige v4. Brug v4, når id'et ikke må afsløre, hvornår det blev lavet."
+        },
+        {
+          "q": "Hvad er forskellen på UUID v7 og ULID?",
+          "a": "Begge er 128 bit med millisekunder først og tilfældighed bagefter. ULID skrives som 26 tegn i Crockford Base32 (kortere og uden bindestreger); UUID v7 er standarden (RFC 9562) og passer i databasers uuid-type."
+        },
+        {
+          "q": "Kan to UUID'er blive ens?",
+          "a": "I praksis nej: v4 har 122 tilfældige bit. Du skal lave milliarder pr. sekund i mange år, før en kollision bliver sandsynlig."
+        },
+        {
+          "q": "Hvad viser Undersøg?",
+          "a": "Version (1–8), variant og – for v1, v6, v7 og ULID – tidspunktet, id'et blev lavet, i dansk tid og UTC. Nil- og max-UUID genkendes også."
+        }
+      ],
+      "ui": {
+        "kindLegend": "Type",
+        "v4": "UUID v4",
+        "v7": "UUID v7",
+        "ulid": "ULID",
+        "v4Hint": "tilfældig",
+        "v7Hint": "tidsordnet",
+        "ulidHint": "tidsordnet, 26 tegn",
+        "count": "Antal (1–10.000)",
+        "upper": "Store bogstaver",
+        "hyphens": "Med bindestreger",
+        "generate": "Generér nye",
+        "outputLabel": "Id'er",
+        "generated": "{n} id'er genereret",
+        "inspectHeading": "Undersøg en UUID eller ULID",
+        "inspectLabel": "UUID eller ULID",
+        "inspectPlaceholder": "fx 017f22e2-79b0-7cc3-98c4-dc0c0c07398f",
+        "type": "Type",
+        "version": "Version",
+        "variant": "Variant",
+        "time": "Tidspunkt",
+        "normalized": "Normaliseret",
+        "noTime": "Denne version indeholder intet tidspunkt.",
+        "invalid": "Det er ikke en gyldig UUID eller ULID.",
+        "nil": "Nil-UUID (kun nuller)",
+        "max": "Max-UUID (kun F)",
+        "variants": {
+          "ncs": "NCS (forældet)",
+          "rfc": "RFC 9562 (standard)",
+          "microsoft": "Microsoft-GUID (forældet)",
+          "future": "reserveret"
+        },
+        "versions": {
+          "1": "1 – tid og MAC-adresse",
+          "2": "2 – DCE-sikkerhed",
+          "3": "3 – navn (MD5)",
+          "4": "4 – tilfældig",
+          "5": "5 – navn (SHA-1)",
+          "6": "6 – tid, sorterbar",
+          "7": "7 – Unix-tid, sorterbar",
+          "8": "8 – egendefineret"
+        },
+        "downloadName": "id.txt"
+      }
+    },
+    "unix-time": {
+      "name": "Unix-tidsstempel-konverter",
+      "short": "Unix-tidsstempel",
+      "title": "Unix-tidsstempel til dato – og tilbage – i dansk tid | NoCloudKit",
+      "description": "Omregn Unix-tidsstempler (sekunder, millisekunder, mikrosekunder) til dato i dansk tid og UTC og tilbage. Gætter selv enheden og håndterer sommertid.",
+      "h1": "Unix-tidsstempel ↔ dato",
+      "lead": "Indsæt et tidsstempel eller en dato – sekunder, millisekunder, mikrosekunder, ISO 8601 eller \"23.11.2026 14.30\" – og se det i dansk tid, UTC, en valgfri tidszone og relativt. Værktøjet gætter selv enheden.",
+      "notes": [
+        "Sommertiden er med: Et klokkeslæt i forårets spring findes ikke, og det dobbelte om efteråret bliver vist med en note. Tidsstempler efter 19. januar 2038 får en advarsel, fordi 32-bit-systemer ikke kan gemme dem."
+      ],
+      "howTo": [
+        "Indsæt et tidsstempel eller en dato. Værktøjet gætter, om det er sekunder, millisekunder, mikrosekunder eller en dato.",
+        "Vælg selv enheden, hvis gættet er forkert, og evt. en ekstra tidszone.",
+        "Kopiér den værdi, du skal bruge – dansk tid, UTC, ISO 8601 eller Unix-tid.",
+        "Skal du den anden vej, så vælg dato og klokkeslæt under Dato → tidsstempel."
+      ],
+      "faq": [
+        {
+          "q": "Hvordan ved værktøjet, om det er sekunder eller millisekunder?",
+          "a": "Ud fra størrelsen: Under 100 milliarder læses som sekunder (det rækker til år 5138), derefter millisekunder, mikrosekunder og nanosekunder. Du kan altid vælge enheden selv."
+        },
+        {
+          "q": "Hvad er år 2038-problemet?",
+          "a": "Mange ældre systemer gemmer Unix-tid som et 32-bit heltal med fortegn. Det løber over 19. januar 2038 kl. 03:14:07 UTC. Værktøjet advarer, når et tidspunkt ligger uden for det område."
+        },
+        {
+          "q": "Hvorfor siger den, at tidspunktet ikke findes?",
+          "a": "Den sidste søndag i marts springer dansk tid fra 02:00 til 03:00, så fx 02:30 den dag findes ikke. Den sidste søndag i oktober findes 02:00–03:00 til gengæld to gange; værktøjet bruger den første (sommertid) og skriver det."
+        },
+        {
+          "q": "Er Unix-tid i dansk tid eller UTC?",
+          "a": "Unix-tid er altid sekunder siden 1. januar 1970 kl. 00:00 UTC – den har ingen tidszone. Tidszonen kommer først på, når tidspunktet vises som dato og klokkeslæt."
+        }
+      ],
+      "ui": {
+        "nowHeading": "Lige nu",
+        "nowSeconds": "Sekunder",
+        "nowMs": "Millisekunder",
+        "inputLabel": "Tidsstempel eller dato",
+        "inputPlaceholder": "fx 1730000000, 1730000000000, 2026-11-23T14:30Z eller 23.11.2026 14.30",
+        "unitLegend": "Enhed",
+        "auto": "Gæt",
+        "units": {
+          "s": "Sekunder",
+          "ms": "Millisekunder",
+          "us": "Mikrosekunder",
+          "ns": "Nanosekunder"
+        },
+        "guessed": "Gættet: {kind}.",
+        "read": "Læst som {kind}.",
+        "kinds": {
+          "s": "sekunder",
+          "ms": "millisekunder",
+          "us": "mikrosekunder",
+          "ns": "nanosekunder",
+          "iso": "ISO 8601-dato",
+          "date": "dato (dag først)",
+          "http": "HTTP-dato"
+        },
+        "zoneLabel": "Tidszone til datoer og ekstra visning",
+        "rows": {
+          "local": "Dansk tid",
+          "utc": "UTC",
+          "zone": "Valgt tidszone",
+          "relative": "Relativt",
+          "iso": "ISO 8601 (UTC)",
+          "seconds": "Unix-sekunder",
+          "ms": "Unix-millisekunder"
+        },
+        "ambiguous": "Klokkeslættet findes to gange den dag (overgang til vintertid); det første (sommertid) er brugt.",
+        "y2038": "Uden for 32-bit-tidsstempler (efter 19.01.2038 03:14:07 UTC eller før 1901) – ældre systemer kan ikke gemme det.",
+        "errors": {
+          "invalid": "Det kunne ikke læses som tidsstempel eller dato. Prøv fx 1730000000 eller 23.11.2026 14.30.",
+          "gap": "Klokkeslættet findes ikke i den valgte tidszone: Uret springer en time frem ved sommertid.",
+          "range": "Tallet ligger uden for det område, en dato kan have."
+        },
+        "pickerHeading": "Dato → tidsstempel",
+        "pickerLabel": "Dato og klokkeslæt",
+        "pickerZone": "Tidszone"
       }
     }
   },

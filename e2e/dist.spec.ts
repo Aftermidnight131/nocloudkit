@@ -87,7 +87,7 @@ test.describe('det byggede site', () => {
       expect(html, file).toMatch(/<meta property="og:image:alt" content="[^"]+">/);
       seen.add(new URL(url!).pathname);
     }
-    for (const id of ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature', 'invoice', 'wheel', 'random-number', 'teams', 'timer', 'dice', 'bingo', 'word-bingo', 'json', 'base64', 'jwt']) for (const lang of ['da', 'en']) expect(seen).toContain(`/og/${id}-${lang}.png`);
+    for (const id of ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature', 'invoice', 'wheel', 'random-number', 'teams', 'timer', 'dice', 'bingo', 'word-bingo', 'json', 'base64', 'jwt', 'hash', 'uuid', 'unix-time']) for (const lang of ['da', 'en']) expect(seen).toContain(`/og/${id}-${lang}.png`);
     // Delingsbillederne skal ikke ligge i offline-cachen.
     expect(readFileSync('dist/sw.js', 'utf8')).not.toContain('og/');
   });

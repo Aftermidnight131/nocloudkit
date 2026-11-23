@@ -91,7 +91,9 @@ try {
       const scores = Object.fromEntries(CATEGORIES.map((c) => [c, Math.round(lhr.categories[c].score * 100)]));
       const tbt = lhr.audits['total-blocking-time']?.displayValue ?? '';
       rows.push({ formFactor, path, ...scores, tbt });
-      console.log(formFactor.padEnd(8), path.padEnd(32), CATEGORIES.map((c) => String(scores[c]).padStart(4)).join(''), ` TBT ${tbt}`);
+      const lcp = lhr.audits['largest-contentful-paint']?.displayValue ?? '';
+      const cls = lhr.audits['cumulative-layout-shift']?.displayValue ?? '';
+      console.log(formFactor.padEnd(8), path.padEnd(32), CATEGORIES.map((c) => String(scores[c]).padStart(4)).join(''), ` TBT ${tbt}  LCP ${lcp}  CLS ${cls}`);
     }
   }
 } finally {

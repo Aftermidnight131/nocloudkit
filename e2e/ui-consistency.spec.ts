@@ -75,6 +75,9 @@ const MAIN: Record<string, { both: string; desktop?: string }> = {
   json: { both: '#json-input', desktop: '#json-output' },
   base64: { both: '#b64-input', desktop: '#b64-output' },
   jwt: { both: '#jwt-input', desktop: '[data-status]' },
+  hash: { both: '#hash-input', desktop: '[data-results] li' },
+  uuid: { both: '[data-generate]', desktop: '#uuid-output' },
+  'unix-time': { both: '#unix-input', desktop: '[data-out]' },
 };
 
 for (const viewport of [
