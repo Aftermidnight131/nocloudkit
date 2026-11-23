@@ -160,3 +160,4 @@
 | 2026-11-23 | Tilfældigt tal: "Træk ét ad gangen" gemmer serien i `localStorage` (`nocloudkit:random-number-draws`); nyt interval starter en ny serie | Besked 023 |
 | 2026-11-23 | Timer: efter nul tælles overtid op i rødt ("+m:ss") fra det præcise sluttidspunkt; blinker kun de første 5 sekunder | Besked 023 |
 | 2026-11-23 | Alle rullelister (`select`) har `appearance: none` og en egen pil (data-SVG i CSS), så kant og baggrund også gælder i Safari på iPhone | Fundet af feltstil-testen (besked 023) |
+| 2026-11-23 | Tidsmålingen for 100 fakturalinjer: 250 ms lokalt og i Chromium/Firefox på CI, 1000 ms for WebKit på CI (Linux uden grafikkort, målt 636 ms). Forhåndsvisningen i fakturaen er højst `100vh − 31rem` høj, så "Hent PDF" har ca. 40 px luft ved 1280 × 800 | CI-fejl efter a26e3e3 |

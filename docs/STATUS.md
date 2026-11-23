@@ -11,8 +11,8 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 - **Synligt på sitet:** kun færdige værktøjer og suiter med mindst ét færdigt værktøj (besked 018).
 - **Web & Biz:** første version færdig med 7 værktøjer (v1 + faktura og tilbud); venter kun på domænet (5B, `docs/LANCERING.md`). Pro er ikke til salg (`PRO_SALE_ACTIVE = false`): ingen grænser, ingen Pro-funktioner vises. V2 fase 2–4 venter, til der er trafik.
 - **Offline:** kun skallen precaches; et værktøj gemmes, første gang det åbnes, og ellers vises offline-siden (besked 017).
-- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI: #16–#20 blev annulleret (nyere push overtog), #21 (4ce761c) var rød men er overhalet, og #22 for 9434de2 (ClassKit K3) er grøn og dækker alle commits til og med K3. CI for 022/023 kendes ikke endnu. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
-- **Venter på Jakob (STOP efter besked 023):** CI-resultatet for pushet med 022/023, svar på spørgsmålene i `docs/rapporter/faktura-ux.md` og `gennemgang-1.md`, test af vCard-testfilerne (`docs/test-filer/vcard/`), print af bankoplader/ord-bingo og ITF-14 i 100 %, ClassKit på smartboard, fakturaen med rigtige data, pages.dev-adressen og domænekøbet.
+- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI: #16–#20 blev annulleret (nyere push overtog), #21 (4ce761c) var rød men er overhalet, og #22 for 9434de2 (ClassKit K3) er grøn og dækker alle commits til og med K3. CI for a26e3e3 (022/023) var rød: 9 fejl i fakturaen, kun på CI ("Hent PDF" ved 805 px med Linux-skrifter, Firefox ignorerer udklipsdata i syntetisk paste, WebKit-tidsmåling 636 ms). Rettet i næste commit; CI afventer. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
+- **Venter på Jakob (STOP efter besked 023):** CI-resultatet for CI-rettelsen efter a26e3e3, svar på spørgsmålene i `docs/rapporter/faktura-ux.md` og `gennemgang-1.md`, test af vCard-testfilerne (`docs/test-filer/vcard/`), print af bankoplader/ord-bingo og ITF-14 i 100 %, ClassKit på smartboard, fakturaen med rigtige data, pages.dev-adressen og domænekøbet.
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -65,7 +65,7 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 19. ~~Timerens forvalg~~ Starter nu uret med det samme (besked 020).
 20. vCard: test `docs/test-filer/vcard/` (med og uden `CHARSET=UTF-8`) i Outlook, iPhone, Android og Google Kontakter.
 21. Print en side bankoplader og en side ord-bingo i 100 % (skærelinjer, læsbarhed, lange ord).
-22. CI-resultat for pushet med besked 022/023.
+22. ~~CI-resultat for pushet med besked 022/023~~ rødt for a26e3e3 (kun CI-forskelle, rettet); CI for rettelsen afventer.
 23. Faktura: tabelrækker fra 1024 px i stedet for 900 px – i orden? (`docs/rapporter/faktura-ux.md`)
 24. Hovedhandling på mobil for Web & Biz = første felt; ITF-14-forstørrelser 50/75/100 % (`docs/rapporter/gennemgang-1.md`).
 25. Print en ITF-14-PDF i 100 %, og mål bredden (ca. 168 mm inkl. bærestænger) og højden (mindst 32 mm streger).

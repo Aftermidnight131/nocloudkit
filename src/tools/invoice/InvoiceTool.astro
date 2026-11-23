@@ -557,8 +557,8 @@ const strings = { ...ui, limits: FREE_LIMITS };
       overflow-y: auto;
     }
     .doc-frame {
-      /* Så "Hent PDF" kan ses uden at rulle på en laptop (1280 × 800). */
-      width: min(100%, calc((100vh - 28.5rem) * 0.7071));
+      /* Så "Hent PDF" kan ses uden at rulle på en laptop (1280 × 800), også med Linux-skrifter (ca. 40 px luft). */
+      width: min(100%, calc((100vh - 31rem) * 0.7071));
       min-width: 12rem;
     }
   }
