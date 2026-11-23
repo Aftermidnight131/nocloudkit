@@ -148,3 +148,15 @@
 | 2026-11-23 | Faktura-linjer: én række pr. linje fra 1024 px (ikke 900): ved 900–1023 px er der ikke plads til 8 kolonner ved siden af forhåndsvisningen, så der vises kompakte kort. Media query i stedet for container query (Chrome-fejl: højden blev 0, når en datalist i containeren fik indhold) | Besked 022; spørgsmål til Jakob i rapporten |
 | 2026-11-23 | Faktura: der står altid en tom linje nederst (tæller ikke med); Enter i pris/rabat/moms eller Ctrl+Enter giver ny linje; nye linjer arver enhed og moms; slet kan fortrydes i 8 s | Besked 022 |
 | 2026-11-23 | Faktura: "Dine data" og "Dine dokumenter" står under indstillingerne, så den sticky forhåndsvisning i højre kolonne ikke dækker dem | Besked 022 |
+| 2026-11-23 | Alle dato-/tidsfelter (`date`, `time`, `search` m.fl.) får tekstfelternes stil i `global.css`; en e2e-test fejler, hvis et synligt felt har browserens standardstil | Besked 023, afsnit A |
+| 2026-11-23 | Hovedhandlingen pr. værktøj skal ses uden at rulle ved 390 × 844 og 1280 × 800: ClassKit = handlingsknappen, ordbingo = ordlisten, Web & Biz = første felt (desktop også eksportknappen). Navnehjul og timer står før formularen på smalle skærme (`.stage-first`) | Besked 023, afsnit C |
+| 2026-11-23 | Holdinddeler: antal hold/personer og "Fordel på hold" før navnelisten; reglerne foldet sammen som standard | Besked 023 |
+| 2026-11-23 | Navnehjul: navne på venstre halvdel (set på skærmen) vendes en halv omgang, også mens hjulet drejer | Besked 023 |
+| 2026-11-23 | Faktura: "Dine oplysninger" står åbne øverst i formularen, til navn, adresse og CVR er gemt; ellers foldet sammen med navn og CVR. Øvrige indstillinger står i "Indstillinger" | Besked 023 |
+| 2026-11-23 | Faktura: MobilePay-nummer og redigerbar betalingstekst (standard "Angiv fakturanummeret ved betaling.", oversættes til dokumentets sprog; tom = ingen). Gamle gemte indstillinger flettes med standardværdier (`withDefaults`) | Besked 023 |
+| 2026-11-23 | Faktura: "Del PDF" (Web Share med fil) vises kun, hvor `navigator.canShare({ files })` er sand; en delt faktura kommer i registret som en hentet; fejler delingen, hentes filen i stedet | Besked 023 |
+| 2026-11-23 | vCard: valgfri kompakt QR (kun N, FN, TEL, EMAIL); .vcf-filen er altid hele kortet; begge mindste trykstørrelser vises | Besked 023 |
+| 2026-11-23 | Stregkoder: ITF-14 med X = 1,016 mm ved 100 %, PDF 50/75/100 %, mindst 32 mm høj, bærestænger (5 moduler) som standard med stillezonen inden for; tekst over koden tegnes af os (ikke jsbarcode) i SVG, PNG og PDF | Besked 023; GS1 |
+| 2026-11-23 | Tilfældigt tal: "Træk ét ad gangen" gemmer serien i `localStorage` (`nocloudkit:random-number-draws`); nyt interval starter en ny serie | Besked 023 |
+| 2026-11-23 | Timer: efter nul tælles overtid op i rødt ("+m:ss") fra det præcise sluttidspunkt; blinker kun de første 5 sekunder | Besked 023 |
+| 2026-11-23 | Alle rullelister (`select`) har `appearance: none` og en egen pil (data-SVG i CSS), så kant og baggrund også gælder i Safari på iPhone | Fundet af feltstil-testen (besked 023) |
