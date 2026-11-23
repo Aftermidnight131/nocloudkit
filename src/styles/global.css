@@ -131,6 +131,17 @@ textarea {
   min-height: 2.75rem;
 }
 
+/* Rullelister: egen pil, så kant og baggrund også gælder i Safari på iPhone (den indbyggede stil ignorerer dem). */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23808080' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.75rem 0.5rem;
+}
+
 textarea {
   min-height: 6rem;
   resize: vertical;

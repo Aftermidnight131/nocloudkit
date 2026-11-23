@@ -30,7 +30,12 @@ test.describe('Indtastningsfelter har samme stil som tekstfelterne', () => {
           const box = el.getBoundingClientRect();
           if (!box.width || !box.height || el.closest('.visually-hidden')) continue;
           const s = getComputedStyle(el);
-          const diff = keys.filter((k) => s[k] !== want[k]).map((k) => `${k}=${s[k]} (forventet ${want[k]})`);
+          // Rullelister: WebKits iPhone-emulering melder kant 0 for en <select> med et valgt <option>, selv om den tegnes
+          // med kant (set på skærmbillede). Derfor tjekkes, at vores egen stil er i brug: ingen indbygget stil og egen pil.
+          const diff =
+            el instanceof HTMLSelectElement
+              ? [s.appearance === 'none' || `appearance=${s.appearance}`, s.backgroundImage.includes('data:image/svg+xml') || 'ingen egen pil'].filter((x): x is string => x !== true)
+              : keys.filter((k) => s[k] !== want[k]).map((k) => `${k}=${s[k]} (forventet ${want[k]})`);
           if (box.height < 36) diff.push(`højde ${Math.round(box.height)} px`);
           if (diff.length) out.push(`${el.tagName.toLowerCase()}[type=${el.getAttribute('type') ?? ''}]#${el.id}: ${diff.join(', ')}`);
         }
