@@ -5,7 +5,7 @@
 ## CI
 - #23 (a26e3e3) rød: 9 fejl kun på CI (Linux-skrifter, Firefox-paste, WebKit-tidsmåling) → rettet i 0e0c2f3.
 - #24 (0e0c2f3) **grøn**. Docs-commits starter ingen kørsel.
-- D1-pushet: se "CI for D1" nederst.
+- D1: #25 rød (2 Firefox-kapløb i ældre tests), #26 (3f679cd) grøn – se nederst.
 
 ## Svar fra 024
 - "Gå til resultatet ↓" under første felt i QR, vCard og stregkoder; vises under 832 px (værktøjernes eget skift til én kolonne – ikke 900 px, se BESLUTNINGER).
@@ -31,4 +31,5 @@
 3. Tekster og FAQ er skrevet nu (da/en); D2 kan finpudse dem.
 
 ## CI for D1
-Afventer.
+- #25 (5dd7dd8, D1) **rød**: 2 fejl kun i Firefox, begge i ældre tests (vCard "Del kortet", faktura uden moms) – kapløb under gentegning; alle DevKit-tests grønne, også i Firefox.
+- #26 (3f679cd, "CI: robuste Firefox-tests …") **grøn** og dækker alle commits til og med D1.
