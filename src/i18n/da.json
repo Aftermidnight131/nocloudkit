@@ -356,7 +356,8 @@
           "EAN8": "EAN-8",
           "UPC": "UPC-A",
           "CODE128": "Code 128",
-          "CODE39": "Code 39"
+          "CODE39": "Code 39",
+          "ITF14": "ITF-14"
         },
         "valueLabel": "Nummer eller tekst",
         "hints": {
@@ -364,7 +365,8 @@
           "EAN8": "7 cifre – kontrolcifferet beregnes. Eller 8 cifre, hvis du vil tjekke det.",
           "UPC": "11 cifre – kontrolcifferet beregnes. Eller 12 cifre, hvis du vil tjekke det.",
           "CODE128": "Bogstaver, tal og tegn – dog ikke æ, ø og å.",
-          "CODE39": "Store bogstaver, tal, mellemrum og - . $ / + %."
+          "CODE39": "Store bogstaver, tal, mellemrum og - . $ / + %.",
+          "ITF14": "Til kartoner og ydre emballage (GTIN-14): skriv 13 cifre, så beregnes kontrolcifferet, eller alle 14. Bærestængerne (rammen) beskytter koden, når der trykkes på bølgepap."
         },
         "settings": {
           "summary": "Indstillinger",
@@ -396,7 +398,10 @@
         "exportPdf": "PDF",
         "pdfScale": "Størrelse ved print",
         "pdfScaleOption": "{pct} %",
-        "pdfNote": "Print PDF'en i 100 % – slå \"Tilpas til side\" fra, ellers passer målene ikke."
+        "pdfNote": "Print PDF'en i 100 % – slå \"Tilpas til side\" fra, ellers passer målene ikke.",
+        "captionLabel": "Tekst over stregkoden (valgfri)",
+        "captionHint": "Fx produktnavn og pris til en hyldeetiket. Kommer med i PNG, SVG og PDF.",
+        "bearer": "Bærestænger (ramme om koden, anbefalet af GS1)"
       }
     },
     "favicon": {

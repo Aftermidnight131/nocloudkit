@@ -1,7 +1,7 @@
 ---
 import ToolSettings from '../../components/ToolSettings.astro';
 import type { Lang } from '../../config/routes';
-import { BARCODE_FORMATS, PDF_SCALES } from '../../lib/barcode';
+import { BARCODE_FORMATS, ITF14_PDF_SCALES, PDF_SCALES } from '../../lib/barcode';
 import { fmt, getDict } from '../../i18n';
 
 interface Props {
@@ -14,7 +14,7 @@ const ui = text.ui;
 const s = ui.settings;
 const ex = text.example;
 // Tekster, som scriptet skal bruge: beskeder, formatnavne og hjælpetekster pr. format.
-const strings = { msg: ui.msg, formats: ui.formats, hints: ui.hints };
+const strings = { msg: ui.msg, formats: ui.formats, hints: ui.hints, pdfScaleOption: ui.pdfScaleOption };
 ---
 
 <div class="tool-grid" data-barcode-tool data-lang={lang} data-file-base={text.fileBase} data-strings={JSON.stringify(strings)}>
@@ -42,6 +42,15 @@ const strings = { msg: ui.msg, formats: ui.formats, hints: ui.hints };
       <p class="notice" data-check hidden></p>
       <button type="button" class="btn btn-secondary" data-fix hidden></button>
     </div>
+    <div class="field">
+      <label for="bc-caption">{ui.captionLabel}</label>
+      <input id="bc-caption" name="caption" type="text" maxlength="40" spellcheck="false" aria-describedby="bc-caption-hint" />
+      <p class="field-hint" id="bc-caption-hint">{ui.captionHint}</p>
+    </div>
+    <label class="check" data-bearer-field hidden>
+      <input type="checkbox" name="bearer" checked autocomplete="off" />
+      <span>{ui.bearer}</span>
+    </label>
   </form>
 
   <section class="tool-preview" aria-label={ui.previewLabel}>
@@ -58,7 +67,7 @@ const strings = { msg: ui.msg, formats: ui.formats, hints: ui.hints };
       <div class="export-row">
         <button type="button" class="btn btn-secondary" data-export="pdf" disabled>{ui.exportPdf}</button>
         <label class="visually-hidden" for="bc-pdf-scale">{ui.pdfScale}</label>
-        <select id="bc-pdf-scale" autocomplete="off" aria-describedby="bc-pdf-note">
+        <select id="bc-pdf-scale" autocomplete="off" aria-describedby="bc-pdf-note" data-scales={JSON.stringify({ gtin: PDF_SCALES, itf14: ITF14_PDF_SCALES })}>
           {
             PDF_SCALES.map((pct) => (
               <option value={pct} selected={pct === 100}>

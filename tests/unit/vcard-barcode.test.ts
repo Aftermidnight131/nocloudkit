@@ -176,3 +176,15 @@ describe('vCard: kompakt QR-kode', () => {
     expect(buildVCard(full)!.length).toBeGreaterThan(compact.length * 1.5);
   });
 });
+
+describe('ITF-14', () => {
+  it('kontrolciffer som GTIN-14 (GS1-eksemplet 1540014128876 → 3), forkert ciffer fanges', () => {
+    expect(prepareBarcode('ITF14', '1540014128876')).toEqual({ ok: true, value: '15400141288763', check: 'computed', digit: 3 });
+    expect(prepareBarcode('ITF14', '1540 0141 2887 63')).toMatchObject({ ok: true, check: 'valid' });
+    expect(prepareBarcode('ITF14', '15400141288764')).toMatchObject({ ok: false, reason: 'checksum', correct: 3 });
+    expect(prepareBarcode('ITF14', '12345')).toMatchObject({ ok: false, reason: 'length', lengths: [13, 14] });
+  });
+  it('PDF-bredde med modulbredde 1,016 mm', () => {
+    expect(barcodeWidthMm(165, 100, 1.016)).toBeCloseTo(167.64, 2);
+  });
+});

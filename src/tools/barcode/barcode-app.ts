@@ -3,8 +3,11 @@ import JsBarcode from 'jsbarcode';
 import {
   GTIN_BAR_HEIGHT_MODULES,
   GTIN_LENGTHS,
+  ITF14_BEARER_MODULES,
+  ITF14_MIN_HEIGHT_MM,
   QUIET_ZONE_MODULES,
   barcodeWidthMm,
+  moduleMm,
   prepareBarcode,
   type BarcodeFormat,
 } from '../../lib/barcode';
@@ -31,7 +34,84 @@ type Strings = {
   >;
   formats: Record<BarcodeFormat, string>;
   hints: Record<BarcodeFormat, string>;
+  pdfScaleOption: string;
 };
+
+/** Tekst over koden og ITF-14's bærestænger, som tegnes oven på jsbarcodes stregkode (alle mål i px). */
+interface Deco {
+  caption: string;
+  captionSize: number;
+  captionY: number;
+  /** Bærestængernes tykkelse (0 = ingen). */
+  bearer: number;
+  barTop: number;
+  barHeight: number;
+  /** Afstand fra billedets kant til rammen (venstre og højre). */
+  inset: number;
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const CAPTION_FONT = 'Arial, Helvetica, sans-serif';
+let measureCtx: CanvasRenderingContext2D | null = null;
+
+/** Skriftstørrelse, så teksten over koden højst er `max` px bred. */
+function fitCaption(text: string, size: number, max: number): number {
+  measureCtx ??= document.createElement('canvas').getContext('2d');
+  if (!measureCtx) return size;
+  measureCtx.font = `600 ${size}px ${CAPTION_FONT}`;
+  const w = measureCtx.measureText(text).width;
+  return w > max && w > 0 ? Math.floor((size * max) / w) : size;
+}
+
+function decorateCanvas(c: HTMLCanvasElement, d: Deco) {
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#000000';
+  if (d.bearer) {
+    const x0 = d.inset;
+    const x1 = c.width - d.inset;
+    const y0 = d.barTop - d.bearer;
+    const y1 = d.barTop + d.barHeight + d.bearer;
+    ctx.fillRect(x0, y0, x1 - x0, d.bearer);
+    ctx.fillRect(x0, y1 - d.bearer, x1 - x0, d.bearer);
+    ctx.fillRect(x0, y0, d.bearer, y1 - y0);
+    ctx.fillRect(x1 - d.bearer, y0, d.bearer, y1 - y0);
+  }
+  if (d.caption) {
+    const size = fitCaption(d.caption, d.captionSize, c.width - 2 * d.inset);
+    ctx.font = `600 ${size}px ${CAPTION_FONT}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(d.caption, c.width / 2, d.captionY);
+  }
+}
+
+function decorateSvg(svg: SVGSVGElement, d: Deco) {
+  const width = Number.parseFloat(svg.getAttribute('width') ?? '0');
+  const add = (tag: string, attrs: Record<string, string | number>) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    svg.append(el);
+    return el;
+  };
+  if (d.bearer) {
+    const x0 = d.inset;
+    const x1 = width - d.inset;
+    const y0 = d.barTop - d.bearer;
+    const y1 = d.barTop + d.barHeight + d.bearer;
+    for (const [x, y, w, h] of [
+      [x0, y0, x1 - x0, d.bearer],
+      [x0, y1 - d.bearer, x1 - x0, d.bearer],
+      [x0, y0, d.bearer, y1 - y0],
+      [x1 - d.bearer, y0, d.bearer, y1 - y0],
+    ])
+      add('rect', { x, y, width: w, height: h, fill: '#000000', 'data-bearer': '' });
+  }
+  if (d.caption) {
+    const size = fitCaption(d.caption, d.captionSize, width - 2 * d.inset);
+    const t = add('text', { x: width / 2, y: d.captionY, 'text-anchor': 'middle', 'font-family': CAPTION_FONT, 'font-weight': 600, 'font-size': size, fill: '#000000', 'data-caption': '' });
+    t.textContent = d.caption;
+  }
+}
 
 /** PNG laves i 4 gange skærmstørrelse, så den står skarpt på tryk. */
 const PNG_SCALE = 4;
@@ -53,7 +133,8 @@ interface SavedSettings {
 
 export function initBarcodeTool(root: HTMLElement): void {
   resetFields(root);
-  const { msg, formats, hints } = JSON.parse(root.dataset.strings ?? '{}') as Strings;
+  const strings = JSON.parse(root.dataset.strings ?? '{}') as Strings;
+  const { msg, formats, hints } = strings;
   const fileBase = root.dataset.fileBase ?? 'barcode';
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
 
@@ -86,18 +167,58 @@ export function initBarcodeTool(root: HTMLElement): void {
     return (form.querySelector<HTMLInputElement>('input[name="format"]:checked')?.value ?? 'EAN13') as BarcodeFormat;
   }
 
-  function renderOptions(format: BarcodeFormat, scale = 1): JsBarcode.Options {
+  /** Tekst over koden og bærestænger (kun ITF-14, slået til som standard). */
+  function extras(format: BarcodeFormat) {
+    return { caption: setting('caption').value.trim(), bearer: format === 'ITF14' && setting('bearer').checked };
+  }
+
+  /**
+   * Plads til teksten over koden og ITF-14's bærestænger. `w` er et modul i px, `top`/`side`/`bottom` de margener,
+   * jsbarcode ellers ville bruge, og `inset` afstanden fra kanten til rammen. Med bærestænger ligger stillezonen
+   * (`quiet` moduler) inden for rammen.
+   */
+  function extraLayout(format: BarcodeFormat, w: number, captionSize: number, height: number, m: { top: number; left: number; right: number; bottom: number; inset: number; quiet: [number, number] }) {
+    const ex = extras(format);
+    const bearer = ex.bearer ? ITF14_BEARER_MODULES * w : 0;
+    const captionH = ex.caption ? Math.round(captionSize * 1.4) : 0;
+    const barTop = m.top + captionH + bearer;
+    const deco: Deco = { caption: ex.caption, captionSize, captionY: m.top + captionSize, bearer, barTop, barHeight: height, inset: m.inset };
+    const quietL = bearer ? m.quiet[0] * w : 0;
+    const quietR = bearer ? m.quiet[1] * w : 0;
     return {
-      format,
-      displayValue: setting('showText').checked,
-      height: Number(setting('height').value) * scale,
-      width: Number(setting('barWidth').value) * scale,
-      margin: MARGIN * scale,
-      fontSize: FONT_SIZE * scale,
-      textMargin: TEXT_MARGIN * scale,
-      font: 'monospace',
-      background: '#ffffff',
-      lineColor: '#000000',
+      deco,
+      margins: { marginTop: barTop, marginLeft: m.left + bearer + quietL, marginRight: m.right + bearer + quietR, marginBottom: m.bottom + bearer },
+      textExtra: bearer,
+    };
+  }
+
+  function renderOptions(format: BarcodeFormat, scale = 1): { options: JsBarcode.Options; deco: Deco } {
+    const w = Number(setting('barWidth').value) * scale;
+    const height = Number(setting('height').value) * scale;
+    const margin = MARGIN * scale;
+    const { deco, margins, textExtra } = extraLayout(format, w, FONT_SIZE * scale, height, {
+      top: margin,
+      left: margin,
+      right: margin,
+      bottom: margin,
+      inset: margin,
+      quiet: QUIET_ZONE_MODULES[format],
+    });
+    return {
+      deco,
+      options: {
+        format,
+        displayValue: setting('showText').checked,
+        height,
+        width: w,
+        margin,
+        ...margins,
+        fontSize: FONT_SIZE * scale,
+        textMargin: TEXT_MARGIN * scale + textExtra,
+        font: 'monospace',
+        background: '#ffffff',
+        lineColor: '#000000',
+      },
     };
   }
 
@@ -125,6 +246,16 @@ export function initBarcodeTool(root: HTMLElement): void {
     refreshButtons();
   }
 
+  /** PDF-forstørrelser: 80–200 % for EAN/UPC/Code, 50–100 % for ITF-14 (anden nominel modulbredde). */
+  let scaleGroup = 'gtin';
+  function syncPdfScales(format: BarcodeFormat) {
+    const group = format === 'ITF14' ? 'itf14' : 'gtin';
+    if (group === scaleGroup) return;
+    scaleGroup = group;
+    const scales = (JSON.parse(pdfScale.dataset.scales ?? '{}') as Record<string, number[]>)[group] ?? [100];
+    pdfScale.replaceChildren(...scales.map((pct) => new Option(fmt(strings.pdfScaleOption, { pct }), String(pct), pct === 100, pct === 100)));
+  }
+
   function syncOutputs() {
     for (const out of root.querySelectorAll<HTMLOutputElement>('[data-out]')) out.textContent = setting(out.dataset.out!).value;
   }
@@ -132,10 +263,12 @@ export function initBarcodeTool(root: HTMLElement): void {
   function update() {
     syncOutputs();
     const format = selectedFormat();
-    const key = [format, valueInput.value, setting('showText').checked, setting('height').value, setting('barWidth').value].join('|');
+    const key = [format, valueInput.value, setting('showText').checked, setting('height').value, setting('barWidth').value, setting('caption').value, setting('bearer').checked].join('|');
     if (key === lastKey) return;
     lastKey = key;
     hintEl.textContent = hints[format];
+    $<HTMLElement>('[data-bearer-field]').hidden = format !== 'ITF14';
+    syncPdfScales(format);
     const p = prepareBarcode(format, valueInput.value);
     fixButton.hidden = p.ok || p.reason !== 'checksum';
 
@@ -166,7 +299,9 @@ export function initBarcodeTool(root: HTMLElement): void {
     else setCheck(null);
 
     try {
-      JsBarcode(svg, p.value, renderOptions(format));
+      const { options, deco } = renderOptions(format);
+      JsBarcode(svg, p.value, options);
+      decorateSvg(svg, deco);
     } catch (err) {
       console.error(err);
       clearBarcode();
@@ -184,7 +319,9 @@ export function initBarcodeTool(root: HTMLElement): void {
 
   function pngBlob(code: { format: BarcodeFormat; value: string }): Promise<Blob> {
     const canvas = document.createElement('canvas');
-    JsBarcode(canvas, code.value, renderOptions(code.format, PNG_SCALE));
+    const { options, deco } = renderOptions(code.format, PNG_SCALE);
+    JsBarcode(canvas, code.value, options);
+    decorateCanvas(canvas, deco);
     return new Promise<Blob>((resolve, reject) =>
       canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Tomt billede'))), 'image/png'),
     );
@@ -200,12 +337,25 @@ export function initBarcodeTool(root: HTMLElement): void {
     const [left, right] = QUIET_ZONE_MODULES[code.format];
     // Med tekst lægger jsbarcode faste blokke (i moduler) til de yderste cifre i stillezonen: EAN-13 12 til venstre, UPC-A 8 + 8.
     const [textLeft, textRight] = !showText ? [0, 0] : code.format === 'EAN13' ? [12, 0] : code.format === 'UPC' ? [8, 8] : [0, 0];
-    const heightModules = GTIN_LENGTHS[code.format]
-      ? GTIN_BAR_HEIGHT_MODULES
-      : Math.round(Number(setting('height').value) / Number(setting('barWidth').value));
+    // ITF-14: mindst 32 mm høj uanset forstørrelse; EAN/UPC den nominelle højde; Code 128/39 som indstillingerne.
+    const heightModules =
+      code.format === 'ITF14'
+        ? Math.ceil(ITF14_MIN_HEIGHT_MM / (moduleMm('ITF14') * (Number(pdfScale.value) / 100)))
+        : GTIN_LENGTHS[code.format]
+          ? GTIN_BAR_HEIGHT_MODULES
+          : Math.round(Number(setting('height').value) / Number(setting('barWidth').value));
     const fontSize = 8 * w;
-    const marginTop = 2 * w;
     const height = heightModules * w;
+    // Med bærestænger ligger stillezonen inden for rammen (extraLayout lægger den til); ellers i margenen.
+    const bearer = extras(code.format).bearer;
+    const { deco, margins, textExtra } = extraLayout(code.format, w, fontSize, height, {
+      top: 2 * w,
+      left: bearer ? 0 : Math.max(0, left - textLeft) * w,
+      right: bearer ? 0 : Math.max(0, right - textRight) * w,
+      bottom: 2 * w,
+      inset: 0,
+      quiet: [left, right],
+    });
     const source = document.createElement('canvas');
     JsBarcode(source, code.value, {
       format: code.format,
@@ -213,12 +363,9 @@ export function initBarcodeTool(root: HTMLElement): void {
       width: w,
       height,
       margin: 0,
-      marginLeft: Math.max(0, left - textLeft) * w,
-      marginRight: Math.max(0, right - textRight) * w,
-      marginTop,
-      marginBottom: 2 * w,
+      ...margins,
       fontSize,
-      textMargin: w,
+      textMargin: w + textExtra,
       font: 'monospace',
       background: '#ffffff',
       lineColor: '#000000',
@@ -227,7 +374,11 @@ export function initBarcodeTool(root: HTMLElement): void {
     // EAN-13: jsbarcodes cifferblok (12) er ét modul bredere end GS1's venstre stillezone (11). Skær modulet væk,
     // og tegn det første ciffer igen på GS1-pladsen lige til venstre for startmarkeringen.
     const excess = Math.max(0, textLeft - left);
-    if (!excess) return source;
+    if (!excess) {
+      decorateCanvas(source, deco);
+      return source;
+    }
+    const marginTop = margins.marginTop;
     const canvas = document.createElement('canvas');
     canvas.width = source.width - excess * w;
     canvas.height = source.height;
@@ -239,6 +390,7 @@ export function initBarcodeTool(root: HTMLElement): void {
     ctx.font = `${fontSize}px monospace`;
     ctx.textAlign = 'right';
     ctx.fillText(code.value[0], (left - 1) * w, marginTop + height + w + fontSize);
+    decorateCanvas(canvas, deco);
     return canvas;
   }
 
@@ -250,7 +402,7 @@ export function initBarcodeTool(root: HTMLElement): void {
       rgb: rgbaToRgb(image.data),
       width: canvas.width,
       height: canvas.height,
-      imageMm: barcodeWidthMm(modules, Number(pdfScale.value)),
+      imageMm: barcodeWidthMm(modules, Number(pdfScale.value), moduleMm(code.format)),
       title: fileBase,
     });
     return new Blob([pdf as BlobPart], { type: 'application/pdf' });

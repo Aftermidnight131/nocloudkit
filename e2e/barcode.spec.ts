@@ -170,6 +170,52 @@ test.describe('stregkode-generator', () => {
     expect(Math.abs(mm - 77 * 0.33)).toBeLessThanOrEqual(0.1);
   });
 
+  test('ITF-14: kontrolciffer, bærestænger som standard og PDF med GS1-modulbredde 1,016 mm (besked 023)', async ({ page }) => {
+    await page.goto(PATH);
+    await choose(page, 'ITF14', '1540014128876');
+    await expect(check(page)).toHaveText(fill(ui.msg.computed, { digit: 3 }));
+    await expect(status(page)).toHaveAttribute('data-state', 'ready');
+    await expect(page.locator('[data-barcode] rect[data-bearer]')).toHaveCount(4);
+    // Forstørrelser for ITF-14: 50–100 %.
+    await expect(page.locator('#bc-pdf-scale option')).toHaveText(['50 %', '75 %', '100 %'].map((p) => fill(ui.pdfScaleOption, { pct: p.replace(' %', '') })));
+    for (const [pct, modules] of [
+      [100, 135 + 2 * 10 + 2 * 5],
+      [50, 135 + 2 * 10 + 2 * 5],
+    ] as const) {
+      await page.locator('#bc-pdf-scale').selectOption(String(pct));
+      const pdf = (await downloadVia(page, page.getByRole('button', { name: ui.exportPdf, exact: true }))).toString('latin1');
+      const [, w, h] = /q ([\d.]+) 0 0 ([\d.]+) [\d.]+ [\d.]+ cm/.exec(pdf)!.map(Number);
+      const widthMm = (w * 25.4) / 72;
+      expect(Math.abs(widthMm - modules * 1.016 * (pct / 100))).toBeLessThanOrEqual(0.2);
+      // Mindst 32 mm høj (stregerne) uanset forstørrelse.
+      expect((h * 25.4) / 72).toBeGreaterThan(32);
+    }
+    // Bærestængerne kan slås fra.
+    await page.getByLabel(ui.bearer).uncheck();
+    await expect(page.locator('[data-barcode] rect[data-bearer]')).toHaveCount(0);
+    // Andre formater har ingen bærestænger og de almindelige forstørrelser.
+    await choose(page, 'EAN13', '400638133393');
+    await expect(page.getByLabel(ui.bearer)).toBeHidden();
+    await expect(page.locator('#bc-pdf-scale option')).toHaveCount(6);
+  });
+
+  test('tekst over stregkoden kommer med i forhåndsvisning, SVG, PNG og PDF (besked 023)', async ({ page }) => {
+    await page.goto(PATH);
+    await expect(status(page)).toHaveAttribute('data-state', 'ready');
+    const pngHeight = async () => PNG.sync.read(await downloadVia(page, page.getByRole('button', { name: ui.exportPng }))).height;
+    const pdfHeight = async () => {
+      const pdf = (await downloadVia(page, page.getByRole('button', { name: ui.exportPdf, exact: true }))).toString('latin1');
+      return Number(/q [\d.]+ 0 0 ([\d.]+) [\d.]+ [\d.]+ cm/.exec(pdf)![1]);
+    };
+    const before = { png: await pngHeight(), pdf: await pdfHeight() };
+    await page.getByLabel(ui.captionLabel).fill('Æbler – 12,95 kr.');
+    await expect(page.locator('[data-barcode] text[data-caption]')).toHaveText('Æbler – 12,95 kr.');
+    const svg = (await downloadVia(page, page.getByRole('button', { name: ui.exportSvg }))).toString('utf8');
+    expect(svg).toContain('Æbler – 12,95 kr.');
+    expect(await pngHeight()).toBeGreaterThan(before.png);
+    expect(await pdfHeight()).toBeGreaterThan(before.pdf);
+  });
+
   test('tekst under stregkoden kan slås fra', async ({ page }) => {
     await page.goto(PATH);
     const settings = page.locator('[data-settings]');

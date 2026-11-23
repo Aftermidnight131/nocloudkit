@@ -356,7 +356,8 @@
           "EAN8": "EAN-8",
           "UPC": "UPC-A",
           "CODE128": "Code 128",
-          "CODE39": "Code 39"
+          "CODE39": "Code 39",
+          "ITF14": "ITF-14"
         },
         "valueLabel": "Number or text",
         "hints": {
@@ -364,7 +365,8 @@
           "EAN8": "7 digits – the check digit is calculated. Or 8 digits to verify it.",
           "UPC": "11 digits – the check digit is calculated. Or 12 digits to verify it.",
           "CODE128": "Letters, digits and symbols – basic ASCII only.",
-          "CODE39": "Capital letters, digits, space and - . $ / + %."
+          "CODE39": "Capital letters, digits, space and - . $ / + %.",
+          "ITF14": "For cartons and outer packaging (GTIN-14): enter 13 digits to have the check digit calculated, or all 14. The bearer bars (frame) protect the code when printed on corrugated board."
         },
         "settings": {
           "summary": "Settings",
@@ -396,7 +398,10 @@
         "exportPdf": "PDF",
         "pdfScale": "Print size",
         "pdfScaleOption": "{pct}%",
-        "pdfNote": "Print the PDF at 100% – turn off \"Fit to page\", or the measurements will be off."
+        "pdfNote": "Print the PDF at 100% – turn off \"Fit to page\", or the measurements will be off.",
+        "captionLabel": "Text above the barcode (optional)",
+        "captionHint": "For example product name and price for a shelf label. Included in PNG, SVG and PDF.",
+        "bearer": "Bearer bars (frame around the code, recommended by GS1)"
       }
     },
     "favicon": {

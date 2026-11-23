@@ -1,6 +1,6 @@
 // Validering og kontrolciffer for stregkoder. Ren logik uden DOM; selve tegningen klarer jsbarcode.
 
-export const BARCODE_FORMATS = ['EAN13', 'EAN8', 'UPC', 'CODE128', 'CODE39'] as const;
+export const BARCODE_FORMATS = ['EAN13', 'EAN8', 'UPC', 'ITF14', 'CODE128', 'CODE39'] as const;
 export type BarcodeFormat = (typeof BARCODE_FORMATS)[number];
 
 /** Antal cifre uden og med kontrolciffer. */
@@ -8,9 +8,11 @@ export const GTIN_LENGTHS: Partial<Record<BarcodeFormat, [number, number]>> = {
   EAN13: [12, 13],
   EAN8: [7, 8],
   UPC: [11, 12],
+  /** ITF-14 (GTIN-14) til kartoner og ydre emballage. */
+  ITF14: [13, 14],
 };
 
-/** Kontrolciffer for GTIN (EAN-13, EAN-8, UPC-A): vægt 3 og 1 skiftevis fra højre. */
+/** Kontrolciffer for GTIN (EAN-13, EAN-8, UPC-A, GTIN-14): vægt 3 og 1 skiftevis fra højre. */
 export function gtinCheckDigit(body: string): number {
   if (!/^\d+$/.test(body)) throw new Error('Kun cifre');
   let sum = 0;
@@ -79,6 +81,7 @@ export const QUIET_ZONE_MODULES: Record<BarcodeFormat, [number, number]> = {
   EAN13: [11, 7],
   EAN8: [7, 7],
   UPC: [9, 9],
+  ITF14: [10, 10],
   CODE128: [10, 10],
   CODE39: [10, 10],
 };
@@ -86,10 +89,23 @@ export const QUIET_ZONE_MODULES: Record<BarcodeFormat, [number, number]> = {
 /** Nominel stregkodehøjde for EAN/UPC (22,85 mm ved 100 %) i moduler. */
 export const GTIN_BAR_HEIGHT_MODULES = Math.round(22.85 / GS1_MODULE_MM);
 
-/** Forstørrelser, man kan vælge til PDF'en (GS1 tillader 80–200 %). */
+/** Forstørrelser, man kan vælge til PDF'en (GS1 tillader 80–200 % for EAN/UPC). */
 export const PDF_SCALES = [80, 90, 100, 120, 150, 200] as const;
 
+/** ITF-14: nominel modulbredde 1,016 mm ved 100 %; GS1 tillader 50–100 % til distribution (kartoner). */
+export const ITF14_MODULE_MM = 1.016;
+export const ITF14_PDF_SCALES = [50, 75, 100] as const;
+/** ITF-14: mindste stregkodehøjde (32 mm) uanset forstørrelse. */
+export const ITF14_MIN_HEIGHT_MM = 32;
+/** ITF-14: bærestængernes tykkelse i moduler (GS1: mindst 2 X; 4,8 mm ved 100 % ≈ 5 X). */
+export const ITF14_BEARER_MODULES = 5;
+
+/** Modulbredde i mm ved 100 % for formatet. */
+export function moduleMm(format: BarcodeFormat): number {
+  return format === 'ITF14' ? ITF14_MODULE_MM : GS1_MODULE_MM;
+}
+
 /** Bredde i mm for en stregkode på `modules` moduler (inkl. stillezoner) ved `scalePct` procent. */
-export function barcodeWidthMm(modules: number, scalePct = 100): number {
-  return modules * GS1_MODULE_MM * (scalePct / 100);
+export function barcodeWidthMm(modules: number, scalePct = 100, module = GS1_MODULE_MM): number {
+  return modules * module * (scalePct / 100);
 }
