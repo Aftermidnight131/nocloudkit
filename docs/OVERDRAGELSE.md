@@ -5,11 +5,12 @@ Alt, en ny session skal vide, ligger i mappen. Intet vigtigt må kun stå i en c
 ## Hvor vi er (2026-10-26 aften)
 - Web & Biz v1 færdigbygget (fase 1–5A), Lighthouse 98–100 overalt. Primært domæne bliver nocloudkit.com (.dk viderestilles). Betaling (Pro) udskudt, til der er trafik; Stripe Managed Payments er foreløbigt førstevalg, Paddle reserve.
 - Koden ligger i et privat GitHub-repo: `https://github.com/Aftermidnight131/nocloudkit`. CI kører alle browsere inkl. Firefox ved hvert push.
-- V2 fase 1 (faktura), CSP, offline-cache og ClassKit K1 er bygget. CI er rød siden "PWA: precache kun skallen" (kørsel 13 og 14) – besked 018 retter det, før K2 fortsætter. Derefter DevKit (`docs/specs/devkit-spec.md`). Domæne (5B) ca. 2. nov. Mappen omdøbes til NoCloudKit ved næste STOP.
+- V2 fase 1 (faktura), CSP, offline-cache og ClassKit K1 er bygget. CI er rød siden "PWA: precache kun skallen" (kørsel 13 og 14) – besked 018 retter det, før K2 fortsætter. Derefter DevKit (`docs/specs/devkit-spec.md`). Domæne (5B) ca. 2. nov. Mappen omdøbes til NoCloudKit ved næste STOP. ClassKit første version er færdig (K3, CI #22 grøn). Køen til Claude Code: 022 (faktura) → 023 (gennemgang: fejl og hurtige gevinster) → DevKit. Større forbedringer fra `docs/gennemgang-2026-10-27.md` afsnit B kommer i en senere besked.
 
 ## Hvor ting står
 - `CLAUDE.md` – faste regler for Claude Code. `docs/STATUS.md` – lige nu, færdigt, åbne spørgsmål. `docs/BESLUTNINGER.md` – alle beslutninger med begrundelse.
 - `docs/SUITER.md` – hele produktet: suiter, værktøjer, hvorfor vi er bedre, og hvor vi ikke er. `docs/ROADMAP.md` – rækkefølge og status. `docs/PWA-portefolje-2027.md` – det oprindelige porteføljedokument (historisk).
+- `docs/gennemgang-<dato>.md` – Claudes gennemgange af hele produktet (fejl og forbedringer pr. værktøj).
 - `docs/specs/` – spec pr. suite. `docs/beskeder/` – instruktioner til Claude Code. `docs/rapporter/` – Claude Codes rapporter. `docs/reviews/` – Geminis gennemgange.
 - Regel for Claude (chat): alt, der besluttes i chatten, skrives i en fil (besked, SUITER, ROADMAP eller OVERDRAGELSE) i samme svar. Intet vigtigt må kun stå i en chat.
 

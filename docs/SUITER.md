@@ -2,7 +2,7 @@
 
 **Levende dokument.** Det er her, man ser hele produktet på én side. Vedligeholdes af Claude (chat) og Jakob; Claude Code retter ikke i det, men kan foreslå ændringer i rapporterne. Detaljerede værktøjslister og licensnoter: `docs/PWA-portefolje-2027.md` (historisk udgangspunkt fra 2026-10-24; dette dokument og `docs/BESLUTNINGER.md` går forud). Rækkefølge og status: `docs/ROADMAP.md`. Hver suite får sin egen spec i `docs/specs/` lige før den bygges.
 
-**Opdateret:** 2026-10-27
+**Opdateret:** 2026-10-28
 
 ## Ambitionen (Jakob, 2026-10-26)
 Hver suite skal være **den bedste i sin kategori** – ikke "endnu et godt gratis alternativ" – og have den bedst mulige chance for at give indtægt. Det betyder i praksis:
@@ -26,7 +26,7 @@ Det er NoCloudKits forskel fra de store gratis værktøjssider. Skal holdes i hv
 | # | Suite | Til hvem | Første version (5–6 værktøjer) | Vores forskel i én sætning | Indtægt | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Web & Biz | Små virksomheder | QR, vCard, stregkoder, favicon, CSV-renser, e-mailsignatur (+ faktura) | QR-koder der aldrig deaktiveres, med scan-garanti | Pro + annoncer | v1 + faktura færdig; venter på domæne |
-| 2 | ClassKit | Lærere, trænere, plejehjem | Navnehjul, holdinddeler, timer, terning/mønt, tilfældigt tal, bankoplader, ord-bingo | Elevnavne forlader aldrig lærerens computer; dansk banko | Annoncer; Pro (ca. 149 kr.) og skolelicens senere | K1 bygget (navnehjul, tilfældigt tal); K2 i gang |
+| 2 | ClassKit | Lærere, trænere, plejehjem | Navnehjul, holdinddeler, timer, terning/mønt, tilfældigt tal, bankoplader, ord-bingo | Elevnavne forlader aldrig lærerens computer; dansk banko | Annoncer; Pro (ca. 149 kr.) og skolelicens senere | Første version færdig (7 værktøjer), CI grøn |
 | 3 | DevKit | Udviklere | JSON, Base64, JWT, hash, UUID/ULID, Unix-tidsstempel | Følsomme data (JWT, nøgler, certifikater) sendes aldrig til en server | Annoncer | Spec klar |
 | 4 | Beregner Norden | DK (senere NO/SE) | Moms/avance, nettoløn, lån, renters rente, procent, helligdage | Danske satser med "gældende pr."-dato og regneeksempel; svag dansk konkurrence | Annoncer | Planlagt |
 | 5 | CareerKit | Jobsøgere | CV-bygger, ansøgning, ATS-match, tracker, interviewforberedelse | Ærlig engangspris i stedet for 1,95 $-prøve, der bliver til 24,95 $/md | Pro ca. 149 kr. | Planlagt |
