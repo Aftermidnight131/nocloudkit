@@ -73,7 +73,8 @@ export interface QrStudioOptions {
   /** Det, der skal i QR-koden lige nu, eller null, hvis formularen ikke er udfyldt nok. */
   getPayload: () => string | null;
   /** Kaldes efter hver opdatering, fx så værktøjet kan slå sine egne knapper til og fra. */
-  onUpdate?: (payload: string | null) => void;
+  /** Kaldes ved hver opdatering med indholdet og den fejlkorrektion, koden laves med (H med logo, ellers M). */
+  onUpdate?: (payload: string | null, ec: EcLevel) => void;
 }
 
 export interface QrStudio {
@@ -255,7 +256,7 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
     renderWarnings(d);
 
     const payload = getPayload();
-    onUpdate?.(payload);
+    onUpdate?.(payload, d.logo ? 'H' : 'M');
     if (!payload) {
       current = null;
       clearPreview();

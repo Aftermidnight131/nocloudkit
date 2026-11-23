@@ -13,6 +13,23 @@ const KEYS = Object.keys(EMPTY_VCARD) as (keyof VCardInput)[];
 const field = (page: Page, key: keyof VCardInput) => page.locator(`#vc-${key}`);
 
 test.describe('vCard-visitkort', () => {
+  test('kompakt QR-kode: kun navn, telefon og e-mail i koden, begge trykstørrelser vises, og .vcf-filen har stadig alt (besked 023)', async ({ page }) => {
+    await page.goto(PATH.da);
+    await expectVerified(page, da.tools.qr.ui.msg.verified);
+    const ex = da.tools.vcard.example as VCardInput;
+    const sizes = page.locator('[data-qr-sizes]');
+    await expect(sizes).toBeVisible();
+    const [full, compact] = ((await sizes.textContent()) ?? '').match(/\d+/g)!.map(Number);
+    expect(compact).toBeLessThan(full);
+    await page.getByLabel(da.tools.vcard.ui.compactQr).check();
+    await expectVerified(page, da.tools.qr.ui.msg.verified);
+    expect(decodePng(await downloadPng(page, 1024))).toBe(buildVCard(ex, { compact: true }));
+    // Eksemplet er ikke ryddet, og .vcf-filen er hele kortet.
+    await expect(page.locator('#vc-org')).toHaveValue(ex.org);
+    const vcf = new TextDecoder().decode(await downloadVia(page, page.getByRole('button', { name: da.tools.vcard.ui.downloadVcf })));
+    expect(vcf).toContain('ORG:');
+  });
+
   for (const [lang, dict] of [['da', da], ['en', en]] as const) {
     test(`${lang}: eksemplet giver en verificeret QR-kode uden brugerinput`, async ({ page }) => {
       await page.goto(PATH[lang]);

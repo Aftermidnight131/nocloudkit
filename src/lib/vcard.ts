@@ -77,8 +77,9 @@ function normalizeUrl(url: string): string {
 /**
  * Bygger et vCard. Returnerer null, hvis der hverken er navn eller firma.
  * `fold: true` folder lange linjer (til .vcf-filen); QR-koden bruger ufoldede linjer for at spare plads.
+ * `compact: true` tager kun navn, telefon og e-mail med (til en lille QR-kode på et trykt visitkort).
  */
-export function buildVCard(input: VCardInput, { fold = false } = {}): string | null {
+export function buildVCard(input: VCardInput, { fold = false, compact = false } = {}): string | null {
   const v = Object.fromEntries(Object.entries(input).map(([k, x]) => [k, x.trim()])) as VCardInput;
   const fullName = [v.firstName, v.lastName].filter(Boolean).join(' ');
   if (!fullName && !v.org) return null;
@@ -86,11 +87,15 @@ export function buildVCard(input: VCardInput, { fold = false } = {}): string | n
   const lines = ['BEGIN:VCARD', 'VERSION:3.0'];
   lines.push(`N:${escapeVCard(v.lastName)};${escapeVCard(v.firstName)};;;`);
   lines.push(`FN:${escapeVCard(fullName || v.org)}`);
-  if (v.org) lines.push(`ORG:${escapeVCard(v.org)}`);
-  if (v.title) lines.push(`TITLE:${escapeVCard(v.title)}`);
+  if (v.org && !compact) lines.push(`ORG:${escapeVCard(v.org)}`);
+  if (v.title && !compact) lines.push(`TITLE:${escapeVCard(v.title)}`);
   if (v.phone) lines.push(`TEL;TYPE=WORK,VOICE:${escapeVCard(v.phone)}`);
   if (v.mobile) lines.push(`TEL;TYPE=CELL:${escapeVCard(v.mobile)}`);
   if (v.email) lines.push(`EMAIL;TYPE=INTERNET:${escapeVCard(v.email)}`);
+  if (compact) {
+    lines.push('END:VCARD');
+    return lines.join('\r\n') + '\r\n';
+  }
   if (v.url) lines.push(`URL:${normalizeUrl(v.url)}`);
   if (v.street || v.postalCode || v.city || v.country) {
     // ADR: postboks;udvidet adresse;gade;by;region;postnummer;land

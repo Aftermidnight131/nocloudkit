@@ -3,6 +3,9 @@ import { EMPTY_VCARD, buildVCard, vcardFileName, type VCardInput } from '../../l
 import { download, resetFields } from '../../lib/browser';
 import { HANDOFF_KEY, HANDOFF_MARKER, parseHandoff } from '../../lib/handoff';
 import { createQrStudio, type QrMessages } from '../qr/qr-studio';
+import { makeQr, minPrintSizeMm, type EcLevel } from '../../lib/qr/matrix';
+import { toUtf8ByteString } from '../../lib/qr/payload';
+import { fmt } from '../../i18n/format';
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
@@ -35,6 +38,8 @@ export function initVcardTool(root: HTMLElement): void {
   const shareFailed = root.querySelector<HTMLElement>('[data-share-failed]')!;
   const clearButton = root.querySelector<HTMLButtonElement>('[data-clear-all]')!;
   const exampleNote = root.querySelector<HTMLElement>('[data-example-note]')!;
+  const compactBox = root.querySelector<HTMLInputElement>('[data-compact-qr]')!;
+  const sizesEl = root.querySelector<HTMLElement>('[data-qr-sizes]')!;
   const fallbackName = root.dataset.vcfFallback ?? 'contact';
   const keys = Object.keys(EMPTY_VCARD) as (keyof VCardInput)[];
   const field = (key: keyof VCardInput) => form.elements.namedItem(key) as Field | null;
@@ -79,13 +84,34 @@ export function initVcardTool(root: HTMLElement): void {
     lang: root.dataset.lang ?? 'da',
     fileBase: root.dataset.fileBase ?? 'vcard-qr',
     // QR-koden bruger ufoldede linjer for at spare plads; .vcf-filen foldes efter standarden.
-    getPayload: () => buildVCard(read()),
-    onUpdate: (payload) => {
+    getPayload: () => buildVCard(read(), { compact: compactBox.checked }),
+    onUpdate: (payload, ec) => {
       setCardReady(!!payload);
+      renderSizes(ec);
     },
   });
 
+  /** Mindste trykstørrelse for hele kortet og for den kompakte kode, så forskellen kan ses. */
+  function renderSizes(ec: EcLevel) {
+    const input = read();
+    const size = (compact: boolean) => {
+      const payload = buildVCard(input, { compact });
+      if (!payload) return null;
+      try {
+        return minPrintSizeMm(makeQr(toUtf8ByteString(payload), ec).getModuleCount());
+      } catch {
+        return null;
+      }
+    };
+    const full = size(false);
+    const small = size(true);
+    sizesEl.hidden = full === null || small === null;
+    if (full !== null && small !== null) sizesEl.textContent = fmt(sizesEl.dataset.template ?? '', { full, compact: small });
+  }
+
   function onEdit(e: Event) {
+    // Valget af kompakt QR er ikke en del af kortet (rydder ikke eksemplet).
+    if (e.target === compactBox) return studio.schedule();
     endExample(e.target);
     // Med det samme, ikke først efter QR-tjekkets pause: et klik på .vcf må aldrig ramme en tom formular.
     setCardReady(!!buildVCard(read()));

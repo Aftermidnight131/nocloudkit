@@ -165,3 +165,14 @@ describe('stregkoder', () => {
     expect(prepareBarcode('CODE128', 'Blåbær')).toEqual({ ok: false, reason: 'chars', chars: ['å', 'æ'] });
   });
 });
+
+describe('vCard: kompakt QR-kode', () => {
+  it('kun navn, telefon og e-mail; resten bliver i .vcf-filen', () => {
+    const full = card({ firstName: 'Anna', lastName: 'Ørsted', org: 'Firma A/S', title: 'Chef', phone: '+45 11 22 33 44', mobile: '+45 55 66 77 88', email: 'anna@firma.dk', url: 'firma.dk', street: 'Vej 1', city: 'Aarhus', note: 'Hej' });
+    const compact = buildVCard(full, { compact: true })!;
+    expect(compact).toBe(
+      ['BEGIN:VCARD', 'VERSION:3.0', 'N:Ørsted;Anna;;;', 'FN:Anna Ørsted', 'TEL;TYPE=WORK,VOICE:+45 11 22 33 44', 'TEL;TYPE=CELL:+45 55 66 77 88', 'EMAIL;TYPE=INTERNET:anna@firma.dk', 'END:VCARD', ''].join('\r\n'),
+    );
+    expect(buildVCard(full)!.length).toBeGreaterThan(compact.length * 1.5);
+  });
+});

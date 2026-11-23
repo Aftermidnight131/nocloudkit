@@ -115,6 +115,12 @@ const msg = { ...dict.tools.qr.ui.msg, ...ui.msg };
       <label for="vc-note">{f.note}</label>
       <textarea id="vc-note" name="note" rows="2">{ex.note}</textarea>
     </div>
+
+    <div class="field compact-qr">
+      <label class="check"><input type="checkbox" data-compact-qr autocomplete="off" /><span>{ui.compactQr}</span></label>
+      <p class="field-hint">{ui.compactQrHint}</p>
+      <p class="field-hint" data-qr-sizes data-template={ui.qrSizes} aria-live="polite" hidden></p>
+    </div>
   </form>
 
   <QrPreview lang={lang} exportHeading={ui.qrHeading} pngPrimary={false}>

@@ -300,7 +300,10 @@
         "exampleCleared": "Eksemplet er ryddet",
         "clearAll": "Ryd alle felter",
         "handoffDone": "Felterne er udfyldt med oplysningerne fra din e-mailsignatur.",
-        "handoffFailed": "Oplysningerne fra e-mailsignaturen kunne ikke overføres, fordi browseren blokerer midlertidigt lager. Udfyld felterne her."
+        "handoffFailed": "Oplysningerne fra e-mailsignaturen kunne ikke overføres, fordi browseren blokerer midlertidigt lager. Udfyld felterne her.",
+        "compactQr": "Kompakt QR-kode (kun navn, telefon og e-mail)",
+        "compactQrHint": "Giver en mindre kode, der kan trykkes på et almindeligt visitkort. Kontaktkortet (.vcf) indeholder stadig alt.",
+        "qrSizes": "Mindste trykstørrelse: hele kortet {full} mm · kompakt {compact} mm."
       }
     },
     "barcode": {

@@ -300,7 +300,10 @@
         "exampleCleared": "Example cleared",
         "clearAll": "Clear all fields",
         "handoffDone": "The fields are filled in with the details from your email signature.",
-        "handoffFailed": "The details from the email signature could not be transferred because the browser blocks temporary storage. Fill in the fields here."
+        "handoffFailed": "The details from the email signature could not be transferred because the browser blocks temporary storage. Fill in the fields here.",
+        "compactQr": "Compact QR code (name, phone and email only)",
+        "compactQrHint": "Gives a smaller code that fits on an ordinary business card. The contact card (.vcf) still contains everything.",
+        "qrSizes": "Minimum print size: full card {full} mm · compact {compact} mm."
       }
     },
     "barcode": {
