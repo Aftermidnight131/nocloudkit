@@ -204,7 +204,12 @@ test.describe('Faktura: forhåndsvisning', () => {
         await completeInvoice(page);
         await fillLine(page, 2, { description: 'Gødning til potteplanter i store sække', quantity: '3,5', unit: 'kg', unitPrice: '1.250,75' });
         await openSettings(page);
-        await page.locator('#inv-vat-registered').uncheck();
+        // Firefox på CI (#25): fluebenet blev sat tilbage, mens indstillingerne opdateredes; prøv igen, til det holder.
+        await expect(async () => {
+          await page.locator('#inv-vat-registered').setChecked(false);
+          await expect(page.locator('#inv-vat-registered')).not.toBeChecked({ timeout: 1000 });
+          await expect(page.locator('#inv-vat-exempt')).toBeVisible({ timeout: 1000 });
+        }).toPass({ timeout: 15_000 });
         await page.locator('#inv-vat-exempt').fill('Virksomheden er ikke momsregistreret.');
         await page.locator('input[name="template"][value="minimal"]').check({ force: true });
       },

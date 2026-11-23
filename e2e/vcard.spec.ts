@@ -176,10 +176,13 @@ test.describe('vCard: modtageren og deling (besked 020)', () => {
     await page.goto('/da/vcard-visitkort/');
     const share = page.getByRole('button', { name: vui.share });
     await expect(share).toBeEnabled();
-    await share.click();
-    // share() læser filen asynkront; vent på den.
     const read = () => page.evaluate(() => (window as unknown as { __shared: { name: string; type: string; text: string }[] }).__shared);
-    await expect.poll(async () => (await read()).length).toBe(1);
+    // Knappen kan kortvarigt være deaktiveret, mens eksempelkortet tegnes igen (set i Firefox på CI, #25); et klik
+    // i det øjeblik går tabt. Klik igen, til delingen er sket. share() læser filen asynkront.
+    await expect(async () => {
+      if (!(await read()).length) await share.click();
+      expect((await read()).length).toBe(1);
+    }).toPass({ timeout: 10_000 });
     const shared = await read();
     expect(shared[0].name).toMatch(/[.]vcf$/);
     expect(shared[0].type).toBe('text/vcard');
