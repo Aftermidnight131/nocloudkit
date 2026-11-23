@@ -187,8 +187,10 @@ test.describe('DevKit: JSON', () => {
     test.setTimeout(120_000);
     await page.goto(PATH);
     await page.getByLabel(J.sortKeys).check();
+    // Vis fremskridtet med det samme, så testen ikke afhænger af maskinens hastighed (CI er hurtigere end 1 s).
+    await page.locator('[data-progress]').evaluate((el: HTMLElement) => (el.dataset.delay = '0'));
     const rows = [];
-    for (let i = 0; i < 400_000; i++) rows.push({ id: i, navn: `Person ${i}`, tags: ['a', 'b'], ok: true });
+    for (let i = 0; i < 650_000; i++) rows.push({ id: i, navn: `Person ${i}`, tags: ['a', 'b'], ok: true });
     const path = testInfo.outputPath('sorter.json');
     writeFileSync(path, JSON.stringify(rows));
     await page.locator('[data-ed-file]').first().setInputFiles(path);

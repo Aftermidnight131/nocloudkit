@@ -4,7 +4,7 @@ import { fmt } from '../../i18n/format';
 import type { ProgressPhase } from './devkit-worker';
 import type { DevWorker } from './worker-client';
 
-/** Så længe skal en opgave køre, før fremskridtet vises (kortere opgaver blinker ikke). */
+/** Så længe skal en opgave køre, før fremskridtet vises (kortere opgaver blinker ikke). Tests kan sætte data-delay. */
 const SHOW_AFTER = 1000;
 
 export function attachProgress(root: HTMLElement, worker: DevWorker, onCancel: () => void) {
@@ -41,7 +41,7 @@ export function attachProgress(root: HTMLElement, worker: DevWorker, onCancel: (
         box.hidden = false;
         render();
         tick = window.setInterval(render, 500);
-      }, SHOW_AFTER);
+      }, Number(box.dataset.delay ?? SHOW_AFTER));
     } else box.hidden = true;
   };
   worker.onProgress = (p, f) => {
