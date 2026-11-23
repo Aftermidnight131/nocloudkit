@@ -104,6 +104,12 @@ const contact = [
         />
         <p class="field-hint" id="sig-logo-help">{ui.logoHelp}</p>
       </div>
+      <div class="notice notice-neutral logo-alt" data-logo-alt hidden>
+        <p>{ui.logoAlt.intro}</p>
+        <ul>
+          {ui.logoAlt.steps.map((step) => <li>{step}</li>)}
+        </ul>
+      </div>
     </fieldset>
 
     <fieldset>
@@ -139,6 +145,8 @@ const contact = [
     <div class="export">
       <button type="button" class="btn" data-copy-signature aria-describedby="sig-copy-hint" disabled>{ui.copySignature}</button>
       <p class="field-hint" id="sig-copy-hint">{ui.copyHint}</p>
+      <button type="button" class="btn btn-secondary" data-copy-text aria-describedby="sig-copy-text-hint" disabled>{ui.copyText}</button>
+      <p class="field-hint" id="sig-copy-text-hint">{ui.copyTextHint}</p>
       <div class="export-row wrap">
         <button type="button" class="btn btn-secondary" data-copy-html disabled>{ui.copyHtml}</button>
         <button type="button" class="btn btn-secondary" data-download-html disabled>{ui.downloadHtml}</button>
@@ -250,6 +258,13 @@ const contact = [
 </script>
 
 <style>
+  .logo-alt p {
+    margin: 0 0 var(--space-1);
+  }
+  .logo-alt ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
   .example-bar {
     display: flex;
     align-items: center;

@@ -95,6 +95,30 @@ test.describe('E-mailsignatur', () => {
     expect(clip.plain.replace(/\r\n/g, '\n')).toBe(buildSignatureText(example, ui.labels, design));
   });
 
+  test('"Kopiér som tekst (til mobil-apps)" lægger en ren tekstsignatur i udklipsholderen (besked 023)', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Udklipsholder-tilladelser kan kun gives i Chromium under test');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(PATH);
+    await page.getByRole('button', { name: ui.copyText }).click();
+    await expect(page.locator('[data-copied]')).toHaveText(ui.msg.textCopied);
+    // Windows' udklipsholder gemmer linjeskift som \r\n.
+    const plain = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
+    const design = { template: 'classic', accent: '#0b6b4e', fontSize: 'normal', greeting: 'none', labelStyle: 'full' } as const;
+    expect(plain).toBe(buildSignatureText(example, ui.labels, design));
+    expect(plain).not.toContain('<');
+    expect(plain).toContain(example.email);
+  });
+
+  test('uden logo-adresse vises, hvordan logoet tilføjes i Gmail og Outlook (besked 023)', async ({ page }) => {
+    await page.goto(PATH);
+    await expect(page.locator('[data-logo-alt]')).toBeVisible();
+    await expect(page.locator('[data-logo-alt] li')).toHaveCount(2);
+    await field(page, 'logoUrl').fill('https://eksempel.dk/logo.png');
+    await expect(page.locator('[data-logo-alt]')).toBeHidden();
+    await field(page, 'logoUrl').fill('');
+    await expect(page.locator('[data-logo-alt]')).toBeVisible();
+  });
+
   test('"Kopiér HTML-kode" lægger koden i udklipsholderen', async ({ page, context, browserName }) => {
     test.skip(browserName !== 'chromium', 'Udklipsholder-tilladelser kan kun gives i Chromium under test');
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);

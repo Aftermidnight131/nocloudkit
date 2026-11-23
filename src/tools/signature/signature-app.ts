@@ -23,7 +23,7 @@ import { HANDOFF_KEY, HANDOFF_MARKER, signatureToVcard } from '../../lib/handoff
 import { fmt } from '../../i18n/format';
 
 interface Strings {
-  msg: Record<'empty' | 'ready' | 'copied' | 'htmlCopied' | 'copyError' | 'htmlCopyError', string>;
+  msg: Record<'empty' | 'ready' | 'copied' | 'textCopied' | 'htmlCopied' | 'copyError' | 'htmlCopyError', string>;
   warnings: Record<'logoInvalid' | 'logoInsecure' | 'logoData' | 'logoLoad' | 'logoSvg' | 'badLink' | 'lowContrast' | 'darkContrast', string>;
   labels: SignatureLabels;
   fields: Record<keyof SignatureInput, string>;
@@ -51,6 +51,7 @@ export function initSignatureTool(root: HTMLElement): void {
   const htmlEl = $<HTMLElement>('[data-html]');
   const copySignatureButton = $<HTMLButtonElement>('[data-copy-signature]');
   const copyHtmlButton = $<HTMLButtonElement>('[data-copy-html]');
+  const copyTextButton = $<HTMLButtonElement>('[data-copy-text]');
   const downloadButton = $<HTMLButtonElement>('[data-download-html]');
   const toVcardButton = $<HTMLButtonElement>('[data-to-vcard]');
   const darkToggle = $<HTMLButtonElement>('[data-dark-toggle]');
@@ -173,7 +174,9 @@ export function initSignatureTool(root: HTMLElement): void {
     greetingCustom.hidden = design.greeting !== 'custom';
     renderWarnings(input, design);
     const ready = !!html;
-    for (const b of [copySignatureButton, copyHtmlButton, downloadButton, toVcardButton]) b.disabled = !ready;
+    for (const b of [copySignatureButton, copyTextButton, copyHtmlButton, downloadButton, toVcardButton]) b.disabled = !ready;
+    // Uden billedadresse: forklar, hvordan logoet tilføjes i mailprogrammet i stedet.
+    $<HTMLElement>('[data-logo-alt]').hidden = !!input.logoUrl.trim();
     // Signaturen er bygget af escapet brugerinput (src/lib/signature.ts), så den kan vises direkte.
     preview.innerHTML = html ?? '';
     htmlEl.textContent = html ?? '';
@@ -216,6 +219,19 @@ export function initSignatureTool(root: HTMLElement): void {
       console.error(err);
       if (copySelection(preview)) showCopied(t.msg.copied, true);
       else showCopied(t.msg.copyError, false);
+    }
+  }
+
+  /** Tekstversionen til Gmail-appen og iPhone Mail, der kun kan bruge tekstsignaturer. */
+  async function onCopyText() {
+    update();
+    if (!text) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Udklipsholder mangler');
+      await navigator.clipboard.writeText(text);
+      showCopied(t.msg.textCopied, true);
+    } catch {
+      showCopied(t.msg.copyError, false);
     }
   }
 
@@ -354,6 +370,7 @@ export function initSignatureTool(root: HTMLElement): void {
   form.addEventListener('change', onEdit);
   copySignatureButton.addEventListener('click', () => void onCopySignature());
   copyHtmlButton.addEventListener('click', () => void onCopyHtml());
+  copyTextButton.addEventListener('click', () => void onCopyText());
   downloadButton.addEventListener('click', onDownload);
   toVcardButton.addEventListener('click', onToVcard);
   darkToggle.addEventListener('click', () => {

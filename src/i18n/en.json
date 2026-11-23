@@ -750,7 +750,8 @@
           "copied": "Signature copied. Paste it into your email app.",
           "htmlCopied": "HTML code copied.",
           "copyError": "Could not copy automatically. Select the signature in the preview and copy with Ctrl+C (⌘+C on Mac).",
-          "htmlCopyError": "Could not copy automatically. Select the HTML code below and copy it with Ctrl+C (⌘+C on Mac)."
+          "htmlCopyError": "Could not copy automatically. Select the HTML code below and copy it with Ctrl+C (⌘+C on Mac).",
+          "textCopied": "The text signature has been copied. Paste it under Signature in the app settings."
         },
         "guideHeading": "How to add the signature",
         "guides": [
@@ -802,6 +803,15 @@
           "custom": "Your own text",
           "customLabel": "Your greeting",
           "customHint": "Up to 40 characters. Not saved."
+        },
+        "copyText": "Copy as text (for mobile apps)",
+        "copyTextHint": "The Gmail app and iPhone Mail can only use a plain-text signature: name, title and contact details with links as plain addresses.",
+        "logoAlt": {
+          "intro": "Don't have an image address? Paste the signature without a logo, and add the logo with your email program's image button:",
+          "steps": [
+            "Gmail (web): Open the signature settings, click the image icon in the signature toolbar, and choose Upload.",
+            "Outlook (web and new Outlook): Open the signature settings, click the image icon, and choose the logo on your computer."
+          ]
         }
       }
     },

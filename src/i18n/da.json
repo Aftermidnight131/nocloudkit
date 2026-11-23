@@ -750,7 +750,8 @@
           "copied": "Signaturen er kopieret. Sæt den ind i dit mailprogram.",
           "htmlCopied": "HTML-koden er kopieret.",
           "copyError": "Kunne ikke kopiere automatisk. Markér signaturen i forhåndsvisningen, og kopiér med Ctrl+C (⌘+C på Mac).",
-          "htmlCopyError": "Kunne ikke kopiere automatisk. Markér HTML-koden nedenfor, og kopiér den med Ctrl+C (⌘+C på Mac)."
+          "htmlCopyError": "Kunne ikke kopiere automatisk. Markér HTML-koden nedenfor, og kopiér den med Ctrl+C (⌘+C på Mac).",
+          "textCopied": "Tekstsignaturen er kopieret. Sæt den ind under Signatur i appens indstillinger."
         },
         "guideHeading": "Sådan indsætter du signaturen",
         "guides": [
@@ -802,6 +803,15 @@
           "custom": "Egen tekst",
           "customLabel": "Din hilsen",
           "customHint": "Højst 40 tegn. Gemmes ikke."
+        },
+        "copyText": "Kopiér som tekst (til mobil-apps)",
+        "copyTextHint": "Gmail-appen og Mail på iPhone kan kun bruge en tekstsignatur: navn, titel og kontaktoplysninger med links som rene adresser.",
+        "logoAlt": {
+          "intro": "Har du ikke en billedadresse? Indsæt signaturen uden logo, og tilføj logoet med mailprogrammets billedknap:",
+          "steps": [
+            "Gmail (web): Åbn signaturindstillingerne, klik på billedikonet i signaturfeltets værktøjslinje, og vælg Upload.",
+            "Outlook (web og ny Outlook): Åbn signaturindstillingerne, klik på billedikonet, og vælg logoet på din computer."
+          ]
         }
       }
     },
