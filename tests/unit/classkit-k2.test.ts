@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeTeams, teamCount, teamNames, teamSizes, type Rule } from '../../src/lib/teams';
-import { STOPPED, elapsed, formatCountdown, formatStopwatch, parseDuration, pause, remaining, start } from '../../src/lib/timer';
+import { STOPPED, elapsed, formatCountdown, formatOvertime, formatStopwatch, parseDuration, pause, remaining, start } from '../../src/lib/timer';
 import { DICE_TYPES, flipCoin, rollDice, sum } from '../../src/lib/dice';
 
 const people = (n: number) => Array.from({ length: n }, (_, i) => `Elev ${i + 1}`);
@@ -177,5 +177,14 @@ describe('terning og mønt', () => {
     const coin = [0, 0];
     for (let i = 0; i < 20_000; i++) coin[flipCoin() === 'heads' ? 0 : 1]++;
     expect(chiSquare(coin)).toBeLessThan(10.83); // 1 frihedsgrad
+  });
+});
+
+describe('timer: overtid efter nul', () => {
+  it('"+m:ss" med hele sekunder rundet ned', () => {
+    expect(formatOvertime(0)).toBe('+0:00');
+    expect(formatOvertime(23_900)).toBe('+0:23');
+    expect(formatOvertime(61_000)).toBe('+1:01');
+    expect(formatOvertime(3_725_000)).toBe('+1:02:05');
   });
 });

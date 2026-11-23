@@ -62,6 +62,15 @@ export function formatCountdown(ms: number): string {
   return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
 
+/** Overtid efter nul: hele sekunder rundet ned, "+m:ss" (eller "+t:mm:ss"), fx "+0:23". */
+export function formatOvertime(ms: number): string {
+  const total = Math.floor(Math.max(0, ms) / 1000);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  return h ? `+${h}:${pad(m)}:${pad(s)}` : `+${m}:${pad(s)}`;
+}
+
 /** Stopur: tiendedele sekunder rundet ned, "mm:ss,t" (dansk) eller "mm:ss.t". Timer vises foran ved behov. */
 export function formatStopwatch(ms: number, decimal = ','): string {
   const tenths = Math.floor(ms / 100);

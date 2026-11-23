@@ -4,7 +4,7 @@ import { fmt } from '../../i18n/format';
 import { resetFields } from '../../lib/browser';
 import { createBoardMode, isTyping } from '../../lib/board-mode';
 import { playAlarm, setSoundEnabled, soundEnabled, unlockAudio } from '../../lib/sound';
-import { STOPPED, elapsed, formatCountdown, formatStopwatch, parseDuration, pause, remaining, start, type Clock } from '../../lib/timer';
+import { STOPPED, elapsed, formatCountdown, formatOvertime, formatStopwatch, parseDuration, pause, remaining, start, type Clock } from '../../lib/timer';
 
 interface Strings {
   start: string;
@@ -45,6 +45,8 @@ export function initTimerTool(root: HTMLElement): void {
   let duration = 5 * 60_000;
   let countdown: Clock = STOPPED;
   let finished = false;
+  /** Hvornår nedtællingen nåede nul (til overtiden, der tælles op i rødt, indtil der nulstilles). */
+  let finishedAt = 0;
   let stopwatch: Clock = STOPPED;
   const laps: number[] = [];
   let timer = 0;
@@ -77,7 +79,7 @@ export function initTimerTool(root: HTMLElement): void {
     const now = Date.now();
     if (running(countdown) && remaining(duration, countdown, now) === 0) finish(now);
     render(now);
-    const anyRunning = running(countdown) || running(stopwatch);
+    const anyRunning = running(countdown) || running(stopwatch) || finished;
     if (anyRunning && !timer) timer = window.setInterval(tick, 200);
     if (!anyRunning && timer) {
       clearInterval(timer);
@@ -86,6 +88,8 @@ export function initTimerTool(root: HTMLElement): void {
   }
 
   function finish(now: number) {
+    // Det præcise øjeblik, tiden gik (et interval kan komme lidt for sent).
+    finishedAt = now - (elapsed(countdown, now) - duration);
     countdown = pause(countdown, now);
     finished = true;
     playAlarm();
@@ -97,7 +101,7 @@ export function initTimerTool(root: HTMLElement): void {
     let fraction: number;
     if (mode === 'countdown') {
       const left = remaining(duration, countdown, now);
-      timeEl.textContent = formatCountdown(left);
+      timeEl.textContent = finished ? formatOvertime(now - finishedAt) : formatCountdown(left);
       fraction = duration ? left / duration : 0;
     } else {
       const ms = elapsed(stopwatch, now);

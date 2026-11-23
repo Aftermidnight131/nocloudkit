@@ -163,9 +163,10 @@ const strings = { ...ui, soundOn: ck.soundOn, soundOff: ck.soundOff, fullscreen:
     font-variant-numeric: tabular-nums;
   }
   /* Tiden er gået: blinker (fast farve ved reduced motion). */
+  /* Overtiden tælles op i rødt; den blinker de første 5 sekunder. */
   .timer-stage.finished .time {
     color: var(--danger-text);
-    animation: blink 1s steps(2, start) infinite;
+    animation: blink 1s steps(2, start) 5;
   }
   .timer-stage.finished .progress {
     stroke: var(--danger-text);

@@ -161,8 +161,12 @@ test.describe('Timer og stopur', () => {
     await page.clock.runFor(29_000);
     await expect(time(page)).toHaveText('00:01');
     await page.clock.runFor(1_500);
-    await expect(time(page)).toHaveText('00:00');
     await expect(page.locator('[data-timer-tool]')).toHaveAttribute('data-state', 'finished');
+    // Efter nul tælles der op i rødt, indtil der nulstilles (besked 023).
+    await expect(time(page)).toHaveText('+0:00');
+    await page.clock.runFor(23_000);
+    await expect(time(page)).toHaveText('+0:23');
+    await expect(time(page)).toHaveCSS('color', /rgb\(163, 18, 28\)|rgb\(255, 163, 169\)/);
     await expect(page.locator('[data-done]')).toBeVisible();
     await expect(page).toHaveTitle(cui.titleDone);
     await page.keyboard.press('r');
