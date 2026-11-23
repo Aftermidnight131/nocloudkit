@@ -5,7 +5,6 @@ import {
   FREE_TEMPLATES,
   TEMPLATES,
   calcTotals,
-  emptyLine,
   formatAmount,
   formatDate,
   formatQuantity,
@@ -29,6 +28,9 @@ import { missingFields, usedLines, type MissingField } from '../../lib/invoice/v
 import { BackupError, buildBackup, parseBackup, registerCsv, type InvoiceData } from '../../lib/invoice/backup';
 import { openStore, type InvoiceStore, type Meta } from '../../lib/invoice/store';
 import { buildInvoicePdf, pdfFileName, type Logo } from '../../lib/invoice/pdf';
+import { buildLayout } from '../../lib/invoice/layout';
+import { renderPreview } from '../../lib/invoice/preview';
+import { isBlankLine, nextLine, parseSheet, type SheetRow } from '../../lib/invoice/lines';
 import { canSaveMore, isPro, isSaleActive, revealProOnly } from '../../lib/pro';
 import { download, resetFields } from '../../lib/browser';
 import { readImageFile } from '../../lib/image-file';
@@ -50,7 +52,14 @@ interface Strings {
   registerCount: string;
   pro: { customersLimit: string; productsLimit: string; text: string };
   limits: { customers: number; products: number };
+  line: { menu: string };
+  sheet: { summary: string; add: string; addNone: string; rowError: string; errors: Record<Exclude<SheetRow['error'], ''>, string>; added: string };
+  preview: { missing: string };
+  tabs: { preview: string; previewQuote: string };
 }
+
+/** A4's bredde i punkter; forhåndsvisningen tegnes i den bredde og skaleres. */
+const DOC_WIDTH = 595;
 
 const DAY = 24 * 60 * 60 * 1000;
 const uid = () => (typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
@@ -82,6 +91,14 @@ export function initInvoiceTool(root: HTMLElement): void {
   const logoPreview = $<HTMLImageElement>('[data-logo-preview]');
   const logoRemove = $<HTMLButtonElement>('[data-logo-remove]');
   const registerButton = $<HTMLButtonElement>('[data-register-csv]');
+  const frame = $<HTMLElement>('[data-doc-frame]');
+  const dialog = $<HTMLDialogElement>('[data-preview-dialog]');
+  const dialogDoc = $<HTMLElement>('[data-dialog-doc]');
+  const undoEl = $<HTMLElement>('[data-undo]');
+  const sheetEl = $<HTMLDetailsElement>('[data-sheet]');
+  const sheetInput = $<HTMLTextAreaElement>('[data-sheet-input]');
+  const sheetAdd = $<HTMLButtonElement>('[data-sheet-add]');
+  const productList = $<HTMLDataListElement>('[data-product-list]');
   const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
   let store: InvoiceStore;
@@ -91,6 +108,10 @@ export function initInvoiceTool(root: HTMLElement): void {
   let pickedCustomerId = '';
   let saveTimer: ReturnType<typeof setTimeout> | undefined;
   let settingsTimer: ReturnType<typeof setTimeout> | undefined;
+  let undoTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Den senest slettede linje og dens plads, til "Fortryd". */
+  let removed: { line: Line; index: number } | null = null;
+  let sheetRows: SheetRow[] = [];
 
   const money = (ore: number) => `${formatAmount(ore, lang)} ${doc.currency}`;
 
@@ -123,7 +144,7 @@ export function initInvoiceTool(root: HTMLElement): void {
       date,
       deliveryDate: '',
       customer: { ...EMPTY_PARTY },
-      lines: [emptyLine()],
+      lines: [nextLine(undefined, data.settings.docLang)],
       currency: data.settings.currency,
       lang: data.settings.docLang,
       note: '',
@@ -146,6 +167,7 @@ export function initInvoiceTool(root: HTMLElement): void {
     field('note').value = doc.note;
     customerPick.value = '';
     pickedCustomerId = '';
+    ensureTrailingBlank();
     renderLines();
     refresh();
   }
@@ -168,9 +190,22 @@ export function initInvoiceTool(root: HTMLElement): void {
   }
 
   function renderLines() {
-    linesEl.replaceChildren();
-    doc.lines.forEach((line, i) => linesEl.append(lineRow(line, i)));
+    linesEl.replaceChildren(...doc.lines.map((line, i) => lineRow(line, i)));
   }
+
+  /** Der står altid en tom linje nederst, så man bare kan skrive videre. Den kommer ikke med på dokumentet. */
+  function ensureTrailingBlank() {
+    const last = doc.lines[doc.lines.length - 1];
+    if (!last || !isBlankLine(last)) doc.lines.push(nextLine(lastFilled(), doc.lang));
+  }
+
+  function lastFilled(before = doc.lines.length): Line | undefined {
+    for (let i = Math.min(before, doc.lines.length) - 1; i >= 0; i--) if (!isBlankLine(doc.lines[i])) return doc.lines[i];
+    return undefined;
+  }
+
+  const rowIndex = (row: Element) => [...linesEl.children].indexOf(row);
+  const focusLine = (i: number, k = 'description') => linesEl.children[i]?.querySelector<HTMLElement>(`[data-k="${k}"]`)?.focus();
 
   function lineRow(line: Line, i: number): HTMLElement {
     const row = (lineTemplate.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
@@ -180,37 +215,263 @@ export function initInvoiceTool(root: HTMLElement): void {
       el.id = id;
       el.closest('.field')!.querySelector('label')!.htmlFor = id;
       if (k === 'unitPrice') el.value = line.unitPrice ? formatAmount(line.unitPrice, lang) : '';
-      else if (k === 'quantity' || k === 'discount') el.value = line[k] ? formatQuantity(line[k], lang) : k === 'quantity' ? '' : '';
+      else if (k === 'quantity' || k === 'discount') el.value = line[k] ? formatQuantity(line[k], lang) : '';
       else el.value = String(line[k]);
     }
-    row.querySelector<HTMLButtonElement>('[data-remove-line]')!.setAttribute('aria-label', `${t.removeLine} ${i + 1}`);
+    row.querySelector<HTMLInputElement>('[data-k="unit"]')!.setAttribute('list', `inv-units-${doc.lang}`);
+    row.querySelector('[data-menu-summary]')!.setAttribute('aria-label', fmt(t.line.menu, { n: i + 1 }));
+    setMore(row, line.discount > 0 || (data.settings.vatRegistered && line.vatRate !== 25));
     row.querySelector('output')!.textContent = formatAmount(lineNet(line), lang);
     return row;
   }
 
-  function onLineInput(target: HTMLInputElement | HTMLSelectElement) {
+  function setMore(row: HTMLElement, open: boolean) {
+    row.classList.toggle('more-open', open);
+    row.querySelector('[data-more]')!.setAttribute('aria-expanded', String(open));
+  }
+
+  /** Udfylder enhed, pris og moms, når beskrivelsen er et gemt produkt (valgt i forslagslisten). */
+  function applyProduct(row: HTMLElement, line: Line, inputType: string | undefined) {
+    const p = data.products.find((x) => x.description === line.description);
+    if (!p || (line.unitPrice !== 0 && inputType !== 'insertReplacementText' && inputType !== '')) return;
+    line.unit = p.unit;
+    line.unitPrice = p.unitPrice;
+    line.vatRate = p.vatRate;
+    row.querySelector<HTMLInputElement>('[data-k="unit"]')!.value = p.unit;
+    row.querySelector<HTMLInputElement>('[data-k="unitPrice"]')!.value = formatAmount(p.unitPrice, lang);
+    row.querySelector<HTMLSelectElement>('[data-k="vatRate"]')!.value = String(p.vatRate);
+  }
+
+  function onLineInput(target: HTMLInputElement | HTMLSelectElement, inputType?: string) {
     const row = target.closest<HTMLElement>('[data-line]')!;
-    const i = [...linesEl.children].indexOf(row);
+    const i = rowIndex(row);
     const line = doc.lines[i];
     const k = target.dataset.k as keyof Line;
     const error = row.querySelector<HTMLElement>('[data-line-error]')!;
     let ok = true;
-    if (k === 'description' || k === 'unit') line[k] = target.value;
-    else if (k === 'vatRate') line.vatRate = Number(target.value) as VatRate;
+    if (k === 'description' || k === 'unit') {
+      line[k] = target.value;
+      if (k === 'description') applyProduct(row, line, inputType);
+    } else if (k === 'vatRate') line.vatRate = Number(target.value) as VatRate;
     else if (k === 'unitPrice') {
       const v = target.value.trim() ? parseAmount(target.value) : 0;
       ok = v !== null && v >= 0;
       if (ok) line.unitPrice = v!;
     } else {
-      const v = target.value.trim() ? parseDecimal(target.value) : k === 'quantity' ? 0 : 0;
+      const v = target.value.trim() ? parseDecimal(target.value) : 0;
       ok = v !== null && v >= 0 && (k !== 'discount' || v <= 100);
       if (ok) line[k] = v!;
     }
     target.setAttribute('aria-invalid', String(!ok));
     error.hidden = ![...row.querySelectorAll('[aria-invalid="true"]')].length;
     row.querySelector('output')!.textContent = formatAmount(lineNet(line), lang);
+    // Skriver man i den tomme nederste linje, kommer der en ny tom linje under den (fokus bliver, hvor det er).
+    if (i === doc.lines.length - 1 && !isBlankLine(line)) {
+      const fresh = nextLine(line, doc.lang);
+      doc.lines.push(fresh);
+      linesEl.append(lineRow(fresh, i + 1));
+    } else if (i === doc.lines.length - 2 && (k === 'unit' || k === 'vatRate')) syncBlankDefaults(i);
     refresh();
     scheduleSave();
+  }
+
+  /** Den tomme linje under linje i får dens enhed og moms (standardværdierne for en ny linje). */
+  function syncBlankDefaults(i: number) {
+    const blank = doc.lines[i + 1];
+    const row = linesEl.children[i + 1];
+    if (!blank || !row || !isBlankLine(blank)) return;
+    Object.assign(blank, nextLine(doc.lines[i], doc.lang));
+    row.querySelector<HTMLInputElement>('[data-k="unit"]')!.value = blank.unit;
+    row.querySelector<HTMLSelectElement>('[data-k="vatRate"]')!.value = String(blank.vatRate);
+    row.querySelector<HTMLInputElement>('[data-k="quantity"]')!.value = formatQuantity(blank.quantity, lang);
+  }
+
+  /** Enter i prisfeltet eller senere i linjen (eller Ctrl+Enter hvor som helst): gå til en ny linje under denne. */
+  function newLineAfter(i: number) {
+    const cur = doc.lines[i];
+    if (isBlankLine(cur)) return focusLine(i);
+    const next = doc.lines[i + 1];
+    if (next && isBlankLine(next)) return focusLine(i + 1);
+    doc.lines.splice(i + 1, 0, nextLine(cur, doc.lang));
+    renderLines();
+    focusLine(i + 1);
+    refresh();
+    scheduleSave();
+  }
+
+  function structural(focus?: number) {
+    ensureTrailingBlank();
+    renderLines();
+    if (focus !== undefined) focusLine(Math.min(focus, doc.lines.length - 1));
+    refresh();
+    scheduleSave();
+  }
+
+  function removeLine(i: number) {
+    const [line] = doc.lines.splice(i, 1);
+    if (isBlankLine(line)) return structural(i);
+    removed = { line, index: i };
+    undoEl.hidden = false;
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => {
+      undoEl.hidden = true;
+      removed = null;
+    }, 8000);
+    structural();
+    undoEl.querySelector<HTMLButtonElement>('[data-undo-button]')!.focus();
+  }
+
+  function undoRemove() {
+    if (!removed) return;
+    const { line, index } = removed;
+    removed = null;
+    clearTimeout(undoTimer);
+    undoEl.hidden = true;
+    doc.lines.splice(Math.min(index, doc.lines.length), 0, line);
+    structural(index);
+  }
+
+  function moveLine(i: number, dir: number) {
+    const j = i + dir;
+    if (j < 0 || j >= doc.lines.length || isBlankLine(doc.lines[i]) || isBlankLine(doc.lines[j])) return;
+    [doc.lines[i], doc.lines[j]] = [doc.lines[j], doc.lines[i]];
+    renderLines();
+    const menu = linesEl.children[j]?.querySelector<HTMLDetailsElement>('.line-menu');
+    menu?.querySelector<HTMLElement>('summary')?.focus();
+    refresh();
+    scheduleSave();
+  }
+
+  /** Slår menupunkter fra, der ikke giver mening for linjen (flyt forbi kanten eller den tomme linje). */
+  function syncMenu(row: HTMLElement) {
+    const i = rowIndex(row);
+    const blank = isBlankLine(doc.lines[i]);
+    const can = (j: number) => !blank && j >= 0 && j < doc.lines.length && !isBlankLine(doc.lines[j]);
+    row.querySelector<HTMLButtonElement>('[data-move="-1"]')!.disabled = !can(i - 1);
+    row.querySelector<HTMLButtonElement>('[data-move="1"]')!.disabled = !can(i + 1);
+    row.querySelector<HTMLButtonElement>('[data-save-product]')!.disabled = blank;
+    row.querySelector<HTMLButtonElement>('[data-duplicate-line]')!.disabled = blank;
+  }
+
+  function closeMenus(except?: Element | null) {
+    for (const m of linesEl.querySelectorAll<HTMLDetailsElement>('.line-menu[open]')) if (m !== except) m.open = false;
+  }
+
+  // ---------- Indsæt fra regneark ----------
+  function onSheetInput() {
+    sheetRows = parseSheet(sheetInput.value, doc.lang, lastFilled());
+    const ok = sheetRows.filter((r) => r.line);
+    const body = root.querySelector<HTMLElement>('[data-sheet-preview] tbody')!;
+    body.replaceChildren(
+      ...ok.map(({ line }) => {
+        const tr = document.createElement('tr');
+        const l = line!;
+        for (const [text, right] of [
+          [l.description, false],
+          [formatQuantity(l.quantity, lang), true],
+          [l.unit, false],
+          [formatAmount(l.unitPrice, lang), true],
+          [`${l.vatRate} %`, false],
+        ] as const) {
+          const td = document.createElement('td');
+          td.textContent = text;
+          if (right) td.className = 'r';
+          tr.append(td);
+        }
+        return tr;
+      }),
+    );
+    $<HTMLElement>('[data-sheet-preview]').hidden = !ok.length;
+    $<HTMLElement>('[data-sheet-errors]').replaceChildren(
+      ...sheetRows
+        .filter((r) => r.error)
+        .map((r) => {
+          const li = document.createElement('li');
+          li.textContent = fmt(t.sheet.rowError, { row: r.row, reason: t.sheet.errors[r.error as Exclude<SheetRow['error'], ''>] });
+          return li;
+        }),
+    );
+    $<HTMLElement>('[data-sheet-summary]').textContent = sheetInput.value.trim() ? fmt(t.sheet.summary, { n: ok.length }) : '';
+    sheetAdd.disabled = !ok.length;
+    sheetAdd.textContent = ok.length ? fmt(t.sheet.add, { n: ok.length }) : t.sheet.addNone;
+  }
+
+  function onSheetAdd() {
+    const lines = sheetRows.flatMap((r) => (r.line ? [r.line] : []));
+    if (!lines.length) return;
+    while (doc.lines.length && isBlankLine(doc.lines[doc.lines.length - 1])) doc.lines.pop();
+    doc.lines.push(...lines);
+    closeSheet();
+    structural();
+    note('[data-lines-note]', fmt(t.sheet.added, { n: lines.length }));
+  }
+
+  function closeSheet() {
+    sheetInput.value = '';
+    onSheetInput();
+    sheetEl.open = false;
+  }
+
+  // ---------- Forhåndsvisning ----------
+  let previewQueued = false;
+  function schedulePreview() {
+    if (previewQueued) return;
+    previewQueued = true;
+    requestAnimationFrame(() => {
+      previewQueued = false;
+      drawPreview();
+    });
+  }
+
+  function previewNode() {
+    return renderPreview(buildLayout(doc, data.settings), {
+      logo: data.settings.logo,
+      missing: missingFields(doc, data.settings),
+      missingText: t.preview.missing,
+      missingNames: t.missing,
+    });
+  }
+
+  function drawPreview() {
+    const node = previewNode();
+    node.dataset.docPreview = '';
+    frame.replaceChildren(node);
+    fitPreview();
+    if (dialog.open) drawDialog();
+  }
+
+  /** Skalerer A4-siden til rammens bredde; rammen får sidens højde (siden står absolut, så den ikke udvider kolonnen). */
+  function fitPreview() {
+    const node = frame.firstElementChild as HTMLElement | null;
+    const w = frame.clientWidth;
+    if (!node || !w) return;
+    const scale = w / DOC_WIDTH;
+    node.style.transform = `scale(${scale})`;
+    frame.style.height = `${Math.ceil(node.offsetHeight * scale)}px`;
+  }
+
+  function drawDialog() {
+    const node = previewNode();
+    const wrap = document.createElement('div');
+    wrap.className = 'dialog-page';
+    wrap.append(node);
+    dialogDoc.replaceChildren(wrap);
+    // I det store vindue aldrig mindre end 1:1 (kan rulles på en smal skærm) og højst 1,6 gange.
+    const scale = Math.min(1.6, Math.max(1, (dialogDoc.clientWidth - 32) / DOC_WIDTH));
+    node.style.transform = `scale(${scale})`;
+    wrap.style.width = `${DOC_WIDTH * scale}px`;
+    wrap.style.height = `${node.offsetHeight * scale}px`;
+  }
+
+  function setView(view: 'form' | 'preview', focus = false) {
+    root.dataset.view = view;
+    for (const tab of root.querySelectorAll<HTMLButtonElement>('[data-tab]')) {
+      const on = tab.dataset.tab === view;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focus) tab.focus();
+    }
+    if (view === 'preview') drawPreview();
   }
 
   // ---------- Visning af totaler, mangler, dubletter og lister ----------
@@ -240,7 +501,9 @@ export function initInvoiceTool(root: HTMLElement): void {
     const dup = doc.number && isDuplicate(doc.number, usedNumbers(doc.kind, doc.id));
     note('[data-duplicate]', dup ? fmt(t.duplicate, { number: doc.number }) : '');
     toInvoiceButton.hidden = doc.kind !== 'quote';
+    root.querySelector<HTMLElement>('[data-tab="preview"]')!.textContent = doc.kind === 'quote' ? t.tabs.previewQuote : t.tabs.preview;
     renderDocs();
+    schedulePreview();
   }
 
   function renderDocs() {
@@ -284,6 +547,14 @@ export function initInvoiceTool(root: HTMLElement): void {
       ...sorted.map((p) => new Option(`${p.description} – ${formatAmount(p.unitPrice, lang)}`, p.id)),
     );
     productPick.value = '';
+    productList.replaceChildren(
+      ...sorted.map((p) => {
+        const o = document.createElement('option');
+        o.value = p.description;
+        o.label = `${formatAmount(p.unitPrice, lang)} / ${p.unit || '–'}`;
+        return o;
+      }),
+    );
   }
 
   function renderRegister() {
@@ -483,7 +754,7 @@ export function initInvoiceTool(root: HTMLElement): void {
   }
 
   async function onSaveProduct(row: HTMLElement) {
-    const line = doc.lines[[...linesEl.children].indexOf(row)];
+    const line = doc.lines[rowIndex(row)];
     if (!canSaveMore('products', data.products.length)) {
       showLimit('products');
       return;
@@ -507,11 +778,9 @@ export function initInvoiceTool(root: HTMLElement): void {
     if (!p) return;
     const line: Line = { description: p.description, quantity: 1, unit: p.unit, unitPrice: p.unitPrice, discount: 0, vatRate: p.vatRate };
     const last = doc.lines[doc.lines.length - 1];
-    if (last && !last.description && !last.unitPrice) doc.lines[doc.lines.length - 1] = line;
+    if (last && isBlankLine(last)) doc.lines[doc.lines.length - 1] = line;
     else doc.lines.push(line);
-    renderLines();
-    refresh();
-    scheduleSave();
+    structural();
   }
 
   async function onBackupSave() {
@@ -557,7 +826,8 @@ export function initInvoiceTool(root: HTMLElement): void {
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('input', (e) => {
     const target = e.target as HTMLInputElement | HTMLSelectElement;
-    if (target.closest('[data-line]')) return onLineInput(target);
+    if (target.closest('[data-line]')) return onLineInput(target, (e as InputEvent).inputType);
+    if ((target as Element) === sheetInput) return onSheetInput();
     if (target === customerPick || target === productPick) return;
     readDoc();
     refresh();
@@ -565,7 +835,7 @@ export function initInvoiceTool(root: HTMLElement): void {
   });
   form.addEventListener('change', (e) => {
     const target = e.target as HTMLInputElement | HTMLSelectElement;
-    if (target.closest('[data-line]')) return onLineInput(target);
+    if (target.closest('[data-line]')) return onLineInput(target, 'change');
     if (target === customerPick) {
       const c = data.customers.find((x) => x.id === customerPick.value);
       pickedCustomerId = c?.id ?? '';
@@ -583,6 +853,11 @@ export function initInvoiceTool(root: HTMLElement): void {
       productPick.value = '';
       return;
     }
+    if ((target as Element) === sheetInput) return;
+    if (target.name === 'docLang') {
+      readDoc();
+      renderLines();
+    }
     if (target.name === 'kind') {
       readDoc();
       // Nyt nummer i den valgte slags serie.
@@ -596,20 +871,28 @@ export function initInvoiceTool(root: HTMLElement): void {
   root.addEventListener('click', (e) => {
     const target = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!target) return;
+    const row = target.closest<HTMLElement>('[data-line]');
+    if (row && target.closest('.line-menu')) closeMenus();
     if (target.matches('[data-add-line]')) {
-      doc.lines.push(emptyLine());
-      renderLines();
-      linesEl.lastElementChild?.querySelector<HTMLInputElement>('[data-k="description"]')?.focus();
-      refresh();
-      scheduleSave();
-    } else if (target.matches('[data-remove-line]')) {
-      const row = target.closest<HTMLElement>('[data-line]')!;
-      doc.lines.splice([...linesEl.children].indexOf(row), 1);
-      if (!doc.lines.length) doc.lines.push(emptyLine());
-      renderLines();
-      refresh();
-      scheduleSave();
-    } else if (target.matches('[data-save-product]')) void onSaveProduct(target.closest<HTMLElement>('[data-line]')!);
+      ensureTrailingBlank();
+      if (linesEl.children.length !== doc.lines.length) renderLines();
+      focusLine(doc.lines.length - 1);
+    } else if (target.matches('[data-remove-line]') && row) removeLine(rowIndex(row));
+    else if (target.matches('[data-undo-button]')) undoRemove();
+    else if (target.matches('[data-duplicate-line]') && row) {
+      const i = rowIndex(row);
+      doc.lines.splice(i + 1, 0, structuredClone(doc.lines[i]));
+      structural(i + 1);
+    } else if (target.matches('[data-move]') && row) moveLine(rowIndex(row), Number(target.dataset.move));
+    else if (target.matches('[data-more]') && row) setMore(row, !row.classList.contains('more-open'));
+    else if (target.matches('[data-sheet-add]')) onSheetAdd();
+    else if (target.matches('[data-sheet-cancel]')) closeSheet();
+    else if (target.matches('[data-tab]')) setView(target.dataset.tab as 'form' | 'preview');
+    else if (target.matches('[data-preview-open]')) {
+      dialog.showModal();
+      drawDialog();
+    } else if (target.matches('[data-preview-close]')) dialog.close();
+    else if (target.matches('[data-save-product]') && row) void onSaveProduct(row);
     else if (target.matches('[data-save-customer]')) void onSaveCustomer();
     else if (target.matches('[data-pdf]')) void onPdf();
     else if (target.matches('[data-to-invoice]')) void onToInvoice();
@@ -624,9 +907,57 @@ export function initInvoiceTool(root: HTMLElement): void {
       data.settings.logo = '';
       logoInput.value = '';
       renderLogo();
+      schedulePreview();
       void saveSettings();
     }
   });
+
+  // Linjemenuen (⋯): opdatér punkterne, når den åbnes, og luk den ved klik udenfor eller Escape.
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element;
+    const menu = target.closest('.line-menu');
+    closeMenus(menu);
+    if (menu && target.closest('summary')) syncMenu(menu.closest<HTMLElement>('[data-line]')!);
+  });
+  frame.addEventListener('click', () => {
+    dialog.showModal();
+    drawDialog();
+  });
+  linesEl.addEventListener('keydown', (e) => {
+    const target = e.target as HTMLElement;
+    const row = target.closest<HTMLElement>('[data-line]');
+    if (!row) return;
+    if (e.key === 'Escape') {
+      const menu = target.closest<HTMLDetailsElement>('.line-menu[open]');
+      if (menu) {
+        menu.open = false;
+        menu.querySelector('summary')!.focus();
+      }
+      return;
+    }
+    if (e.key !== 'Enter' || e.isComposing || !target.dataset.k) return;
+    const late = ['unitPrice', 'discount', 'vatRate'].includes(target.dataset.k);
+    if (!(e.ctrlKey || e.metaKey || late)) return;
+    e.preventDefault();
+    newLineAfter(rowIndex(row));
+  });
+  // Rækker indsat i en beskrivelse (med tabulator eller flere linjer) åbner "Indsæt fra regneark".
+  linesEl.addEventListener('paste', (e) => {
+    const target = e.target as HTMLElement;
+    const text = e.clipboardData?.getData('text/plain') ?? '';
+    if (target.dataset.k !== 'description' || !/[\t\n]/.test(text.trim())) return;
+    e.preventDefault();
+    sheetEl.open = true;
+    sheetInput.value = text;
+    onSheetInput();
+    sheetInput.focus();
+  });
+  root.addEventListener('keydown', (e) => {
+    const tab = (e.target as HTMLElement).closest<HTMLElement>('[data-tab]');
+    if (!tab || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    setView(tab.dataset.tab === 'form' ? 'preview' : 'form', true);
+  });
+  new ResizeObserver(() => fitPreview()).observe(frame);
 
   settingsEl.addEventListener('input', (e) => {
     const el = e.target as HTMLInputElement;
@@ -639,6 +970,7 @@ export function initInvoiceTool(root: HTMLElement): void {
       const tpl = el.value as Template;
       if (TEMPLATES.includes(tpl) && (FREE_TEMPLATES.includes(tpl) || isPro())) {
         data.settings.template = tpl;
+        schedulePreview();
         void saveSettings();
       }
     }
@@ -649,6 +981,7 @@ export function initInvoiceTool(root: HTMLElement): void {
     if (!hex) return;
     accentInput.value = hex;
     data.settings.accent = hex;
+    schedulePreview();
     void saveSettings();
   });
   logoInput.addEventListener('change', async () => {
@@ -657,6 +990,7 @@ export function initInvoiceTool(root: HTMLElement): void {
     try {
       data.settings.logo = await readImageFile(file);
       renderLogo();
+      schedulePreview();
       await saveSettings();
     } catch {
       logoInput.value = '';

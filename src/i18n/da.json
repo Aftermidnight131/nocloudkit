@@ -883,10 +883,16 @@
           "unitPrice": "Enhedspris ekskl. moms",
           "discount": "Rabat %",
           "vat": "Moms",
-          "amount": "Beløb"
+          "amount": "Beløb",
+          "unitPriceShort": "Pris ekskl. moms",
+          "more": "Mere",
+          "menu": "Handlinger for linje {n}",
+          "duplicate": "Duplikér",
+          "moveUp": "Flyt op",
+          "moveDown": "Flyt ned"
         },
         "addLine": "Tilføj linje",
-        "removeLine": "Fjern linje",
+        "removeLine": "Slet linje",
         "saveProduct": "Gem som produkt",
         "productPick": "Indsæt gemt produkt …",
         "productSaved": "Produktet er gemt.",
@@ -991,6 +997,40 @@
             "modern": "Moderne",
             "compact": "Kompakt"
           }
+        },
+        "keyboardHint": "Tip: Enter i prisfeltet (eller Ctrl+Enter i en linje) giver en ny linje.",
+        "undo": {
+          "removed": "Linje slettet.",
+          "undo": "Fortryd"
+        },
+        "sheet": {
+          "button": "Indsæt fra regneark",
+          "hint": "Kopiér rækker fra Excel eller Google Sheets med kolonnerne beskrivelse, antal, enhed og pris (moms er valgfri), og indsæt dem her. Komma som decimaltegn og punktum som tusindtalsskilletegn forstås.",
+          "label": "Rækker fra regnearket",
+          "summary": "{n} linjer er klar til at blive tilføjet.",
+          "addNone": "Tilføj linjer",
+          "add": "Tilføj {n} linjer",
+          "cancel": "Annullér",
+          "rowError": "Række {row} springes over: {reason}",
+          "errors": {
+            "description": "mangler beskrivelse",
+            "quantity": "ugyldigt antal",
+            "price": "ugyldig pris",
+            "vat": "momsen skal være 25 eller 0"
+          },
+          "added": "{n} linjer er tilføjet."
+        },
+        "preview": {
+          "heading": "Forhåndsvisning",
+          "enlarge": "Forstør forhåndsvisningen",
+          "close": "Luk",
+          "missing": "Mangler: {field}"
+        },
+        "tabs": {
+          "label": "Visning",
+          "form": "Udfyld",
+          "preview": "Vis faktura",
+          "previewQuote": "Vis tilbud"
         }
       }
     },

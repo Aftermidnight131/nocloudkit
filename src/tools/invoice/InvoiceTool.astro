@@ -6,6 +6,7 @@ import type { Lang } from '../../config/routes';
 import { getDict } from '../../i18n';
 import { CURRENCIES, DEFAULT_SETTINGS, FREE_TEMPLATES, TEMPLATES, VAT_RATES } from '../../lib/invoice/model';
 import { FREE_LIMITS } from '../../lib/pro';
+import { UNITS } from '../../lib/invoice/lines';
 
 interface Props {
   lang: Lang;
@@ -19,8 +20,12 @@ const d = DEFAULT_SETTINGS;
 const strings = { ...ui, limits: FREE_LIMITS };
 ---
 
-<div class="tool-grid invoice" data-invoice-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
-  <form class="tool-content" data-form autocomplete="off">
+<div class="tool-grid invoice" data-invoice-tool data-lang={lang} data-strings={JSON.stringify(strings)} data-view="form">
+  <div class="inv-tabs" role="tablist" aria-label={ui.tabs.label}>
+    <button type="button" role="tab" id="inv-tab-form" aria-selected="true" aria-controls="inv-form" data-tab="form">{ui.tabs.form}</button>
+    <button type="button" role="tab" id="inv-tab-preview" aria-selected="false" aria-controls="inv-preview" data-tab="preview" tabindex="-1">{ui.tabs.preview}</button>
+  </div>
+  <form class="tool-content" id="inv-form" data-form autocomplete="off">
     <fieldset>
       <legend>{ui.kindLegend}</legend>
       <div class="seg">
@@ -106,9 +111,25 @@ const strings = { ...ui, limits: FREE_LIMITS };
       </div>
     </fieldset>
 
-    <fieldset>
+    <fieldset class="lines-fieldset">
       <legend>{ui.linesLegend}</legend>
-      <div class="lines" data-lines></div>
+      <div class="lines-wrap">
+        <div class="lines-head" aria-hidden="true">
+          <span>{ui.line.description}</span>
+          <span class="r">{ui.line.quantity}</span>
+          <span>{ui.line.unit}</span>
+          <span class="r">{ui.line.unitPriceShort}</span>
+          <span class="r">{ui.line.discount}</span>
+          <span>{ui.line.vat}</span>
+          <span class="r">{ui.line.amount}</span>
+          <span></span>
+        </div>
+        <div class="lines" data-lines></div>
+      </div>
+      <div class="undo" data-undo role="status" hidden>
+        <span>{ui.undo.removed}</span>
+        <button type="button" class="link-button" data-undo-button>{ui.undo.undo}</button>
+      </div>
       <div class="actions">
         <button type="button" class="btn btn-secondary" data-add-line>{ui.addLine}</button>
         <label class="visually-hidden" for="inv-product-pick">{ui.productPick}</label>
@@ -116,11 +137,37 @@ const strings = { ...ui, limits: FREE_LIMITS };
           <option value="">{ui.productPick}</option>
         </select>
       </div>
+      <p class="saved-note" data-lines-note role="status" hidden></p>
+      <p class="field-hint">{ui.keyboardHint}</p>
+      <details class="sheet" data-sheet>
+        <summary>{ui.sheet.button}</summary>
+        <div class="sheet-body">
+          <p class="field-hint" id="inv-sheet-hint">{ui.sheet.hint}</p>
+          <label for="inv-sheet">{ui.sheet.label}</label>
+          <textarea id="inv-sheet" data-sheet-input rows="4" spellcheck="false" autocomplete="off" aria-describedby="inv-sheet-hint"></textarea>
+          <p class="field-hint" data-sheet-summary role="status"></p>
+          <div class="sheet-preview" data-sheet-preview hidden>
+            <table>
+              <thead>
+                <tr><th>{ui.line.description}</th><th class="r">{ui.line.quantity}</th><th>{ui.line.unit}</th><th class="r">{ui.line.unitPriceShort}</th><th>{ui.line.vat}</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <ul class="sheet-errors" data-sheet-errors></ul>
+          <div class="actions">
+            <button type="button" class="btn" data-sheet-add disabled>{ui.sheet.addNone}</button>
+            <button type="button" class="btn btn-secondary" data-sheet-cancel>{ui.sheet.cancel}</button>
+          </div>
+        </div>
+      </details>
       <p class="saved-note" data-product-note role="status" hidden></p>
       <div class="pro-note" data-limit="products" role="status" hidden>
         <span class="pro-badge">{ui.pro.badge}</span>
         <p></p>
       </div>
+      <datalist id="inv-products" data-product-list></datalist>
+      {(['da', 'en'] as const).map((l) => <datalist id={'inv-units-' + l}>{UNITS[l].map((u) => <option value={u} />)}</datalist>)}
     </fieldset>
 
     <div class="field">
@@ -133,9 +180,9 @@ const strings = { ...ui, limits: FREE_LIMITS };
     <div class="line" data-line>
       <div class="field desc">
         <label>{ui.line.description}</label>
-        <input type="text" data-k="description" autocomplete="off" />
+        <input type="text" data-k="description" list="inv-products" autocomplete="off" />
       </div>
-      <div class="field num">
+      <div class="field qty">
         <label>{ui.line.quantity}</label>
         <input type="text" inputmode="decimal" data-k="quantity" autocomplete="off" />
       </div>
@@ -147,11 +194,11 @@ const strings = { ...ui, limits: FREE_LIMITS };
         <label>{ui.line.unitPrice}</label>
         <input type="text" inputmode="decimal" data-k="unitPrice" autocomplete="off" />
       </div>
-      <div class="field num">
+      <div class="field disc more">
         <label>{ui.line.discount}</label>
         <input type="text" inputmode="decimal" data-k="discount" autocomplete="off" />
       </div>
-      <div class="field num">
+      <div class="field vat more">
         <label>{ui.line.vat}</label>
         <select data-k="vatRate" autocomplete="off">
           {VAT_RATES.map((r) => <option value={r}>{r} %</option>)}
@@ -161,37 +208,50 @@ const strings = { ...ui, limits: FREE_LIMITS };
         <span class="field-label">{ui.line.amount}</span>
         <output data-line-amount></output>
       </div>
-      <div class="line-actions">
-        <button type="button" class="link-button" data-save-product>{ui.saveProduct}</button>
-        <button type="button" class="link-button" data-remove-line>{ui.removeLine}</button>
-      </div>
-      <p class="field-hint warn" data-line-error hidden>{ui.invalidNumber}</p>
+      <button type="button" class="link-button more-toggle" data-more aria-expanded="false">{ui.line.more}</button>
+      <details class="line-menu">
+        <summary data-menu-summary>⋯</summary>
+        <div class="menu">
+          <button type="button" data-save-product>{ui.saveProduct}</button>
+          <button type="button" data-duplicate-line>{ui.line.duplicate}</button>
+          <button type="button" data-move="-1">{ui.line.moveUp}</button>
+          <button type="button" data-move="1">{ui.line.moveDown}</button>
+          <button type="button" data-remove-line>{ui.removeLine}</button>
+        </div>
+      </details>
+      <p class="field-hint warn line-error" data-line-error hidden>{ui.invalidNumber}</p>
     </div>
   </template>
 
-  <section class="tool-preview" aria-label={ui.kindLegend}>
-    <dl class="totals">
-      <div><dt>{ui.totals.net}</dt><dd data-total="net">0,00</dd></div>
-      <div><dt>{ui.totals.vat}</dt><dd data-total="vat">0,00</dd></div>
-      <div class="grand"><dt>{ui.totals.total}</dt><dd data-total="total">0,00</dd></div>
-    </dl>
-    <div class="missing" data-missing hidden>
-      <p>{ui.missingHeading}</p>
-      <ul></ul>
-    </div>
-    <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.incomplete}</p>
-    <div class="export">
-      <button type="button" class="btn" data-pdf disabled>{ui.downloadPdf}</button>
-      <button type="button" class="btn btn-secondary" data-to-invoice hidden>{ui.toInvoice}</button>
-      <div class="export-row">
-        <button type="button" class="btn btn-secondary" data-new="invoice">{ui.newInvoice}</button>
-        <button type="button" class="btn btn-secondary" data-new="quote">{ui.newQuote}</button>
+  <section class="tool-preview" id="inv-preview" aria-label={ui.preview.heading}>
+    <div class="sticky">
+      <div class="doc-frame" data-doc-frame></div>
+      <button type="button" class="link-button enlarge" data-preview-open>{ui.preview.enlarge}</button>
+      <dl class="totals">
+        <div><dt>{ui.totals.net}</dt><dd data-total="net">0,00</dd></div>
+        <div><dt>{ui.totals.vat}</dt><dd data-total="vat">0,00</dd></div>
+        <div class="grand"><dt>{ui.totals.total}</dt><dd data-total="total">0,00</dd></div>
+      </dl>
+      <div class="missing" data-missing hidden>
+        <p>{ui.missingHeading}</p>
+        <ul></ul>
+      </div>
+      <p class="notice notice-neutral" data-status aria-live="polite">{ui.msg.incomplete}</p>
+      <div class="export">
+        <button type="button" class="btn" data-pdf disabled>{ui.downloadPdf}</button>
+        <button type="button" class="btn btn-secondary" data-to-invoice hidden>{ui.toInvoice}</button>
+        <div class="export-row">
+          <button type="button" class="btn btn-secondary" data-new="invoice">{ui.newInvoice}</button>
+          <button type="button" class="btn btn-secondary" data-new="quote">{ui.newQuote}</button>
+        </div>
+      </div>
+      <div class="disclaimer">
+        {text.notes.slice(0, 1).map((p) => <p>{p}</p>)}
       </div>
     </div>
-    <div class="disclaimer">
-      {text.notes.slice(0, 1).map((p) => <p>{p}</p>)}
-    </div>
+  </section>
 
+  <section class="invoice-data" aria-label={ui.dataHeading}>
     <h2 class="side-heading">{ui.dataHeading}</h2>
     <p class="field-hint">{ui.dataNote}</p>
     <p class="notice notice-warn" data-memory-only hidden>{ui.msg.memoryOnly}</p>
@@ -218,6 +278,14 @@ const strings = { ...ui, limits: FREE_LIMITS };
       <p class="field-hint pro-text" data-register-locked hidden>{ui.pro.locked}. {ui.pro.text}</p>
     </div>
   </section>
+
+  <dialog class="preview-dialog" data-preview-dialog aria-label={ui.preview.heading}>
+    <div class="dialog-bar">
+      <strong>{ui.preview.heading}</strong>
+      <button type="button" class="btn btn-secondary" data-preview-close>{ui.preview.close}</button>
+    </div>
+    <div class="dialog-doc" data-dialog-doc></div>
+  </dialog>
 
   <ToolSettings summary={s.summary} data-settings>
     <div class="settings-body">
@@ -368,51 +436,544 @@ const strings = { ...ui, limits: FREE_LIMITS };
     align-items: center;
     gap: var(--space-2);
   }
-  .lines {
-    display: grid;
-    gap: var(--space-3);
-    margin-bottom: var(--space-3);
+  /* ---------- Layout: faner på mobil, forhåndsvisning i højre kolonne fra 900 px ---------- */
+  .invoice {
+    grid-template-areas:
+      'tabs'
+      'content'
+      'preview'
+      'settings'
+      'data';
   }
-  .line {
+  .inv-tabs {
+    grid-area: tabs;
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .inv-tabs button {
+    flex: 1;
+    min-height: 2.75rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .inv-tabs button[aria-selected='true'] {
+    color: var(--accent-contrast);
+    background: var(--accent);
+  }
+  .invoice-data {
+    grid-area: data;
+  }
+  .invoice[data-view='form'] .doc-frame,
+  .invoice[data-view='form'] .enlarge,
+  .invoice[data-view='preview'] .tool-content,
+  .invoice[data-view='preview'] :global(.tool-settings),
+  .invoice[data-view='preview'] .invoice-data {
+    display: none;
+  }
+  @media (min-width: 52rem) and (max-width: 56.2rem) {
+    .invoice {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'tabs'
+        'content'
+        'preview'
+        'settings'
+        'data';
+    }
+  }
+  @media (min-width: 56.25rem) {
+    .invoice {
+      grid-template-columns: minmax(0, 1fr) clamp(17rem, 25vw, 22rem);
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'content preview'
+        'settings preview'
+        'data preview';
+      padding: var(--space-4);
+    }
+    .inv-tabs {
+      display: none;
+    }
+    .invoice[data-view] .doc-frame,
+    .invoice[data-view] .enlarge {
+      display: block;
+    }
+    .invoice[data-view] .tool-content {
+      display: grid;
+    }
+    .invoice[data-view] :global(.tool-settings),
+    .invoice[data-view] .invoice-data {
+      display: block;
+    }
+    .invoice .tool-preview {
+      align-self: stretch;
+    }
+    .sticky {
+      position: sticky;
+      top: var(--space-3);
+      max-height: calc(100vh - 2 * var(--space-3));
+      overflow-y: auto;
+    }
+    .doc-frame {
+      width: min(100%, calc((100vh - 21rem) * 0.7071));
+      min-width: 12rem;
+    }
+  }
+
+  /* ---------- Forhåndsvisning (elementerne laves af preview.ts, derfor :global) ---------- */
+  .doc-frame {
+    position: relative;
+    margin: 0 auto var(--space-1);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+    cursor: zoom-in;
+  }
+  .enlarge {
+    display: block;
+    margin: 0 auto var(--space-2);
+  }
+  .doc-frame :global(.ip-doc),
+  .dialog-doc :global(.ip-doc) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+  }
+  .dialog-doc :global(.dialog-page) {
+    position: relative;
+    margin: 0 auto;
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.2);
+  }
+  :global(.ip-doc) {
+    box-sizing: border-box;
+    width: 595px;
+    min-height: 842px;
+    padding: 50px 50px 30px;
+    display: flex;
+    flex-direction: column;
+    font: 9.5px/1.45 Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    background: #fff;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  :global(.ip-doc.ip-compact) {
+    font-size: 8.5px;
+  }
+  :global(.ip-head) {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-height: 60px;
+    margin-bottom: 12px;
+  }
+  :global(.ip-classic .ip-head) {
+    border-bottom: 1.5px solid var(--ip-accent);
+    padding-bottom: 8px;
+  }
+  :global(.ip-modern .ip-head) {
+    margin: -50px -50px 20px;
+    padding: 26px 50px 0;
+    min-height: 92px;
+    color: #fff;
+    background: var(--ip-accent);
+  }
+  :global(.ip-logo) {
+    max-width: 150px;
+    max-height: 55px;
+    object-fit: contain;
+    background: #fff;
+  }
+  :global(.ip-seller-name) {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  :global(.ip-title) {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ip-accent);
+  }
+  :global(.ip-minimal .ip-title) {
+    color: #1a1a1a;
+  }
+  :global(.ip-modern .ip-title) {
+    color: #fff;
+  }
+  :global(.ip-compact .ip-title) {
+    font-size: 18px;
+  }
+  :global(.ip-parties) {
     display: grid;
-    gap: var(--space-2);
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    padding-bottom: var(--space-3);
+    grid-template-columns: 190px 1fr auto;
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+  :global(.ip-label),
+  :global(.ip-meta dt) {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: #616161;
+  }
+  :global(.ip-meta dt) {
+    font-weight: 400;
+  }
+  :global(.ip-strong) {
+    font-weight: 700;
+  }
+  :global(.ip-meta) {
+    margin: 0;
+    display: grid;
+    align-content: start;
+  }
+  :global(.ip-meta div),
+  :global(.ip-totals div) {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  :global(.ip-meta dd),
+  :global(.ip-totals dd) {
+    margin: 0;
+    text-align: right;
+  }
+  :global(.ip-lines) {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.ip-lines th) {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: #616161;
+    text-align: left;
+    padding: 3px 4px;
+    border-bottom: 0.5px solid #ccc;
+  }
+  :global(.ip-classic .ip-lines th),
+  :global(.ip-modern .ip-lines th) {
+    color: #fff;
+    background: var(--ip-accent);
+  }
+  :global(.ip-lines td) {
+    padding: 2px 4px;
+    vertical-align: top;
+    border-bottom: 0.3px solid #ccc;
+  }
+  :global(.ip-lines .ip-num) {
+    text-align: right;
+    white-space: nowrap;
+  }
+  :global(.ip-lines .ip-desc) {
+    width: 45%;
+  }
+  :global(.ip-totals) {
+    margin: 10px 0 0 auto;
+    width: 260px;
+  }
+  :global(.ip-totals .ip-grand) {
+    font-weight: 700;
+    border-top: 1px solid var(--ip-accent);
+    padding-top: 2px;
+    margin-top: 2px;
+  }
+  :global(.ip-minimal .ip-totals .ip-grand) {
+    border-color: #1a1a1a;
+  }
+  :global(.ip-exempt) {
+    margin: 4px 0 0;
+    text-align: right;
+    font-size: 0.85em;
+    color: #616161;
+  }
+  :global(.ip-pay) {
+    margin-top: 18px;
+  }
+  :global(.ip-note) {
+    margin: 10px 0 0;
+    white-space: pre-line;
+  }
+  :global(.ip-footer) {
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 0.3px solid #ccc;
+    font-size: 7.5px;
+    color: #616161;
+  }
+  :global(.ip-missing) {
+    display: block;
+    margin: 2px 0;
+    padding: 1px 4px;
+    border: 1px dashed #b45309;
+    border-radius: 2px;
+    color: #92400e;
+    background: #fffbeb;
+    font-weight: 400;
+  }
+  .preview-dialog {
+    width: min(100vw - 1rem, 60rem);
+    max-height: calc(100vh - 1rem);
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--text);
+    background: var(--surface);
+  }
+  .preview-dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+  .dialog-bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
   }
-  .line .desc {
-    grid-column: 1 / -1;
+  .dialog-doc {
+    overflow: auto;
+    padding: var(--space-3);
+    background: var(--bg);
   }
-  .line .unit,
-  .line .price {
-    grid-column: span 2;
+
+  /* ---------- Linjer: kompakte kort; én række pr. linje, når der er plads ved siden af forhåndsvisningen (fra 1024 px).
+     Ikke container query: Chrome regner højden af en size-container forkert (0), når en datalist inden i den får indhold. */
+  .lines-head {
+    display: none;
   }
-  .line .num {
-    grid-column: span 2;
+  .lines {
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .line {
+    position: relative;
+    display: grid;
+    gap: var(--space-1) var(--space-2);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.3fr) auto;
+    grid-template-areas:
+      'desc desc desc menu'
+      'qty unit price price'
+      'disc vat vat vat'
+      'more more amount amount'
+      'err err err err';
+    padding: var(--space-2) 0 var(--space-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .line .desc { grid-area: desc; }
+  .line .qty { grid-area: qty; }
+  .line .unit { grid-area: unit; }
+  .line .price { grid-area: price; }
+  .line .disc { grid-area: disc; }
+  .line .vat { grid-area: vat; }
+  .line .amount { grid-area: amount; }
+  .line .more-toggle { grid-area: more; justify-self: start; margin: 0; }
+  .line .line-menu { grid-area: menu; align-self: end; }
+  .line .line-error { grid-area: err; }
+  .line .field label,
+  .line .field .field-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .line:not(.more-open) .more {
+    display: none;
   }
   .line .amount {
-    grid-column: span 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: var(--space-2);
+    align-self: center;
+  }
+  .actions select {
+    width: auto;
+    flex: 1 1 14rem;
   }
   .line output {
     font-variant-numeric: tabular-nums;
     font-weight: 600;
-    padding-top: 0.6rem;
   }
-  .line-actions {
-    grid-column: 1 / -1;
+  .line .qty input,
+  .line .price input,
+  .line .disc input {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .line-menu summary {
+    list-style: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.25rem;
+    line-height: 1;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .line-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .line-menu summary:hover,
+  .line-menu[open] summary {
+    background: var(--bg);
+  }
+  .line-menu .menu {
+    position: absolute;
+    right: 0;
+    z-index: 5;
+    display: grid;
+    min-width: 12rem;
+    padding: var(--space-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+  }
+  .line-menu .menu button {
+    min-height: 2.5rem;
+    padding: 0 var(--space-2);
+    font: inherit;
+    text-align: left;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .line-menu .menu button:hover,
+  .line-menu .menu button:focus-visible {
+    background: var(--bg);
+  }
+  .line-menu .menu button:disabled {
+    color: var(--muted);
+    cursor: default;
+  }
+  @media (min-width: 64rem) {
+    .lines-head,
+    .line {
+      display: grid;
+      grid-template-columns: minmax(8rem, 1fr) 3.75rem 4.5rem 6rem 3.5rem 4.75rem 5.75rem 2.75rem;
+      grid-template-areas: 'desc qty unit price disc vat amount menu' 'err err err err err err err err';
+      gap: 0 var(--space-1);
+      align-items: center;
+    }
+    .lines-head {
+      padding-bottom: var(--space-1);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .lines-head .r {
+      text-align: right;
+    }
+    .lines {
+      gap: 0;
+    }
+    .line {
+      padding: var(--space-1) 0;
+    }
+    .line .field label,
+    .line .field .field-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    .line .more,
+    .line:not(.more-open) .more {
+      display: grid;
+    }
+    .line .more-toggle {
+      display: none;
+    }
+    .line input,
+    .line select {
+      padding: 0.4rem 0.45rem;
+      min-height: 2.5rem;
+    }
+    .line .line-menu {
+      align-self: center;
+    }
+    .line .amount {
+      padding-right: var(--space-1);
+    }
+  }
+  .undo {
     display: flex;
-    gap: var(--space-3);
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius);
+    color: var(--bg);
+    background: var(--text);
+    font-size: 0.875rem;
   }
-  .line-actions .link-button {
+  .undo[hidden] {
+    display: none;
+  }
+  .undo .link-button {
     margin: 0;
+    color: inherit;
+    font-weight: 700;
   }
-  @media (min-width: 40rem) {
-    .line .desc {
-      grid-column: span 6;
-    }
-    .line .num {
-      grid-column: span 1;
-    }
+  .sheet {
+    margin-top: var(--space-2);
+  }
+  .sheet > summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+  }
+  .sheet-body {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .sheet-preview {
+    overflow-x: auto;
+    font-size: 0.875rem;
+  }
+  .sheet-preview table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .sheet-preview th,
+  .sheet-preview td {
+    padding: 0.25rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .sheet-preview .r {
+    text-align: right;
+  }
+  .sheet-errors {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.875rem;
+    color: var(--warn-text);
+  }
+  .sheet-errors:empty {
+    display: none;
   }
   .warn {
     color: var(--warn-text);

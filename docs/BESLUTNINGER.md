@@ -144,3 +144,7 @@
 | 2026-10-27 | Ordlister gemmes i samme lager og backup som klasserne (`kind: 'list'`, egen "sidst valgt"); klassevælgeren har en liste-variant | Spec K3: "samme lager og backup som Mine klasser" |
 | 2026-10-27 | PDF-skriveren fik stiplede linjer og rammer; bankoplader og ord-bingo bruger den (tekst kan udtrækkes); tekst i felter gøres mindre, til den passer | Ingen nye afhængigheder |
 | 2026-10-27 | `random.ts` henter crypto-tal i portioner af 256 (testkilden bruges stadig ét tal ad gangen) | 10.000 plader tog 3,3 s med ét kald pr. tal |
+| 2026-11-23 | Faktura: PDF og forhåndsvisning bygges af samme layoutdata (`src/lib/invoice/layout.ts`); forhåndsvisningen er HTML (ingen iframe/blob), én lang A4-bred side, og en test sammenligner dens ord med PDF'ens | Besked 022 |
+| 2026-11-23 | Faktura-linjer: én række pr. linje fra 1024 px (ikke 900): ved 900–1023 px er der ikke plads til 8 kolonner ved siden af forhåndsvisningen, så der vises kompakte kort. Media query i stedet for container query (Chrome-fejl: højden blev 0, når en datalist i containeren fik indhold) | Besked 022; spørgsmål til Jakob i rapporten |
+| 2026-11-23 | Faktura: der står altid en tom linje nederst (tæller ikke med); Enter i pris/rabat/moms eller Ctrl+Enter giver ny linje; nye linjer arver enhed og moms; slet kan fortrydes i 8 s | Besked 022 |
+| 2026-11-23 | Faktura: "Dine data" og "Dine dokumenter" står under indstillingerne, så den sticky forhåndsvisning i højre kolonne ikke dækker dem | Besked 022 |

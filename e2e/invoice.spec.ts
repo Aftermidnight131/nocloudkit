@@ -1,62 +1,7 @@
 import { type Page } from '@playwright/test';
 import { TEST_BUILD_URL, expect, test } from './fixtures';
-import da from '../src/i18n/da.json' with { type: 'json' };
 import { downloadVia, readDownload } from './helpers';
-
-const PATH = '/da/faktura-generator/';
-const ui = da.tools.invoice.ui;
-const status = (page: Page) => page.locator('[data-status]');
-const pdfButton = (page: Page) => page.getByRole('button', { name: ui.downloadPdf });
-
-async function ready(page: Page) {
-  await expect(page.locator('[data-invoice-tool]')).toHaveAttribute('data-ready', 'true');
-}
-
-async function openSettings(page: Page) {
-  const settings = page.locator('[data-settings]');
-  if (!(await settings.evaluate((el: HTMLDetailsElement) => el.open))) await settings.locator('summary').click();
-}
-
-async function fillSeller(page: Page) {
-  await openSettings(page);
-  await page.locator('#inv-seller-name').fill('Sørensens Blomster ApS');
-  await page.locator('#inv-seller-address').fill('Nørregade 12\n8000 Aarhus C');
-  await page.locator('#inv-seller-cvr').fill('12345678');
-  await page.locator('#inv-reg').fill('1234');
-  await page.locator('#inv-account').fill('0001234567');
-}
-
-async function fillCustomer(page: Page, name = 'Café Ærø & Co') {
-  await page.locator('#inv-customer-name').fill(name);
-  await page.locator('#inv-customer-address').fill('Østergade 1\n1100 København K');
-}
-
-async function fillLine(page: Page, i: number, l: { description: string; quantity?: string; unitPrice: string; discount?: string; vat?: '25' | '0' }) {
-  await page.locator(`#inv-line-${i}-description`).fill(l.description);
-  await page.locator(`#inv-line-${i}-quantity`).fill(l.quantity ?? '1');
-  await page.locator(`#inv-line-${i}-unitPrice`).fill(l.unitPrice);
-  if (l.discount) await page.locator(`#inv-line-${i}-discount`).fill(l.discount);
-  if (l.vat) await page.locator(`#inv-line-${i}-vatRate`).selectOption(l.vat);
-}
-
-async function completeInvoice(page: Page) {
-  await fillSeller(page);
-  await fillCustomer(page);
-  await fillLine(page, 0, { description: 'Brudebuket med æøå', quantity: '2', unitPrice: '450,00', discount: '10' });
-  await page.getByRole('button', { name: ui.addLine }).click();
-  await fillLine(page, 1, { description: 'Levering', unitPrice: '99,50', vat: '0' });
-}
-
-async function pdfText(bytes: Buffer): Promise<string> {
-  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
-  const pdf = await pdfjs.getDocument({ data: new Uint8Array(bytes), isEvalSupported: false, standardFontDataUrl: 'node_modules/pdfjs-dist/standard_fonts/' }).promise;
-  const out: string[] = [];
-  for (let i = 1; i <= pdf.numPages; i++) {
-    const content = await (await pdf.getPage(i)).getTextContent();
-    out.push(content.items.map((it) => ('str' in it ? it.str : '')).join('\n'));
-  }
-  return out.join('\n');
-}
+import { PATH, completeInvoice, fillCustomer, fillLine, fillSeller, lineAction, lineRow, openSettings, pdfButton, pdfText, ready, status, ui } from './invoice-helpers';
 
 /** Slår Pro-salget til via testkrogen (kun i testbyggeriet), før siden indlæses; `pro` svarer til en købt licens. */
 const withSale = (page: Page, pro: boolean) =>
@@ -80,7 +25,7 @@ test.describe('Faktura og tilbud', () => {
 
   test('moms og totaler: rabat, linjer med og uden moms', async ({ page }) => {
     await completeInvoice(page);
-    await expect(page.locator('#inv-line-0-description').locator('xpath=ancestor::*[@data-line]').locator('output')).toHaveText('810,00');
+    await expect(lineRow(page, 0).locator('output')).toHaveText('810,00');
     await expect(page.locator('[data-total="net"]')).toHaveText('909,50 DKK');
     await expect(page.locator('[data-total="vat"]')).toHaveText('202,50 DKK');
     await expect(page.locator('[data-total="total"]')).toHaveText('1.112,00 DKK');
@@ -170,7 +115,7 @@ test.describe('Faktura og tilbud', () => {
     for (let i = 0; i < 7; i++) {
       if (i > 0) await page.getByRole('button', { name: ui.addLine }).click();
       await fillLine(page, i, { description: `Produkt ${i + 1}`, unitPrice: '100' });
-      await page.locator(`#inv-line-${i}-description`).locator('xpath=ancestor::*[@data-line]').getByRole('button', { name: ui.saveProduct }).click();
+      await lineAction(page, i, ui.saveProduct);
     }
     await expect(page.locator('[data-product-pick] option')).toHaveCount(8); // "Indsæt …" + 7
     await expect(page.locator('[data-limit]')).toHaveCount(2);
@@ -186,7 +131,7 @@ test.describe('Faktura og tilbud', () => {
 
   test('gemt produkt indsættes som linje', async ({ page }) => {
     await fillLine(page, 0, { description: 'Timepris', unitPrice: '650' });
-    await page.getByRole('button', { name: ui.saveProduct }).click();
+    await lineAction(page, 0, ui.saveProduct);
     await page.getByRole('button', { name: ui.addLine }).click();
     await page.locator('[data-product-pick]').selectOption({ label: 'Timepris – 650,00' });
     await expect(page.locator('#inv-line-1-description')).toHaveValue('Timepris');
@@ -246,7 +191,7 @@ test.describe('Faktura og tilbud med aktivt Pro-salg (testbyggeri)', () => {
       for (let i = 0; i < 6; i++) {
         if (i > 0) await page.getByRole('button', { name: ui.addLine }).click();
         await fillLine(page, i, { description: `Produkt ${i + 1}`, unitPrice: '100' });
-        await page.locator(`#inv-line-${i}-description`).locator('xpath=ancestor::*[@data-line]').getByRole('button', { name: ui.saveProduct }).click();
+        await lineAction(page, i, ui.saveProduct);
       }
       await expect(page.locator('[data-limit="products"]')).toBeVisible();
       await expect(page.locator('[data-product-pick] option')).toHaveCount(6); // "Indsæt …" + 5

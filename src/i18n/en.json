@@ -883,10 +883,16 @@
           "unitPrice": "Unit price excl. VAT",
           "discount": "Discount %",
           "vat": "VAT",
-          "amount": "Amount"
+          "amount": "Amount",
+          "unitPriceShort": "Price excl. VAT",
+          "more": "More",
+          "menu": "Actions for line {n}",
+          "duplicate": "Duplicate",
+          "moveUp": "Move up",
+          "moveDown": "Move down"
         },
         "addLine": "Add line",
-        "removeLine": "Remove line",
+        "removeLine": "Delete line",
         "saveProduct": "Save as product",
         "productPick": "Insert saved product …",
         "productSaved": "Product saved.",
@@ -991,6 +997,40 @@
             "modern": "Modern",
             "compact": "Compact"
           }
+        },
+        "keyboardHint": "Tip: Enter in the price field (or Ctrl+Enter in a line) adds a new line.",
+        "undo": {
+          "removed": "Line deleted.",
+          "undo": "Undo"
+        },
+        "sheet": {
+          "button": "Paste from spreadsheet",
+          "hint": "Copy rows from Excel or Google Sheets with the columns description, quantity, unit and price (VAT is optional), and paste them here. Both 1,234.50 and 1.234,50 are understood.",
+          "label": "Rows from the spreadsheet",
+          "summary": "{n} lines are ready to be added.",
+          "addNone": "Add lines",
+          "add": "Add {n} lines",
+          "cancel": "Cancel",
+          "rowError": "Row {row} is skipped: {reason}",
+          "errors": {
+            "description": "missing description",
+            "quantity": "invalid quantity",
+            "price": "invalid price",
+            "vat": "VAT must be 25 or 0"
+          },
+          "added": "{n} lines added."
+        },
+        "preview": {
+          "heading": "Preview",
+          "enlarge": "Enlarge preview",
+          "close": "Close",
+          "missing": "Missing: {field}"
+        },
+        "tabs": {
+          "label": "View",
+          "form": "Fill in",
+          "preview": "Show invoice",
+          "previewQuote": "Show quote"
         }
       }
     },

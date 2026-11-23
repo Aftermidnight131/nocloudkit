@@ -18,6 +18,8 @@ import { isDuplicate, nextNumber } from '../../src/lib/invoice/numbering';
 import { missingFields } from '../../src/lib/invoice/validate';
 import { BackupError, buildBackup, parseBackup, registerCsv, type InvoiceData } from '../../src/lib/invoice/backup';
 import { buildInvoicePdf, pdfFileName } from '../../src/lib/invoice/pdf';
+import { buildLayout } from '../../src/lib/invoice/layout';
+import { nextLine, parseSheet, splitSheet } from '../../src/lib/invoice/lines';
 import { textWidth, wrapText } from '../../src/lib/pdf-text';
 import { FREE_LIMITS, PRO_SALE_ACTIVE, canSaveMore, isPro, isSaleActive, setProForTests } from '../../src/lib/pro';
 
@@ -278,5 +280,60 @@ describe('PDF', { timeout: 30_000 }, () => {
     expect(textWidth('æ', 10)).toBeCloseTo(8.89);
     expect(wrapText('en to tre fire', textWidth('en to', 10), 10)).toEqual(['en to', 'tre', 'fire']);
     expect(wrapText('a\nb', 100, 10)).toEqual(['a', 'b']);
+  });
+});
+
+describe('PDF med mange linjer', { timeout: 30_000 }, () => {
+  it('100 linjer bryder over flere sider med gentagne kolonneoverskrifter; totaler kun på sidste side', async () => {
+    const d = doc({ lines: Array.from({ length: 100 }, (_, i) => line({ description: `Vare nummer ${i + 1} med en lidt længere beskrivelse`, unitPrice: 1000 })) });
+    const pages = await pdfText(await buildInvoicePdf(d, settings, null));
+    expect(pages.length).toBeGreaterThanOrEqual(3);
+    for (const [i, p] of pages.entries()) {
+      expect(p, `side ${i + 1}`).toContain('Beskrivelse');
+      expect(p).toContain(`Side ${i + 1}/${pages.length}`);
+    }
+    const last = pages.length - 1;
+    for (const [i, p] of pages.entries()) expect(p.includes('I alt DKK'), `side ${i + 1}`).toBe(i === last);
+    expect(pages[last]).toContain('1.250,00');
+    // Alle 100 linjer kommer med, i rækkefølge.
+    const all = pages.join('\n');
+    expect(all.indexOf('Vare nummer 1 ')).toBeLessThan(all.indexOf('Vare nummer 100 '));
+    for (const n of [1, 37, 100]) expect(all).toContain(`Vare nummer ${n} `);
+  });
+});
+
+describe('linjer: standardværdier og indsætning fra regneark', () => {
+  it('ny linje: antal 1, enhed og moms som forrige, ellers stk./pcs og 25 %', () => {
+    expect(nextLine(undefined, 'da')).toMatchObject({ quantity: 1, unit: 'stk.', vatRate: 25, description: '', unitPrice: 0 });
+    expect(nextLine(undefined, 'en').unit).toBe('pcs');
+    expect(nextLine(line({ unit: 'palle', vatRate: 0 }), 'da')).toMatchObject({ unit: 'palle', vatRate: 0, quantity: 1 });
+    expect(nextLine(line({ unit: ' ' }), 'da').unit).toBe('stk.');
+  });
+
+  it('forstår danske og engelske decimaler, overskrifter, moms og fejl', () => {
+    const rows = parseSheet('Beskrivelse\tAntal\tEnhed\tPris\nSpær 45x195\t3\tstk.\t1.234,50\nLim\t2,5\tpk.\t89,95\t0 %\nKabel\t1.5\tm\t1,234.50\n\tx\nPalle\t-1\t\t10\nMuffe\t1\t\tabc\nFragt\t1\t\t50\t12', 'da');
+    expect(rows.map((r) => r.error)).toEqual(['', '', '', 'description', 'quantity', 'price', 'vat']);
+    expect(rows[0].line).toMatchObject({ description: 'Spær 45x195', quantity: 3, unit: 'stk.', unitPrice: 123450, vatRate: 25 });
+    expect(rows[1].line).toMatchObject({ quantity: 2.5, unit: 'pk.', unitPrice: 8995, vatRate: 0 });
+    // Tom enhed og moms arves fra forrige gyldige række.
+    expect(rows[2].line).toMatchObject({ quantity: 1.5, unit: 'm', unitPrice: 123450, vatRate: 0 });
+    expect(rows[0].row).toBe(2);
+  });
+
+  it('celler i anførselstegn med linjeskift og tomme rækker (som Excel kopierer dem)', () => {
+    expect(splitSheet('"Spær, ""lang""\nmed note"\t2\r\n\r\nLim\t1\r\n')).toEqual([
+      ['Spær, "lang"\nmed note', '2'],
+      ['Lim', '1'],
+    ]);
+  });
+});
+
+describe('fælles layout for PDF og forhåndsvisning', () => {
+  it('springer tomme linjer over og formaterer på dokumentets sprog', () => {
+    const lay = buildLayout(doc({ lang: 'en', currency: 'EUR', lines: [...doc().lines, line({ description: '', unitPrice: 0 })] }), settings);
+    expect(lay.rows).toHaveLength(2);
+    expect(lay.rows[0]).toMatchObject({ quantity: '2', unitPrice: '450.00', discount: '10 %', vat: '25 %', amount: '810.00' });
+    expect(lay.totals.at(-1)).toEqual({ label: 'Total EUR', value: '1,112.00', bold: true });
+    expect(lay.title).toBe('Invoice');
   });
 });
