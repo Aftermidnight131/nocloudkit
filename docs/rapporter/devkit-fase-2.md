@@ -34,11 +34,11 @@ Mobil-performance svinger på udviklingsmaskinen (en tidligere kørsel gav JWT 7
 
 ## CI
 - #27 (21e76c1) **rød**: fremskridtstesten (sorteringen blev færdig før 1 s på CI) og et kapløb med det asynkrone JWT-eksempel i Firefox → acef569 (testen viser fremskridt med det samme) og synkront eksempel i D2-commit'en.
-- D2: se "CI for D2" nederst.
+- D2: #28 (1530d52) grøn – se nederst.
 
 ## Åbne spørgsmål
 1. Alle fem hash-algoritmer er valgt som standard; en fil på 1 GB tager så ca. 30 s. Skal kun SHA-256 være valgt som standard?
 2. Unix-tid: tal under 10^11 læses som sekunder – millisekund-tidsstempler fra før marts 1973 skal vælges manuelt. OK?
 
 ## CI for D2
-Afventer.
+- #28 (1530d52, D2 – dækker også 21e76c1 og acef569) **grøn**.
