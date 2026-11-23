@@ -29,6 +29,13 @@ test.describe('Indtastningsfelter har samme stil som tekstfelterne', () => {
           if (el instanceof HTMLInputElement && skip.has(el.type)) continue;
           const box = el.getBoundingClientRect();
           if (!box.width || !box.height || el.closest('.visually-hidden')) continue;
+          // DevKit-editoren: feltet er en del af en ramme med linjenumre; rammen har kanten (se DevEditor.astro).
+          if (el.matches('[data-ed-text]')) {
+            const frame = getComputedStyle(el.closest('.ed-body')!);
+            const d = keys.filter((k) => k !== 'backgroundColor' && frame[k] !== want[k]).map((k) => `ramme ${k}=${frame[k]} (forventet ${want[k]})`);
+            if (d.length) out.push(`textarea#${el.id}: ${d.join(', ')}`);
+            continue;
+          }
           const s = getComputedStyle(el);
           // Rullelister: WebKits iPhone-emulering melder kant 0 for en <select> med et valgt <option>, selv om den tegnes
           // med kant (set på skærmbillede). Derfor tjekkes, at vores egen stil er i brug: ingen indbygget stil og egen pil.
@@ -64,6 +71,10 @@ const MAIN: Record<string, { both: string; desktop?: string }> = {
   'random-number': { both: '[data-draw]' },
   bingo: { both: '[data-form] [data-pdf]' },
   'word-bingo': { both: '#wb-words' },
+  // DevKit: feltet, man indsætter i; på desktop også resultatet ved siden af.
+  json: { both: '#json-input', desktop: '#json-output' },
+  base64: { both: '#b64-input', desktop: '#b64-output' },
+  jwt: { both: '#jwt-input', desktop: '[data-status]' },
 };
 
 for (const viewport of [

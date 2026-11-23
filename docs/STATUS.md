@@ -2,17 +2,18 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-11-23 af Claude Code (STOP efter besked 022 og 023)
+**Sidst opdateret:** 2026-11-23 af Claude Code (STOP efter DevKit D1, besked 024)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
-- **Seneste arbejde (besked 022 og 023):** fakturaen har live forhåndsvisning (samme layoutdata som PDF'en) og hurtig linjeindtastning (tabel fra 1024 px, tastatur, regneark, fortryd); gennemgangens fejl (feltstil, mobil-rækkefølge, navnehjul) er rettet med tests på tværs af alle værktøjer, og hurtige gevinster er lavet i signatur, faktura, vCard, stregkoder (ITF-14), tilfældigt tal og timer (`docs/rapporter/faktura-ux.md`, `docs/rapporter/gennemgang-1.md`). De større funktioner fra gennemgangens afsnit B venter på en ny besked.
-- **ClassKit:** første version færdig med 7 værktøjer (`docs/rapporter/classkit-fase-1.md` … `classkit-fase-3.md`). Næste suite efter planen: DevKit (`docs/specs/devkit-spec.md`).
+- **Seneste arbejde (besked 024):** svarene på 022/023 er udført (genvej "Gå til resultatet", ITF-14 i 62,5 %, SVG-note), og DevKit fase D1 er færdig: suite-side, fælles editor og Web Worker, JSON-formatering, Base64 og JWT-dekoder (`docs/rapporter/devkit-fase-1.md`). Før det: faktura-UX og gennemgangen (`faktura-ux.md`, `gennemgang-1.md`).
+- **ClassKit:** første version færdig med 7 værktøjer (`docs/rapporter/classkit-fase-1.md` … `classkit-fase-3.md`). 
+- **DevKit:** D1 færdig (JSON, Base64, JWT). D2 venter på "fortsæt": hash, UUID/ULID, Unix-tid, finpudsning af tekster/FAQ, Lighthouse ≥ 90 (`docs/specs/devkit-spec.md`).
 - **Synligt på sitet:** kun færdige værktøjer og suiter med mindst ét færdigt værktøj (besked 018).
 - **Web & Biz:** første version færdig med 7 værktøjer (v1 + faktura og tilbud); venter kun på domænet (5B, `docs/LANCERING.md`). Pro er ikke til salg (`PRO_SALE_ACTIVE = false`): ingen grænser, ingen Pro-funktioner vises. V2 fase 2–4 venter, til der er trafik.
 - **Offline:** kun skallen precaches; et værktøj gemmes, første gang det åbnes, og ellers vises offline-siden (besked 017).
-- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI: #16–#20 blev annulleret (nyere push overtog), #21 (4ce761c) var rød men er overhalet, og #22 for 9434de2 (ClassKit K3) er grøn og dækker alle commits til og med K3. CI for a26e3e3 (022/023) var rød: 9 fejl i fakturaen, kun på CI ("Hent PDF" ved 805 px med Linux-skrifter, Firefox ignorerer udklipsdata i syntetisk paste, WebKit-tidsmåling 636 ms). Rettet i næste commit; CI afventer. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
-- **Venter på Jakob (STOP efter besked 023):** CI-resultatet for CI-rettelsen efter a26e3e3, svar på spørgsmålene i `docs/rapporter/faktura-ux.md` og `gennemgang-1.md`, test af vCard-testfilerne (`docs/test-filer/vcard/`), print af bankoplader/ord-bingo og ITF-14 i 100 %, ClassKit på smartboard, fakturaen med rigtige data, pages.dev-adressen og domænekøbet.
+- **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI: #16–#20 blev annulleret (nyere push overtog), #21 (4ce761c) var rød men er overhalet, og #22 for 9434de2 (ClassKit K3) er grøn og dækker alle commits til og med K3. #23 (a26e3e3, 022/023) var rød (kun CI-forskelle); #24 (0e0c2f3) med rettelsen er grøn. CI læses nu med `gh` (CLAUDE.md). CI for D1: se `docs/rapporter/devkit-fase-1.md`. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
+- **Venter på Jakob (STOP efter DevKit D1):** "fortsæt" til D2, svar på spørgsmålene i `docs/rapporter/devkit-fase-1.md`, test af vCard-testfilerne, print af bankoplader/ord-bingo og ITF-14, ClassKit på smartboard, fakturaen med rigtige data, pages.dev-adressen og domænekøbet.
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -42,6 +43,8 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 | 2026-10-27 | ClassKit K3: bankoplader (90/75) med PDF, opråber og pladetjek; ord-bingo med PDF, opråberliste og gemte ordlister | Vitest 189/189, Playwright 941 ✓ (2 enkeltstående timeouts i favicon og QR, bestået ved genkørsel); Lighthouse 100 på alle 32 ClassKit-målinger |
 | 2026-11-23 | Besked 022: faktura-forhåndsvisning (fælles layout med PDF, sticky/faner), linjer som tabelrækker, ⋯-menu, fortryd, tastatur, enheds-/produktforslag og indsætning fra regneark | Vitest 26/26 (faktura), invoice-specs 112 ✓ (Chromium + WebKit); Lighthouse faktura ≥ 92 |
 | 2026-11-23 | Besked 023: feltstil, mobil-rækkefølge, navnehjul, hovedhandling-test; signatur som tekst, faktura (dine oplysninger, MobilePay, Del PDF), kompakt vCard-QR, ITF-14 og tekst over stregkoden, træk ét ad gangen, timer-overtid | Vitest 203/203, Playwright 1.187 ✓ i fuld kørsel (79 sprunget over); 6 forbigående (5 WebKit "Target page closed", 1 CSV-tidsmåling under belastning) bestod ved genkørsel |
+| 2026-11-23 | Besked 024: "Gå til resultatet ↓" i QR, vCard og stregkoder; ITF-14 i 62,5 %; note om skrifttype ved SVG | Berørte specs grønne |
+| 2026-11-23 | DevKit D1: suite, fælles editor og Worker, JSON-formatering/validering, Base64, JWT-dekoder med WebCrypto-verifikation | Vitest 239/239, Playwright 1.354 ✓ (7 fejl bestod ved genkørsel; menu-test rettet) |
 
 ## Åbne spørgsmål til Jakob
 1. Telefontest af QR, vCard (.vcf + QR) og stregkoder: importér `.vcf`, scan vCard-QR, scan EAN-13 og Code 128. Prøv også "Kopiér billede" i Safari på iPhone/Mac.
@@ -65,12 +68,14 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 19. ~~Timerens forvalg~~ Starter nu uret med det samme (besked 020).
 20. vCard: test `docs/test-filer/vcard/` (med og uden `CHARSET=UTF-8`) i Outlook, iPhone, Android og Google Kontakter.
 21. Print en side bankoplader og en side ord-bingo i 100 % (skærelinjer, læsbarhed, lange ord).
-22. ~~CI-resultat for pushet med besked 022/023~~ rødt for a26e3e3 (kun CI-forskelle, rettet); CI for rettelsen afventer.
-23. Faktura: tabelrækker fra 1024 px i stedet for 900 px – i orden? (`docs/rapporter/faktura-ux.md`)
-24. Hovedhandling på mobil for Web & Biz = første felt; ITF-14-forstørrelser 50/75/100 % (`docs/rapporter/gennemgang-1.md`).
+22. ~~CI-resultat for pushet med besked 022/023~~ #23 rød, #24 (0e0c2f3) grøn.
+23. ~~Faktura: tabelrækker fra 1024 px~~ OK (besked 024).
+24. ~~Hovedhandling på mobil; ITF-14-forstørrelser~~ Besvaret i besked 024 (genvej til resultatet; 62,5 % tilføjet).
 25. Print en ITF-14-PDF i 100 %, og mål bredden (ca. 168 mm inkl. bærestænger) og højden (mindst 32 mm streger).
+26. DevKit: sortering af en 50 MB-JSON tager 15–20 s (uden sortering ca. 3 s) – OK? JWT-eksempel signeret ved sidevisning – OK? (`docs/rapporter/devkit-fase-1.md`)
 
 ## Åbne tekniske punkter (byg ikke nu)
+- **Faktura:** opdeling i A4-sider i forhåndsvisningen (i dag én lang side; PDF'en deles korrekt) – besked 024.
 - **Privatlivsteksten** skal opdateres, før annoncer eller Pro-checkout tilføjes (noteret i `docs/specs/web-biz-v2-spec.md`, V2 fase 4).
 - **Ustabile tests:** to forbigående fejl i én fuld kørsel efter besked 006 (PWA-timeout og blur-test i WebKit mobil) , én download-timeout i vCard (WebKit desktop) efter K1 , én QR-timeout med SVG-logo (WebKit mobil) efter K2 og efter K3 én favicon-ZIP-timeout (Chromium mobil), én QR-med-logo-timeout (WebKit mobil) og sjældne timeouts i signatur→vCard (WebKit desktop); efter 023 WebKit-fejlen "Target page, context or browser has been closed" i korte tests og CSV-renserens 60.000-rækkers tidsmåling (Chromium mobil) under fuld belastning; ingen kan genskabes ved gentagelse. Fuld kørsel tager nu ca. 18 min lokalt. Holdes øje med.
 

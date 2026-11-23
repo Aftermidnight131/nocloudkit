@@ -352,3 +352,98 @@ html.board-open {
 [data-result-target] {
   scroll-margin-top: var(--space-3);
 }
+
+/* DevKit: indtastning og resultat side om side på brede skærme (kode har brug for bredden). */
+@media (min-width: 52rem) {
+  .tool-grid.dev-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      'content'
+      'preview'
+      'settings';
+  }
+}
+@media (min-width: 64rem) {
+  .tool-grid.dev-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'content preview'
+      'settings settings';
+  }
+}
+.dev-grid .tool-content,
+.dev-grid .tool-preview {
+  gap: var(--space-3);
+  align-content: start;
+  min-width: 0;
+}
+.dev-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+.dev-options .field {
+  flex: 0 1 11rem;
+}
+.dev-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.dev-hint {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.dev-clear {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+.dev-clear p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.dev-error {
+  display: grid;
+  gap: var(--space-2);
+}
+.dev-error p {
+  margin: 0;
+}
+.dev-snippet {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  white-space: pre;
+  overflow-x: auto;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+.dev-code {
+  margin: 0;
+  padding: var(--space-3);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-height: 28rem;
+  overflow: auto;
+}
+.dev-status {
+  display: grid;
+  gap: var(--space-2);
+}
+.dev-status > * {
+  margin: 0;
+}

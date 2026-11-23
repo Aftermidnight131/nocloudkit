@@ -27,7 +27,8 @@
     "homeLink": "Forside",
     "offlineBadge": "Offline – værktøjet virker stadig",
     "offlineBadgeSite": "Offline – værktøjer, du har åbnet før, virker stadig",
-    "resultJump": "Gå til resultatet"
+    "resultJump": "Gå til resultatet",
+    "sourcesLabel": "Kilde:"
   },
   "root": {
     "title": "NoCloudKit – vælg sprog",
@@ -59,6 +60,13 @@
       "description": "Navnehjul, holdinddeler, timer, terning, tilfældigt tal, bankoplader og ord-bingo. Gratis og uden loft – elevnavne bliver på din egen computer.",
       "h1": "ClassKit – værktøjer til undervisningen",
       "lead": "Til lærere, pædagoger, trænere og alle andre, der står foran en gruppe: navnehjul, holdinddeler, timer, terning, tilfældige tal, bankoplader og ord-bingo. Gratis og uden loft, med tavletilstand til smartboardet – og elevnavnene bliver på din egen computer."
+    },
+    "devkit": {
+      "name": "DevKit",
+      "title": "DevKit – udviklerværktøjer, der bliver i browseren | NoCloudKit",
+      "description": "JSON-formatering, Base64 og JWT-dekoder uden gem- og del-funktion. Det, du indsætter, forlader ikke din browser og gemmes ikke.",
+      "h1": "DevKit – udviklerværktøjer uden gem-knap",
+      "lead": "Formatér JSON, kod og afkod Base64 og læs JWT-tokens direkte i browseren. Der er ingen gem- eller del-funktion, og det, du indsætter, sendes aldrig nogen steder – heller ikke API-nøgler og tokens."
     }
   },
   "tools": {
@@ -1616,6 +1624,287 @@
         },
         "badCount": "Skriv et helt tal fra 1 til {max}."
       }
+    },
+    "json": {
+      "name": "JSON-formatering og validering",
+      "short": "JSON-formatering",
+      "title": "JSON-formatering og validering – uden gem-knap | NoCloudKit",
+      "description": "Formatér, minificér, sortér og validér JSON i browseren. Fejl med linje og kolonne, trævisning og store tal bevares. Intet sendes eller gemmes.",
+      "h1": "JSON-formatering og validering",
+      "lead": "Indsæt JSON og få den formateret, minificeret eller valideret med det samme. Fejl vises med linje, kolonne og en forklaring – og det, du indsætter, sendes aldrig nogen steder.",
+      "notes": [
+        "Online-formattere med gem- og del-knapper har lækket tusindvis af API-nøgler, adgangskoder og tokens: i november 2025 fandt watchTowr over 80.000 gemte tekster, som alle kunne hente. DevKit har ingen gem-funktion, og det, du indsætter, sendes aldrig nogen steder.",
+        "Formateringen sker i en Web Worker i din browser, så også filer på 50 MB kan formateres, uden at siden fryser. Tal, der er for store til JavaScript (over 2^53), skrives ud præcis, som de stod."
+      ],
+      "sources": [
+        {
+          "label": "BleepingComputer, 25.11.2025",
+          "href": "https://www.bleepingcomputer.com/news/security/code-beautifiers-expose-credentials-from-banks-govt-tech-orgs/"
+        },
+        {
+          "label": "watchTowr Labs",
+          "href": "https://labs.watchtowr.com/stop-putting-your-passwords-into-random-websites-yes-seriously-you-are-the-problem/"
+        }
+      ],
+      "howTo": [
+        "Indsæt JSON i feltet, vælg en fil, eller træk den ind.",
+        "Vælg Formatér (2 eller 4 mellemrum eller tab) eller Minificér, og evt. Sortér nøgler.",
+        "Ved fejl: se linje, kolonne og forklaring. Efterstillede kommaer, enkelt-anførselstegn og kommentarer kan rettes med ét klik.",
+        "Kopiér eller hent resultatet, og tryk Ryd alt, når du er færdig."
+      ],
+      "faq": [
+        {
+          "q": "Bliver min JSON sendt til en server?",
+          "a": "Nej. Formateringen sker i din browser, og indholdet sendes ingen steder – det er testet automatisk. Siden har cookiefri besøgsstatistik og henter opdateringer af selve siden, men det, du indsætter, indgår aldrig i nogen af delene."
+        },
+        {
+          "q": "Hvorfor er der ingen gem- eller del-knap?",
+          "a": "Fordi det er sådan, hemmeligheder lækker. Gem- og del-links hos online-formattere har gjort tusindvis af nøgler og tokens offentlige. Her ligger indholdet kun i fanen og forsvinder, når du lukker den."
+        },
+        {
+          "q": "Hvad sker der med meget store tal?",
+          "a": "JavaScript kan ikke regne præcist med heltal over 2^53 (9.007.199.254.740.991). Værktøjet advarer, når sådan et tal står i din JSON, og skriver det ud præcis, som det stod, i stedet for at runde det."
+        },
+        {
+          "q": "Hvad kan \"Ret automatisk\" rette?",
+          "a": "Kun tre almindelige fejl: efterstillede kommaer, tekst i enkelt-anførselstegn og kommentarer (// og /* */). Værktøjet skriver, hvad der blev ændret. Alt andet skal du selv rette."
+        }
+      ],
+      "ui": {
+        "modeLegend": "Handling",
+        "format": "Formatér",
+        "minify": "Minificér",
+        "indent": "Indrykning",
+        "indent2": "2 mellemrum",
+        "indent4": "4 mellemrum",
+        "indentTab": "Tab",
+        "sortKeys": "Sortér nøgler (alfabetisk, i alle niveauer)",
+        "inputLabel": "JSON",
+        "inputPlaceholder": "Indsæt JSON her …",
+        "outputLabel": "Resultat",
+        "run": "Formatér",
+        "runMinify": "Minificér",
+        "viewText": "Tekst",
+        "viewTree": "Træ",
+        "treeTooLarge": "Trævisning er kun mulig for filer op til 5 MB.",
+        "expandAll": "Fold alt ud",
+        "collapseAll": "Fold alt ind",
+        "items": "{n} elementer",
+        "keys": "{n} nøgler",
+        "valid": "Gyldig JSON · {lines} linjer · dybde {depth}",
+        "invalid": "Ugyldig JSON",
+        "position": "Linje {line}, kolonne {column}",
+        "repair": "Ret automatisk",
+        "repaired": "Rettet: {list}.",
+        "repairComments": "{n} kommentar(er) fjernet",
+        "repairQuotes": "{n} tekst(er) i enkelt-anførselstegn ændret til dobbelte",
+        "repairCommas": "{n} efterstillet(e) komma(er) fjernet",
+        "bigNumbers": "{n} tal er større end 2^53 og kan ikke bruges præcist i JavaScript (fx {example} i linje {line}). De står uændret i resultatet.",
+        "detectedStringified": "Gættet: JSON pakket ind i en tekststreng – pakket ud.",
+        "detectedBase64": "Gættet: Base64-kodet JSON – afkodet.",
+        "detectedJwt": "Det ligner en JWT, ikke JSON.",
+        "openJwt": "Åbn JWT-dekoderen",
+        "undoGuess": "Behandl som skrevet",
+        "jwtField": "Feltet \"{field}\" indeholder en JWT. Kopiér den til JWT-dekoderen for at se indholdet.",
+        "errors": {
+          "empty": "Feltet er tomt.",
+          "trailingComma": "Efterstillet komma: der må ikke stå et komma efter det sidste element.",
+          "singleQuote": "Tekst og nøgler skal stå i dobbelte anførselstegn (\") – ikke enkelte (').",
+          "comment": "JSON tillader ikke kommentarer (// eller /* */).",
+          "unquotedKey": "Nøglen \"{found}\" mangler anførselstegn. Skriv den som \"{found}\".",
+          "unexpectedEnd": "JSON slutter for tidligt – mangler der en afsluttende }, ] eller \"?",
+          "unexpectedChar": "Uventet \"{found}\" her. Gyldige værdier er tekst i anførselstegn, tal, true, false, null, objekter og lister.",
+          "badEscape": "Ugyldig escape-sekvens \"{found}\". Tilladt er \\\" \\\\ \\/ \\b \\f \\n \\r \\t og \\uXXXX.",
+          "controlChar": "Tekst må ikke indeholde et rigtigt linjeskift eller tabulatortegn ({found}). Skriv \\n eller \\t i stedet.",
+          "badNumber": "Ugyldigt tal \"{found}\". Tal må ikke starte med 0 (undtagen 0 selv) og skal have cifre efter punktum og e.",
+          "expectedColon": "Der mangler et kolon (:) efter nøglen.",
+          "expectedComma": "Der mangler et komma før \"{found}\".",
+          "extraData": "Der står noget efter slutningen af JSON (\"{found}\"). Er der to dokumenter efter hinanden?"
+        },
+        "exampleName": "eksempel.json",
+        "downloadName": "formateret.json"
+      }
+    },
+    "base64": {
+      "name": "Base64-koder og -dekoder",
+      "short": "Base64",
+      "title": "Base64 kod og afkod – tekst, filer og Base64URL | NoCloudKit",
+      "description": "Kod og afkod Base64 og Base64URL med korrekt UTF-8 (æøå og emoji). Filer til Base64 og data-URI og tilbage. Intet uploades eller gemmes.",
+      "h1": "Base64 – kod og afkod",
+      "lead": "Kod tekst eller filer til Base64, eller afkod Base64 til tekst eller fil. Værktøjet gætter selv retningen og filtypen, håndterer æøå og emoji korrekt – og intet forlader din browser.",
+      "notes": [
+        "Base64 er ikke kryptering: alle kan afkode det. Indsæt derfor gerne nøgler og tokens her frem for på en side med gem-knap – det, du indsætter, sendes ingen steder.",
+        "Store filer (50 MB og mere) kodes og afkodes i en Web Worker, så siden ikke fryser."
+      ],
+      "howTo": [
+        "Indsæt tekst eller Base64, eller vælg en fil.",
+        "Værktøjet gætter, om der skal kodes eller afkodes. Vælg selv retningen, hvis gættet er forkert.",
+        "Vælg evt. Base64URL, linjeskift efter 76 tegn eller data-URI.",
+        "Kopiér eller hent resultatet. Afkodede filer kan hentes med den gættede filtype."
+      ],
+      "faq": [
+        {
+          "q": "Hvorfor bliver æøå til mærkelige tegn på andre sider?",
+          "a": "Browserens indbyggede btoa() kan kun kode tegn op til ÿ. Værktøjet koder teksten som UTF-8 først, så æøå, emoji og alle andre tegn kommer rigtigt tilbage."
+        },
+        {
+          "q": "Hvad er Base64URL?",
+          "a": "En variant, hvor + og / er erstattet af - og _, og = i slutningen udelades, så resultatet kan stå i en URL eller et filnavn. JWT-tokens bruger Base64URL."
+        },
+        {
+          "q": "Bliver mine filer uploadet?",
+          "a": "Nej. Filen læses i din browser og kodes der. Intet sendes eller gemmes."
+        }
+      ],
+      "ui": {
+        "directionLegend": "Retning",
+        "auto": "Automatisk",
+        "encode": "Kod",
+        "decode": "Afkod",
+        "url": "Base64URL (- og _ uden =)",
+        "wrap": "Linjeskift efter 76 tegn",
+        "asDataUri": "Som data-URI (data:…;base64,…)",
+        "inputLabel": "Tekst eller Base64",
+        "inputPlaceholder": "Indsæt tekst eller Base64 her, eller vælg en fil …",
+        "outputLabel": "Resultat",
+        "run": "Kør",
+        "guessedEncode": "Gættet: almindelig tekst – koder til Base64.",
+        "guessedDecode": "Gættet: Base64 – afkoder.",
+        "fileEncode": "Filen kodes til Base64.",
+        "encoded": "{input} → {output} Base64",
+        "decodedText": "Afkodet til tekst ({size}, {variant}).",
+        "decodedBinary": "Afkodet til en fil: {type} · {size} ({variant}).",
+        "variantStandard": "standard-Base64",
+        "variantUrl": "Base64URL",
+        "downloadFile": "Hent fil (.{ext})",
+        "imagePreview": "Forhåndsvisning af det afkodede billede",
+        "errors": {
+          "char": "Ugyldigt tegn \"{found}\" i linje {line}, kolonne {column}. Base64 består af A–Z, a–z, 0–9, + og / (eller - og _).",
+          "padding": "Fyldtegnet = står forkert (linje {line}, kolonne {column}). Det må kun stå til sidst, højst to gange.",
+          "length": "Base64-teksten har en ugyldig længde – der mangler tegn, eller der er ét for meget.",
+          "empty": "Der er ingen Base64 at afkode."
+        },
+        "downloadName": "base64.txt",
+        "decodedName": "afkodet"
+      }
+    },
+    "jwt": {
+      "name": "JWT-dekoder",
+      "short": "JWT-dekoder",
+      "title": "JWT-dekoder – læs og verificér tokens lokalt | NoCloudKit",
+      "description": "Dekod JWT-header og -payload, se exp, iat og nbf i dansk tid og verificér signaturen lokalt med WebCrypto. Tokenet sendes aldrig nogen steder.",
+      "h1": "JWT-dekoder",
+      "lead": "Indsæt et JWT og se header, payload og udløb i dansk tid. Verificér signaturen med en hemmelighed eller offentlig nøgle – alt sker i din browser, og tokenet sendes aldrig nogen steder.",
+      "notes": [
+        "Et JWT er en adgangsnøgle: den, der har tokenet, kan ofte bruge det. Online-værktøjer med gem- og del-knapper har lækket tusindvis af tokens og API-nøgler (watchTowr, nov. 2025). DevKit har ingen gem-funktion, og det, du indsætter, sendes aldrig nogen steder.",
+        "Verifikationen bruger browserens egen WebCrypto. Tokens med alg: none eller uden signatur vises som usikre og godkendes aldrig."
+      ],
+      "sources": [
+        {
+          "label": "BleepingComputer, 25.11.2025",
+          "href": "https://www.bleepingcomputer.com/news/security/code-beautifiers-expose-credentials-from-banks-govt-tech-orgs/"
+        },
+        {
+          "label": "watchTowr Labs",
+          "href": "https://labs.watchtowr.com/stop-putting-your-passwords-into-random-websites-yes-seriously-you-are-the-problem/"
+        }
+      ],
+      "howTo": [
+        "Indsæt tokenet – rent, som \"Bearer …\"-linje eller i et JSON-svar. Værktøjet finder det selv.",
+        "Læs header og payload, og se exp, iat og nbf i dansk tid, UTC og relativ tid.",
+        "Vil du kontrollere signaturen, så indsæt hemmeligheden (HS256 m.fl.) eller den offentlige nøgle (PEM, JWK eller certifikat).",
+        "Tryk Ryd alt, når du er færdig."
+      ],
+      "faq": [
+        {
+          "q": "Er det sikkert at indsætte et rigtigt token her?",
+          "a": "Tokenet bliver i din browser og sendes ingen steder – det er testet automatisk, så testen fejler ved enhver forespørgsel, mens værktøjet bruges. Det forsvinder, når du lukker fanen eller trykker Ryd alt."
+        },
+        {
+          "q": "Er indholdet af et JWT hemmeligt?",
+          "a": "Nej. Header og payload er kun Base64URL-kodet, ikke krypteret, så alle med tokenet kan læse dem. Læg aldrig CPR-numre eller andre følsomme oplysninger i et JWT. Værktøjet advarer, hvis payload ser ud til at indeholde den slags."
+        },
+        {
+          "q": "Hvilke algoritmer kan verificeres?",
+          "a": "HS256, HS384 og HS512 med en hemmelighed; RS256–RS512, PS256–PS512, ES256–ES512 og EdDSA (Ed25519, hvis browseren understøtter det) med en offentlig nøgle som PEM, JWK, JWKS eller certifikat."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JWT",
+        "inputPlaceholder": "Indsæt et token, en \"Bearer …\"-linje eller et JSON-svar …",
+        "found": {
+          "bearer": "Fandt tokenet efter \"Bearer\".",
+          "json": "Fandt tokenet i feltet \"{field}\".",
+          "text": "Fandt et token i teksten."
+        },
+        "statusValid": "Gyldig – udløber {rel}",
+        "statusExpired": "Udløbet {rel}",
+        "statusNotYet": "Endnu ikke gyldig – bliver gyldig {rel}",
+        "statusNoExp": "Ingen udløbstid (exp)",
+        "statusNote": "Tidsstatus. Signaturen er ikke kontrolleret, før du verificerer den.",
+        "unsecured": "Usikkert token: det har ingen signatur (alg: {alg}). Alle kan have lavet eller ændret det, og det kan aldrig verificeres som gyldigt.",
+        "jwe": "Det er et krypteret token (JWE). Indholdet kan ikke læses uden nøglen; kun headeren vises.",
+        "sensitive": "Tokens kan læses af alle – de er ikke krypterede. Payload ser ud til at indeholde: {list}.",
+        "sensitiveKinds": {
+          "email": "e-mail",
+          "cpr": "CPR-lignende tal",
+          "phone": "telefonnummer",
+          "name": "navn",
+          "address": "adresse",
+          "birthdate": "fødselsdato"
+        },
+        "header": "Header",
+        "payload": "Payload",
+        "signature": "Signatur",
+        "claimsHeading": "Tidspunkter",
+        "claim": "Felt",
+        "local": "Dansk tid",
+        "utc": "UTC",
+        "relative": "Relativt",
+        "claimNames": {
+          "exp": "exp (udløber)",
+          "nbf": "nbf (gyldig fra)",
+          "iat": "iat (udstedt)"
+        },
+        "looksLikeMs": "Værdien ligner millisekunder, men JWT bruger sekunder – tjek den, der udsteder tokenet.",
+        "verifyHeading": "Verificér signaturen",
+        "secretLabel": "Hemmelighed",
+        "publicKeyLabel": "Offentlig nøgle (PEM, JWK, JWKS eller certifikat)",
+        "secretBase64": "Hemmeligheden er Base64-kodet",
+        "verify": "Verificér",
+        "algLabel": "Algoritme: {alg}",
+        "verifyValid": "Signaturen er gyldig.",
+        "verifyInvalid": "Signaturen passer ikke: tokenet er ændret, eller nøglen er forkert.",
+        "verifyNotes": {
+          "privateStripped": "Du indsatte en privat nøgle; kun den offentlige del er brugt. Del aldrig den private nøgle.",
+          "fromCertificate": "Den offentlige nøgle er taget fra certifikatet.",
+          "fromJwks": "Nøglen er valgt fra nøglesættet (JWKS).",
+          "secretBase64": "Hemmeligheden er afkodet fra Base64."
+        },
+        "verifyErrors": {
+          "unsecured": "Tokenet har ingen signatur og kan ikke verificeres.",
+          "jwe": "Krypterede tokens (JWE) kan ikke verificeres her.",
+          "unsupportedAlg": "Algoritmen {alg} understøttes ikke.",
+          "keyMissing": "Indsæt en hemmelighed eller en nøgle.",
+          "keyFormat": "Nøglen kunne ikke læses. Brug PEM (\"-----BEGIN PUBLIC KEY-----\"), JWK, JWKS eller et certifikat.",
+          "privateKey": "Det er en privat nøgle. Indsæt den offentlige nøgle – den private skal aldrig deles.",
+          "keyType": "Nøglen passer ikke til algoritmen {alg}.",
+          "browserUnsupported": "Din browser understøtter ikke {alg} i WebCrypto endnu."
+        },
+        "decodeErrors": {
+          "parts": "Et JWT består af tre dele adskilt af punktum (et krypteret JWE af fem). Her er der {count}.",
+          "base64": "{part} er ikke gyldig Base64URL.",
+          "utf8": "{part} er ikke gyldig UTF-8-tekst.",
+          "json": "{part} er ikke gyldig JSON: {message}",
+          "notObject": "{part} skal være et JSON-objekt."
+        },
+        "partNames": {
+          "header": "Headeren",
+          "payload": "Payload",
+          "signature": "Signaturen"
+        },
+        "notFound": "Der er ikke noget, der ligner et JWT, i feltet."
+      }
     }
   },
   "classkit": {
@@ -1782,5 +2071,28 @@
     "listHeading": "Værktøjer, der virker uden internet på denne enhed",
     "empty": "Du har ikke åbnet nogen værktøjer på denne enhed endnu. Åbn dem, du vil bruge, næste gang du er på nettet.",
     "back": "Gå til forsiden"
+  },
+  "devkit": {
+    "badge": "Det, du indsætter, forlader ikke din browser og gemmes ikke",
+    "clearAll": "Ryd alt",
+    "cleared": "Alle felter og resultater er tømt.",
+    "clearedClipboard": "Alle felter og resultater er tømt, og udklipsholderen er tømt.",
+    "nothingStored": "Intet gemmes: indholdet forsvinder, når du lukker fanen. \"Ryd alt\" tømmer også udklipsholderen, hvis du har kopieret herfra.",
+    "working": "Arbejder …",
+    "runHint": "Ctrl+Enter kører",
+    "editor": {
+      "paste": "Indsæt",
+      "upload": "Vælg fil",
+      "copy": "Kopiér",
+      "copied": "Kopieret",
+      "download": "Hent",
+      "removeFile": "Fjern fil",
+      "fileLoaded": "{name} · {size} – indlæst uden at blive vist i feltet.",
+      "preview": "Viser de første {shown} af {total}. Kopiér eller hent for at få det hele.",
+      "lines": "{lines} linjer · {size}",
+      "line": "1 linje · {size}",
+      "pasteFailed": "Browseren gav ikke adgang til udklipsholderen. Brug Ctrl+V i feltet.",
+      "copyFailed": "Kunne ikke kopiere. Markér teksten og brug Ctrl+C."
+    }
   }
 }

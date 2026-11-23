@@ -1,0 +1,171 @@
+---
+// JWT-dekoder (DevKit): dekod, tidsstatus, advarsler og lokal verifikation med WebCrypto. Logik: jwt-app.ts.
+import DevEditor from '../../components/devkit/DevEditor.astro';
+import DevClear from '../../components/devkit/DevClear.astro';
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const ui = dict.tools.jwt.ui;
+const dk = dict.devkit;
+const strings = { ...ui, cleared: dk.cleared, clearedClipboard: dk.clearedClipboard, copy: dk.editor.copy, copied: dk.editor.copied };
+---
+
+<div class="tool-grid dev-grid" data-jwt-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form autocomplete="off" novalidate>
+    <DevEditor lang={lang} id="jwt-input" label={ui.inputLabel} placeholder={ui.inputPlaceholder} paste rows={7} />
+    <p class="notice notice-neutral" data-found hidden></p>
+    <p class="notice notice-danger" data-decode-error hidden></p>
+
+    <details class="verify" data-verify>
+      <summary>{ui.verifyHeading}</summary>
+      <div class="verify-body">
+        <p class="dev-hint" data-alg></p>
+        <div class="field">
+          <label for="jwt-key" data-key-label data-secret={ui.secretLabel} data-public={ui.publicKeyLabel}>{ui.publicKeyLabel}</label>
+          <textarea id="jwt-key" class="key" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        </div>
+        <label class="check" data-secret-b64 hidden><input type="checkbox" autocomplete="off" />{ui.secretBase64}</label>
+        <div class="dev-run">
+          <button type="button" class="btn btn-secondary" data-verify-run>{ui.verify}</button>
+        </div>
+        <p class="notice" data-verify-result hidden role="status"></p>
+        <p class="dev-hint" data-verify-notes hidden></p>
+      </div>
+    </details>
+    <DevClear lang={lang} />
+  </form>
+
+  <section class="tool-preview" aria-label={ui.payload} data-decoded hidden>
+    <div class="dev-status">
+      <p class="jwt-status" data-status aria-live="polite"></p>
+      <p class="dev-hint">{ui.statusNote}</p>
+      <p class="notice notice-danger" data-unsecured hidden></p>
+      <p class="notice notice-warn" data-jwe hidden>{ui.jwe}</p>
+      <p class="notice notice-warn" data-sensitive hidden></p>
+    </div>
+
+    <div class="part">
+      <div class="part-head">
+        <h2>{ui.header}</h2>
+        <button type="button" class="link-button" data-copy="header">{dk.editor.copy}</button>
+      </div>
+      <pre class="dev-code" data-header></pre>
+    </div>
+    <div class="part" data-payload-part>
+      <div class="part-head">
+        <h2>{ui.payload}</h2>
+        <button type="button" class="link-button" data-copy="payload">{dk.editor.copy}</button>
+      </div>
+      <pre class="dev-code" data-payload></pre>
+    </div>
+    <div class="part" data-claims-part hidden>
+      <h2>{ui.claimsHeading}</h2>
+      <div class="table-wrap">
+        <table class="claims">
+          <thead>
+            <tr><th scope="col">{ui.claim}</th><th scope="col">{ui.local}</th><th scope="col">{ui.utc}</th><th scope="col">{ui.relative}</th></tr>
+          </thead>
+          <tbody data-claims></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { initJwtTool } from './jwt-app';
+  document.querySelectorAll<HTMLElement>('[data-jwt-tool]').forEach(initJwtTool);
+</script>
+
+<style>
+  .verify {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-2) var(--space-3);
+    background: var(--bg);
+  }
+  .verify summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 2.25rem;
+    display: flex;
+    align-items: center;
+  }
+  .verify-body {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-2);
+  }
+  .verify-body p {
+    margin: 0;
+  }
+  .key {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+  .jwt-status {
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    background: var(--surface);
+  }
+  .jwt-status[data-state='valid'],
+  .jwt-status[data-state='noExp'] {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+  }
+  .jwt-status[data-state='expired'] {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+  }
+  .jwt-status[data-state='notYet'] {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+  .part {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .part-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  .part h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .claims {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.875rem;
+  }
+  .claims :global(th),
+  .claims :global(td) {
+    text-align: left;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .claims :global(td:first-child) {
+    font-family: var(--mono);
+    white-space: nowrap;
+  }
+  .claims :global(.ms) {
+    display: block;
+    color: var(--warn-text);
+    font-size: 0.8125rem;
+  }
+</style>

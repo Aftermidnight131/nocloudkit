@@ -16,9 +16,11 @@ test.describe('menu på desktop', () => {
     await expect(menu).toHaveAttribute('open', '');
     await expect(menu.getByRole('link', { name: da.suites['web-biz'].name })).toHaveAttribute('href', suiteHref);
     await expect(menu.getByRole('link', { name: da.tools.qr.name })).toHaveAttribute('href', qrHref);
+    // Ikke-byggede værktøjer har endnu ingen tekster; tjek, at der ikke er links til dem.
     for (const t of TOOLS.filter((x) => !x.ready)) {
-      await expect(menu.getByText(da.tools[t.id as keyof typeof da.tools].name)).toHaveCount(0);
+      await expect(menu.locator(`a[href="/da/${t.slug.da}/"]`)).toHaveCount(0);
     }
+    await expect(menu.getByRole('link', { name: da.suites.devkit.name })).toBeVisible();
     // Klik udenfor lukker.
     await page.locator('h1').click();
     await expect(menu).not.toHaveAttribute('open', '');

@@ -35,9 +35,9 @@ describe('ruter', () => {
     const toolSlugs = slugRoutes().filter((r) => r.ref.kind === 'tool').map((r) => r.slug);
     const expected = TOOLS.filter((t) => t.ready).flatMap((t) => LANGS.map((l) => t.slug[l]));
     expect(toolSlugs.sort()).toEqual(expected.sort());
-    // Alle værktøjer i Web & Biz og ClassKit er færdige.
-    expect(TOOLS.filter((t) => !t.ready).map((t) => t.id)).toEqual([]);
-    expect(TOOLS.filter((t) => t.suite === 'web-biz' && !t.ready)).toEqual([]);
+    // Web & Biz og ClassKit er færdige; i DevKit kommer hash, UUID og Unix-tid i fase D2.
+    expect(TOOLS.filter((t) => !t.ready).map((t) => t.id)).toEqual(['hash', 'uuid', 'unix-time']);
+    expect(TOOLS.filter((t) => t.suite !== 'devkit' && !t.ready)).toEqual([]);
     for (const t of TOOLS.filter((x) => !x.ready)) expect(toolSlugs).not.toContain(t.slug.da);
     // Ikke-byggede værktøjer står ikke i suitens liste, og en suite uden færdige værktøjer har ingen side (besked 018).
     for (const s of SUITES) expect(toolsInSuite(s.id).every((t) => t.ready)).toBe(true);
@@ -52,7 +52,8 @@ describe('sprogfiler', () => {
 
   it('har tekster til alle suiter og værktøjer', () => {
     for (const s of SUITES) expect(da.suites).toHaveProperty(s.id);
-    for (const t of TOOLS) expect(da.tools).toHaveProperty(t.id);
+    // Værktøjer, der ikke er færdige, vises ingen steder og får først tekster, når de bygges.
+    for (const t of TOOLS.filter((x) => x.ready)) expect(da.tools).toHaveProperty(t.id);
   });
 
   it('har 3–4 trin og 4–6 FAQ-spørgsmål på færdige værktøjer', () => {

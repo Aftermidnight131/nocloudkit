@@ -27,7 +27,8 @@
     "homeLink": "Home",
     "offlineBadge": "Offline – the tool still works",
     "offlineBadgeSite": "Offline – tools you have opened before still work",
-    "resultJump": "Go to the result"
+    "resultJump": "Go to the result",
+    "sourcesLabel": "Source:"
   },
   "root": {
     "title": "NoCloudKit – choose language",
@@ -59,6 +60,13 @@
       "description": "Wheel spinner, team generator, timer, dice, random numbers, bingo cards and word bingo. Free and without limits – student names stay on your own computer.",
       "h1": "ClassKit – tools for the classroom",
       "lead": "For teachers, coaches and anyone standing in front of a group: wheel spinner, team generator, timer, dice, random numbers, bingo cards and word bingo. Free and without limits, with a board mode for the smartboard – and student names stay on your own computer."
+    },
+    "devkit": {
+      "name": "DevKit",
+      "title": "DevKit – developer tools that stay in your browser | NoCloudKit",
+      "description": "JSON formatter, Base64 and JWT decoder with no save or share feature. What you paste never leaves your browser and is never stored.",
+      "h1": "DevKit – developer tools without a save button",
+      "lead": "Format JSON, encode and decode Base64 and read JWTs right in your browser. There is no save or share feature, and what you paste is never sent anywhere – API keys and tokens included."
     }
   },
   "tools": {
@@ -1616,6 +1624,287 @@
         },
         "badCount": "Type a whole number from 1 to {max}."
       }
+    },
+    "json": {
+      "name": "JSON formatter and validator",
+      "short": "JSON formatter",
+      "title": "JSON formatter and validator – no save button | NoCloudKit",
+      "description": "Format, minify, sort and validate JSON in your browser. Errors with line and column, tree view, and big numbers kept exact. Nothing is sent or stored.",
+      "h1": "JSON formatter and validator",
+      "lead": "Paste JSON and have it formatted, minified or validated instantly. Errors show line, column and an explanation – and what you paste is never sent anywhere.",
+      "notes": [
+        "Online formatters with save and share buttons have leaked thousands of API keys, passwords and tokens: in November 2025 watchTowr found more than 80,000 saved snippets that anyone could download. DevKit has no save feature, and what you paste is never sent anywhere.",
+        "Formatting runs in a Web Worker in your browser, so even 50 MB files can be formatted without freezing the page. Numbers too large for JavaScript (above 2^53) are written out exactly as they were."
+      ],
+      "sources": [
+        {
+          "label": "BleepingComputer, 25 Nov 2025",
+          "href": "https://www.bleepingcomputer.com/news/security/code-beautifiers-expose-credentials-from-banks-govt-tech-orgs/"
+        },
+        {
+          "label": "watchTowr Labs",
+          "href": "https://labs.watchtowr.com/stop-putting-your-passwords-into-random-websites-yes-seriously-you-are-the-problem/"
+        }
+      ],
+      "howTo": [
+        "Paste JSON into the field, choose a file, or drag it in.",
+        "Choose Format (2 or 4 spaces or tab) or Minify, and optionally Sort keys.",
+        "On errors: see the line, column and explanation. Trailing commas, single quotes and comments can be fixed with one click.",
+        "Copy or download the result, and press Clear all when you are done."
+      ],
+      "faq": [
+        {
+          "q": "Is my JSON sent to a server?",
+          "a": "No. Formatting happens in your browser, and the content is sent nowhere – this is tested automatically. The site has cookie-free visitor statistics and fetches updates to the page itself, but what you paste is never part of either."
+        },
+        {
+          "q": "Why is there no save or share button?",
+          "a": "Because that is how secrets leak. Save and share links on online formatters have made thousands of keys and tokens public. Here the content lives only in the tab and disappears when you close it."
+        },
+        {
+          "q": "What happens to very large numbers?",
+          "a": "JavaScript cannot handle integers above 2^53 (9,007,199,254,740,991) exactly. The tool warns you when such a number is in your JSON and writes it out exactly as it was instead of rounding it."
+        },
+        {
+          "q": "What can \"Fix automatically\" fix?",
+          "a": "Only three common mistakes: trailing commas, text in single quotes, and comments (// and /* */). The tool tells you what was changed. Anything else you fix yourself."
+        }
+      ],
+      "ui": {
+        "modeLegend": "Action",
+        "format": "Format",
+        "minify": "Minify",
+        "indent": "Indentation",
+        "indent2": "2 spaces",
+        "indent4": "4 spaces",
+        "indentTab": "Tab",
+        "sortKeys": "Sort keys (alphabetically, at every level)",
+        "inputLabel": "JSON",
+        "inputPlaceholder": "Paste JSON here …",
+        "outputLabel": "Result",
+        "run": "Format",
+        "runMinify": "Minify",
+        "viewText": "Text",
+        "viewTree": "Tree",
+        "treeTooLarge": "Tree view is only available for files up to 5 MB.",
+        "expandAll": "Expand all",
+        "collapseAll": "Collapse all",
+        "items": "{n} items",
+        "keys": "{n} keys",
+        "valid": "Valid JSON · {lines} lines · depth {depth}",
+        "invalid": "Invalid JSON",
+        "position": "Line {line}, column {column}",
+        "repair": "Fix automatically",
+        "repaired": "Fixed: {list}.",
+        "repairComments": "{n} comment(s) removed",
+        "repairQuotes": "{n} single-quoted string(s) changed to double quotes",
+        "repairCommas": "{n} trailing comma(s) removed",
+        "bigNumbers": "{n} number(s) are larger than 2^53 and cannot be used exactly in JavaScript (e.g. {example} on line {line}). They are unchanged in the result.",
+        "detectedStringified": "Guessed: JSON wrapped in a string – unwrapped.",
+        "detectedBase64": "Guessed: Base64-encoded JSON – decoded.",
+        "detectedJwt": "This looks like a JWT, not JSON.",
+        "openJwt": "Open the JWT decoder",
+        "undoGuess": "Treat as typed",
+        "jwtField": "The field \"{field}\" contains a JWT. Copy it to the JWT decoder to see its contents.",
+        "errors": {
+          "empty": "The field is empty.",
+          "trailingComma": "Trailing comma: there must be no comma after the last item.",
+          "singleQuote": "Strings and keys must use double quotes (\") – not single quotes (').",
+          "comment": "JSON does not allow comments (// or /* */).",
+          "unquotedKey": "The key \"{found}\" is missing quotes. Write it as \"{found}\".",
+          "unexpectedEnd": "The JSON ends too early – is a closing }, ] or \" missing?",
+          "unexpectedChar": "Unexpected \"{found}\" here. Valid values are quoted strings, numbers, true, false, null, objects and arrays.",
+          "badEscape": "Invalid escape sequence \"{found}\". Allowed are \\\" \\\\ \\/ \\b \\f \\n \\r \\t and \\uXXXX.",
+          "controlChar": "Strings must not contain a real line break or tab ({found}). Write \\n or \\t instead.",
+          "badNumber": "Invalid number \"{found}\". Numbers must not start with 0 (except 0 itself) and need digits after a point and after e.",
+          "expectedColon": "A colon (:) is missing after the key.",
+          "expectedComma": "A comma is missing before \"{found}\".",
+          "extraData": "There is something after the end of the JSON (\"{found}\"). Are there two documents in a row?"
+        },
+        "exampleName": "example.json",
+        "downloadName": "formatted.json"
+      }
+    },
+    "base64": {
+      "name": "Base64 encoder and decoder",
+      "short": "Base64",
+      "title": "Base64 encode and decode – text, files and Base64URL | NoCloudKit",
+      "description": "Encode and decode Base64 and Base64URL with correct UTF-8 (accents and emoji). Files to Base64 and data URI and back. Nothing is uploaded or stored.",
+      "h1": "Base64 – encode and decode",
+      "lead": "Encode text or files to Base64, or decode Base64 to text or a file. The tool guesses the direction and file type itself, handles accents and emoji correctly – and nothing leaves your browser.",
+      "notes": [
+        "Base64 is not encryption: anyone can decode it. So rather paste keys and tokens here than on a site with a save button – what you paste is sent nowhere.",
+        "Large files (50 MB and more) are encoded and decoded in a Web Worker so the page does not freeze."
+      ],
+      "howTo": [
+        "Paste text or Base64, or choose a file.",
+        "The tool guesses whether to encode or decode. Choose the direction yourself if the guess is wrong.",
+        "Optionally choose Base64URL, line breaks after 76 characters or data URI.",
+        "Copy or download the result. Decoded files can be downloaded with the guessed file type."
+      ],
+      "faq": [
+        {
+          "q": "Why do accented letters turn into odd characters on other sites?",
+          "a": "The browser's built-in btoa() only handles characters up to ÿ. This tool encodes the text as UTF-8 first, so accents, emoji and every other character come back correctly."
+        },
+        {
+          "q": "What is Base64URL?",
+          "a": "A variant where + and / are replaced by - and _, and the trailing = is left out, so the result can go in a URL or a file name. JWTs use Base64URL."
+        },
+        {
+          "q": "Are my files uploaded?",
+          "a": "No. The file is read and encoded in your browser. Nothing is sent or stored."
+        }
+      ],
+      "ui": {
+        "directionLegend": "Direction",
+        "auto": "Automatic",
+        "encode": "Encode",
+        "decode": "Decode",
+        "url": "Base64URL (- and _ without =)",
+        "wrap": "Line break after 76 characters",
+        "asDataUri": "As data URI (data:…;base64,…)",
+        "inputLabel": "Text or Base64",
+        "inputPlaceholder": "Paste text or Base64 here, or choose a file …",
+        "outputLabel": "Result",
+        "run": "Run",
+        "guessedEncode": "Guessed: plain text – encoding to Base64.",
+        "guessedDecode": "Guessed: Base64 – decoding.",
+        "fileEncode": "The file is encoded to Base64.",
+        "encoded": "{input} → {output} Base64",
+        "decodedText": "Decoded to text ({size}, {variant}).",
+        "decodedBinary": "Decoded to a file: {type} · {size} ({variant}).",
+        "variantStandard": "standard Base64",
+        "variantUrl": "Base64URL",
+        "downloadFile": "Download file (.{ext})",
+        "imagePreview": "Preview of the decoded image",
+        "errors": {
+          "char": "Invalid character \"{found}\" on line {line}, column {column}. Base64 consists of A–Z, a–z, 0–9, + and / (or - and _).",
+          "padding": "The padding character = is misplaced (line {line}, column {column}). It may only appear at the end, at most twice.",
+          "length": "The Base64 text has an invalid length – characters are missing, or there is one too many.",
+          "empty": "There is no Base64 to decode."
+        },
+        "downloadName": "base64.txt",
+        "decodedName": "decoded"
+      }
+    },
+    "jwt": {
+      "name": "JWT decoder",
+      "short": "JWT decoder",
+      "title": "JWT decoder – read and verify tokens locally | NoCloudKit",
+      "description": "Decode the JWT header and payload, see exp, iat and nbf in local time and UTC, and verify the signature locally with WebCrypto. The token is never sent anywhere.",
+      "h1": "JWT decoder",
+      "lead": "Paste a JWT and see the header, payload and expiry. Verify the signature with a secret or public key – everything happens in your browser, and the token is never sent anywhere.",
+      "notes": [
+        "A JWT is an access key: whoever has the token can often use it. Online tools with save and share buttons have leaked thousands of tokens and API keys (watchTowr, Nov 2025). DevKit has no save feature, and what you paste is never sent anywhere.",
+        "Verification uses the browser's own WebCrypto. Tokens with alg: none or without a signature are shown as insecure and never accepted."
+      ],
+      "sources": [
+        {
+          "label": "BleepingComputer, 25 Nov 2025",
+          "href": "https://www.bleepingcomputer.com/news/security/code-beautifiers-expose-credentials-from-banks-govt-tech-orgs/"
+        },
+        {
+          "label": "watchTowr Labs",
+          "href": "https://labs.watchtowr.com/stop-putting-your-passwords-into-random-websites-yes-seriously-you-are-the-problem/"
+        }
+      ],
+      "howTo": [
+        "Paste the token – bare, as a \"Bearer …\" line or inside a JSON response. The tool finds it.",
+        "Read the header and payload, and see exp, iat and nbf in Danish time (CET/CEST), UTC and relative time.",
+        "To check the signature, paste the secret (HS256 etc.) or the public key (PEM, JWK or certificate).",
+        "Press Clear all when you are done."
+      ],
+      "faq": [
+        {
+          "q": "Is it safe to paste a real token here?",
+          "a": "The token stays in your browser and is sent nowhere – this is tested automatically, and the test fails on any request while the tool is used. It disappears when you close the tab or press Clear all."
+        },
+        {
+          "q": "Is the content of a JWT secret?",
+          "a": "No. The header and payload are only Base64URL-encoded, not encrypted, so anyone with the token can read them. Never put national ID numbers or other sensitive data in a JWT. The tool warns you if the payload seems to contain such data."
+        },
+        {
+          "q": "Which algorithms can be verified?",
+          "a": "HS256, HS384 and HS512 with a secret; RS256–RS512, PS256–PS512, ES256–ES512 and EdDSA (Ed25519, if the browser supports it) with a public key as PEM, JWK, JWKS or certificate."
+        }
+      ],
+      "ui": {
+        "inputLabel": "JWT",
+        "inputPlaceholder": "Paste a token, a \"Bearer …\" line or a JSON response …",
+        "found": {
+          "bearer": "Found the token after \"Bearer\".",
+          "json": "Found the token in the field \"{field}\".",
+          "text": "Found a token in the text."
+        },
+        "statusValid": "Valid – expires {rel}",
+        "statusExpired": "Expired {rel}",
+        "statusNotYet": "Not yet valid – becomes valid {rel}",
+        "statusNoExp": "No expiry time (exp)",
+        "statusNote": "Time status. The signature is not checked until you verify it.",
+        "unsecured": "Insecure token: it has no signature (alg: {alg}). Anyone could have created or changed it, and it can never be verified as valid.",
+        "jwe": "This is an encrypted token (JWE). The content cannot be read without the key; only the header is shown.",
+        "sensitive": "Tokens can be read by anyone – they are not encrypted. The payload seems to contain: {list}.",
+        "sensitiveKinds": {
+          "email": "email",
+          "cpr": "ID-number-like digits",
+          "phone": "phone number",
+          "name": "name",
+          "address": "address",
+          "birthdate": "date of birth"
+        },
+        "header": "Header",
+        "payload": "Payload",
+        "signature": "Signature",
+        "claimsHeading": "Times",
+        "claim": "Field",
+        "local": "Danish time",
+        "utc": "UTC",
+        "relative": "Relative",
+        "claimNames": {
+          "exp": "exp (expires)",
+          "nbf": "nbf (valid from)",
+          "iat": "iat (issued)"
+        },
+        "looksLikeMs": "The value looks like milliseconds, but JWT uses seconds – check whoever issues the token.",
+        "verifyHeading": "Verify the signature",
+        "secretLabel": "Secret",
+        "publicKeyLabel": "Public key (PEM, JWK, JWKS or certificate)",
+        "secretBase64": "The secret is Base64-encoded",
+        "verify": "Verify",
+        "algLabel": "Algorithm: {alg}",
+        "verifyValid": "The signature is valid.",
+        "verifyInvalid": "The signature does not match: the token has been changed, or the key is wrong.",
+        "verifyNotes": {
+          "privateStripped": "You pasted a private key; only the public part was used. Never share the private key.",
+          "fromCertificate": "The public key was taken from the certificate.",
+          "fromJwks": "The key was picked from the key set (JWKS).",
+          "secretBase64": "The secret was decoded from Base64."
+        },
+        "verifyErrors": {
+          "unsecured": "The token has no signature and cannot be verified.",
+          "jwe": "Encrypted tokens (JWE) cannot be verified here.",
+          "unsupportedAlg": "The algorithm {alg} is not supported.",
+          "keyMissing": "Paste a secret or a key.",
+          "keyFormat": "The key could not be read. Use PEM (\"-----BEGIN PUBLIC KEY-----\"), JWK, JWKS or a certificate.",
+          "privateKey": "That is a private key. Paste the public key – the private one must never be shared.",
+          "keyType": "The key does not match the algorithm {alg}.",
+          "browserUnsupported": "Your browser does not support {alg} in WebCrypto yet."
+        },
+        "decodeErrors": {
+          "parts": "A JWT has three parts separated by dots (an encrypted JWE has five). This one has {count}.",
+          "base64": "{part} is not valid Base64URL.",
+          "utf8": "{part} is not valid UTF-8 text.",
+          "json": "{part} is not valid JSON: {message}",
+          "notObject": "{part} must be a JSON object."
+        },
+        "partNames": {
+          "header": "The header",
+          "payload": "The payload",
+          "signature": "The signature"
+        },
+        "notFound": "There is nothing that looks like a JWT in the field."
+      }
     }
   },
   "classkit": {
@@ -1782,5 +2071,28 @@
     "listHeading": "Tools that work offline on this device",
     "empty": "You have not opened any tools on this device yet. Open the ones you want to use next time you are online.",
     "back": "Go to the home page"
+  },
+  "devkit": {
+    "badge": "What you paste never leaves your browser and is never stored",
+    "clearAll": "Clear all",
+    "cleared": "All fields and results have been cleared.",
+    "clearedClipboard": "All fields and results have been cleared, and the clipboard has been emptied.",
+    "nothingStored": "Nothing is stored: the content disappears when you close the tab. \"Clear all\" also empties the clipboard if you copied from here.",
+    "working": "Working …",
+    "runHint": "Ctrl+Enter runs",
+    "editor": {
+      "paste": "Paste",
+      "upload": "Choose file",
+      "copy": "Copy",
+      "copied": "Copied",
+      "download": "Download",
+      "removeFile": "Remove file",
+      "fileLoaded": "{name} · {size} – loaded without being shown in the field.",
+      "preview": "Showing the first {shown} of {total}. Copy or download to get all of it.",
+      "lines": "{lines} lines · {size}",
+      "line": "1 line · {size}",
+      "pasteFailed": "The browser did not allow access to the clipboard. Use Ctrl+V in the field.",
+      "copyFailed": "Could not copy. Select the text and press Ctrl+C."
+    }
   }
 }

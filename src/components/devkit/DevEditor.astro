@@ -1,0 +1,187 @@
+---
+// Fælles editor i DevKit: textarea med linjenumre og monospace, Indsæt, Vælg fil, Kopiér og Hent (devkit-spec).
+// Styres af src/lib/devkit/editor.ts.
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  label: string;
+  placeholder?: string;
+  readonly?: boolean;
+  /** Vis "Vælg fil" (accept-attribut, fx ".json,application/json"; tom streng = alle filer). */
+  upload?: string;
+  paste?: boolean;
+  copy?: boolean;
+  download?: boolean;
+  rows?: number;
+}
+
+const { lang, id, label, placeholder, readonly = false, upload, paste = false, copy = false, download = false, rows = 14 } = Astro.props;
+const ui = getDict(lang).devkit.editor;
+---
+
+<div class="dev-editor" data-editor data-strings={JSON.stringify(ui)} data-readonly={readonly ? '' : undefined}>
+  <div class="ed-head">
+    <label for={id} class="ed-label">{label}</label>
+    <div class="ed-actions">
+      {
+        paste && (
+          <button type="button" class="ed-btn" data-ed-paste hidden>
+            {ui.paste}
+          </button>
+        )
+      }
+      {
+        upload !== undefined && (
+          <label class="ed-btn ed-file">
+            <input type="file" class="visually-hidden" data-ed-file accept={upload || undefined} />
+            {ui.upload}
+          </label>
+        )
+      }
+      {
+        copy && (
+          <button type="button" class="ed-btn" data-ed-copy disabled>
+            {ui.copy}
+          </button>
+        )
+      }
+      {
+        download && (
+          <button type="button" class="ed-btn" data-ed-download disabled>
+            {ui.download}
+          </button>
+        )
+      }
+    </div>
+  </div>
+  <div class="ed-body">
+    <pre class="ed-gutter" aria-hidden="true" data-ed-gutter>1</pre>
+    <textarea
+      id={id}
+      class="ed-text"
+      data-ed-text
+      wrap="off"
+      spellcheck="false"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      rows={rows}
+      placeholder={placeholder}
+      readonly={readonly}></textarea>
+  </div>
+  <div class="ed-chip" data-ed-chip hidden>
+    <span data-ed-chip-text></span>
+    <button type="button" class="link-button" data-ed-chip-remove>{ui.removeFile}</button>
+  </div>
+  <p class="ed-info" data-ed-info aria-live="polite"></p>
+</div>
+
+<style>
+  .dev-editor {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .ed-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .ed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .ed-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.3rem 0.75rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .ed-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .ed-file:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .ed-body {
+    position: relative;
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .ed-body:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .ed-gutter {
+    flex: none;
+    margin: 0;
+    min-width: 2.75rem;
+    padding: 0.6rem 0.5rem 0.6rem 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    text-align: right;
+    color: var(--muted);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    user-select: none;
+    overflow: hidden;
+    will-change: transform;
+  }
+  /* Feltet er en del af rammen ovenfor; derfor ingen egen kant (feltstil-testen springer DevKit-editoren over). */
+  .ed-body .ed-text {
+    flex: 1;
+    min-width: 0;
+    min-height: 12rem;
+    margin: 0;
+    padding: 0.6rem 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    resize: vertical;
+    white-space: pre;
+    overflow: auto;
+    tab-size: 2;
+  }
+  .ed-body .ed-text:focus-visible {
+    outline: none;
+  }
+  .ed-chip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 0.9375rem;
+  }
+  .ed-info {
+    margin: 0;
+    min-height: 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+</style>

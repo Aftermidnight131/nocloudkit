@@ -31,6 +31,8 @@ export interface StaticPageDef {
 export const SUITES: SuiteDef[] = [
   { id: 'web-biz', slug: { da: 'web-biz', en: 'web-biz' } },
   { id: 'classkit', slug: { da: 'undervisning', en: 'classroom-tools' } },
+  // DevKit: udviklere søger på engelsk, så værktøjernes slugs er de engelske søgeord, også under /da/ (devkit-spec).
+  { id: 'devkit', slug: { da: 'udviklervaerktoejer', en: 'developer-tools' } },
 ];
 
 export const TOOLS: ToolDef[] = [
@@ -48,6 +50,12 @@ export const TOOLS: ToolDef[] = [
   { id: 'random-number', suite: 'classkit', slug: { da: 'tilfaeldigt-tal', en: 'random-number-generator' }, ready: true, category: 'EducationalApplication' },
   { id: 'bingo', suite: 'classkit', slug: { da: 'bankoplader', en: 'bingo-card-generator' }, ready: true, category: 'EducationalApplication' },
   { id: 'word-bingo', suite: 'classkit', slug: { da: 'ordbingo', en: 'word-bingo-generator' }, ready: true, category: 'EducationalApplication' },
+  { id: 'json', suite: 'devkit', slug: { da: 'json-formatter', en: 'json-formatter' }, ready: true, category: 'DeveloperApplication' },
+  { id: 'base64', suite: 'devkit', slug: { da: 'base64', en: 'base64-encode-decode' }, ready: true, category: 'DeveloperApplication' },
+  { id: 'jwt', suite: 'devkit', slug: { da: 'jwt-decoder', en: 'jwt-decoder' }, ready: true, category: 'DeveloperApplication' },
+  { id: 'hash', suite: 'devkit', slug: { da: 'hash-generator', en: 'hash-generator' }, ready: false, category: 'DeveloperApplication' },
+  { id: 'uuid', suite: 'devkit', slug: { da: 'uuid-generator', en: 'uuid-generator' }, ready: false, category: 'DeveloperApplication' },
+  { id: 'unix-time', suite: 'devkit', slug: { da: 'unix-timestamp', en: 'unix-timestamp-converter' }, ready: false, category: 'DeveloperApplication' },
 ];
 
 export const STATIC_PAGES: StaticPageDef[] = [

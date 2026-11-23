@@ -1,0 +1,89 @@
+---
+// Base64 og Base64URL (DevKit): tekst og filer, begge retninger, gæt af retning og filtype. Logik: base64-app.ts.
+import DevEditor from '../../components/devkit/DevEditor.astro';
+import DevClear from '../../components/devkit/DevClear.astro';
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const ui = dict.tools.base64.ui;
+const dk = dict.devkit;
+const strings = { ...ui, cleared: dk.cleared, clearedClipboard: dk.clearedClipboard };
+---
+
+<div class="tool-grid dev-grid" data-base64-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
+  <form class="tool-content" data-form autocomplete="off" novalidate>
+    <div class="dev-options">
+      <fieldset>
+        <legend class="visually-hidden">{ui.directionLegend}</legend>
+        <div class="seg">
+          <label><input type="radio" name="b64-dir" value="auto" checked /><span>{ui.auto}</span></label>
+          <label><input type="radio" name="b64-dir" value="encode" /><span>{ui.encode}</span></label>
+          <label><input type="radio" name="b64-dir" value="decode" /><span>{ui.decode}</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="b64-opts" data-encode-opts>
+      <label class="check"><input type="checkbox" data-opt="url" autocomplete="off" />{ui.url}</label>
+      <label class="check"><input type="checkbox" data-opt="wrap" autocomplete="off" />{ui.wrap}</label>
+      <label class="check"><input type="checkbox" data-opt="dataUri" autocomplete="off" />{ui.asDataUri}</label>
+    </div>
+
+    <DevEditor lang={lang} id="b64-input" label={ui.inputLabel} placeholder={ui.inputPlaceholder} paste upload="" rows={12} />
+    <p class="notice notice-neutral guess" data-guess hidden></p>
+
+    <div class="dev-run">
+      <button type="button" class="btn" data-run>{ui.run}</button>
+      <span class="dev-hint">{dk.runHint}</span>
+      <span class="dev-hint" data-busy hidden>{dk.working}</span>
+    </div>
+    <DevClear lang={lang} />
+  </form>
+
+  <section class="tool-preview" aria-label={ui.outputLabel}>
+    <div class="dev-status" aria-live="polite">
+      <p class="notice notice-ok" data-info hidden></p>
+      <p class="notice notice-danger" data-error hidden></p>
+    </div>
+    <div data-text-out>
+      <DevEditor lang={lang} id="b64-output" label={ui.outputLabel} readonly copy download rows={12} />
+    </div>
+    <div class="binary" data-binary hidden>
+      <img data-image alt={ui.imagePreview} hidden />
+      <button type="button" class="btn" data-download-file></button>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { initBase64Tool } from './base64-app';
+  document.querySelectorAll<HTMLElement>('[data-base64-tool]').forEach(initBase64Tool);
+</script>
+
+<style>
+  .b64-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+  .guess {
+    margin: 0;
+  }
+  .binary {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+  .binary img {
+    max-width: 100%;
+    max-height: 20rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: repeating-conic-gradient(var(--surface) 0% 25%, var(--bg) 0% 50%) 50% / 16px 16px;
+  }
+</style>

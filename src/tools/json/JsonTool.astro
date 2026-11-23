@@ -1,0 +1,155 @@
+---
+// JSON-formatering og validering (DevKit). Logik: json-app.ts; formatering i Web Worker (src/lib/devkit).
+import DevEditor from '../../components/devkit/DevEditor.astro';
+import DevClear from '../../components/devkit/DevClear.astro';
+import { pathFor, type Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = getDict(lang);
+const ui = dict.tools.json.ui;
+const dk = dict.devkit;
+const strings = { ...ui, cleared: dk.cleared, clearedClipboard: dk.clearedClipboard };
+---
+
+<div class="tool-grid dev-grid" data-json-tool data-lang={lang} data-strings={JSON.stringify(strings)} data-jwt-href={pathFor({ kind: 'tool', id: 'jwt' }, lang)}>
+  <form class="tool-content" data-form autocomplete="off" novalidate>
+    <div class="dev-options">
+      <fieldset>
+        <legend class="visually-hidden">{ui.modeLegend}</legend>
+        <div class="seg">
+          <label><input type="radio" name="json-mode" value="format" checked /><span>{ui.format}</span></label>
+          <label><input type="radio" name="json-mode" value="min" /><span>{ui.minify}</span></label>
+        </div>
+      </fieldset>
+      <div class="field" data-indent-field>
+        <label for="json-indent">{ui.indent}</label>
+        <select id="json-indent" autocomplete="off">
+          <option value="2" selected>{ui.indent2}</option>
+          <option value="4">{ui.indent4}</option>
+          <option value="tab">{ui.indentTab}</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" data-sort autocomplete="off" />{ui.sortKeys}</label>
+    </div>
+
+    <DevEditor lang={lang} id="json-input" label={ui.inputLabel} placeholder={ui.inputPlaceholder} paste upload=".json,application/json,text/plain" rows={16} />
+
+    <div class="notice notice-neutral detected" data-detected hidden>
+      <span data-detected-text></span>
+      <button type="button" class="link-button" data-undo-guess hidden>{ui.undoGuess}</button>
+      <a data-open-jwt hidden href={pathFor({ kind: 'tool', id: 'jwt' }, lang)}>{ui.openJwt}</a>
+    </div>
+
+    <div class="dev-run">
+      <button type="button" class="btn" data-run>{ui.run}</button>
+      <span class="dev-hint">{dk.runHint}</span>
+      <span class="dev-hint" data-busy hidden>{dk.working}</span>
+    </div>
+    <DevClear lang={lang} />
+  </form>
+
+  <section class="tool-preview" aria-label={ui.outputLabel}>
+    <div class="dev-status" aria-live="polite" data-status>
+      <p class="notice notice-ok" data-valid hidden></p>
+      <div class="notice notice-danger dev-error" data-error hidden>
+        <p><strong>{ui.invalid}</strong> · <span data-error-pos></span></p>
+        <p data-error-text></p>
+        <pre class="dev-snippet" data-error-snippet></pre>
+        <div><button type="button" class="btn btn-secondary" data-repair hidden>{ui.repair}</button></div>
+      </div>
+      <p class="notice notice-ok" data-repaired hidden></p>
+      <p class="notice notice-warn" data-big hidden></p>
+      <p class="notice notice-neutral" data-jwt-field hidden></p>
+    </div>
+
+    <fieldset class="views">
+      <legend class="visually-hidden">{ui.outputLabel}</legend>
+      <div class="seg">
+        <label><input type="radio" name="json-view" value="text" checked /><span>{ui.viewText}</span></label>
+        <label><input type="radio" name="json-view" value="tree" /><span>{ui.viewTree}</span></label>
+      </div>
+    </fieldset>
+
+    <div data-text-view>
+      <DevEditor lang={lang} id="json-output" label={ui.outputLabel} readonly copy download rows={16} />
+    </div>
+    <div class="tree-view" data-tree-view hidden>
+      <div class="tree-bar">
+        <button type="button" class="link-button" data-expand>{ui.expandAll}</button>
+        <button type="button" class="link-button" data-collapse>{ui.collapseAll}</button>
+      </div>
+      <p class="field-hint" data-tree-note hidden>{ui.treeTooLarge}</p>
+      <div class="json-tree" data-tree role="tree" aria-label={ui.viewTree}></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { initJsonTool } from './json-app';
+  document.querySelectorAll<HTMLElement>('[data-json-tool]').forEach(initJsonTool);
+</script>
+
+<style>
+  .detected {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    align-items: center;
+    margin: 0;
+  }
+  .views {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .tree-bar {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+  .json-tree {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    padding: var(--space-2) var(--space-3);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-height: 32rem;
+    overflow: auto;
+  }
+  .json-tree :global(details > summary) {
+    cursor: pointer;
+    list-style-position: outside;
+  }
+  .json-tree :global(.jt-children) {
+    padding-left: 1.25rem;
+    border-left: 1px dotted var(--border);
+    margin-left: 0.3rem;
+  }
+  .json-tree :global(.jt-row) {
+    padding-left: 1rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .json-tree :global(.jt-key) {
+    color: var(--accent);
+  }
+  .json-tree :global(.jt-meta) {
+    color: var(--muted);
+  }
+  .json-tree :global(.jt-string) {
+    color: var(--ok-text);
+  }
+  .json-tree :global(.jt-number) {
+    color: var(--warn-text);
+  }
+  .json-tree :global(.jt-literal) {
+    color: var(--danger-text);
+  }
+</style>

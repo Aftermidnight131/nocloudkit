@@ -1,0 +1,19 @@
+---
+// "Ryd alt" og løftet om, at intet gemmes (devkit-spec). Styres af src/lib/devkit/session.ts.
+import type { Lang } from '../../config/routes';
+import { getDict } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const dk = getDict(Astro.props.lang).devkit;
+---
+
+<div class="dev-clear">
+  <div class="dev-run">
+    <button type="button" class="btn btn-secondary" data-clear-all>{dk.clearAll}</button>
+    <span class="dev-hint" data-clear-status role="status"></span>
+  </div>
+  <p>{dk.nothingStored}</p>
+</div>

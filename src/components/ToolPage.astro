@@ -9,7 +9,7 @@ import { fmt, getDict } from '../i18n';
 
 interface Props {
   lang: Lang;
-  toolId: 'qr' | 'vcard' | 'barcode' | 'favicon' | 'csv' | 'signature' | 'invoice' | 'wheel' | 'random-number' | 'teams' | 'timer' | 'dice' | 'bingo' | 'word-bingo';
+  toolId: 'qr' | 'vcard' | 'barcode' | 'favicon' | 'csv' | 'signature' | 'invoice' | 'wheel' | 'random-number' | 'teams' | 'timer' | 'dice' | 'bingo' | 'word-bingo' | 'json' | 'base64' | 'jwt';
 }
 
 const { lang, toolId } = Astro.props;
@@ -18,6 +18,9 @@ const tool = getTool(toolId);
 const text = dict.tools[toolId];
 const suiteName = dict.suites[tool.suite as keyof typeof dict.suites].name;
 const alternates = alternatesFor({ kind: 'tool', id: toolId });
+// DevKit lover mere end "intet uploades": det indsatte forlader ikke browseren og gemmes ikke (devkit-spec).
+const badgeText = tool.suite === 'devkit' ? dict.devkit.badge : undefined;
+const sources = 'sources' in text ? (text.sources as { label: string; href: string }[]) : [];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -47,13 +50,28 @@ const jsonLd = {
     <header class="intro">
       <h1>{text.h1}</h1>
       <p class="lead">{text.lead}</p>
-      <LocalBadge lang={lang} />
+      <LocalBadge lang={lang} text={badgeText} />
     </header>
 
     <slot />
 
     <section class="notes">
       {text.notes.map((p) => <p>{p}</p>)}
+      {
+        sources.length > 0 && (
+          <p class="sources">
+            {dict.common.sourcesLabel}{' '}
+            {sources.map((src, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={src.href} rel="noopener noreferrer" target="_blank">
+                  {src.label}
+                </a>
+              </>
+            ))}
+          </p>
+        )
+      }
     </section>
 
     <section aria-labelledby="howto-heading">
@@ -101,6 +119,10 @@ const jsonLd = {
   .notes {
     margin-top: var(--space-5);
     max-width: 46rem;
+  }
+  .sources {
+    font-size: 0.9375rem;
+    color: var(--muted);
   }
   .howto {
     padding-left: 1.25rem;

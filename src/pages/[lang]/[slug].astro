@@ -17,6 +17,9 @@ import TimerTool from '../../tools/timer/TimerTool.astro';
 import DiceTool from '../../tools/dice/DiceTool.astro';
 import BingoTool from '../../tools/bingo/BingoTool.astro';
 import WordBingoTool from '../../tools/word-bingo/WordBingoTool.astro';
+import JsonTool from '../../tools/json/JsonTool.astro';
+import Base64Tool from '../../tools/base64/Base64Tool.astro';
+import JwtTool from '../../tools/jwt/JwtTool.astro';
 import { CREDITS } from '../../config/credits';
 import { SITE } from '../../config/site';
 import { alternatesFor, slugRoutes, type Lang, type PageRef } from '../../config/routes';
@@ -142,6 +145,30 @@ const page = ref.kind === 'page' ? dict.pages[ref.id] : null;
   ref.kind === 'tool' && ref.id === 'word-bingo' && (
     <ToolPage lang={lang} toolId="word-bingo">
       <WordBingoTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'json' && (
+    <ToolPage lang={lang} toolId="json">
+      <JsonTool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'base64' && (
+    <ToolPage lang={lang} toolId="base64">
+      <Base64Tool lang={lang} />
+    </ToolPage>
+  )
+}
+
+{
+  ref.kind === 'tool' && ref.id === 'jwt' && (
+    <ToolPage lang={lang} toolId="jwt">
+      <JwtTool lang={lang} />
     </ToolPage>
   )
 }

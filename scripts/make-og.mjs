@@ -5,7 +5,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const LANGS = ['da', 'en'];
-const TOOL_IDS = ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature', 'invoice', 'wheel', 'random-number', 'teams', 'timer', 'dice', 'bingo', 'word-bingo'];
+const DEVKIT = ['json', 'base64', 'jwt'];
+const TOOL_IDS = ['qr', 'vcard', 'barcode', 'favicon', 'csv', 'signature', 'invoice', 'wheel', 'random-number', 'teams', 'timer', 'dice', 'bingo', 'word-bingo', 'json', 'base64', 'jwt'];
 const icon = readFileSync('public/icons/icon.svg', 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -39,10 +40,11 @@ for (const lang of LANGS) {
   const badge = dict.common.localBadge;
   const cards = [
     { id: 'site', title: dict.home.h1, subtitle: dict.home.lead },
-    ...TOOL_IDS.map((id) => ({ id, title: dict.tools[id].name, subtitle: dict.tools[id].short })),
+    // DevKit lover mere end "intet uploades": det indsatte forlader ikke browseren.
+    ...TOOL_IDS.map((id) => ({ id, title: dict.tools[id].name, subtitle: dict.tools[id].short, ...(DEVKIT.includes(id) ? { subtitle: dict.suites.devkit.h1, badge: dict.devkit.badge } : {}) })),
   ];
   for (const c of cards) {
-    await page.setContent(card({ ...c, badge, site }));
+    await page.setContent(card({ badge, ...c, site }));
     writeFileSync(`public/og/${c.id}-${lang}.png`, await page.screenshot({ type: 'png' }));
     console.log(`public/og/${c.id}-${lang}.png`);
   }
