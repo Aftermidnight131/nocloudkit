@@ -380,6 +380,7 @@
         "exportHeading": "Hent stregkoden",
         "exportPng": "Hent PNG",
         "exportSvg": "SVG",
+        "svgNote": "Teksten i SVG bruger modtagerens skrifttype – brug PDF eller PNG for præcis tekst.",
         "msg": {
           "empty": "Skriv et nummer eller en tekst for at lave en stregkode.",
           "ready": "Stregkoden er klar",

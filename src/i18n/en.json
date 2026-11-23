@@ -380,6 +380,7 @@
         "exportHeading": "Download the barcode",
         "exportPng": "Download PNG",
         "exportSvg": "SVG",
+        "svgNote": "Text in the SVG uses the recipient's font – use PDF or PNG for exact text.",
         "msg": {
           "empty": "Enter a number or text to create a barcode.",
           "ready": "The barcode is ready",

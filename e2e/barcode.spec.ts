@@ -176,10 +176,13 @@ test.describe('stregkode-generator', () => {
     await expect(check(page)).toHaveText(fill(ui.msg.computed, { digit: 3 }));
     await expect(status(page)).toHaveAttribute('data-state', 'ready');
     await expect(page.locator('[data-barcode] rect[data-bearer]')).toHaveCount(4);
-    // Forstørrelser for ITF-14: 50–100 %.
-    await expect(page.locator('#bc-pdf-scale option')).toHaveText(['50 %', '75 %', '100 %'].map((p) => fill(ui.pdfScaleOption, { pct: p.replace(' %', '') })));
+    // Note ved SVG-knappen om skrifttypen (besked 024).
+    await expect(page.getByRole('button', { name: ui.exportSvg })).toHaveAccessibleDescription(ui.svgNote);
+    // Forstørrelser for ITF-14: 50–100 %, inkl. 62,5 % (X = 0,635 mm, almindeligt på bølgepap; besked 024).
+    await expect(page.locator('#bc-pdf-scale option')).toHaveText(['50', '62,5', '75', '100'].map((pct) => fill(ui.pdfScaleOption, { pct })));
     for (const [pct, modules] of [
       [100, 135 + 2 * 10 + 2 * 5],
+      [62.5, 135 + 2 * 10 + 2 * 5],
       [50, 135 + 2 * 10 + 2 * 5],
     ] as const) {
       await page.locator('#bc-pdf-scale').selectOption(String(pct));

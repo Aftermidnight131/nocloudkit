@@ -253,7 +253,7 @@ export function initBarcodeTool(root: HTMLElement): void {
     if (group === scaleGroup) return;
     scaleGroup = group;
     const scales = (JSON.parse(pdfScale.dataset.scales ?? '{}') as Record<string, number[]>)[group] ?? [100];
-    pdfScale.replaceChildren(...scales.map((pct) => new Option(fmt(strings.pdfScaleOption, { pct }), String(pct), pct === 100, pct === 100)));
+    pdfScale.replaceChildren(...scales.map((pct) => new Option(fmt(strings.pdfScaleOption, { pct: pct.toLocaleString(document.documentElement.lang || 'da') }), String(pct), pct === 100, pct === 100)));
   }
 
   function syncOutputs() {

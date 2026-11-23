@@ -94,7 +94,7 @@ export const PDF_SCALES = [80, 90, 100, 120, 150, 200] as const;
 
 /** ITF-14: nominel modulbredde 1,016 mm ved 100 %; GS1 tillader 50–100 % til distribution (kartoner). */
 export const ITF14_MODULE_MM = 1.016;
-export const ITF14_PDF_SCALES = [50, 75, 100] as const;
+export const ITF14_PDF_SCALES = [50, 62.5, 75, 100] as const;
 /** ITF-14: mindste stregkodehøjde (32 mm) uanset forstørrelse. */
 export const ITF14_MIN_HEIGHT_MM = 32;
 /** ITF-14: bærestængernes tykkelse i moduler (GS1: mindst 2 X; 4,8 mm ved 100 % ≈ 5 X). */

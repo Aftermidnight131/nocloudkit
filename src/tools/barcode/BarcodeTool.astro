@@ -64,8 +64,9 @@ const strings = { msg: ui.msg, formats: ui.formats, hints: ui.hints, pdfScaleOpt
     <div class="export">
       <div class="export-row">
         <button type="button" class="btn" data-export="png" disabled>{ui.exportPng}</button>
-        <button type="button" class="btn btn-secondary" data-export="svg" disabled>{ui.exportSvg}</button>
+        <button type="button" class="btn btn-secondary" data-export="svg" disabled aria-describedby="bc-svg-note">{ui.exportSvg}</button>
       </div>
+      <p class="field-hint" id="bc-svg-note">{ui.svgNote}</p>
       <div class="export-row">
         <button type="button" class="btn btn-secondary" data-export="pdf" disabled>{ui.exportPdf}</button>
         <label class="visually-hidden" for="bc-pdf-scale">{ui.pdfScale}</label>
