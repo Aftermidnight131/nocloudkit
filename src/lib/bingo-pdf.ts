@@ -24,6 +24,8 @@ export interface BingoPdfOptions {
   perPage: 2 | 3 | 4;
   title: string;
   labels: BingoPdfLabels;
+  /** Lille kildelinje nederst på pladesiderne (besked 027); udelades, når den er slået fra. */
+  footer?: string;
   deflate?: Deflate;
 }
 
@@ -125,13 +127,25 @@ async function build(pages: PdfPage[], o: BingoPdfOptions) {
   return buildTextPdf(pages, [], { title: o.title, deflate: o.deflate ?? defaultDeflate });
 }
 
-function paginate<T>(items: readonly T[], perPage: 2 | 3 | 4, draw: (page: PdfPage, item: T, slot: [number, number, number, number]) => void): PdfPage[] {
+/** Kildelinjen centreret i den nederste margen (under skærelinjerne). */
+function footerLine(page: PdfPage, text: string) {
+  const size = 7;
+  page.text((A4.width - textWidth(text, size)) / 2, A4.height - MARGIN + 9, text, { size, color: GRAY });
+}
+
+function paginate<T>(
+  items: readonly T[],
+  perPage: 2 | 3 | 4,
+  draw: (page: PdfPage, item: T, slot: [number, number, number, number]) => void,
+  footer?: string,
+): PdfPage[] {
   const pages: PdfPage[] = [];
   const places = slots(perPage);
   for (let i = 0; i < items.length; i += perPage) {
     const page = new PdfPage();
     items.slice(i, i + perPage).forEach((item, j) => draw(page, item, places[j]));
     cutLines(page, perPage);
+    if (footer) footerLine(page, footer);
     pages.push(page);
   }
   return pages;
@@ -146,14 +160,14 @@ export function buildBingoPdf(cards: readonly Card[], o: BingoPdfOptions): Promi
       const cells = card.rows.map((row) => row.map((n) => (n === null ? FREE : String(n))));
       squareCard(page, card.id, cells, BINGO_LETTERS, slot, { ...o, perPage }, true);
     }
-  });
+  }, o.footer);
   return build(pages, o);
 }
 
 /** Ord-bingo (2 eller 4 pr. side) og til sidst en opråberliste med alle ord. */
 export function buildWordBingoPdf(cards: readonly WordCard[], words: readonly string[], o: BingoPdfOptions): Promise<Uint8Array> {
   const perPage = o.perPage === 4 ? 4 : 2;
-  const pages = paginate(cards, perPage, (page, card, slot) => squareCard(page, card.id, card.cells, null, slot, { ...o, perPage }, false));
+  const pages = paginate(cards, perPage, (page, card, slot) => squareCard(page, card.id, card.cells, null, slot, { ...o, perPage }, false), o.footer);
   // Opråberliste: ordene i alfabetisk rækkefølge i to kolonner, så læreren kan sætte kryds.
   const list = [...new Set(words)].sort((a, b) => a.localeCompare(b, 'da'));
   const perColumn = 45;

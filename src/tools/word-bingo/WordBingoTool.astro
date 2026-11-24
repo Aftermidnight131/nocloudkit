@@ -1,5 +1,6 @@
 ---
 // Ord-bingo (ClassKit): ordliste (eller gemt liste) og pladeindstillinger til venstre; opråber og pladetjek til højre.
+import PdfCredit from '../../components/PdfCredit.astro';
 import type { Lang } from '../../config/routes';
 import { getDict, fmt } from '../../i18n';
 import ClassPicker from '../../components/ClassPicker.astro';
@@ -15,7 +16,7 @@ const dict = getDict(lang);
 const text = dict.tools['word-bingo'];
 const ui = text.ui;
 const ck = dict.classkit;
-const strings = { ...ui, maxWords: MAX_WORDS, maxCards: MAX_WORD_CARDS, maxLength: MAX_WORD_LENGTH, title: text.name, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFullscreen };
+const strings = { ...ui, maxWords: MAX_WORDS, maxCards: MAX_WORD_CARDS, maxLength: MAX_WORD_LENGTH, title: text.name, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFullscreen, credit: ck.credit };
 ---
 
 <div class="tool-grid wide-preview word-bingo-tool" data-word-bingo-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
@@ -56,6 +57,7 @@ const strings = { ...ui, maxWords: MAX_WORDS, maxCards: MAX_WORD_CARDS, maxLengt
     </div>
     <p class="notice notice-warn" data-warning role="status" hidden></p>
     <p class="notice notice-danger" data-error role="alert" hidden></p>
+    <PdfCredit lang={lang} />
     <button type="submit" class="btn" data-pdf>{ui.pdf}</button>
     <p class="notice notice-ok" data-made role="status" hidden></p>
   </form>

@@ -2204,7 +2204,9 @@
       "noneSaved": "Ingen klasser eller lister gemt på denne enhed endnu.",
       "savedCount": "{n} klasser og lister gemt på denne enhed.",
       "backupLoaded": "{n} klasser og lister er indlæst. Dem med samme navn er erstattet; de andre er bevaret."
-    }
+    },
+    "credit": "Lavet gratis på NoCloudKit – ingen konto, intet upload",
+    "creditLabel": "Kildelinje nederst på pladerne"
   },
   "pages": {
     "privacy": {

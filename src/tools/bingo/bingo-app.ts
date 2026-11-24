@@ -1,5 +1,6 @@
 // Klientlogik for bankoplader: pladerne laves med src/lib/bingo.ts og hentes som tekst-PDF; det seneste sæt gemmes til
 // pladetjek. Opråberen er fælles med ord-bingo (src/lib/caller.ts).
+import { creditText, initCredit } from '../../lib/pdf-credit';
 import { fmt } from '../../i18n/format';
 import { download, resetFields } from '../../lib/browser';
 import { MAX_NUMBER, bingoLetter, callOrder, checkCard, findCard, makeCards, newSeries, type BingoKind, type Card } from '../../lib/bingo';
@@ -8,6 +9,7 @@ import { loadBatches, loadRound, saveBatch } from '../../lib/bingo-store';
 import { initCaller, type CallerStrings } from '../../lib/caller';
 
 interface Strings extends CallerStrings {
+  credit: string;
   maxCards: number;
   title: string;
   fileBase: string;
@@ -31,6 +33,8 @@ const ROUND_KEY = 'nocloudkit:bingo-round';
 export function initBingoTool(root: HTMLElement): void {
   resetFields(root);
   const t = JSON.parse(root.dataset.strings ?? '{}') as Strings;
+  const creditBox = root.querySelector<HTMLInputElement>('[data-credit]')!;
+  initCredit(creditBox);
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
   const form = $<HTMLFormElement>('[data-form]');
   const errorEl = $<HTMLElement>('[data-error]');
@@ -80,7 +84,7 @@ export function initBingoTool(root: HTMLElement): void {
     const series = newSeries();
     const cards = makeCards(kind(), count, series);
     const perPage = Number((form.elements.namedItem('perPage') as HTMLSelectElement).value) === 2 ? 2 : 4;
-    const pdf = await buildBingoPdf(cards, { heading: input('heading').value.trim(), perPage, title: t.title, labels: t.pdfLabels });
+    const pdf = await buildBingoPdf(cards, { heading: input('heading').value.trim(), perPage, title: t.title, labels: t.pdfLabels, footer: creditBox.checked ? creditText(t.credit) : undefined });
     saveBatch<Batch>(BATCHES_KEY, { series, kind: kind(), cards });
     download(new Blob([pdf as BlobPart], { type: 'application/pdf' }), `${t.fileBase}-${series}.pdf`);
     madeEl.textContent = fmt(t.made, { n: count, first: cards[0].id, last: cards.at(-1)!.id });

@@ -1,4 +1,5 @@
 // Klientlogik for ord-bingo: plader med src/lib/word-bingo.ts, tekst-PDF med opråberliste og fælles opråber.
+import { creditText, initCredit } from '../../lib/pdf-credit';
 import { fmt } from '../../i18n/format';
 import { download, resetFields } from '../../lib/browser';
 import { buildWordBingoPdf } from '../../lib/bingo-pdf';
@@ -10,6 +11,7 @@ import { initNamesField } from '../../lib/names-field';
 import { FREE, checkWords, makeWordCards, wordCallOrder, type GridSize, type WordCard } from '../../lib/word-bingo';
 
 interface Strings extends CallerStrings {
+  credit: string;
   maxWords: number;
   maxCards: number;
   maxLength: number;
@@ -52,6 +54,8 @@ function lines(card: WordCard, called: ReadonlySet<string>): number {
 export function initWordBingoTool(root: HTMLElement): void {
   resetFields(root);
   const t = JSON.parse(root.dataset.strings ?? '{}') as Strings;
+  const creditBox = root.querySelector<HTMLInputElement>('[data-credit]')!;
+  initCredit(creditBox);
   const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
   const form = $<HTMLFormElement>('[data-form]');
   const warningEl = $<HTMLElement>('[data-warning]');
@@ -111,7 +115,7 @@ export function initWordBingoTool(root: HTMLElement): void {
     const series = newSeries();
     const cards = makeWordCards(list, size(), free(), count, series);
     const perPage = Number((form.elements.namedItem('perPage') as HTMLSelectElement).value) === 4 ? 4 : 2;
-    const pdf = await buildWordBingoPdf(cards, list, { heading: input('heading').value.trim(), perPage, title: t.title, labels: t.pdfLabels });
+    const pdf = await buildWordBingoPdf(cards, list, { heading: input('heading').value.trim(), perPage, title: t.title, labels: t.pdfLabels, footer: creditBox.checked ? creditText(t.credit) : undefined });
     saveBatch<Batch>(BATCHES_KEY, { series, size: size(), cards });
     // Nye ord: opråberen starter forfra med dem.
     caller.reset();

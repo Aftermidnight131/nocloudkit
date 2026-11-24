@@ -2204,7 +2204,9 @@
       "noneSaved": "No classes or lists saved on this device yet.",
       "savedCount": "{n} classes and lists saved on this device.",
       "backupLoaded": "{n} classes and lists loaded. Those with the same name were replaced; the others were kept."
-    }
+    },
+    "credit": "Made for free with NoCloudKit – no account, no upload",
+    "creditLabel": "Source line at the bottom of the cards"
   },
   "pages": {
     "privacy": {

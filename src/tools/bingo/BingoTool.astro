@@ -1,5 +1,6 @@
 ---
 // Bankoplader (ClassKit): dansk banko (90) eller bingo (75) som PDF til venstre; opråber og pladetjek til højre.
+import PdfCredit from '../../components/PdfCredit.astro';
 import type { Lang } from '../../config/routes';
 import { getDict, fmt } from '../../i18n';
 import { MAX_CARDS } from '../../lib/bingo';
@@ -13,7 +14,7 @@ const dict = getDict(lang);
 const text = dict.tools.bingo;
 const ui = text.ui;
 const ck = dict.classkit;
-const strings = { ...ui, maxCards: MAX_CARDS, title: text.name, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFullscreen };
+const strings = { ...ui, maxCards: MAX_CARDS, title: text.name, fullscreen: ck.fullscreen, exitFullscreen: ck.exitFullscreen, credit: ck.credit };
 ---
 
 <div class="tool-grid wide-preview bingo-tool" data-bingo-tool data-lang={lang} data-strings={JSON.stringify(strings)}>
@@ -44,6 +45,7 @@ const strings = { ...ui, maxCards: MAX_CARDS, title: text.name, fullscreen: ck.f
       <input id="bingo-heading" name="heading" type="text" maxlength="60" placeholder={ui.headingPlaceholder} />
     </div>
     <p class="notice notice-danger" data-error role="alert" hidden></p>
+    <PdfCredit lang={lang} />
     <button type="submit" class="btn" data-pdf>{ui.pdf}</button>
     <p class="notice notice-ok" data-made role="status" hidden></p>
     <h2 class="sub-heading">{ui.previewHeading}</h2>

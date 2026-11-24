@@ -2,6 +2,7 @@ import { type Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import da from '../src/i18n/da.json' with { type: 'json' };
 import { readDownload } from './helpers';
+import { SITE } from '../src/config/site';
 
 const bui = da.tools.bingo.ui;
 const wui = da.tools['word-bingo'].ui;
@@ -53,6 +54,21 @@ test.describe('Bankoplader', () => {
     expect(pages[0]).toContain(`Plade ${series}-001`);
     expect(pages[9]).toContain(`Plade ${series}-030`);
     await expect(page.locator('[data-made]')).toContainText(`${series}-001`);
+  });
+
+  test('kildelinje nederst på pladerne – til som standard, kan slås fra, og valget huskes (besked 027)', async ({ page }) => {
+    const credit = `${da.classkit.credit} · ${new URL(SITE.url).host}`;
+    await page.locator('#bingo-count').fill('3');
+    let { pages } = await downloadPdf(page);
+    expect(pages[0]).toContain(credit);
+    await page.getByLabel(da.classkit.creditLabel).uncheck();
+    ({ pages } = await downloadPdf(page));
+    expect(pages[0]).not.toContain(da.classkit.credit);
+    await page.reload();
+    await expect(page.getByLabel(da.classkit.creditLabel)).not.toBeChecked();
+    // Valget deles med ord-bingo.
+    await page.goto('/da/ordbingo/');
+    await expect(page.getByLabel(da.classkit.creditLabel)).not.toBeChecked();
   });
 
   test('bingo 75 med 2 pr. side', async ({ page }) => {
@@ -136,6 +152,9 @@ test.describe('Ord-bingo', () => {
     for (const w of da.tools['word-bingo'].example) expect(pages[2]).toContain(w);
     expect(pages[0]).toContain('Frugt på dansk');
     expect(pages[0].split('\n')).toContain('FRI');
+    // Kildelinjen står på pladesiderne, ikke på opråberlisten (besked 027).
+    expect(pages[0]).toContain(da.classkit.credit);
+    expect(pages[2]).not.toContain(da.classkit.credit);
   });
 
   test('for få ord: besked og ingen PDF; præcis nok ord: advarsel om ens plader', async ({ page }) => {
