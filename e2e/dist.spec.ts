@@ -31,6 +31,8 @@ const ALLOWED_IN_HTML = [
   new RegExp(`<meta property="og:(?:url|image)" content="${origin}/[^"]*">`, 'g'),
   new RegExp(`<meta name="twitter:image" content="${origin}/[^"]*">`, 'g'),
   /<script type="application\/ld\+json">[\s\S]*?<\/script>/g,
+  // Kildelinjen på bankoplader og ord-bingo (PdfCredit.astro, besked 027).
+  new RegExp(`data-site-host="${host}"`, 'g'),
   // SITE.email: i footeren og i privatlivsteksten ("skriv til …").
   new RegExp(email, 'g'),
 ];

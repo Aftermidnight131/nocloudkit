@@ -2,6 +2,7 @@
 // Afkrydsning for kildelinjen på printbare plader (bankoplader og ord-bingo, besked 027). Til som standard; valget
 // huskes på enheden (src/lib/pdf-credit.ts).
 import type { Lang } from '../config/routes';
+import { SITE } from '../config/site';
 import { getDict } from '../i18n';
 
 interface Props {
@@ -11,4 +12,4 @@ interface Props {
 const ck = getDict(Astro.props.lang).classkit;
 ---
 
-<label class="check"><input type="checkbox" name="credit" data-credit checked autocomplete="off" />{ck.creditLabel}</label>
+<label class="check"><input type="checkbox" name="credit" data-credit data-site-host={new URL(SITE.url).host} checked autocomplete="off" />{ck.creditLabel}</label>

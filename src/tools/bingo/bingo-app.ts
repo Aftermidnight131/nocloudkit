@@ -84,7 +84,7 @@ export function initBingoTool(root: HTMLElement): void {
     const series = newSeries();
     const cards = makeCards(kind(), count, series);
     const perPage = Number((form.elements.namedItem('perPage') as HTMLSelectElement).value) === 2 ? 2 : 4;
-    const pdf = await buildBingoPdf(cards, { heading: input('heading').value.trim(), perPage, title: t.title, labels: t.pdfLabels, footer: creditBox.checked ? creditText(t.credit) : undefined });
+    const pdf = await buildBingoPdf(cards, { heading: input('heading').value.trim(), perPage, title: t.title, labels: t.pdfLabels, footer: creditBox.checked ? creditText(t.credit, creditBox) : undefined });
     saveBatch<Batch>(BATCHES_KEY, { series, kind: kind(), cards });
     download(new Blob([pdf as BlobPart], { type: 'application/pdf' }), `${t.fileBase}-${series}.pdf`);
     madeEl.textContent = fmt(t.made, { n: count, first: cards[0].id, last: cards.at(-1)!.id });

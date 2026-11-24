@@ -115,7 +115,7 @@ export function initWordBingoTool(root: HTMLElement): void {
     const series = newSeries();
     const cards = makeWordCards(list, size(), free(), count, series);
     const perPage = Number((form.elements.namedItem('perPage') as HTMLSelectElement).value) === 4 ? 4 : 2;
-    const pdf = await buildWordBingoPdf(cards, list, { heading: input('heading').value.trim(), perPage, title: t.title, labels: t.pdfLabels, footer: creditBox.checked ? creditText(t.credit) : undefined });
+    const pdf = await buildWordBingoPdf(cards, list, { heading: input('heading').value.trim(), perPage, title: t.title, labels: t.pdfLabels, footer: creditBox.checked ? creditText(t.credit, creditBox) : undefined });
     saveBatch<Batch>(BATCHES_KEY, { series, size: size(), cards });
     // Nye ord: opråberen starter forfra med dem.
     caller.reset();
