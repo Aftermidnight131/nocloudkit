@@ -56,10 +56,10 @@
       "lead": "Værktøjer til hjemmesiden og den daglige drift: QR-koder, visitkort, stregkoder, favicons, oprydning i CSV-filer, e-mailsignaturer samt fakturaer og tilbud som PDF."
     },
     "classkit": {
-      "name": "ClassKit",
-      "title": "ClassKit – gratis værktøjer til undervisningen | NoCloudKit",
+      "name": "Undervisning",
+      "title": "Undervisning – gratis værktøjer til klassen | NoCloudKit",
       "description": "Navnehjul, holdinddeler, timer, terning, tilfældigt tal, bankoplader og ord-bingo. Gratis og uden loft – elevnavne bliver på din egen computer.",
-      "h1": "ClassKit – værktøjer til undervisningen",
+      "h1": "Værktøjer til undervisningen",
       "lead": "Til lærere, pædagoger, trænere og alle andre, der står foran en gruppe: navnehjul, holdinddeler, timer, terning, tilfældige tal, bankoplader og ord-bingo. Gratis og uden loft, med tavletilstand til smartboardet – og elevnavnene bliver på din egen computer."
     },
     "devkit": {
@@ -1243,7 +1243,7 @@
         },
         {
           "q": "Bliver navnene gemt?",
-          "a": "Kun hvis du klikker \"Gem som klasse\", og så kun i din egen browser. Klasserne deles med navnehjulet og de andre værktøjer i ClassKit."
+          "a": "Kun hvis du klikker \"Gem som klasse\", og så kun i din egen browser. Klasserne deles med navnehjulet og de andre undervisningsværktøjer."
         },
         {
           "q": "Kan jeg printe holdene?",
@@ -2230,7 +2230,7 @@
             "QR-koder og vCard: farver, former og gennemsigtig baggrund – ikke logoet. Stregkoder: format, højde, stregbredde, forstørrelse i PDF og om teksten vises – ikke indholdet. E-mailsignatur: skabelon, accentfarve og skriftstørrelse – aldrig dine oplysninger.",
             "Bruger du \"Lav matchende vCard med QR-kode\" på signatursiden, lægges oplysningerne et øjeblik i browserens sessionslager (sessionStorage) for at flytte dem til vCard-siden. De slettes, så snart vCard-siden har læst dem, og forlader aldrig browseren.",
             "Faktura og tilbud gemmer dine fakturaer, tilbud, kunder, produkter og indstillinger i browserens lokale database (IndexedDB) på enheden. De sendes aldrig nogen steder hen, men forsvinder, hvis du rydder browserens data. Derfor tilbyder værktøjet en backup, som er én fil, du selv opbevarer.",
-            "Mine klasser (ClassKit): klikker du \"Gem som klasse\", gemmes klassens navn og elevnavnene i browserens lokale lager (localStorage) på enheden, sammen med hvilken klasse du sidst valgte. Intet gemmes, før du selv klikker. Navnene sendes aldrig nogen steder hen – heller ikke til os – og du kan slette dem under \"Mine klasser\". Valget af lyd til eller fra huskes også her.",
+            "Mine klasser (undervisningsværktøjerne): klikker du \"Gem som klasse\", gemmes klassens navn og elevnavnene i browserens lokale lager (localStorage) på enheden, sammen med hvilken klasse du sidst valgte. Intet gemmes, før du selv klikker. Navnene sendes aldrig nogen steder hen – heller ikke til os – og du kan slette dem under \"Mine klasser\". Valget af lyd til eller fra huskes også her.",
             "Bankoplader og ord-bingo: de seneste sæt plader og opråberens runde gemmes i browserens lokale lager, så du kan tjekke plader og fortsætte spillet efter en genindlæsning. Det er kun tal og ord fra pladerne – ingen oplysninger om dig.",
             "Valgene slettes, når du fjerner fluebenet, eller når du sletter webstedsdata i browseren. De sendes aldrig nogen steder hen."
           ]
@@ -2288,7 +2288,7 @@
         {
           "heading": "Samlinger",
           "paragraphs": [
-            "Web & Biz har værktøjer til hjemmesiden og den daglige drift. ClassKit har værktøjer til undervisningen – fra navnehjul til bankoplader – hvor elevernes navne bliver på lærerens egen computer. Flere samlinger kommer til."
+            "Web & Biz har værktøjer til hjemmesiden og den daglige drift. Under Undervisning finder du værktøjer til klassen – fra navnehjul til bankoplader – hvor elevernes navne bliver på lærerens egen computer. DevKit har værktøjer til udviklere, hvor det, du indsætter, aldrig forlader browseren. Flere samlinger kommer til."
           ]
         }
       ],

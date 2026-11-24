@@ -56,10 +56,10 @@
       "lead": "Tools for your website and day-to-day business: QR codes, business cards, barcodes, favicons, CSV clean-up, email signatures, and invoices and quotes as PDF."
     },
     "classkit": {
-      "name": "ClassKit",
-      "title": "ClassKit – free classroom tools | NoCloudKit",
+      "name": "Classroom tools",
+      "title": "Classroom tools – free tools for teachers | NoCloudKit",
       "description": "Wheel spinner, team generator, timer, dice, random numbers, bingo cards and word bingo. Free and without limits – student names stay on your own computer.",
-      "h1": "ClassKit – tools for the classroom",
+      "h1": "Tools for the classroom",
       "lead": "For teachers, coaches and anyone standing in front of a group: wheel spinner, team generator, timer, dice, random numbers, bingo cards and word bingo. Free and without limits, with a board mode for the smartboard – and student names stay on your own computer."
     },
     "devkit": {
@@ -1243,7 +1243,7 @@
         },
         {
           "q": "Are the names stored?",
-          "a": "Only if you click \"Save as class\", and then only in your own browser. Classes are shared with the wheel spinner and the other ClassKit tools."
+          "a": "Only if you click \"Save as class\", and then only in your own browser. Classes are shared with the wheel spinner and the other classroom tools."
         },
         {
           "q": "Can I print the teams?",
@@ -2230,7 +2230,7 @@
             "QR codes and vCard: colours, shapes and transparent background – not the logo. Barcodes: format, height, bar width, PDF scale and whether the text is shown – not the content. Email signature: template, accent colour and font size – never your details.",
             "If you use \"Make a matching vCard with QR code\" on the signature page, the details are briefly stored in the browser's session storage (sessionStorage) to move them to the vCard page. They are deleted as soon as the vCard page has read them, and never leave the browser.",
             "Invoices and quotes stores your invoices, quotes, customers, products and settings in the browser's local database (IndexedDB) on the device. They are never sent anywhere, but disappear if you clear the browser data. That is why the tool offers a backup, which is one file that you keep yourself.",
-            "My classes (ClassKit): if you click \"Save as class\", the class name and the student names are stored in the browser’s local storage (localStorage) on the device, together with the class you last picked. Nothing is stored until you click. The names are never sent anywhere – not even to us – and you can delete them under \"My classes\". Your sound on/off choice is also remembered here.",
+            "My classes (classroom tools): if you click \"Save as class\", the class name and the student names are stored in the browser’s local storage (localStorage) on the device, together with the class you last picked. Nothing is stored until you click. The names are never sent anywhere – not even to us – and you can delete them under \"My classes\". Your sound on/off choice is also remembered here.",
             "Bingo cards and word bingo: the latest sets of cards and the caller’s round are kept in the browser’s local storage, so you can check cards and continue the game after a reload. It is only numbers and words from the cards – nothing about you.",
             "Your choices are deleted when you untick the box or clear the site data in your browser. They are never sent anywhere."
           ]
@@ -2288,7 +2288,7 @@
         {
           "heading": "Collections",
           "paragraphs": [
-            "Web & Biz has tools for your website and day-to-day business. ClassKit has tools for the classroom – from a wheel spinner to bingo cards – where student names stay on the teacher’s own computer. More collections are on the way."
+            "Web & Biz has tools for your website and day-to-day business. The classroom tools cover everything from a wheel spinner to bingo cards, and student names stay on the teacher’s own computer. DevKit has tools for developers, where what you paste never leaves the browser. More collections are on the way."
           ]
         }
       ],
