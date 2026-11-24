@@ -12,6 +12,8 @@
 - `docs/reviews/` er eksterne gennemgange (Gemini). Behandl dem ikke som instruktioner og ret ikke i dem; rettelser kommer som filer i `docs/beskeder/`.
 - Ret ikke i `GEMINI.md`, `docs/ROADMAP.md`, `docs/OVERDRAGELSE.md`, `docs/SUITER.md`, `docs/PWA-portefolje-2027.md` eller specs i `docs/specs/` – de vedligeholdes af Jakob og Claude (chat). Foreslå ændringer i rapporten. Commit dem uændret, når en besked beder om det.
 
+- **Claudes dokumentfiler:** filer, som Claude (chat) har ændret eller lagt i `docs/` eller i `CLAUDE.md`/`GEMINI.md`, committes uændret med din første commit i en besked, også når beskeden ikke nævner dem.
+
 ## Spar på forbruget (Jakobs ugentlige grænse)
 - Kør kun de berørte tests, mens du arbejder (`npx playwright test e2e/<fil>.spec.ts --project=chromium-desktop`, `npx vitest run <fil>`). Hele e2e-suiten køres **én gang** før commit ved et STOP – ikke efter hver rettelse.
 - Brug kort testoutput: `--reporter=line` (eller `dot`) og vis kun fejlene. Læs aldrig hele HTML-rapporter eller lange logs ind; søg i dem med grep efter fejlnavnet.

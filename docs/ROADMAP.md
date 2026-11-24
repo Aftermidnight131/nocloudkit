@@ -6,19 +6,17 @@ Detaljerede værktøjslister, forbedringer og licenser: porteføljedokumentet "P
 
 ## Suiter
 
-| Prioritet | Suite | Målgruppe | Indtægt | Markedsbevis | Status |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Web & Biz | Små virksomheder, webfolk | Pro + annoncer | QR-koder deaktiveret efter 7 dage (Trustpilot-klager) | v1 færdig (6 værktøjer); faktura (v2 fase 1) i gang; resten af v2 venter på trafik |
-| 2 | ClassKit | Lærere, trænere | Annoncer (+ skolelicens senere) | Wheel of Names ~19 mio. besøg/md | Spec klar: `docs/specs/classkit-spec.md` |
-| 3 | DevKit | Udviklere | Annoncer | jsonformatter.org ~3,9 mio. besøg/md | Spec klar: `docs/specs/devkit-spec.md` |
-| 4 | Beregner Norden | DK/NO/SE | Annoncer | Omni Calculator ~18 mio. besøg/md; svag dansk konkurrence | Planlagt |
-| 5 | CareerKit | Jobsøgere | Pro (engangskøb) | CV-prøve 1,95 $ → 24,95 $/md er hyppigste klage | Planlagt |
-| 6 | BrainBox | Puzzle-spillere | Annoncer | sudoku.com ~43 mio. besøg/md | Planlagt |
-| 7 | TypeLab | Elever, kontorfolk | Annoncer + Pro | Monkeytype ~15 mio. besøg/md | Planlagt |
-| 8 | Fil & PDF | Alle | Annoncer + Pro | iLovePDF ~217 mio. besøg/md | Planlagt (mange testfiler) |
-| 9 | CreatorBox | Sælgere, SoMe | Pro | remove.bg tager betaling pr. billede | Planlagt |
-| 10 | AudioLab | Musikere, podcastere | Pro | vocalremover.org ~12,7 mio./md | Planlagt (tung, AI) |
-| 11 | Text & Study | Studerende | Pro | Ikke målt – valider søgeord før bygning | Planlagt (tung, AI) |
+| Prioritet | Suite | Målgruppe | Indtægt | Status |
+| --- | --- | --- | --- | --- |
+| 0 | **Lancering** af de 20 færdige værktøjer på nocloudkit.com (+ .dk) | – | – | I gang: besked 027 + `docs/lancering-jakobs-tjekliste.md` |
+| 1 | Web & Biz | Små virksomheder | Pro | Første version færdig (7 inkl. faktura). Senere: kreditnota, timeseddel/kørsel → faktura, moms/avance |
+| 2 | Undervisning (ClassKit) | Lærere, foreninger, plejehjem | Evt. forenings-/eventpakke | Første version færdig (7) – julebanko er sæson nu |
+| 3 | DevKit | Udviklere | Trafik og tillid | Første version færdig (6) |
+| 4 | Fil & Privatliv | Alle med dokumenter og persondata | Pro | Næste – spec skrives af Claude (chat) |
+| 5 | CareerKit | Jobsøgere | Pro | Efter Fil & Privatliv |
+| – | Beregner Norden, BrainBox, TypeLab, AudioLab, CreatorBox, Text & Study | – | – | **Parkeret** 2026-11-24 |
+
+**Rækkefølge (2026-11-24):** lancering først, derefter Fil & Privatliv og CareerKit. Ingen annoncenetværk. Grundlag: `docs/reviews/`.
 
 **Rækkefølge (2026-10-26):** bredde før dybde. Første version (5–6 værktøjer) af suite 2–5 bygges, før Web & Biz udbygges, fordi Google er måneder om at give trafik til nye sider. Betaling (Pro) bygges først, når der er trafik; Stripe Managed Payments er foreløbigt førstevalg, Paddle reserve.
 

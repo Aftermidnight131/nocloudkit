@@ -2,15 +2,16 @@
 
 Alt, en ny session skal vide, ligger i mappen. Intet vigtigt må kun stå i en chat.
 
-## Hvor vi er (2026-10-26 aften)
+## Hvor vi er (2026-11-24)
 - Web & Biz v1 færdigbygget (fase 1–5A), Lighthouse 98–100 overalt. Primært domæne bliver nocloudkit.com (.dk viderestilles). Betaling (Pro) udskudt, til der er trafik; Stripe Managed Payments er foreløbigt førstevalg, Paddle reserve.
 - Koden ligger i et privat GitHub-repo: `https://github.com/Aftermidnight131/nocloudkit`. CI kører alle browsere inkl. Firefox ved hvert push.
-- Web & Biz v1 + faktura (med forhåndsvisning og hurtige linjer) og ClassKit (7 værktøjer) er bygget; besked 022 og 023 (gennemgang 2026-10-27) er udført 2026-11-23 (9434de2..a26e3e3). Næste: `docs/beskeder/024-svar-022-023-og-devkit-d1.md` (DevKit D1). Domænet er endnu ikke købt; mappen omdøbes til NoCloudKit ved en STOP.
+- **Kursskifte 2026-11-24:** lancering først, fokus på 5 suiter, Beregner Norden m.fl. parkeret, ingen annoncenetværk (se `docs/SUITER.md` og `docs/reviews/`). Færdige første versioner: Web & Biz (7), Undervisning/ClassKit (7), DevKit (6), CI grøn. Næste til Claude Code: `docs/beskeder/027-kursskifte-og-klar-til-lancering.md` (026 udføres ikke). Jakob køber domæner og opretter Cloudflare i denne uge (`docs/lancering-jakobs-tjekliste.md`); derefter domæneskift-besked. Næste suite: Fil & Privatliv (spec skrives af Claude, chat). Mappen omdøbes til NoCloudKit ved en STOP.
 
 ## Hvor ting står
 - `CLAUDE.md` – faste regler for Claude Code. `docs/STATUS.md` – lige nu, færdigt, åbne spørgsmål. `docs/BESLUTNINGER.md` – alle beslutninger med begrundelse.
 - `docs/SUITER.md` – hele produktet: suiter, værktøjer, hvorfor vi er bedre, og hvor vi ikke er. `docs/ROADMAP.md` – rækkefølge og status. `docs/PWA-portefolje-2027.md` – det oprindelige porteføljedokument (historisk).
 - `docs/gennemgang-<dato>.md` – Claudes gennemgange af hele produktet (fejl og forbedringer pr. værktøj).
+- `docs/gemini/` – beskeder til Gemini (fx en komplet gennemgang). Dokumentpakken til Gemini ligger i `gemini-pakke/nocloudkit-forretning.txt` (git-ignoreret, laves af Claude, chat). Geminis svar gemmes i `docs/reviews/`.
 - `docs/specs/` – spec pr. suite. `docs/beskeder/` – instruktioner til Claude Code. `docs/rapporter/` – Claude Codes rapporter. `docs/reviews/` – Geminis gennemgange.
 - Regel for Claude (chat): alt, der besluttes i chatten, skrives i en fil (besked, SUITER, ROADMAP eller OVERDRAGELSE) i samme svar. Intet vigtigt må kun stå i en chat.
 

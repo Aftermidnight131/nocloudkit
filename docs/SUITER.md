@@ -2,7 +2,13 @@
 
 **Levende dokument.** Det er her, man ser hele produktet på én side. Vedligeholdes af Claude (chat) og Jakob; Claude Code retter ikke i det, men kan foreslå ændringer i rapporterne. Detaljerede værktøjslister og licensnoter: `docs/PWA-portefolje-2027.md` (historisk udgangspunkt fra 2026-10-24; dette dokument og `docs/BESLUTNINGER.md` går forud). Rækkefølge og status: `docs/ROADMAP.md`. Hver suite får sin egen spec i `docs/specs/` lige før den bygges.
 
-**Opdateret:** 2026-10-28
+**Opdateret:** 2026-11-24
+
+## Kursskifte 2026-11-24 (Jakob, efter Geminis gennemgang)
+- **Lancering først:** de 20 færdige værktøjer går live, før der bygges nyt (kodefrys på nye suiter).
+- **Fokus på 5 suiter:** Web & Biz, Undervisning (ClassKit), DevKit, **Fil & Privatliv** (næste) og CareerKit. De øvrige er **parkeret** (ikke slettet) og genoptages kun, hvis data viser det.
+- **Ingen annoncenetværk.** Indtægt: Pro som engangskøb (evt. én samlet "NoCloudKit Pro – livstid"), cookiefri sponsorbokse og mærkede danske anbefalinger.
+- Grundlag: `docs/reviews/gemini-2026-11-24.md` og `docs/reviews/claude-vurdering-af-gemini-2026-11-24.md`.
 
 ## Ambitionen (Jakob, 2026-10-26)
 Hver suite skal være **den bedste i sin kategori** – ikke "endnu et godt gratis alternativ" – og have den bedst mulige chance for at give indtægt. Det betyder i praksis:
@@ -18,7 +24,7 @@ Det er NoCloudKits forskel fra de store gratis værktøjssider. Skal holdes i hv
 2. **Ingen abonnementsfælder.** Gratisversionen giver et rigtigt resultat uden vandmærke. Betaling er et engangskøb, og prisen vises, før brugeren går i gang.
 3. **Ingen udløb.** Det, man laver, virker for altid (statiske QR-koder, filer man selv ejer).
 4. **Ærlighed om grænser.** Siden siger, hvad værktøjet ikke kan, og hvor det er svagere end serverbaserede værktøjer.
-5. **Garantier vi kan stå inde for** (fx scan-tjek af QR-koder, tekst-PDF der kan læses af ATS).
+5. **Løfter vi kan stå inde for** (fx scan-tjek af QR-koder, tekst-PDF der kan læses af ATS). Vi bruger ikke ordet "garanti".
 6. **Virker offline** efter første besøg, installérbar som app. Ingen cookies, ingen sporing ud over cookiefri Cloudflare-statistik.
 7. **Dansk og engelsk fra start**, og dansk der lyder dansk. Svag dansk konkurrence er en fordel i flere suiter.
 
@@ -26,16 +32,16 @@ Det er NoCloudKits forskel fra de store gratis værktøjssider. Skal holdes i hv
 | # | Suite | Til hvem | Første version (5–6 værktøjer) | Vores forskel i én sætning | Indtægt | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Web & Biz | Små virksomheder | QR, vCard, stregkoder, favicon, CSV-renser, e-mailsignatur (+ faktura) | QR-koder der aldrig deaktiveres, med scan-garanti | Pro + annoncer | v1 + faktura færdig; venter på domæne |
-| 2 | ClassKit | Lærere, trænere, plejehjem | Navnehjul, holdinddeler, timer, terning/mønt, tilfældigt tal, bankoplader, ord-bingo | Elevnavne forlader aldrig lærerens computer; dansk banko | Annoncer; Pro (ca. 149 kr.) og skolelicens senere | Første version færdig (7 værktøjer), CI grøn |
-| 3 | DevKit | Udviklere | JSON, Base64, JWT, hash, UUID/ULID, Unix-tidsstempel | Følsomme data (JWT, nøgler, certifikater) sendes aldrig til en server | Annoncer | Spec klar |
-| 4 | Beregner Norden | DK (senere NO/SE) | Moms/avance, nettoløn, lån, renters rente, procent, helligdage | Danske satser med "gældende pr."-dato og regneeksempel; svag dansk konkurrence | Annoncer | Planlagt |
-| 5 | CareerKit | Jobsøgere | CV-bygger, ansøgning, ATS-match, tracker, interviewforberedelse | Ærlig engangspris i stedet for 1,95 $-prøve, der bliver til 24,95 $/md | Pro ca. 149 kr. | Planlagt |
-| 6 | BrainBox | Puzzle-spillere | Sudoku, nonogram, ordsøgning, daglig udfordring | Opgaver med garanteret én løsning, ingen annoncer under spillet, offline | Annoncer | Planlagt |
-| 7 | TypeLab | Elever, kontorfolk | Hastighedstest, 10-finger-kursus på dansk, æøå-træning | Struktureret dansk kursus (Monkeytype har testen, ikke kurset) | Annoncer + Pro | Planlagt |
-| 8 | Fil & PDF | Alle | Saml/opdel, komprimér, PDF↔billeder, underskriv, overstregning | Dine dokumenter uploades ikke (iLovePDF m.fl. kræver upload) | Annoncer + Pro | Planlagt |
-| 9 | CreatorBox | Sælgere, SoMe | Baggrundsfjerner, screenshot-beautifier, resizer, komprimering | Baggrundsfjerning uden betaling pr. billede (remove.bg) | Pro | Planlagt |
-| 10 | AudioLab | Musikere, podcastere | Trimmer, pitch/tempo, BPM/toneart, støjfjerner (stems som Pro) | Lyd uploades ikke; hurtig og privat, ikke "bedst" | Pro | Planlagt (tung, AI) |
-| 11 | Text & Study | Studerende | Transskribering, OCR, LIX, flashcards | Tale og tekst behandles lokalt; LIX er sjældent gratis | Pro | Kandidat – valider søgeord først |
+| 2 | Undervisning (ClassKit) | Lærere, trænere, plejehjem | Navnehjul, holdinddeler, timer, terning/mønt, tilfældigt tal, bankoplader, ord-bingo | Elevnavne forlader aldrig lærerens computer; dansk banko | Evt. forenings-/eventpakke (eget logo på plader), skolelicens senere | Første version færdig (7), visningsnavn skiftes |
+| 3 | DevKit | Udviklere | JSON, Base64, JWT, hash, UUID/ULID, Unix-tidsstempel | Følsomme data (JWT, nøgler, certifikater) sendes aldrig til en server | Trafik og tillid (evt. EthicalAds ved høj trafik) | Første version færdig (6 værktøjer), CI grøn |
+| 4 | Beregner Norden | DK (senere NO/SE) | Moms, procent, løn efter skat (2026 + 2027), avance, lån/ÅOP, renters rente, arbejdsdage | Danske satser med "gældende pr."-dato og regneeksempel; svag dansk konkurrence | Annoncer | **Parkeret** 2026-11-24 (moms og avance → Web & Biz senere) |
+| 5 | CareerKit | Jobsøgere | CV-bygger, ansøgning, ATS-match, tracker, interviewforberedelse | Ærlig engangspris i stedet for 1,95 $-prøve, der bliver til 24,95 $/md | Pro ca. 149 kr. | Efter Fil & Privatliv |
+| 6 | BrainBox | Puzzle-spillere | Sudoku, nonogram, ordsøgning, daglig udfordring | Opgaver med garanteret én løsning, ingen annoncer under spillet, offline | Annoncer | **Parkeret** 2026-11-24 |
+| 7 | TypeLab | Elever, kontorfolk | Hastighedstest, 10-finger-kursus på dansk, æøå-træning | Struktureret dansk kursus (Monkeytype har testen, ikke kurset) | Annoncer + Pro | **Parkeret** 2026-11-24 |
+| 8 | Fil & PDF | Alle | Saml/opdel, komprimér, PDF↔billeder, underskriv, overstregning | Dine dokumenter uploades ikke (iLovePDF m.fl. kræver upload) | Annoncer + Pro | **Næste suite** som "Fil & Privatliv" (spec skrives) |
+| 9 | CreatorBox | Sælgere, SoMe | Baggrundsfjerner, screenshot-beautifier, resizer, komprimering | Baggrundsfjerning uden betaling pr. billede (remove.bg) | Pro | **Parkeret** 2026-11-24 (billedkomprimering → Fil & Privatliv, profilbillede → CareerKit) |
+| 10 | AudioLab | Musikere, podcastere | Trimmer, pitch/tempo, BPM/toneart, støjfjerner (stems som Pro) | Lyd uploades ikke; hurtig og privat, ikke "bedst" | Pro | **Parkeret** 2026-11-24 |
+| 11 | Text & Study | Studerende | Transskribering, OCR, LIX, flashcards | Tale og tekst behandles lokalt; LIX er sjældent gratis | Pro | **Parkeret** 2026-11-24 |
 
 Fravalgt: MakerKit, PrivacyVault som selvstændig suite (bedste værktøjer flyttet til Fil & PDF), pasfoto-PWA.
 
@@ -48,7 +54,7 @@ Konkurrenceanalysen nedenfor er et udgangspunkt fra porteføljedokumentet. **Fø
 
 **DevKit** (undersøgt 2026-10-26, se `docs/specs/devkit-spec.md`). I nov. 2025 viste watchTowr, at jsonformatter.org og codebeautify.org havde lagt over 80.000 indsatte tekster med adgangskoder og nøgler frit tilgængeligt via deres gem-funktion. IT-Tools og CyberChef kører også i browseren og er stærke på funktioner (IT-Tools er GPL – ingen kode må kopieres). Bedre: JWT, certifikater og hemmeligheder indsættes ofte i online-værktøjer, der kan logge dem – hos os forlader de aldrig browseren (passer til NWS' sikkerhedsprofil). Vi har bevidst ingen gem- eller del-funktion. Svagere: kategorien er mættet og gratis, og lokale alternativer findes; vi konkurrerer på tillid, forklarende sider pr. værktøj og ingen reklamestøj, ikke på funktioner. Forventning: trafik og tillid, ikke salg.
 
-**Beregner Norden.** Bedre: danske regler og satser med dato for, hvornår de gælder, formel og regneeksempel; reklamefrit layout. Svagere: løn og skat er vejledende; satser skal vedligeholdes hver januar.
+**Beregner Norden** (undersøgt 2026-11-24, se `docs/specs/beregner-norden-spec.md`). Nettoløn er ikke et tomt marked: financer.dk og loen.dk har fulde 2026-beregnere, og nettocalc.com og Teamz Lab regner også lokalt. Bedre: danske regler og satser med dato for, hvornår de gælder, formel og regneeksempel; reklamefrit layout. Vores forskel er regnestykket med kilde for hver sats og 2026/2027 side om side. Svagere: løn og skat er vejledende; satser skal vedligeholdes hver januar.
 
 **CareerKit.** Bedre: pris vist før start, rigtig PDF gratis, kun tekstbaserede PDF'er (ATS kan læse dem), CV'et ligger hos brugeren. Svagere: ingen AI-skrivehjælp fra server; færre skabeloner end de store.
 
