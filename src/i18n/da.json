@@ -29,7 +29,8 @@
     "offlineBadgeSite": "Offline – værktøjer, du har åbnet før, virker stadig",
     "resultJump": "Gå til resultatet",
     "sourcesLabel": "Kilde:",
-    "relatedHeading": "Se også"
+    "relatedHeading": "Se også",
+    "offlineNote": "Når siden er åbnet, virker værktøjet også uden internet – prøv at slå wi-fi fra. Første gang skal siden dog hentes med internet."
   },
   "root": {
     "title": "NoCloudKit – vælg sprog",
@@ -832,7 +833,8 @@
             "Outlook (web og ny Outlook): Åbn signaturindstillingerne, klik på billedikonet, og vælg logoet på din computer."
           ]
         }
-      }
+      },
+      "offlineException": "Undtagelse: Et logo fra din egen adresse hentes fra internettet."
     },
     "invoice": {
       "name": "Faktura og tilbud",

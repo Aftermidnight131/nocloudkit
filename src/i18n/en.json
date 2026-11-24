@@ -29,7 +29,8 @@
     "offlineBadgeSite": "Offline – tools you have opened before still work",
     "resultJump": "Go to the result",
     "sourcesLabel": "Source:",
-    "relatedHeading": "See also"
+    "relatedHeading": "See also",
+    "offlineNote": "Once the page has loaded, the tool also works without internet – try turning off Wi-Fi. The first visit needs an internet connection."
   },
   "root": {
     "title": "NoCloudKit – choose language",
@@ -832,7 +833,8 @@
             "Outlook (web and new Outlook): Open the signature settings, click the image icon, and choose the logo on your computer."
           ]
         }
-      }
+      },
+      "offlineException": "Exception: a logo from your own address is loaded from the internet."
     },
     "invoice": {
       "name": "Invoices and quotes",

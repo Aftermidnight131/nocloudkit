@@ -53,6 +53,10 @@ const jsonLd = {
       <h1>{text.h1}</h1>
       <p class="lead">{text.lead}</p>
       <LocalBadge lang={lang} text={badgeText} />
+      <p class="offline-note" data-offline-note>
+        {dict.common.offlineNote}
+        {'offlineException' in text && ` ${text.offlineException as string}`}
+      </p>
     </header>
 
     <slot />
@@ -130,6 +134,12 @@ const jsonLd = {
   }
   .intro h1 {
     margin-bottom: var(--space-2);
+  }
+  .offline-note {
+    margin: var(--space-2) 0 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+    max-width: 46rem;
   }
   .lead {
     font-size: 1.0625rem;
