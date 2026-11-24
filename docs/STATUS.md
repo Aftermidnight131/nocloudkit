@@ -2,18 +2,18 @@
 
 Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gennemgang. Det nyeste står øverst i "Lige nu".
 
-**Sidst opdateret:** 2026-11-23 af Claude Code (STOP efter DevKit D2, besked 025)
+**Sidst opdateret:** 2026-11-25 af Claude Code (STOP efter besked 027, klar til lancering)
 
 ## Lige nu
 - **Navn:** NoCloudKit (skiftet fra LokalKit 2026-10-25). Koden er omdøbt overalt undtagen i `docs/`-historik og mappenavnet på disken.
-- **Seneste arbejde (besked 025):** DevKit D2 er færdig: hash-generator, UUID/ULID-generator og Unix-tidsstempel, tekster for alle 6 værktøjer, OG-billeder, krydslinks og Lighthouse ≥ 93 (`docs/rapporter/devkit-fase-2.md`). Desuden fremskridt og Annullér for lange Worker-opgaver og et tydeligt JWT-eksempel med grøn verifikation.
+- **Seneste arbejde (besked 027 – kursskifte):** lancering af de 20 færdige værktøjer går forud for alt nyt; kodefrys på nye suiter. Sitet er gjort klar: "ClassKit" hedder "Undervisning"/"Classroom tools" på sitet, Om-siden har afsender, præcis tekst om brug uden internet, kildelinje på bankoplader/ord-bingo, privatlivssiden uden annoncer, og Firefox kører kun @smoke-tests i CI (`docs/rapporter/klar-til-lancering.md`). Besked 026 (Beregner Norden) er ikke udført.
 - **ClassKit:** første version færdig med 7 værktøjer (`docs/rapporter/classkit-fase-1.md` … `classkit-fase-3.md`). 
 - **DevKit:** første version færdig med 6 værktøjer (JSON, Base64, JWT, hash, UUID/ULID, Unix-tid). "Senere"-listen i `docs/specs/devkit-spec.md` venter på en besked.
 - **Synligt på sitet:** kun færdige værktøjer og suiter med mindst ét færdigt værktøj (besked 018).
 - **Web & Biz:** første version færdig med 7 værktøjer (v1 + faktura og tilbud); venter kun på domænet (5B, `docs/LANCERING.md`). Pro er ikke til salg (`PRO_SALE_ACTIVE = false`): ingen grænser, ingen Pro-funktioner vises. V2 fase 2–4 venter, til der er trafik.
 - **Offline:** kun skallen precaches; et værktøj gemmes, første gang det åbnes, og ellers vises offline-siden (besked 017).
 - **Git og CI:** Privat repo `Aftermidnight131/nocloudkit`, branch `main`. CSP og sikkerhedsheadere er slået til (`scripts/csp.mjs`), og hele e2e-suiten kører med CSP via `e2e/serve.mjs`. CI: #16–#20 blev annulleret (nyere push overtog), #21 (4ce761c) var rød men er overhalet, og #22 for 9434de2 (ClassKit K3) er grøn og dækker alle commits til og med K3. #23 (a26e3e3, 022/023) var rød (kun CI-forskelle); #24 (0e0c2f3) med rettelsen er grøn. CI læses nu med `gh` (CLAUDE.md). #25 (5dd7dd8, D1) rød (2 Firefox-kapløb i ældre tests, rettet); #26 (3f679cd) grøn og dækker alt til og med D1. #27 (21e76c1) rød (fremskridtstest for hurtig på CI, JWT-eksempel-kapløb i Firefox) → rettet; #28 (1530d52, D2) grøn og dækker alt til og med D2. Lokalt kører Playwright kun Chromium og WebKit; Firefox kun i CI.
-- **Venter på Jakob (STOP efter DevKit D2):** næste besked, svar på spørgsmålene i `docs/rapporter/devkit-fase-2.md`, test af vCard-testfilerne, print af bankoplader/ord-bingo og ITF-14, ClassKit på smartboard, fakturaen med rigtige data, pages.dev-adressen og domænekøbet.
+- **Venter på Jakob:** domænekøb og Cloudflare, se `docs/lancering-jakobs-tjekliste.md`. Domæneskiftet kommer i næste besked. Desuden svar på spørgsmålene i `docs/rapporter/devkit-fase-2.md`.
 - **Blokerer delvist:** Firefox kan ikke starte på udviklingsmaskinen (Windows "side om side"-fejl, `mozglue`), så Firefox testes kun i CI. Postnummertjekket i CSV-renseren venter på den officielle fil.
 - **Domæne:** `nocloudkit.dk` og `nocloudkit.com`. Pladsholderen `https://nocloudkit.example` bliver i `src/config/site.ts`, til købet er bekræftet i en besked.
 
@@ -47,6 +47,7 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 | 2026-11-23 | DevKit D1: suite, fælles editor og Worker, JSON-formatering/validering, Base64, JWT-dekoder med WebCrypto-verifikation | Vitest 239/239, Playwright 1.354 ✓ (7 fejl bestod ved genkørsel; menu-test rettet) |
 | 2026-11-23 | Besked 025: fremskridt og Annullér for Worker-opgaver; JWT-eksempel med udfyldt hemmelighed og grøn verifikation | Berørte specs grønne |
 | 2026-11-23 | DevKit D2: hash (egen MD5/SHA/HMAC, filer i bidder, sammenlign), UUID v4/v7/ULID med undersøg, Unix-tid med sommertid og 2038; tekster, OG, krydslinks | Vitest 257/257, Playwright 1.450 ✓ (3 bestod ved genkørsel), Lighthouse ≥ 93 |
+| 2026-11-25 | Besked 027: "Undervisning" i stedet for ClassKit, Om-afsender, tekst om brug uden internet, kildelinje på plader, privatliv uden annoncer, Firefox kun @smoke i CI | Berørte specs grønne; fuld suite 1.446 ✓ (reelle fejl rettet, nedbrud bestod ved genkørsel) |
 
 ## Åbne spørgsmål til Jakob
 1. Telefontest af QR, vCard (.vcf + QR) og stregkoder: importér `.vcf`, scan vCard-QR, scan EAN-13 og Code 128. Prøv også "Kopiér billede" i Safari på iPhone/Mac.
@@ -79,7 +80,7 @@ Opdateres af Claude Code ved hvert stop-punkt og af Claude (chat) efter hver gen
 
 ## Åbne tekniske punkter (byg ikke nu)
 - **Faktura:** opdeling i A4-sider i forhåndsvisningen (i dag én lang side; PDF'en deles korrekt) – besked 024.
-- **Privatlivsteksten** skal opdateres, før annoncer eller Pro-checkout tilføjes (noteret i `docs/specs/web-biz-v2-spec.md`, V2 fase 4).
+- **Privatlivsteksten** skal opdateres, før Pro-checkout tilføjes (annoncenetværk bruges ikke, besked 027) (noteret i `docs/specs/web-biz-v2-spec.md`, V2 fase 4).
 - **Ustabile tests:** to forbigående fejl i én fuld kørsel efter besked 006 (PWA-timeout og blur-test i WebKit mobil) , én download-timeout i vCard (WebKit desktop) efter K1 , én QR-timeout med SVG-logo (WebKit mobil) efter K2 og efter K3 én favicon-ZIP-timeout (Chromium mobil), én QR-med-logo-timeout (WebKit mobil) og sjældne timeouts i signatur→vCard (WebKit desktop); efter 023 WebKit-fejlen "Target page, context or browser has been closed" i korte tests og CSV-renserens 60.000-rækkers tidsmåling (Chromium mobil) under fuld belastning; ingen kan genskabes ved gentagelse. Fuld kørsel tager nu ca. 18 min lokalt. Holdes øje med.
 
 ## Vigtige filer
