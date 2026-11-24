@@ -33,9 +33,10 @@ export default defineConfig<TestOptions>({
     { name: 'webkit-mobile', use: { ...devices['iPhone 14'], mobile: true } },
     ...(withFirefox
       ? [
-          { name: 'firefox-desktop', use: { ...devices['Desktop Firefox'] } },
+          // Firefox kører kun de centrale tests mærket @smoke (besked 027): Chromium og WebKit kører alt.
+          { name: 'firefox-desktop', grep: /@smoke/, use: { ...devices['Desktop Firefox'] } },
           // Firefox understøtter ikke mobilemulering i Playwright; mobil testes som smal viewport.
-          { name: 'firefox-mobile', use: { ...devices['Desktop Firefox'], viewport: { width: 390, height: 844 }, mobile: true } },
+          { name: 'firefox-mobile', grep: /@smoke/, use: { ...devices['Desktop Firefox'], viewport: { width: 390, height: 844 }, mobile: true } },
         ]
       : []),
   ],

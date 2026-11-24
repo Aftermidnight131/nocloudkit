@@ -23,7 +23,7 @@ function solidPng(size: number): Buffer {
 }
 
 test.describe('favicon-generator', () => {
-  test('eksemplet giver en færdig pakke med forhåndsvisning og uden advarsler', async ({ page }) => {
+  test('eksemplet giver en færdig pakke med forhåndsvisning og uden advarsler', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     await expect(status(page)).toHaveAttribute('data-state', 'ready', { timeout: 15_000 });
     await expect(status(page)).toHaveText(ui.msg.ready);
@@ -34,7 +34,7 @@ test.describe('favicon-generator', () => {
     await expect(page.locator('[data-html]')).toContainText('<link rel="manifest" href="/site.webmanifest">');
   });
 
-  test('ZIP indeholder alle filer; ICO har 16/32/48 px; manifest er gyldig JSON med de rigtige stier', async ({ page }) => {
+  test('ZIP indeholder alle filer; ICO har 16/32/48 px; manifest er gyldig JSON med de rigtige stier', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     await expect(status(page)).toHaveAttribute('data-state', 'ready', { timeout: 15_000 });
     await page.locator('#fav-name').fill('Blåbær Café');

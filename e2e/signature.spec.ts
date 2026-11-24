@@ -24,7 +24,7 @@ async function openDesign(page: Page) {
 const htmlCode = (page: Page) => page.locator('[data-html]').textContent();
 
 test.describe('E-mailsignatur', () => {
-  test('eksemplet giver en færdig signatur uden brugerinput', async ({ page }) => {
+  test('eksemplet giver en færdig signatur uden brugerinput', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     await expect(status(page)).toHaveAttribute('data-state', 'ready');
     await expect(preview(page)).toContainText(`${example.firstName} ${example.lastName}`);
@@ -34,7 +34,7 @@ test.describe('E-mailsignatur', () => {
     for (const name of [ui.copySignature, ui.copyHtml, ui.downloadHtml]) await expect(page.getByRole('button', { name })).toBeEnabled();
   });
 
-  test('outputtet har kun tabeller og inline-styles – ingen <style>, klasser, SVG eller data:', async ({ page }) => {
+  test('outputtet har kun tabeller og inline-styles – ingen <style>, klasser, SVG eller data:', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     await page.route('https://logo.eksempel.dk/logo.png', (route) => route.fulfill({ contentType: 'image/png', body: makeLogoPng(80) }));
     // Første ændring rydder eksemplet, så navnet udfyldes først.

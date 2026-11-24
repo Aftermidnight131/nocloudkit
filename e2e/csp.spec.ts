@@ -10,7 +10,7 @@ const pages = [...readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+
 test.describe('CSP og sikkerhedsheadere', () => {
   // Headerne er en egenskab ved serverens svar og hentes derfor uden browser og service worker (besked 019).
   // page.goto('/') giver null i Firefox, fordi roden straks sender videre til /da/ eller /en/ (location.replace).
-  test('alle sider sendes med CSP og sikkerhedsheadere', async ({ request }) => {
+  test('alle sider sendes med CSP og sikkerhedsheadere', { tag: '@smoke' }, async ({ request }) => {
     expect(pages.length).toBeGreaterThan(20);
     for (const path of [...pages, '/findes-ikke/']) {
       const res = await request.get(path, { maxRedirects: 0 });
@@ -27,7 +27,7 @@ test.describe('CSP og sikkerhedsheadere', () => {
   });
 
   // Overtrædelser fanges af cspGuard (fixtures.ts), mens hver side vises i browseren; headerne læses ikke herfra.
-  test('alle sider vises uden CSP-overtrædelser', async ({ page }) => {
+  test('alle sider vises uden CSP-overtrædelser', { tag: '@smoke' }, async ({ page }) => {
     for (const path of [...pages, '/findes-ikke/']) {
       await page.goto(path);
       await expect(page.locator('h1').first(), path).toBeVisible();

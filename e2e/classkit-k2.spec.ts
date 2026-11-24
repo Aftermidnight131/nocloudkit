@@ -32,7 +32,7 @@ test.describe('Holdinddeler', () => {
     await ready(page, '[data-teams-tool]');
   });
 
-  test('eksemplet fordeles på 3 hold à 4; personer pr. hold runder ned; farver som holdnavne', async ({ page }) => {
+  test('eksemplet fordeles på 3 hold à 4; personer pr. hold runder ned; farver som holdnavne', { tag: '@smoke' }, async ({ page }) => {
     await page.getByRole('button', { name: tui.distribute }).click();
     let teams = await teamsOnPage(page);
     expect([...teams.keys()]).toEqual(['Hold 1', 'Hold 2', 'Hold 3']);
@@ -146,7 +146,7 @@ test.describe('Timer og stopur', () => {
 
   const time = (page: Page) => page.locator('[data-time]');
 
-  test('nedtælling: start, pause, fortsæt og alarm ved nul; titlen viser resttiden', async ({ page }) => {
+  test('nedtælling: start, pause, fortsæt og alarm ved nul; titlen viser resttiden', { tag: '@smoke' }, async ({ page }) => {
     // Forvalget starter uret med det samme (besked 020).
     await page.getByRole('button', { name: cui.presetMin.replace('{n}', '1'), exact: true }).click();
     await expect(time(page)).toHaveText('01:00');
@@ -224,7 +224,7 @@ test.describe('Terning og mønt', () => {
 
   const result = async (page: Page) => ((await page.locator('[data-dice-tool]').getAttribute('data-result')) ?? '').split(',').map(Number);
 
-  test('værdier i intervallet for hver type, og summen passer', async ({ page }) => {
+  test('værdier i intervallet for hver type, og summen passer', { tag: '@smoke' }, async ({ page }) => {
     for (const sides of ['4', '20']) {
       await page.locator('#dice-type').selectOption(sides);
       await page.locator('#dice-count').selectOption('10');

@@ -44,7 +44,7 @@ test.describe('Bankoplader', () => {
     await ready(page, '[data-bingo-tool]');
   });
 
-  test('PDF med 30 danske plader: 3 pr. side, overskrift og numre, og teksten kan udtrækkes', async ({ page }) => {
+  test('PDF med 30 danske plader: 3 pr. side, overskrift og numre, og teksten kan udtrækkes', { tag: '@smoke' }, async ({ page }) => {
     await page.locator('#bingo-heading').fill('Julebanko 2026 – Ærø');
     const { name, pages } = await downloadPdf(page);
     const series = await page.locator('[data-bingo-tool]').getAttribute('data-series');
@@ -143,7 +143,7 @@ test.describe('Ord-bingo', () => {
 
   const setWords = (page: Page, words: string[]) => page.locator('#wb-words').fill(words.join('\n'));
 
-  test('PDF: plader med eksemplets ord, 2 pr. side og en opråberliste til sidst', async ({ page }) => {
+  test('PDF: plader med eksemplets ord, 2 pr. side og en opråberliste til sidst', { tag: '@smoke' }, async ({ page }) => {
     await page.locator('#wb-count').fill('4');
     await page.locator('#wb-heading').fill('Frugt på dansk');
     const { pages } = await downloadPdf(page);

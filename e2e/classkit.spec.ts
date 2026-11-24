@@ -46,7 +46,7 @@ test.describe('Navnehjul', () => {
     await ready(page, '[data-wheel-tool]');
   });
 
-  test('viser eksemplet med 8 navne og lander på den vinder, der vises', async ({ page }) => {
+  test('viser eksemplet med 8 navne og lander på den vinder, der vises', { tag: '@smoke' }, async ({ page }) => {
     await expect(page.locator('#wheel-names')).toHaveValue(da.tools.wheel.example.join('\n'));
     await expect(page.locator('[data-wheel-canvas]')).toHaveAttribute('data-segments', '8');
     const winner = await spin(page);
@@ -234,7 +234,7 @@ test.describe('Tilfældigt tal', () => {
 
   const results = async (page: Page) => ((await page.locator('[data-random-tool]').getAttribute('data-results')) ?? '').split(',').map(Number);
 
-  test('træk ét ad gangen: ingen gentagelser på tværs af træk, liste over trukne og "Start forfra" (besked 023)', async ({ page }) => {
+  test('træk ét ad gangen: ingen gentagelser på tværs af træk, liste over trukne og "Start forfra" (besked 023)', { tag: '@smoke' }, async ({ page }) => {
     await page.getByRole('radio', { name: rui.modeOne }).check({ force: true });
     await expect(page.locator('#rn-count')).toBeHidden();
     await page.locator('#rn-to').fill('5');

@@ -77,7 +77,7 @@ test.describe('vCard-visitkort', () => {
     await expect(field(page, 'firstName')).toBeFocused();
   });
 
-  test('.vcf er vCard 3.0 i UTF-8 med escaping af ; , og linjeskift', async ({ page }) => {
+  test('.vcf er vCard 3.0 i UTF-8 med escaping af ; , og linjeskift', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH.da);
     await settled(page);
     await field(page, 'firstName').fill(example.firstName);
@@ -98,7 +98,7 @@ test.describe('vCard-visitkort', () => {
     expect((await readDownload(download)).length).toBeGreaterThan(0);
   });
 
-  test('QR-koden afkodes til præcis det kort, formularen viser', async ({ page }) => {
+  test('QR-koden afkodes til præcis det kort, formularen viser', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH.da);
     await settled(page);
     const input: VCardInput = {

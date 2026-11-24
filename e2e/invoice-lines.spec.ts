@@ -35,7 +35,7 @@ test.describe('Faktura: linjer', () => {
     await ready(page);
   });
 
-  test('10 linjer kun med tastaturet: Enter i prisfeltet giver en ny linje, og den tomme sidste linje tæller ikke', async ({ page }) => {
+  test('10 linjer kun med tastaturet: Enter i prisfeltet giver en ny linje, og den tomme sidste linje tæller ikke', { tag: '@smoke' }, async ({ page }) => {
     await page.locator('#inv-line-0-description').focus();
     for (let n = 1; n <= 10; n++) {
       await page.keyboard.type(`Vare ${n}`);

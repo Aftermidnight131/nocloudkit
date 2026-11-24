@@ -13,7 +13,7 @@ test.describe('Faktura og tilbud', () => {
     await ready(page);
   });
 
-  test('viser, hvad der mangler, og PDF er slået fra, til § 58-felterne er udfyldt', async ({ page }) => {
+  test('viser, hvad der mangler, og PDF er slået fra, til § 58-felterne er udfyldt', { tag: '@smoke' }, async ({ page }) => {
     await expect(pdfButton(page)).toBeDisabled();
     for (const key of ['sellerName', 'sellerAddress', 'sellerCvr', 'customerName', 'customerAddress', 'lines'] as const)
       await expect(page.locator(`[data-missing] li[data-missing="${key}"]`)).toHaveText(ui.missing[key]);
@@ -35,7 +35,7 @@ test.describe('Faktura og tilbud', () => {
     await expect(page.locator('[data-total="total"]')).toHaveText('1.112,00 DKK');
   });
 
-  test('PDF: tekstbaseret, filnavn faktura-<nummer>.pdf, alle § 58-felter, og fakturaen kommer i registret', async ({ page }) => {
+  test('PDF: tekstbaseret, filnavn faktura-<nummer>.pdf, alle § 58-felter, og fakturaen kommer i registret', { tag: '@smoke' }, async ({ page }) => {
     await completeInvoice(page);
     await page.locator('#inv-number').fill('2027-001');
     await page.locator('#inv-date').fill('2027-01-15');

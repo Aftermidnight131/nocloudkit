@@ -19,7 +19,7 @@ async function ready(page: Page) {
 }
 
 test.describe('CSV-renser', () => {
-  test('eksemplet er renset ved første visning', async ({ page }) => {
+  test('eksemplet er renset ved første visning', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     await ready(page);
     await expect(page.locator('[data-file-info]')).toContainText(ui.exampleNote);
@@ -42,7 +42,7 @@ test.describe('CSV-renser', () => {
     await expect(page.getByText(ui.standardHint)).toBeVisible();
   });
 
-  test('Excel-eksport: UTF-8 med BOM, semikolon og +45 bevaret som tekst; standard-CSV med komma', async ({ page }) => {
+  test('Excel-eksport: UTF-8 med BOM, semikolon og +45 bevaret som tekst; standard-CSV med komma', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     await ready(page);
     const excel = await downloadVia(page, page.getByRole('button', { name: ui.downloadExcel }));

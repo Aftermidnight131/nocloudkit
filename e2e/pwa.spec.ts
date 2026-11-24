@@ -25,7 +25,7 @@ async function waitForOfflineReady(page: Page) {
   await expect(page.locator('html')).toHaveAttribute('data-offline-ready', 'true');
 }
 
-test('manifest og ikoner gør appen installérbar', async ({ page, context, mobile, browserName }) => {
+test('manifest og ikoner gør appen installérbar', { tag: '@smoke' }, async ({ page, context, mobile, browserName }) => {
   await page.goto(QR);
   const href = await page.locator('link[rel="manifest"]').getAttribute('href');
   expect(href).toBeTruthy();
@@ -48,7 +48,7 @@ test('ny service worker tager over uden at vente', async ({ request }) => {
   expect(sw).toContain('clientsClaim()');
 });
 
-test('et værktøj, der er åbnet én gang, virker offline – også eksport', async ({ page, context, browserName }) => {
+test('et værktøj, der er åbnet én gang, virker offline – også eksport', { tag: '@smoke' }, async ({ page, context, browserName }) => {
   skipOfflineInFirefox(browserName);
   await page.goto(QR);
   await waitForOfflineReady(page);

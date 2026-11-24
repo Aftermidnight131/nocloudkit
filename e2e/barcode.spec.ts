@@ -29,7 +29,7 @@ async function expectDefaults(page: Page) {
 }
 
 test.describe('stregkode-generator', () => {
-  test('eksemplet viser en færdig EAN-13 med beregnet kontrolciffer', async ({ page }) => {
+  test('eksemplet viser en færdig EAN-13 med beregnet kontrolciffer', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     await expect(page.locator('#bc-value')).toHaveValue(da.tools.barcode.example.value);
     await expect(status(page)).toHaveAttribute('data-state', 'ready');

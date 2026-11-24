@@ -8,7 +8,7 @@ const suiteHref = pathFor({ kind: 'suite', id: 'web-biz' }, 'da');
 test.describe('menu på desktop', () => {
   test.skip(({ mobile }) => mobile, 'Desktop-menu');
 
-  test('dropdown viser færdige værktøjer pr. suite; ikke-byggede værktøjer står der slet ikke', async ({ page }) => {
+  test('dropdown viser færdige værktøjer pr. suite; ikke-byggede værktøjer står der slet ikke', { tag: '@smoke' }, async ({ page }) => {
     await page.goto('/da/');
     const nav = page.locator('.nav-desktop');
     const menu = nav.locator('details[data-menu]');
@@ -94,7 +94,7 @@ test.describe('menu på mobil', () => {
     expect(await page.evaluate(() => (document.querySelector('main') as HTMLElement).inert)).toBe(false);
   });
 
-  test('"Menu" åbner et fuldskærmspanel med værktøjer, Om og sprogskift', async ({ page }) => {
+  test('"Menu" åbner et fuldskærmspanel med værktøjer, Om og sprogskift', { tag: '@smoke' }, async ({ page }) => {
     await page.goto('/da/');
     await expect(page.locator('.nav-desktop')).toBeHidden();
     const menu = page.locator('details[data-mobile]');

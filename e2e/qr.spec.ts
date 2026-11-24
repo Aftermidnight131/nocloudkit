@@ -13,7 +13,7 @@ const ui = da.tools.qr.ui;
 const QR_PATH = '/da/qr-kode-generator/';
 
 test.describe('Evigheds-QR ved første visning', () => {
-  test('viser en verificeret eksempelkode uden brugerinput', async ({ page }) => {
+  test('viser en verificeret eksempelkode uden brugerinput', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(QR_PATH);
     await expect(page.locator('#qr-url')).toHaveValue(SITE.exampleUrl);
     await expectVerified(page);
@@ -102,7 +102,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     await expect(page.getByRole('button', { name: ui.design.removeLogo })).toBeHidden();
   });
 
-  test('PNG i 512, 1024 og 2048 px, SVG og PDF', async ({ page }) => {
+  test('PNG i 512, 1024 og 2048 px, SVG og PDF', { tag: '@smoke' }, async ({ page }) => {
     for (const size of [512, 1024, 2048]) {
       const png = await downloadPng(page, size);
       expect(png.readUInt32BE(16)).toBe(size);

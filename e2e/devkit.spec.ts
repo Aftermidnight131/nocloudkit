@@ -69,7 +69,7 @@ test.describe('DevKit: JSON', () => {
   const input = (page: Page) => page.locator('#json-input');
   const output = (page: Page) => page.locator('#json-output');
 
-  test('eksemplet formateres ved første visning; stort tal advares og bevares; mærket lover, at intet forlader browseren', async ({ page }) => {
+  test('eksemplet formateres ved første visning; stort tal advares og bevares; mærket lover, at intet forlader browseren', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     await expect(page.locator('[data-local-badge]')).toHaveText(DK.badge);
     await expect(page.locator('[data-valid]')).toHaveText(fill(J.valid, { lines: 21, depth: 4 }));
@@ -217,7 +217,7 @@ test.describe('DevKit: Base64', () => {
   const input = (page: Page) => page.locator('#b64-input');
   const output = (page: Page) => page.locator('#b64-output');
 
-  test('UTF-8 rundtur med æøå og emoji; Base64URL og linjeskift', async ({ page }) => {
+  test('UTF-8 rundtur med æøå og emoji; Base64URL og linjeskift', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     const text = 'Hej æøå 🙂 – “citat”';
     await input(page).fill(text);
@@ -286,7 +286,7 @@ test.describe('DevKit: JWT', () => {
   const input = (page: Page) => page.locator('#jwt-input');
   const now = () => Math.floor(Date.now() / 1000);
 
-  test('eksemplet er gyldigt og udløber om 60 min.; header, payload og tidspunkter i dansk tid og UTC', async ({ page }) => {
+  test('eksemplet er gyldigt og udløber om 60 min.; header, payload og tidspunkter i dansk tid og UTC', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     await expect(page.locator('[data-status]')).toHaveText(fill(W.statusValid, { rel: 'om 60 min.' }));
     await expect(page.locator('[data-header]')).toContainText('"alg": "HS256"');
@@ -368,7 +368,7 @@ test.describe('DevKit: hash', () => {
   const PATH = '/da/hash-generator/';
   const value = (page: Page, alg: string) => page.locator(`[data-results] li[data-alg="${alg}"] code`);
 
-  test('tekst: alle algoritmer, hex/HEX/Base64, HMAC og sammenligning grøn/rød', async ({ page }) => {
+  test('tekst: alle algoritmer, hex/HEX/Base64, HMAC og sammenligning grøn/rød', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     const text = 'Hej æøå 🙂';
     await page.locator('#hash-input').fill(text);
@@ -420,7 +420,7 @@ test.describe('DevKit: UUID og ULID', () => {
   const PATH = '/da/uuid-generator/';
   const ids = async (page: Page) => (await page.locator('#uuid-output').inputValue()).split('\n');
 
-  test('v4, v7 og ULID: format, antal, unikke, v7/ULID stigende; bogstaver og bindestreger', async ({ page }) => {
+  test('v4, v7 og ULID: format, antal, unikke, v7/ULID stigende; bogstaver og bindestreger', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     expect(await ids(page)).toHaveLength(5);
     await page.locator('#uuid-count').fill('10000');
@@ -474,7 +474,7 @@ test.describe('DevKit: Unix-tidsstempel', () => {
   const PATH = '/da/unix-timestamp/';
   const row = (page: Page, r: string) => page.locator(`[data-row="${r}"] [data-value]`);
 
-  test('gætter sekunder og millisekunder; enheden kan vælges; dansk tid, UTC og ISO', async ({ page }) => {
+  test('gætter sekunder og millisekunder; enheden kan vælges; dansk tid, UTC og ISO', { tag: '@smoke' }, async ({ page }) => {
     await page.goto(PATH);
     await expect(page.locator('[data-now="s"]')).toHaveText(/^\d{10}$/);
     // Eksemplet er "lige nu".
@@ -541,7 +541,7 @@ test('krydslinks: "Se også" mellem DevKit-værktøjerne og fra Web & Biz', asyn
 test.describe('DevKit: indholdet sendes aldrig, og intet bliver liggende', () => {
   const SECRET = 'HEMMELIG-NØGLE-sk_live_abc123';
 
-  test('ingen forespørgsler og intet gemt, mens alle seks værktøjer bruges', async ({ page }) => {
+  test('ingen forespørgsler og intet gemt, mens alle seks værktøjer bruges', { tag: '@smoke' }, async ({ page }) => {
     for (const path of ['/da/json-formatter/', '/da/base64/', '/da/jwt-decoder/', '/da/hash-generator/', '/da/uuid-generator/', '/da/unix-timestamp/']) {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
