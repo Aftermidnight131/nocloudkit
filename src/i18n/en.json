@@ -2290,6 +2290,12 @@
           "paragraphs": [
             "Web & Biz has tools for your website and day-to-day business. The classroom tools cover everything from a wheel spinner to bingo cards, and student names stay on the teacher’s own computer. DevKit has tools for developers, where what you paste never leaves the browser. More collections are on the way."
           ]
+        },
+        {
+          "heading": "Who is behind it?",
+          "paragraphs": [
+            "NoCloudKit is made by Jakob Kristensen, Hobro, Denmark. Run by Nordic Web Sikring, CVR 46400348."
+          ]
         }
       ],
       "creditsHeading": "Open source components",

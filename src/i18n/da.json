@@ -2290,6 +2290,12 @@
           "paragraphs": [
             "Web & Biz har værktøjer til hjemmesiden og den daglige drift. Under Undervisning finder du værktøjer til klassen – fra navnehjul til bankoplader – hvor elevernes navne bliver på lærerens egen computer. DevKit har værktøjer til udviklere, hvor det, du indsætter, aldrig forlader browseren. Flere samlinger kommer til."
           ]
+        },
+        {
+          "heading": "Hvem står bag?",
+          "paragraphs": [
+            "NoCloudKit er lavet af Jakob Kristensen, Hobro. Drives af Nordic Web Sikring, CVR 46400348."
+          ]
         }
       ],
       "creditsHeading": "Open source-komponenter",
