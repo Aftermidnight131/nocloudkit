@@ -4,7 +4,7 @@ Claude Code, 2026-11-25.
 
 ## Commits
 - `ab4d7d1` Docs: navneskift til Offsky (Jakobs/Claudes dokumenter, uændret).
-- `__KODE__` Navneskift til Offsky (kode, tekster, tests, OG-billeder, STATUS/BESLUTNINGER/LANCERING, rapport). Med i samme commit, uændret: Claudes nye rettelser i besked 029 og `docs/lancering-jakobs-tjekliste.md`, som kom under arbejdet.
+- `bfda8fd` Navneskift til Offsky (kode, tekster, tests, OG-billeder, STATUS/BESLUTNINGER/LANCERING, rapport). Med i samme commit, uændret: Claudes nye rettelser i besked 029 og `docs/lancering-jakobs-tjekliste.md`, som kom under arbejdet.
 
 ## A. Navneskift
 - NoCloudKit/nocloudkit/NOCLOUDKIT → Offsky/offsky/OFFSKY i `src/`, `e2e/`, `tests/`, `scripts/`, `astro.config.ts`, `vitest.config.ts`, `package.json` (+ låsefil med `--package-lock-only`). Manifestet bygges af `SITE.name` og hedder nu Offsky.
@@ -31,7 +31,9 @@ Tilbage (uden `docs/beskeder|rapporter|reviews|gemini|ci`, `node_modules`, bygge
 - `gemini-pakke/` (git-ignoreret): gamle genererede pakker; næste kørsel af scriptet skriver `offsky-kode.txt`.
 
 ## CI og `live`
-__CI__
+- CI #32 (run 45676622037) for `bfda8fd`: **grøn** (startede automatisk ved pushet).
+- Grenen `live` er oprettet med `git push origin bfda8fd:refs/heads/live` og peger på **`bfda8fd`** – præcis den commit, CI #32 godkendte. Ingen andre ændringer på GitHub.
+- Rapport-commit'en efter dette er kun docs og ligger på `main`, ikke på `live`.
 
 ## Åbne spørgsmål / forslag
 - Simplys URL-viderestilling sender alle `offsky.dk`-adresser til `https://offsky.app/da/`; stier bevares formentlig ikke. Det er uden betydning nu (ingen gamle links), men værd at vide.
