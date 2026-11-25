@@ -186,3 +186,9 @@
 | 2026-11-24 | Visningsnavnet "ClassKit" bruges ikke på sitet: dansk "Undervisning", engelsk "Classroom tools". Kode-id `classkit`, sprogfil-nøglen og URL'er er uændrede | Besked 027 |
 | 2026-11-24 | Værktøjssiderne har én fælles linje om brug uden internet ("Når siden er åbnet …") plus "Første gang skal siden dog hentes med internet"; signaturen nævner logoet som undtagelse | Besked 027 |
 | 2026-11-24 | Kildelinje "Lavet gratis på NoCloudKit – ingen konto, intet upload · <host fra SITE.url>" nederst på pladesiderne (ikke på opråberlisten); én fælles afkrydsning for bankoplader og ord-bingo, husket i `nocloudkit:pdf-credit` | Besked 027 |
+| 2026-11-25 | Indtægtsmål: mindst 15.000 kr./md. | Besked 028 (Jakob) |
+| 2026-11-25 | Kontakt med brugere kun på e-mail; sitet skal være selvforklarende | Besked 028 (Jakob) |
+| 2026-11-25 | Faseplan 0–3 og B2B-spor med forbehold, jf. `docs/ROADMAP.md` og `docs/reviews/claude-vurdering-af-gemini-2026-11-25.md` | Besked 028 (Jakob) |
+| 2026-11-25 | Forsiden: én hovedidentitet øverst; suiter har `tier` i `routes.ts` – `primary` (Web & Biz, senere Fil & Privatliv) står øverst med værktøjerne, `secondary` (Undervisning, DevKit) under "Flere værktøjer" | Besked 028 |
+| 2026-11-25 | Sæsonbokse i `src/config/season.ts` (MM-DD, begge dage med, kan gå hen over nytår); julebanko 1. nov.–31. dec. kun på dansk. Vises efter byggedatoen og rettes af et lille script efter besøgsdatoen | Besked 028 |
+| 2026-11-25 | Kontakt: afsnit på Om- og privatlivssiden og "Fandt du en fejl, eller har du en idé?" nederst på værktøjssiderne med `mailto:` til `SITE.email`, emne "NoCloudKit – <værktøj>" | Besked 028 |
