@@ -30,4 +30,6 @@ Den danske forside på mobil svinger på udviklingsmaskinen (TBT 160–560 ms); 
 1. Skal sæsonboksen også stå på den engelske forside (fx "Christmas bingo?")? Teksten findes allerede, men boksen er kun slået til for dansk.
 
 ## CI-resultat
-Afventer.
+- **Ingen kørsel startet.** Pushet af edb986a (med 9e2ddae, ae80c09, c38e204 og fa5c612) er modtaget af GitHub (`git ls-remote` viser edb986a), og workflowet "Test" er aktivt, men GitHub har ikke oprettet nogen kørsel eller check suite for commit'erne efter over 25 min. Pushet indeholder kodeændringer, så `paths-ignore` for docs forklarer det ikke.
+- Seneste kørsel er stadig #30 (38ae0dd, grøn). Minutkvoten for Actions kan ikke læses med det nuværende `gh`-login (kræver scope `user`).
+- Jeg har ikke startet workflowet manuelt, fordi CLAUDE.md kun tillader at læse kørsler med `gh`.
