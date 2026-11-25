@@ -2,13 +2,17 @@
 
 **Levende dokument.** Det er her, man ser hele produktet på én side. Vedligeholdes af Claude (chat) og Jakob; Claude Code retter ikke i det, men kan foreslå ændringer i rapporterne. Detaljerede værktøjslister og licensnoter: `docs/PWA-portefolje-2027.md` (historisk udgangspunkt fra 2026-10-24; dette dokument og `docs/BESLUTNINGER.md` går forud). Rækkefølge og status: `docs/ROADMAP.md`. Hver suite får sin egen spec i `docs/specs/` lige før den bygges.
 
-**Opdateret:** 2026-11-24
+**Opdateret:** 2026-11-25
 
 ## Kursskifte 2026-11-24 (Jakob, efter Geminis gennemgang)
 - **Lancering først:** de 20 færdige værktøjer går live, før der bygges nyt (kodefrys på nye suiter).
 - **Fokus på 5 suiter:** Web & Biz, Undervisning (ClassKit), DevKit, **Fil & Privatliv** (næste) og CareerKit. De øvrige er **parkeret** (ikke slettet) og genoptages kun, hvis data viser det.
 - **Ingen annoncenetværk.** Indtægt: Pro som engangskøb (evt. én samlet "NoCloudKit Pro – livstid"), cookiefri sponsorbokse og mærkede danske anbefalinger.
-- Grundlag: `docs/reviews/gemini-2026-11-24.md` og `docs/reviews/claude-vurdering-af-gemini-2026-11-24.md`.
+- Grundlag: `docs/reviews/` (Gemini 24. og 25. nov. + Claudes vurderinger).
+- **Faseplan:** Fase 0 lancering (kodefrys) → Fase 1 distribution + Fil & Privatliv v1 + CareerKit v1 + kreditnota → Fase 2 Pro-salg, vane-motor i Web & Biz (timeseddel/kørsel/bilag → faktura), PWA-niveau 2 → Fase 3 kandidat: Privatøkonomi & Udlæg. Se `docs/ROADMAP.md`.
+- **Indtægtsmål (Jakob, 2026-11-25):** mindst 15.000 kr./md. Ved Pro som engangskøb til ca. 150–200 kr. svarer det til ca. 75–100 salg hver måned, så suiterne skal løse reelle, tilbagevendende problemer – og kontorlicensen (B2B) kan blive nødvendig for at nå målet.
+- **Kontakt med brugere kun på e-mail (Jakob, 2026-11-25):** ingen møder, opkald eller chat. Sitet skal derfor være selvforklarende (vejledninger, FAQ, tydelige fejlbeskeder), og support sker via kontakt@-adressen, når Jakob har tid.
+- **B2B-spor (Fase 2–3, med forbehold):** kontorlicens og delbare lokale firmaprofiler for Fil & Privatliv + Web & Biz. Engangskøb pr. version frem for årsabonnement; private kontorer før offentlige (EAN kræver OIOUBL).
 
 ## Ambitionen (Jakob, 2026-10-26)
 Hver suite skal være **den bedste i sin kategori** – ikke "endnu et godt gratis alternativ" – og have den bedst mulige chance for at give indtægt. Det betyder i praksis:
@@ -38,7 +42,7 @@ Det er NoCloudKits forskel fra de store gratis værktøjssider. Skal holdes i hv
 | 5 | CareerKit | Jobsøgere | CV-bygger, ansøgning, ATS-match, tracker, interviewforberedelse | Ærlig engangspris i stedet for 1,95 $-prøve, der bliver til 24,95 $/md | Pro ca. 149 kr. | Efter Fil & Privatliv |
 | 6 | BrainBox | Puzzle-spillere | Sudoku, nonogram, ordsøgning, daglig udfordring | Opgaver med garanteret én løsning, ingen annoncer under spillet, offline | Annoncer | **Parkeret** 2026-11-24 |
 | 7 | TypeLab | Elever, kontorfolk | Hastighedstest, 10-finger-kursus på dansk, æøå-træning | Struktureret dansk kursus (Monkeytype har testen, ikke kurset) | Annoncer + Pro | **Parkeret** 2026-11-24 |
-| 8 | Fil & PDF | Alle | Saml/opdel, komprimér, PDF↔billeder, underskriv, overstregning | Dine dokumenter uploades ikke (iLovePDF m.fl. kræver upload) | Annoncer + Pro | **Næste suite** som "Fil & Privatliv" (spec skrives) |
+| 8 | Fil & Privatliv (tidl. Fil & PDF) | Alle med dokumenter og persondata | Anonymisér tekst før AI, sikker kopi af ID, slør billede, saml/opdel PDF, udfyld og underskriv PDF, overstreg PDF | Danske mønstre (CPR, CVR, kontonumre), ingen installation, intet upload – og overstregning kontrolleres bagefter | Pro (senere), evt. kontorlicens | **Næste suite efter lancering** – spec klar: `docs/specs/fil-og-privatliv-spec.md` |
 | 9 | CreatorBox | Sælgere, SoMe | Baggrundsfjerner, screenshot-beautifier, resizer, komprimering | Baggrundsfjerning uden betaling pr. billede (remove.bg) | Pro | **Parkeret** 2026-11-24 (billedkomprimering → Fil & Privatliv, profilbillede → CareerKit) |
 | 10 | AudioLab | Musikere, podcastere | Trimmer, pitch/tempo, BPM/toneart, støjfjerner (stems som Pro) | Lyd uploades ikke; hurtig og privat, ikke "bedst" | Pro | **Parkeret** 2026-11-24 |
 | 11 | Text & Study | Studerende | Transskribering, OCR, LIX, flashcards | Tale og tekst behandles lokalt; LIX er sjældent gratis | Pro | **Parkeret** 2026-11-24 |
@@ -62,7 +66,7 @@ Konkurrenceanalysen nedenfor er et udgangspunkt fra porteføljedokumentet. **Fø
 
 **TypeLab.** Bedre: dansk 10-finger-kursus med æøå og nordisk layout; lærertilstand uden elevkonti. Svagere: Monkeytype ejer hastighedstesten; diplomet kan ikke verificeres og må ikke kaldes certifikat.
 
-**Fil & PDF.** Bedre: dokumenter uploades ikke; overstregning testes, så teksten ikke kan genskabes. Svagere: komprimering bliver svagere end hos serverbaserede værktøjer (Ghostscript er AGPL); "PDF til Word" kan ikke laves i god kvalitet lokalt – skrives ærligt.
+**Fil & Privatliv** (undersøgt 2026-11-25, se `docs/specs/fil-og-privatliv-spec.md`). AI-anonymisering findes allerede som gratis lokale browserudvidelser (Privatiser, promptShield, Rescriber, NICH m.fl.); vi vinder på danske mønstre, ingen installation og PDF. Sikker ID-kopi har et officielt hollandsk forbillede (KopieID) og intet dansk sidestykke, vi har fundet. iLovePDF/Smallpdf/Adobe online kræver upload. Bedre: intet upload, overstregning kontrolleres med tekstudtræk bagefter, metadata fjernes altid. Svagere: ingen OCR af scannede dokumenter i første version; navne i fri tekst findes ikke pålideligt uden sprogmodel; en tegnet underskrift er ikke en kvalificeret e-signatur.
 
 **CreatorBox.** Bedre: ingen betaling pr. billede, batch, intet upload. Svagere: modelkvalitet afhænger af licensfrie modeller (BiRefNet/U²-Net), og tunge modeller kræver en god computer.
 

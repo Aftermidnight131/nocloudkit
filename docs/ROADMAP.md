@@ -12,9 +12,16 @@ Detaljerede værktøjslister, forbedringer og licenser: porteføljedokumentet "P
 | 1 | Web & Biz | Små virksomheder | Pro | Første version færdig (7 inkl. faktura). Senere: kreditnota, timeseddel/kørsel → faktura, moms/avance |
 | 2 | Undervisning (ClassKit) | Lærere, foreninger, plejehjem | Evt. forenings-/eventpakke | Første version færdig (7) – julebanko er sæson nu |
 | 3 | DevKit | Udviklere | Trafik og tillid | Første version færdig (6) |
-| 4 | Fil & Privatliv | Alle med dokumenter og persondata | Pro | Næste – spec skrives af Claude (chat) |
+| 4 | Fil & Privatliv | Alle med dokumenter og persondata | Pro, evt. kontorlicens | Næste efter lancering – spec klar: `docs/specs/fil-og-privatliv-spec.md` |
 | 5 | CareerKit | Jobsøgere | Pro | Efter Fil & Privatliv |
+| 6 | Privatøkonomi & Udlæg (kandidat) | Privatpersoner, par, foreninger | Pro | Fase 3-kandidat – kun ved bevist trafik og omsætning |
 | – | Beregner Norden, BrainBox, TypeLab, AudioLab, CreatorBox, Text & Study | – | – | **Parkeret** 2026-11-24 |
+
+## Faser (2026-11-25)
+- **Fase 0 – lancering (kodefrys på nye suiter):** domæner, Cloudflare Pages, omdirigering, Web Analytics, Search Console; forside-hierarki (Web & Biz øverst); 4 virkelighedstests (QR/vCard på mobil, Excel-CSV, print af bankoplade, faktura-PDF).
+- **Fase 1 – distribution og indtjeningssuiter:** julebanko-deling (lærere, foreninger, plejehjem), iværksætter- og sikkerhedsdeling, kataloger (AlternativeTo m.fl.); Fil & Privatliv v1; CareerKit v1; kreditnota i fakturaen.
+- **Fase 2 – første indtægt og vane-motor:** Pro-salg (revisor først); timeseddel, kørselsregnskab og bilagssamler → faktura; .xlsx i CSV-renseren; dokument-sammenligner; PWA-niveau 2 (Ctrl+K, "smid hvad som helst ind", fastgjorte værktøjer, offline pr. suite, kædede handlinger, "Mine lokale data", file_handlers/share_target/shortcuts). B2B-spor med forbehold.
+- **Fase 3 – kun efter bevist trafik og omsætning:** Privatøkonomi & Udlæg; udvalgte tilføjelser (DevKit: .env-/log-renser, certifikatlæser; Undervisning: siddeplan, LIX; Web & Biz: QR-skilte, UTM, moms/avance).
 
 **Rækkefølge (2026-11-24):** lancering først, derefter Fil & Privatliv og CareerKit. Ingen annoncenetværk. Grundlag: `docs/reviews/`.
 
