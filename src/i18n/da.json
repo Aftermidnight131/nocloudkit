@@ -30,7 +30,11 @@
     "resultJump": "Gå til resultatet",
     "sourcesLabel": "Kilde:",
     "relatedHeading": "Se også",
-    "offlineNote": "Når siden er åbnet, virker værktøjet også uden internet – prøv at slå wi-fi fra. Første gang skal siden dog hentes med internet."
+    "offlineNote": "Når siden er åbnet, virker værktøjet også uden internet – prøv at slå wi-fi fra. Første gang skal siden dog hentes med internet.",
+    "contactHeading": "Kontakt",
+    "contactText": "Spørgsmål, fejl eller idéer? Skriv til {email}. Jeg svarer, så hurtigt jeg kan.",
+    "bugText": "Fandt du en fejl, eller har du en idé?",
+    "bugLink": "Skriv en e-mail"
   },
   "root": {
     "title": "NoCloudKit – vælg sprog",

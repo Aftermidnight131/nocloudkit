@@ -121,6 +121,11 @@ const jsonLd = {
       )
     }
 
+    <p class="bug-line" data-bug-line>
+      {dict.common.bugText}{' '}
+      <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`${SITE.name} – ${text.name}`)}`}>{dict.common.bugLink}</a>
+    </p>
+
     <section aria-labelledby="more-heading">
       <h2 id="more-heading">{fmt(dict.common.moreToolsHeading, { suite: suiteName })}</h2>
       <ToolList lang={lang} suiteId={tool.suite} exclude={toolId} />
@@ -153,6 +158,11 @@ const jsonLd = {
   }
   .related li {
     margin-bottom: var(--space-2);
+  }
+  .bug-line {
+    margin-top: var(--space-6);
+    color: var(--muted);
+    font-size: 0.9375rem;
   }
   .sources {
     font-size: 0.9375rem;

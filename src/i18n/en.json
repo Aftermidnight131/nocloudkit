@@ -30,7 +30,11 @@
     "resultJump": "Go to the result",
     "sourcesLabel": "Source:",
     "relatedHeading": "See also",
-    "offlineNote": "Once the page has loaded, the tool also works without internet – try turning off Wi-Fi. The first visit needs an internet connection."
+    "offlineNote": "Once the page has loaded, the tool also works without internet – try turning off Wi-Fi. The first visit needs an internet connection.",
+    "contactHeading": "Contact",
+    "contactText": "Questions, bugs or ideas? Write to {email}. I reply as quickly as I can.",
+    "bugText": "Found a bug or have an idea?",
+    "bugLink": "Send an email"
   },
   "root": {
     "title": "NoCloudKit – choose language",

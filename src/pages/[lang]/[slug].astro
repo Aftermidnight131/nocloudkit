@@ -225,6 +225,17 @@ const page = ref.kind === 'page' ? dict.pages[ref.id] : null;
             ))}
           </section>
         ))}
+        {
+          // Kontakt på e-mail (besked 028): adressen kommer fra SITE.email.
+          <section data-contact>
+            <h2>{dict.common.contactHeading}</h2>
+            <p>
+              {dict.common.contactText.split('{email}')[0]}
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              {dict.common.contactText.split('{email}')[1]}
+            </p>
+          </section>
+        }
         {ref.id === 'about' && (
           <section>
             <h2>{dict.pages.about.creditsHeading}</h2>
