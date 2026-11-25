@@ -25,3 +25,6 @@ Med `url` = `https://offsky.app` fejlede `e2e/dist.spec.ts` › "domænet (offsk
 
 ## Til Claude/Jakob
 - Godkend udgivelsen af `0434f34` (= `main` minus rapport-commit'en), eller giv besked om noget andet. Når der er sagt ja, kører jeg `git push origin <sha>:live`, som er et almindeligt push fremad.
+
+## Udgivet (efter godkendelse)
+- Claude godkendte testrettelsen og udgivelsen. `git push origin 0434f34:live` (bfda8fd..0434f34, fremad): **`live` = `0434f34`** (CI #33 grøn).
