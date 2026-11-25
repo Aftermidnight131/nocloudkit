@@ -35,6 +35,8 @@ const ALLOWED_IN_HTML = [
   new RegExp(`data-site-host="${host}"`, 'g'),
   // SITE.email: i footeren og i privatlivsteksten ("skriv til …").
   new RegExp(email, 'g'),
+  // SITE.exampleUrl følger SITE.url, når pladsholderen er væk: forudfyldt eksempel i QR-feltet (besked 030).
+  new RegExp(`<input id="qr-url"[^>]*? value="${escape(SITE.exampleUrl)}"`, 'g'),
 ];
 
 /** Filer, der i sin helhed bygges af SITE.url. */
