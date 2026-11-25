@@ -27,9 +27,10 @@
 Den danske forside på mobil svinger på udviklingsmaskinen (TBT 160–560 ms); den engelske med samme script giver 100. CLS er 0.
 
 ## Åbne spørgsmål
-1. Skal sæsonboksen også stå på den engelske forside (fx "Christmas bingo?")? Teksten findes allerede, men boksen er kun slået til for dansk.
+1. ~~Sæsonboksen på engelsk?~~ Besvaret: den bliver kun på den danske forside (julebanko er dansk).
 
 ## CI-resultat
 - **Ingen kørsel startet.** Pushet af edb986a (med 9e2ddae, ae80c09, c38e204 og fa5c612) er modtaget af GitHub (`git ls-remote` viser edb986a), og workflowet "Test" er aktivt, men GitHub har ikke oprettet nogen kørsel eller check suite for commit'erne efter over 25 min. Pushet indeholder kodeændringer, så `paths-ignore` for docs forklarer det ikke.
 - Seneste kørsel er stadig #30 (38ae0dd, grøn). Minutkvoten for Actions kan ikke læses med det nuværende `gh`-login (kræver scope `user`).
 - Jeg har ikke startet workflowet manuelt, fordi CLAUDE.md kun tillader at læse kørsler med `gh`.
+- **#31 (358387d) grøn – startet manuelt** med `gh workflow run test.yml --ref main` efter Jakobs godkendelse (ny regel i CLAUDE.md). 358387d indeholder alle commits fra besked 028. Kørslen tog 33 min.
