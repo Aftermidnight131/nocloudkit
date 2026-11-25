@@ -1,12 +1,12 @@
-// Ét sted for brand-konfiguration. Jakob udfylder navn og domæne før fase 5.
-const url = 'https://offsky.example';
+// Ét sted for brand-konfiguration: navn, domæne og kontaktadresse. Domænet står kun her (se tests/unit/domain.test.ts).
+const url = 'https://offsky.app';
 
 export const SITE = {
   name: 'Offsky',
   url,
   /** Eksempel, der er udfyldt i værktøjerne ved første visning. Pladsholder-domænet er ikke et rigtigt link, så indtil domænet er sat bruges offsky.dk. */
   exampleUrl: url.endsWith('.example') ? 'https://offsky.dk' : url,
-  email: 'kontakt@offsky.example',
+  email: 'kontakt@offsky.app',
   // Cloudflare Web Analytics-token. Tom = intet analysescript på siden.
   analyticsToken: '',
   colors: {

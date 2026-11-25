@@ -18,7 +18,7 @@ Pages udgiver fra grenen `live` (produktionsgren), ikke fra `main`. Alt, der lan
 - `www.offsky.app` → `https://offsky.app/<sti>`: Cloudflare › `offsky.app` › **Rules** › **Redirect Rules**, permanent (301), med bevaret sti og query.
 - Tjek: `curl -sI https://offsky.dk/` → `301`, `location: https://offsky.app/da/`; `curl -sI https://www.offsky.app/en/csv-cleaner/` → `location: https://offsky.app/en/csv-cleaner/`.
 
-## 4. Ændring i koden (én commit: "Lancering: domæne")
+## 4. Ændring i koden (én commit: "Lancering: domæne") – ✅ udført 2026-11-25 (besked 030)
 - `src/config/site.ts`: `url` = `https://offsky.app` og `email` = `kontakt@offsky.app` (kun disse to linjer).
 - `exampleUrl` følger `url` af sig selv og bliver dermed `https://offsky.app`, når pladsholderen er væk.
 - Kør `npm test` og `npm run test:e2e`. `e2e/dist.spec.ts` viser, at domænet kun står dér, hvor `SITE.url` bruges.
