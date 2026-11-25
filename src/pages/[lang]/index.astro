@@ -4,6 +4,7 @@ import LocalBadge from '../../components/LocalBadge.astro';
 import ToolList from '../../components/ToolList.astro';
 import { LANGS, alternatesFor, pathFor, visibleSuites, type Lang } from '../../config/routes';
 import { fmt, getDict } from '../../i18n';
+import { SEASONS, inSeason } from '../../config/season';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -11,6 +12,17 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const dict = getDict(lang);
+const suites = visibleSuites();
+// Primære suiter (Web & Biz, senere Fil & Privatliv) øverst; resten under "Flere værktøjer" (besked 028).
+const primary = suites.filter((s) => s.tier === 'primary');
+const secondary = suites.filter((s) => s.tier === 'secondary');
+const suiteText = (id: string) => dict.suites[id as keyof typeof dict.suites];
+// Sæsonbokse vises ved byggeriet efter byggedatoen; et lille script retter det efter besøgsdatoen.
+const seasons = SEASONS.filter((x) => x.langs.includes(lang)).map((x) => ({
+  ...x,
+  text: (dict.home.season as Record<string, { title: string; text: string }>)[x.id]!,
+  active: inSeason(x, new Date()),
+}));
 ---
 
 <Base lang={lang} title={dict.home.title} description={dict.home.description} alternates={alternatesFor({ kind: 'home' })} xDefault="/">
@@ -32,12 +44,26 @@ const dict = getDict(lang);
     </ul>
   </section>
 
+  {
+    seasons.map((x) => (
+      <aside class="season" data-season data-from={x.from} data-to={x.to} hidden={!x.active}>
+        <strong>{x.text.title}</strong> {x.text.text}{' '}
+        {x.tools.map((id, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={pathFor({ kind: 'tool', id }, lang)}>{dict.tools[id as keyof typeof dict.tools].name}</a>
+          </>
+        ))}
+      </aside>
+    ))
+  }
+
   <h2 class="visually-hidden">{dict.common.suitesHeading}</h2>
   {
-    visibleSuites().map((suite) => {
-      const s = dict.suites[suite.id as keyof typeof dict.suites];
+    primary.map((suite) => {
+      const s = suiteText(suite.id);
       return (
-        <section class="suite">
+        <section class="suite primary" data-suite={suite.id}>
           <h2>
             <a href={pathFor({ kind: 'suite', id: suite.id }, lang)}>{s.name}</a>
           </h2>
@@ -50,7 +76,36 @@ const dict = getDict(lang);
       );
     })
   }
+
+  {
+    secondary.length > 0 && (
+      <section class="more-tools" aria-labelledby="more-tools-heading">
+        <h2 id="more-tools-heading">{dict.home.moreHeading}</h2>
+        <p class="more-lead">{dict.home.moreLead}</p>
+        {secondary.map((suite) => {
+          const s = suiteText(suite.id);
+          return (
+            <section class="suite secondary" data-suite={suite.id}>
+              <h3>
+                <a href={pathFor({ kind: 'suite', id: suite.id }, lang)}>{s.name}</a>
+              </h3>
+              <ToolList lang={lang} suiteId={suite.id} />
+              <p class="more">
+                <a href={pathFor({ kind: 'suite', id: suite.id }, lang)}>{fmt(dict.common.seeSuite, { suite: s.name })}</a>
+              </p>
+            </section>
+          );
+        })}
+      </section>
+    )
+  }
 </Base>
+
+<script>
+  import { inSeason } from '../../config/season';
+  // Sæsonboksen følger besøgsdatoen, også når siden er bygget i en anden periode.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-season]')) box.hidden = !inSeason({ from: box.dataset.from!, to: box.dataset.to! }, new Date());
+</script>
 
 <style>
   .hero {
@@ -78,10 +133,35 @@ const dict = getDict(lang);
     flex: none;
     color: var(--accent);
   }
-  .suite h2 a {
+  .suite h2 a,
+  .suite h3 a {
     color: var(--text);
   }
   .more {
     margin-top: var(--space-3);
+  }
+  .season {
+    margin-top: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    max-width: 46rem;
+    font-size: 0.9375rem;
+  }
+  .more-tools {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+  .more-tools > h2 {
+    margin-top: 0;
+  }
+  .more-lead {
+    color: var(--muted);
+  }
+  .suite.secondary h3 {
+    margin-top: var(--space-5);
+    font-size: 1.15rem;
   }
 </style>

@@ -40,13 +40,21 @@
   "home": {
     "title": "NoCloudKit – free tools that run in your browser",
     "description": "Free tools for work and the classroom: QR codes, invoices, business cards, a wheel spinner and bingo cards – right in your browser. Nothing uploaded, no account.",
-    "h1": "Tools that stay on your device",
-    "lead": "Free tools for work and teaching: QR codes, business cards, barcodes, invoices and email signatures – plus a wheel spinner, team generator, timer and bingo cards for the classroom. Everything happens right in your browser. Nothing is uploaded, no account and no cookies.",
+    "h1": "Tools for your files, your business and your classroom – right in your browser",
+    "lead": "Nothing is uploaded, no account, no subscription. Everything happens in your browser, so what you make stays on your device.",
     "benefits": [
       "Tools you have opened once also work offline",
       "No watermarks on what you create",
       "Install it as an app on your phone or computer"
-    ]
+    ],
+    "moreHeading": "More tools",
+    "moreLead": "For the classroom and for developers – also free and without uploads.",
+    "season": {
+      "julebanko": {
+        "title": "Christmas bingo?",
+        "text": "Make and print cards for free:"
+      }
+    }
   },
   "suites": {
     "web-biz": {

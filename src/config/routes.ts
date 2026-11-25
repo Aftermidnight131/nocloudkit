@@ -10,6 +10,8 @@ export type Slugs = Record<Lang, string>;
 export interface SuiteDef {
   id: string;
   slug: Slugs;
+  /** Forsiden: primære suiter står øverst med alle værktøjer; sekundære under "Flere værktøjer" (besked 028). */
+  tier: 'primary' | 'secondary';
 }
 
 export interface ToolDef {
@@ -29,10 +31,10 @@ export interface StaticPageDef {
 
 // ClassKit er kun et visningsnavn (Apple har en udviklerramme med samme navn); URL'erne bruger generiske ord.
 export const SUITES: SuiteDef[] = [
-  { id: 'web-biz', slug: { da: 'web-biz', en: 'web-biz' } },
-  { id: 'classkit', slug: { da: 'undervisning', en: 'classroom-tools' } },
+  { id: 'web-biz', slug: { da: 'web-biz', en: 'web-biz' }, tier: 'primary' },
+  { id: 'classkit', slug: { da: 'undervisning', en: 'classroom-tools' }, tier: 'secondary' },
   // DevKit: udviklere søger på engelsk, så værktøjernes slugs er de engelske søgeord, også under /da/ (devkit-spec).
-  { id: 'devkit', slug: { da: 'udviklervaerktoejer', en: 'developer-tools' } },
+  { id: 'devkit', slug: { da: 'udviklervaerktoejer', en: 'developer-tools' }, tier: 'secondary' },
 ];
 
 export const TOOLS: ToolDef[] = [

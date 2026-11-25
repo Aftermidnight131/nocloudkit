@@ -40,13 +40,21 @@
   "home": {
     "title": "NoCloudKit – gratis værktøjer, der kører i din browser",
     "description": "Gratis værktøjer til arbejdet og klassen: QR-koder, fakturaer, visitkort, navnehjul og bankoplader – direkte i browseren. Intet uploades, ingen konto.",
-    "h1": "Værktøjer, der bliver på din enhed",
-    "lead": "Gratis værktøjer til arbejdet og undervisningen: QR-koder, visitkort, stregkoder, fakturaer og e-mailsignaturer – og navnehjul, holdinddeler, timer og bankoplader til klassen. Alt sker direkte i browseren. Intet uploades, ingen konto og ingen cookies.",
+    "h1": "Værktøjer til dine filer, din virksomhed og din skole – direkte i browseren",
+    "lead": "Intet uploades, ingen konto, intet abonnement. Alt sker i din browser, så det, du laver, bliver på din enhed.",
     "benefits": [
       "Værktøjer, du har åbnet én gang, virker også uden internet",
       "Ingen vandmærker på det, du laver",
       "Kan installeres som app på telefon og computer"
-    ]
+    ],
+    "moreHeading": "Flere værktøjer",
+    "moreLead": "Til undervisningen og til udviklere – også gratis og uden upload.",
+    "season": {
+      "julebanko": {
+        "title": "Julebanko?",
+        "text": "Lav og print plader gratis:"
+      }
+    }
   },
   "suites": {
     "web-biz": {
