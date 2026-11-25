@@ -144,11 +144,12 @@ export async function clickOutcome(
   button: ReturnType<Page['locator']>,
 ): Promise<{ kind: 'download'; file: Buffer } | { kind: 'message'; text: string }> {
   const message = page.locator('[data-export-note]:not([hidden]), [data-status][data-state^="export-"], [data-status][data-state="unscannable"]');
-  const download = page.waitForEvent('download', { timeout: 15_000 });
+  // 30 s: på CI's WebKit kan scan-tjekket tage over 15 s (#29); testen skal fange "intet sker", ikke langsomhed.
+  const download = page.waitForEvent('download', { timeout: 30_000 });
   await button.click();
   const first = await Promise.race([
     download.then((d) => ({ kind: 'download' as const, d })),
-    message.first().waitFor({ state: 'visible', timeout: 15_000 }).then(() => ({ kind: 'message' as const })),
+    message.first().waitFor({ state: 'visible', timeout: 30_000 }).then(() => ({ kind: 'message' as const })),
   ]);
   if (first.kind === 'download') return { kind: 'download', file: await readDownload(first.d) };
   download.catch(() => {});
