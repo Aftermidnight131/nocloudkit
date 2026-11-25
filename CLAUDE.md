@@ -24,7 +24,8 @@
 - Efter et push: find kørslen for din commit (`gh run list --branch main --limit 3`), og vent på den med `gh run watch <id> --exit-status`. Kørslen tager typisk 25–35 min; arbejd videre på næste punkt imens, hvis der er et, men meld ikke STOP, før resultatet kendes.
 - Rød: læs kun fejlene (`gh run view <id> --log-failed`, søg med grep), hent evt. rapporten med `gh run download <id> -n playwright-rapport -D docs/ci` (mappen er git-ignoreret), ret som egen commit ("CI: …"), push og vent igen. Grå/annulleret betyder, at en nyere kørsel overtog – tjek den nyeste.
 - Skriv i rapporten ved hvert STOP: kørsels-nr., commit og resultat. Jakob skal ikke længere kigge i Actions.
-- Brug kun `gh` til at læse kørsler, vente på dem og hente artefakter. Ændr aldrig noget på GitHub med `gh` (ingen indstillinger, secrets, releases, issues, PR'er, sletning af kørsler, synlighed af repoet). Almindelig `git push` til `main` som hidtil.
+- Starter et push med kodeændringer ingen kørsel inden for 10 min (GitHub kan tabe hændelsen), så start den selv med `gh workflow run test.yml --ref main`, find den med `gh run list --branch main --limit 3`, og vent på den som normalt. Skriv i rapporten, at kørslen blev startet manuelt. Starter den heller ikke, eller nævner fejlen billing/minutes/spending limit, så STOP og skriv det til Jakob.
+- Ud over det bruges `gh` kun til at læse kørsler, vente på dem og hente artefakter. Ændr aldrig noget på GitHub med `gh` (ingen indstillinger, secrets, releases, issues, PR'er, sletning af kørsler, synlighed af repoet). Almindelig `git push` til `main` som hidtil.
 
 ## Faste beslutninger
 
