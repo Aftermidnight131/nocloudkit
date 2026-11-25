@@ -35,9 +35,17 @@ async function fakeClipboard(page: Page) {
 const clip = (page: Page) => page.evaluate(() => (window as unknown as { __clip: string }).__clip);
 
 /** Registrerer alle forespørgsler fra nu af. */
+/**
+ * Registrerer alle forespørgsler fra nu af – undtagen GET af sitets egne byggede filer (/_astro/…): Workerens script
+ * hentes igen, når en ældre beregning stoppes og Workeren startes forfra. Den slags indeholder intet af det indtastede
+ * (det tjekkes også, at ingen forespørgsel nævner det).
+ */
 function recordRequests(page: Page) {
   const urls: string[] = [];
-  page.on('request', (r) => urls.push(`${r.method()} ${r.url()} ${r.postData() ?? ''}`));
+  page.on('request', (r) => {
+    const own = r.method() === 'GET' && new URL(r.url()).pathname.startsWith('/_astro/') && !r.url().includes('?') && !r.postData();
+    if (!own) urls.push(`${r.method()} ${r.url()} ${r.postData() ?? ''}`);
+  });
   return urls;
 }
 
