@@ -1,7 +1,9 @@
 // Backup af alle fakturadata som én JSON-fil og CSV-oversigten over udstedte fakturaer. Ren logik.
 import { DEFAULT_SETTINGS, formatDate, type Customer, type Doc, type Product, type RegisterEntry, type Settings } from './model';
 
-export const BACKUP_FORMAT = 'nocloudkit-faktura';
+export const BACKUP_FORMAT = 'offsky-faktura';
+/** Formatnavnet fra før navneskiftet; import tager stadig imod det, så backups lavet under test kan læses. */
+export const LEGACY_BACKUP_FORMAT = 'nocloudkit-faktura';
 export const BACKUP_VERSION = 1;
 
 export interface InvoiceData {
@@ -44,7 +46,7 @@ export function parseBackup(json: string): InvoiceData {
   } catch {
     throw new BackupError('Ikke gyldig JSON');
   }
-  if (!isObj(raw) || raw.format !== BACKUP_FORMAT) throw new BackupError('Ikke en NoCloudKit-fakturabackup');
+  if (!isObj(raw) || (raw.format !== BACKUP_FORMAT && raw.format !== LEGACY_BACKUP_FORMAT)) throw new BackupError('Ikke en Offsky-fakturabackup');
   if (typeof raw.version !== 'number' || raw.version > BACKUP_VERSION) throw new BackupError('Ukendt backup-version');
   const s = isObj(raw.settings) ? raw.settings : {};
   const settings: Settings = {

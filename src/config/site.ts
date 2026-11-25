@@ -1,12 +1,12 @@
 // Ét sted for brand-konfiguration. Jakob udfylder navn og domæne før fase 5.
-const url = 'https://nocloudkit.example';
+const url = 'https://offsky.example';
 
 export const SITE = {
-  name: 'NoCloudKit',
+  name: 'Offsky',
   url,
-  /** Eksempel, der er udfyldt i værktøjerne ved første visning. Pladsholder-domænet er ikke et rigtigt link, så indtil domænet er sat bruges nocloudkit.dk. */
-  exampleUrl: url.endsWith('.example') ? 'https://nocloudkit.dk' : url,
-  email: 'kontakt@nocloudkit.example',
+  /** Eksempel, der er udfyldt i værktøjerne ved første visning. Pladsholder-domænet er ikke et rigtigt link, så indtil domænet er sat bruges offsky.dk. */
+  exampleUrl: url.endsWith('.example') ? 'https://offsky.dk' : url,
+  email: 'kontakt@offsky.example',
   // Cloudflare Web Analytics-token. Tom = intet analysescript på siden.
   analyticsToken: '',
   colors: {

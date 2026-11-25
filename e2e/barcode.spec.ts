@@ -249,11 +249,11 @@ test.describe('stregkode-generator', () => {
     await expect(page.getByLabel(ui.settings.remember)).toBeChecked();
     // Indholdet gemmes ikke: eksemplet står i feltet igen.
     await expect(page.locator('#bc-value')).toHaveValue(da.tools.barcode.example.value);
-    const saved = await page.evaluate(() => localStorage.getItem('nocloudkit:barcode-design'));
+    const saved = await page.evaluate(() => localStorage.getItem('offsky:barcode-design'));
     expect(saved).not.toContain('MIT-EGET-INDHOLD');
     if (!(await settings.evaluate((el: HTMLDetailsElement) => el.open))) await settings.locator('summary').click();
     await page.getByLabel(ui.settings.remember).uncheck();
-    expect(await page.evaluate(() => localStorage.getItem('nocloudkit:barcode-design'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('offsky:barcode-design'))).toBeNull();
     // Intet er gemt: alt står på standard efter genindlæsning, også i Firefox, der ellers genskaber formularværdier.
     await page.reload();
     if (!(await settings.evaluate((el: HTMLDetailsElement) => el.open))) await settings.locator('summary').click();
@@ -276,7 +276,7 @@ test.describe('stregkode-generator', () => {
     await expectDefaults(page);
     // Med gemte indstillinger vinder de gemte over de genskabte.
     await page.evaluate(() =>
-      localStorage.setItem('nocloudkit:barcode-design', JSON.stringify({ format: 'CODE39', height: '60', barWidth: '3', scale: '80', showText: true })),
+      localStorage.setItem('offsky:barcode-design', JSON.stringify({ format: 'CODE39', height: '60', barWidth: '3', scale: '80', showText: true })),
     );
     await page.reload();
     if (!(await settings.evaluate((el: HTMLDetailsElement) => el.open))) await settings.locator('summary').click();

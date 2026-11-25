@@ -3,9 +3,9 @@
 import { EMPTY_VCARD, type VCardInput } from './vcard';
 import type { SignatureInput } from './signature';
 
-export const HANDOFF_KEY = 'nocloudkit:handoff-vcard';
+export const HANDOFF_KEY = 'offsky:handoff-vcard';
 /** Markør i window.name (uden persondata): fortæller vCard-siden, at en overførsel er sat i gang, også når lageret er blokeret. */
-export const HANDOFF_MARKER = 'nocloudkit:handoff';
+export const HANDOFF_MARKER = 'offsky:handoff';
 
 /** "Nørregade 12, 8000 Aarhus C" → gade, postnr. og by. Kan adressen ikke deles sikkert, kommer det hele i gadefeltet. */
 export function splitAddress(address: string): Pick<VCardInput, 'street' | 'postalCode' | 'city'> {

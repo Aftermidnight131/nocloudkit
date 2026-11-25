@@ -147,9 +147,9 @@ test.describe('Mine klasser', () => {
   });
 
   test('gem som klasse, vælg den igen efter genindlæsning, og intet gemmes uden klik', async ({ page }) => {
-    expect(await page.evaluate(() => localStorage.getItem('nocloudkit:classes'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('offsky:classes'))).toBeNull();
     await setNames(page, ['Alma', 'Bo', 'Cæcilie']);
-    expect(await page.evaluate(() => localStorage.getItem('nocloudkit:classes'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('offsky:classes'))).toBeNull();
     await page.getByRole('button', { name: ck.saveAsClass }).click();
     await page.getByLabel(ck.className).fill('7.A');
     await page.getByRole('button', { name: ck.save, exact: true }).click();
@@ -160,7 +160,7 @@ test.describe('Mine klasser', () => {
     await expect(page.locator('#wheel-class option:checked')).toHaveText('7.A (3)');
     await expect(page.locator('#wheel-names')).toHaveValue('Alma\nBo\nCæcilie');
     // Og klassen kan bruges fra en anden ClassKit-side senere (samme lager).
-    const stored = JSON.parse((await page.evaluate(() => localStorage.getItem('nocloudkit:classes')))!);
+    const stored = JSON.parse((await page.evaluate(() => localStorage.getItem('offsky:classes')))!);
     expect(stored.classes[0]).toMatchObject({ name: '7.A', names: ['Alma', 'Bo', 'Cæcilie'] });
   });
 
@@ -188,7 +188,7 @@ test.describe('Mine klasser', () => {
     await deleteAll.click();
     await page.getByRole('button', { name: ck.deleteAllConfirm }).click();
     await expect(page.locator('[data-class-note]')).toHaveText(ck.allDeleted);
-    expect(await page.evaluate(() => localStorage.getItem('nocloudkit:classes'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('offsky:classes'))).toBeNull();
     await page.locator('[data-class-backup-file]').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: backup });
     await expect(page.locator('[data-class-note]')).toContainText('1 klasser er indlæst');
     await expect(page.locator('#wheel-class option')).toHaveText([ck.noClass, '3.C (2)']);
@@ -210,7 +210,7 @@ test.describe('Mine klasser', () => {
 test.describe('Mine klasser med aktivt Pro-salg (testbyggeri)', () => {
   test.use({ baseURL: TEST_BUILD_URL });
   test('gratis gemmer op til 3 klasser; en eksisterende kan stadig opdateres', async ({ page }) => {
-    await page.addInitScript(() => ((window as unknown as { __nocloudkitPro: object }).__nocloudkitPro = { saleActive: true, pro: false }));
+    await page.addInitScript(() => ((window as unknown as { __offskyPro: object }).__offskyPro = { saleActive: true, pro: false }));
     await page.goto(WHEEL);
     await ready(page, '[data-wheel-tool]');
     const save = async (name: string) => {

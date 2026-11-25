@@ -50,7 +50,7 @@ interface Design {
 /** Det, "Husk mit design" gemmer. Logoet gemmes ikke. */
 type SavedDesign = Pick<Design, 'fg' | 'bg' | 'dots' | 'corners' | 'cornerDots' | 'transparent'>;
 
-const DESIGN_STORAGE_KEY = 'nocloudkit:qr-design';
+const DESIGN_STORAGE_KEY = 'offsky:qr-design';
 /** En gennemsigtig kode tjekkes, som om den ligger på hvidt papir. */
 const CHECK_BACKGROUND = '#ffffff';
 

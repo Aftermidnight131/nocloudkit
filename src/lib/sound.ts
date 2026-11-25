@@ -1,7 +1,7 @@
 // Lyd i ClassKit, lavet med Web Audio (ingen lydfiler, ingen tredjepart). Lyden er slået til som standard, men
 // AudioContext oprettes først ved lærerens klik (browsere kræver det). Valget huskes i localStorage.
 
-export const SOUND_KEY = 'nocloudkit:sound';
+export const SOUND_KEY = 'offsky:sound';
 
 export function soundEnabled(): boolean {
   try {

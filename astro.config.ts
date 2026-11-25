@@ -8,7 +8,7 @@ import { shellManifestTransform, writeOfflineMeta } from './scripts/pwa-shell.mj
 
 // Testbyggeri (npm run build:test): samme site med testkroge (fx Pro-krogen i src/lib/pro.ts) i dist-test/.
 // Produktionsbyggeriet i dist/ har ingen testkroge; det sikrer e2e/dist.spec.ts.
-const testHooks = process.env.NOCLOUDKIT_TEST_HOOKS === '1';
+const testHooks = process.env.OFFSKY_TEST_HOOKS === '1';
 const outDir = testHooks ? './dist-test' : './dist';
 
 export default defineConfig({
@@ -19,12 +19,12 @@ export default defineConfig({
   build: { format: 'directory' },
   // Ingen billedoptimering ved build: sharp (LGPL) må ikke tages i brug.
   image: { service: passthroughImageService() },
-  vite: { define: { __NOCLOUDKIT_TEST_HOOKS__: JSON.stringify(testHooks) } },
+  vite: { define: { __OFFSKY_TEST_HOOKS__: JSON.stringify(testHooks) } },
   integrations: [
     // Hver sides filliste til offline-cachen (scripts/pwa-shell.mjs) og derefter CSP og sikkerhedsheadere i
     // dist/_headers (scripts/csp.mjs), beregnet af de færdige HTML-filer. Kører før service workeren bygges.
     {
-      name: 'nocloudkit-csp',
+      name: 'offsky-csp',
       hooks: {
         'astro:build:done': ({ dir }) => {
           writeOfflineMeta(fileURLToPath(dir));

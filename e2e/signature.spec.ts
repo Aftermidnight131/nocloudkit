@@ -223,7 +223,7 @@ test.describe('E-mailsignatur', () => {
     await page.locator('#sig-greeting').selectOption('custom');
     await field(page, 'greetingText').fill('Hilsen fra os');
     await page.getByLabel(ui.design.remember).check();
-    const saved = (await page.evaluate(() => localStorage.getItem('nocloudkit:signature-design')))!;
+    const saved = (await page.evaluate(() => localStorage.getItem('offsky:signature-design')))!;
     expect(JSON.parse(saved)).toEqual({ template: 'modern', accent: '#123456', fontSize: 'small', greeting: 'custom', labelStyle: 'short' });
     // Egen hilsen og personlige oplysninger står ingen steder i lageret.
     expect(saved).not.toContain('Hilsen fra os');
@@ -240,7 +240,7 @@ test.describe('E-mailsignatur', () => {
     // Personlige oplysninger gemmes ikke: eksemplet står der igen.
     await expect(field(page, 'firstName')).toHaveValue(example.firstName);
     await page.getByLabel(ui.design.remember).uncheck();
-    expect(await page.evaluate(() => localStorage.getItem('nocloudkit:signature-design'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('offsky:signature-design'))).toBeNull();
     await page.reload();
     await openDesign(page);
     await expect(page.locator('input[name="template"][value="classic"]')).toBeChecked();
@@ -317,7 +317,7 @@ test.describe('E-mailsignatur', () => {
       await expect(page.locator('[data-status]')).toHaveAttribute('data-settled', 'true', { timeout: 15_000 });
       await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'verified');
       // Læst én gang og slettet med det samme.
-      expect(await page.evaluate(() => sessionStorage.getItem('nocloudkit:handoff-vcard'))).toBeNull();
+      expect(await page.evaluate(() => sessionStorage.getItem('offsky:handoff-vcard'))).toBeNull();
       expect(await page.evaluate(() => window.name)).toBe('');
       await page.reload();
       await expect(v('firstName')).toHaveValue(dict.tools.vcard.example.firstName);

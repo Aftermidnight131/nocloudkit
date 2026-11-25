@@ -37,12 +37,12 @@
     "bugLink": "Skriv en e-mail"
   },
   "root": {
-    "title": "NoCloudKit – vælg sprog",
+    "title": "Offsky – vælg sprog",
     "description": "Gratis værktøjer, der kører i din browser. Intet uploades.",
     "choose": "Vælg sprog"
   },
   "home": {
-    "title": "NoCloudKit – gratis værktøjer, der kører i din browser",
+    "title": "Offsky – gratis værktøjer, der kører i din browser",
     "description": "Gratis værktøjer til arbejdet og klassen: QR-koder, fakturaer, visitkort, navnehjul og bankoplader – direkte i browseren. Intet uploades, ingen konto.",
     "h1": "Værktøjer til dine filer, din virksomhed og din skole – direkte i browseren",
     "lead": "Intet uploades, ingen konto, intet abonnement. Alt sker i din browser, så det, du laver, bliver på din enhed.",
@@ -63,21 +63,21 @@
   "suites": {
     "web-biz": {
       "name": "Web & Biz",
-      "title": "Web & Biz – gratis værktøjer til små virksomheder | NoCloudKit",
+      "title": "Web & Biz – gratis værktøjer til små virksomheder | Offsky",
       "description": "QR-koder, visitkort, stregkoder, favicons, CSV-oprydning, e-mailsignaturer, fakturaer og tilbud. Gratis og direkte i browseren – intet uploades.",
       "h1": "Web & Biz",
       "lead": "Værktøjer til hjemmesiden og den daglige drift: QR-koder, visitkort, stregkoder, favicons, oprydning i CSV-filer, e-mailsignaturer samt fakturaer og tilbud som PDF."
     },
     "classkit": {
       "name": "Undervisning",
-      "title": "Undervisning – gratis værktøjer til klassen | NoCloudKit",
+      "title": "Undervisning – gratis værktøjer til klassen | Offsky",
       "description": "Navnehjul, holdinddeler, timer, terning, tilfældigt tal, bankoplader og ord-bingo. Gratis og uden loft – elevnavne bliver på din egen computer.",
       "h1": "Værktøjer til undervisningen",
       "lead": "Til lærere, pædagoger, trænere og alle andre, der står foran en gruppe: navnehjul, holdinddeler, timer, terning, tilfældige tal, bankoplader og ord-bingo. Gratis og uden loft, med tavletilstand til smartboardet – og elevnavnene bliver på din egen computer."
     },
     "devkit": {
       "name": "DevKit",
-      "title": "DevKit – udviklerværktøjer, der bliver i browseren | NoCloudKit",
+      "title": "DevKit – udviklerværktøjer, der bliver i browseren | Offsky",
       "description": "JSON-formatering, Base64, JWT-dekoder, hash-generator, UUID og Unix-tid uden gem- og del-funktion. Det, du indsætter, forlader ikke din browser og gemmes ikke.",
       "h1": "DevKit – udviklerværktøjer uden gem-knap",
       "lead": "Formatér JSON, kod Base64, læs JWT'er, beregn hashes, lav UUID'er og omregn Unix-tid – direkte i browseren. Der er ingen gem- eller del-funktion, og det, du indsætter, sendes ingen steder – heller ikke API-nøgler og tokens."
@@ -87,7 +87,7 @@
     "qr": {
       "name": "Evigheds-QR",
       "short": "QR-koder, der aldrig udløber – med logo, farver og scan-tjek.",
-      "title": "Gratis QR-kode generator med logo – udløber aldrig | NoCloudKit",
+      "title": "Gratis QR-kode generator med logo – udløber aldrig | Offsky",
       "description": "Lav QR-koder til links, Wi-Fi, tekst, e-mail, telefon og SMS. Tilføj logo og farver, og hent som PNG, SVG eller PDF. Gratis, uden konto – intet uploades.",
       "h1": "Gratis QR-kode generator med logo – Evigheds-QR",
       "lead": "Lav QR-koder, der aldrig udløber, med dine egne farver og logo – direkte i browseren.",
@@ -227,7 +227,7 @@
     "vcard": {
       "name": "vCard-visitkort med QR",
       "short": "Digitalt visitkort som .vcf-fil og QR-kode.",
-      "title": "Gratis vCard-generator med QR-kode – digitalt visitkort | NoCloudKit",
+      "title": "Gratis vCard-generator med QR-kode – digitalt visitkort | Offsky",
       "description": "Lav et digitalt visitkort som .vcf-fil og QR-kode. Telefonen gemmer kontakten med ét scan. Gratis, uden konto – intet uploades.",
       "h1": "Gratis vCard-generator – visitkort med QR-kode",
       "lead": "Lav et digitalt visitkort, som andre kan gemme direkte i telefonens kontakter – som fil eller med ét scan.",
@@ -332,7 +332,7 @@
     "barcode": {
       "name": "Stregkode-generator",
       "short": "EAN-13, EAN-8, UPC-A, Code 128 og Code 39 med kontrolciffer.",
-      "title": "Gratis stregkode-generator – EAN-13, Code 128 og flere | NoCloudKit",
+      "title": "Gratis stregkode-generator – EAN-13, Code 128 og flere | Offsky",
       "description": "Lav stregkoder i EAN-13, EAN-8, UPC-A, Code 128 og Code 39. Kontrolcifferet beregnes og tjekkes automatisk. Hent som PNG, SVG eller PDF i den rigtige trykstørrelse – gratis og uden upload.",
       "h1": "Gratis stregkode-generator – EAN, UPC og Code 128",
       "lead": "Lav stregkoder til varer, lager og etiketter. Kontrolcifferet beregnes og tjekkes for dig.",
@@ -431,7 +431,7 @@
     "favicon": {
       "name": "Favicon- og app-ikon-generator",
       "short": "Alle ikonstørrelser og manifest samlet i én ZIP-fil.",
-      "title": "Gratis favicon-generator – ICO, PNG og app-ikoner i én ZIP | NoCloudKit",
+      "title": "Gratis favicon-generator – ICO, PNG og app-ikoner i én ZIP | Offsky",
       "description": "Lav favicon.ico, ikoner til iPhone og Android, maskable-ikon og manifest ud fra ét billede – med live forhåndsvisning. Gratis, og intet uploades.",
       "h1": "Gratis favicon-generator – alle ikoner i én ZIP",
       "lead": "Lav favicon, app-ikoner og manifest til din hjemmeside ud fra ét billede – og se resultatet med det samme.",
@@ -475,7 +475,7 @@
         "sourceLabel": "Kildebillede",
         "drop": "Træk et billede hertil, eller vælg fil",
         "dropHint": "PNG, JPG eller SVG – helst kvadratisk og mindst 512 × 512 px",
-        "exampleNote": "Eksempel: NoCloudKit-ikonet. Vælg dit eget billede for at lave din pakke.",
+        "exampleNote": "Eksempel: Offsky-ikonet. Vælg dit eget billede for at lave din pakke.",
         "nameLabel": "Navn på hjemmesiden",
         "shortNameLabel": "Kort navn (under app-ikonet)",
         "themeColor": "Temafarve",
@@ -512,7 +512,7 @@
     "csv": {
       "name": "CSV-renser",
       "short": "Ryd op i lister: dubletter, telefonnumre og e-mails.",
-      "title": "Gratis CSV-renser – dubletter, telefonnumre og e-mails | NoCloudKit",
+      "title": "Gratis CSV-renser – dubletter, telefonnumre og e-mails | Offsky",
       "description": "Ryd op i CSV-filer fra Excel: fjern dubletter og tomme rækker, ret telefonnumre til +45, og tjek e-mails og CVR-numre. Gratis – filen forlader aldrig din computer.",
       "h1": "Gratis CSV-renser – ryd op i lister fra Excel",
       "lead": "Fjern dubletter, ret telefonnumre og find ugyldige e-mails – og hent en fil, der åbner korrekt i dansk Excel.",
@@ -623,7 +623,7 @@
     "signature": {
       "name": "E-mailsignatur-bygger",
       "short": "Pæn signatur til Gmail, Outlook og Apple Mail.",
-      "title": "Gratis e-mailsignatur til Gmail, Outlook og Apple Mail | NoCloudKit",
+      "title": "Gratis e-mailsignatur til Gmail, Outlook og Apple Mail | Offsky",
       "description": "Lav en pæn e-mailsignatur med logo, telefon og sociale links, og kopiér den direkte ind i Gmail, Outlook eller Apple Mail. Gratis, uden konto – intet uploades.",
       "h1": "Gratis e-mailsignatur til Gmail, Outlook og Apple Mail",
       "lead": "Udfyld dine oplysninger, vælg en skabelon, og kopiér signaturen direkte ind i dit mailprogram.",
@@ -851,7 +851,7 @@
     "invoice": {
       "name": "Faktura og tilbud",
       "short": "Fakturaer og tilbud som PDF – data bliver på din enhed.",
-      "title": "Gratis fakturaprogram – faktura og tilbud som PDF | NoCloudKit",
+      "title": "Gratis fakturaprogram – faktura og tilbud som PDF | Offsky",
       "description": "Lav fakturaer og tilbud med moms, rabat, logo og fortløbende numre, og hent dem som PDF. Gratis, uden konto – dine data bliver i din browser.",
       "h1": "Gratis faktura- og tilbudsgenerator",
       "lead": "Lav en faktura eller et tilbud med moms, rabat og dit eget logo, og hent den som PDF. Kunder, produkter og numre huskes i din browser.",
@@ -1088,7 +1088,7 @@
     "wheel": {
       "name": "Navnehjul",
       "short": "Drej hjulet og find en tilfældig elev – også uden gentagelser.",
-      "title": "Navnehjul – gratis lykkehjul med navne til klassen | NoCloudKit",
+      "title": "Navnehjul – gratis lykkehjul med navne til klassen | Offsky",
       "description": "Skriv navnene, drej hjulet og find en tilfældig elev. Fjern vinderen, så alle kommer til, gem klassen og vis hjulet i fuld skærm på tavlen. Gratis, og navnene bliver på din computer.",
       "h1": "Navnehjul – drej og find en tilfældig elev",
       "lead": "Skriv eller indsæt navnene, og drej hjulet. Vinderen trækkes helt tilfældigt, og navnene forlader aldrig din computer.",
@@ -1163,7 +1163,7 @@
     "random-number": {
       "name": "Tilfældigt tal",
       "short": "Træk et eller flere tal i et interval – med eller uden gentagelser.",
-      "title": "Tilfældigt tal – gratis talgenerator til klassen | NoCloudKit",
+      "title": "Tilfældigt tal – gratis talgenerator til klassen | Offsky",
       "description": "Træk tilfældige tal mellem to grænser, ét eller op til 1.000 ad gangen, med eller uden gentagelser. Vis tallene stort på tavlen. Gratis og direkte i browseren.",
       "h1": "Tilfældigt tal – træk tal mellem to grænser",
       "lead": "Vælg fra og til, og træk ét eller flere tal. Uden gentagelser, sorteret eller som de kommer.",
@@ -1227,7 +1227,7 @@
     "teams": {
       "name": "Holdinddeler",
       "short": "Del klassen i hold – med regler for, hvem der skal eller ikke må være sammen.",
-      "title": "Holdinddeler – del klassen i tilfældige hold | NoCloudKit",
+      "title": "Holdinddeler – del klassen i tilfældige hold | Offsky",
       "description": "Del klassen i tilfældige hold på få sekunder – med regler for, hvem der skal eller ikke må være sammen. Kopiér, print eller vis holdene på tavlen. Gratis, og navnene bliver på din computer.",
       "h1": "Holdinddeler – del klassen i tilfældige hold",
       "lead": "Vælg antal hold eller personer pr. hold, og fordel. Sæt regler for, hvem der skal eller ikke må være sammen.",
@@ -1342,7 +1342,7 @@
     "timer": {
       "name": "Timer og stopur",
       "short": "Nedtælling og stopur i stor visning til tavlen.",
-      "title": "Timer og stopur – stor nedtælling til tavlen | NoCloudKit",
+      "title": "Timer og stopur – stor nedtælling til tavlen | Offsky",
       "description": "Nedtælling med alarm og stopur med omgange i stor visning til tavlen. Præcis, også i en baggrundsfane, og skærmen holdes tændt. Gratis og direkte i browseren.",
       "h1": "Timer og stopur til klassen",
       "lead": "Sæt en nedtælling til gruppearbejdet, eller tag tid med stopuret. Stort og tydeligt på tavlen.",
@@ -1404,7 +1404,7 @@
     "dice": {
       "name": "Terning og mønt",
       "short": "Slå med 1–10 terninger eller kast en mønt.",
-      "title": "Kast terning og mønt – online terninger til klassen | NoCloudKit",
+      "title": "Kast terning og mønt – online terninger til klassen | Offsky",
       "description": "Slå med 1–10 terninger (d4, d6, d8, d10, d12 eller d20) og se summen, eller kast plat eller krone. Ægte tilfældigt og stort på tavlen. Gratis og direkte i browseren.",
       "h1": "Kast terning – eller plat og krone",
       "lead": "Slå med op til 10 terninger og se summen med det samme, eller kast en mønt.",
@@ -1453,7 +1453,7 @@
     "bingo": {
       "name": "Bankoplader",
       "short": "Danske bankoplader og bingo med opråber og pladetjek.",
-      "title": "Bankoplader – lav danske bankoplader og bingo gratis | NoCloudKit",
+      "title": "Bankoplader – lav danske bankoplader og bingo gratis | Offsky",
       "description": "Lav op til 500 danske bankoplader (90 tal) eller bingoplader (75 tal) som PDF, med overskrift og nummer på hver plade. Med opråber og pladetjek. Gratis og uden upload.",
       "h1": "Bankoplader – med opråber og pladetjek",
       "lead": "Lav de klassiske danske bankoplader med 90 tal, eller bingo med 75 tal. Print dem, og brug opråberen og pladetjekket, når I spiller.",
@@ -1531,7 +1531,7 @@
     "word-bingo": {
       "name": "Ord-bingo",
       "short": "Bingoplader med dine egne ord, gloser eller regnestykker.",
-      "title": "Ord-bingo – bingoplader med dine egne ord og gloser | NoCloudKit",
+      "title": "Ord-bingo – bingoplader med dine egne ord og gloser | Offsky",
       "description": "Lav bingoplader med dine egne ord, gloser, begreber eller regnestykker – 3×3, 4×4 eller 5×5 – som PDF med opråberliste. Gratis, til hele klassen og uden upload.",
       "h1": "Ord-bingo med dine egne ord",
       "lead": "Skriv ordene, gloserne eller regnestykkerne, vælg størrelse, og print en plade til hver elev. Opråberen trækker ordene for dig.",
@@ -1643,7 +1643,7 @@
     "json": {
       "name": "JSON-formatering og validering",
       "short": "JSON-formatering",
-      "title": "JSON-formatering og validering – uden gem-knap | NoCloudKit",
+      "title": "JSON-formatering og validering – uden gem-knap | Offsky",
       "description": "Formatér, minificér, sortér og validér JSON i browseren. Fejl med linje og kolonne, trævisning og store tal bevares. Intet sendes eller gemmes.",
       "h1": "JSON-formatering og validering",
       "lead": "Indsæt JSON, og få den formateret, minificeret eller valideret med det samme. Fejl vises med linje, kolonne og en forklaring på dansk – og det, du indsætter, bliver i din browser.",
@@ -1743,7 +1743,7 @@
     "base64": {
       "name": "Base64-koder og -dekoder",
       "short": "Base64",
-      "title": "Base64 kod og afkod – tekst, filer og Base64URL | NoCloudKit",
+      "title": "Base64 kod og afkod – tekst, filer og Base64URL | Offsky",
       "description": "Kod og afkod Base64 og Base64URL med korrekt UTF-8 (æøå og emoji). Filer til Base64 og data-URI og tilbage. Intet uploades eller gemmes.",
       "h1": "Base64 – kod og afkod",
       "lead": "Kod tekst eller filer til Base64, eller afkod Base64 til tekst eller en fil. Værktøjet gætter selv retningen og filtypen, håndterer æøå og emoji korrekt – og intet forlader din browser.",
@@ -1810,7 +1810,7 @@
     "jwt": {
       "name": "JWT-dekoder",
       "short": "JWT-dekoder",
-      "title": "JWT-dekoder – læs og verificér tokens lokalt | NoCloudKit",
+      "title": "JWT-dekoder – læs og verificér tokens lokalt | Offsky",
       "description": "Dekod JWT-header og -payload, se exp, iat og nbf i dansk tid og verificér signaturen lokalt med WebCrypto. Tokenet sendes aldrig nogen steder.",
       "h1": "JWT-dekoder",
       "lead": "Indsæt et JWT, og se header, payload og udløb i dansk tid. Verificér signaturen med en hemmelighed eller en public key – alt sker i din browser, og tokenet sendes ingen steder.",
@@ -1933,7 +1933,7 @@
     "hash": {
       "name": "Hash-generator",
       "short": "Hash-generator",
-      "title": "Hash-generator – SHA-256, MD5, HMAC og checksum-tjek | NoCloudKit",
+      "title": "Hash-generator – SHA-256, MD5, HMAC og checksum-tjek | Offsky",
       "description": "Beregn SHA-256, SHA-512, SHA-1 og MD5 af tekst og filer – også HMAC – og tjek en download mod den forventede checksum. Filer hashes i bidder i browseren.",
       "h1": "Hash-generator og checksum-tjek",
       "lead": "Beregn SHA-256, SHA-384, SHA-512, SHA-1 og MD5 af tekst eller filer, med eller uden HMAC-nøgle, og tjek en download mod den checksum, udgiveren har lagt op. Filen forlader ikke din computer.",
@@ -2001,7 +2001,7 @@
     "uuid": {
       "name": "UUID- og ULID-generator",
       "short": "UUID-generator",
-      "title": "UUID-generator – v4, v7 og ULID, op til 10.000 ad gangen | NoCloudKit",
+      "title": "UUID-generator – v4, v7 og ULID, op til 10.000 ad gangen | Offsky",
       "description": "Generér UUID v4, tidsordnede UUID v7 og ULID'er – op til 10.000 ad gangen – og undersøg version, variant og tidspunkt for en UUID eller ULID.",
       "h1": "UUID- og ULID-generator",
       "lead": "Generér UUID v4, tidsordnede UUID v7 eller ULID'er – én eller 10.000 ad gangen – med eller uden bindestreger. Og indsæt en UUID eller ULID for at se version, variant og hvornår den blev lavet.",
@@ -2080,7 +2080,7 @@
     "unix-time": {
       "name": "Unix-tidsstempel-konverter",
       "short": "Unix-tidsstempel",
-      "title": "Unix-tidsstempel til dato – og tilbage – i dansk tid | NoCloudKit",
+      "title": "Unix-tidsstempel til dato – og tilbage – i dansk tid | Offsky",
       "description": "Omregn Unix-tidsstempler (sekunder, millisekunder, mikrosekunder) til dato i dansk tid og UTC og tilbage. Gætter selv enheden og håndterer sommertid.",
       "h1": "Unix-tidsstempel ↔ dato",
       "lead": "Indsæt et tidsstempel eller en dato – sekunder, millisekunder, mikrosekunder, ISO 8601 eller \"23.11.2026 14.30\" – og se det i dansk tid, UTC, en valgfri tidszone og relativt. Værktøjet gætter selv enheden.",
@@ -2178,7 +2178,7 @@
     "backupSave": "Hent backup",
     "backupLoad": "Indlæs backup",
     "backupLoaded": "{n} klasser er indlæst. Klasser med samme navn er erstattet; de andre er bevaret.",
-    "backupError": "Filen er ikke en backup af klasser fra NoCloudKit.",
+    "backupError": "Filen er ikke en backup af klasser fra Offsky.",
     "backupFileBase": "klasser-backup",
     "deleteAll": "Slet alle klasser",
     "deleteAllConfirm": "Klik igen for at slette alle klasser",
@@ -2217,19 +2217,19 @@
       "savedCount": "{n} klasser og lister gemt på denne enhed.",
       "backupLoaded": "{n} klasser og lister er indlæst. Dem med samme navn er erstattet; de andre er bevaret."
     },
-    "credit": "Lavet gratis på NoCloudKit – ingen konto, intet upload",
+    "credit": "Lavet gratis på Offsky – ingen konto, intet upload",
     "creditLabel": "Kildelinje nederst på pladerne"
   },
   "pages": {
     "privacy": {
-      "title": "Privatlivspolitik | NoCloudKit",
-      "description": "NoCloudKit indsamler ingen personoplysninger. Alt sker i din browser, og vi bruger ingen cookies.",
+      "title": "Privatlivspolitik | Offsky",
+      "description": "Offsky indsamler ingen personoplysninger. Alt sker i din browser, og vi bruger ingen cookies.",
       "h1": "Privatliv",
       "sections": [
         {
           "heading": "Kort fortalt",
           "paragraphs": [
-            "NoCloudKit indsamler ingen personoplysninger. Alt, hvad du skriver eller vælger i værktøjerne – tekster, filer og logoer – behandles i din egen browser og sendes ikke til os.",
+            "Offsky indsamler ingen personoplysninger. Alt, hvad du skriver eller vælger i værktøjerne – tekster, filer og logoer – behandles i din egen browser og sendes ikke til os.",
             "Den eneste undtagelse er et logo i e-mailsignaturen: dét henter din browser fra den adresse, du selv skriver (se nedenfor)."
           ]
         },
@@ -2285,14 +2285,14 @@
       ]
     },
     "about": {
-      "title": "Om NoCloudKit",
-      "description": "NoCloudKit er gratis værktøjer, der kører helt i din browser. Ingen konto, ingen upload, intet abonnement.",
-      "h1": "Om NoCloudKit",
+      "title": "Om Offsky",
+      "description": "Offsky er gratis værktøjer, der kører helt i din browser. Ingen konto, ingen upload, intet abonnement.",
+      "h1": "Om Offsky",
       "sections": [
         {
           "heading": "Værktøjer uden mellemled",
           "paragraphs": [
-            "NoCloudKit er små, hurtige værktøjer til hverdagsopgaver, der kører helt i din browser. Ingen konto, ingen upload og intet abonnement."
+            "Offsky er små, hurtige værktøjer til hverdagsopgaver, der kører helt i din browser. Ingen konto, ingen upload og intet abonnement."
           ]
         },
         {
@@ -2310,22 +2310,23 @@
         {
           "heading": "Hvem står bag?",
           "paragraphs": [
-            "NoCloudKit er lavet af Jakob Kristensen, Hobro. Drives af Nordic Web Sikring, CVR 46400348."
+            "Offsky er lavet af Jakob Kristensen, Hobro. Drives af Nordic Web Sikring, CVR 46400348.",
+            "Navnet: Sky betyder cloud. Offsky er værktøjer, der holder dine filer væk fra skyen."
           ]
         }
       ],
       "creditsHeading": "Open source-komponenter",
-      "creditsIntro": "NoCloudKit er bygget med disse open source-projekter:"
+      "creditsIntro": "Offsky er bygget med disse open source-projekter:"
     }
   },
   "notFound": {
-    "title": "Siden findes ikke | NoCloudKit",
+    "title": "Siden findes ikke | Offsky",
     "h1": "Siden findes ikke",
     "text": "Vi kunne ikke finde siden. Måske er linket forkert, eller siden er flyttet.",
     "back": "Gå til forsiden"
   },
   "offline": {
-    "title": "Du er offline | NoCloudKit",
+    "title": "Du er offline | Offsky",
     "h1": "Du er offline",
     "text": "Siden er ikke gemt på denne enhed, så den kræver internet. Et værktøj gemmes, første gang du åbner det, og virker derefter også uden internet.",
     "listHeading": "Værktøjer, der virker uden internet på denne enhed",

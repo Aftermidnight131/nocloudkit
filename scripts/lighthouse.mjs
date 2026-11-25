@@ -46,7 +46,7 @@ function run(command) {
 
 /** Lighthouse fra en cache-mappe uden for repoet; installeres første gang. */
 async function loadLighthouse() {
-  const dir = join(tmpdir(), `nocloudkit-${LIGHTHOUSE.replace('@', '-')}`);
+  const dir = join(tmpdir(), `offsky-${LIGHTHOUSE.replace('@', '-')}`);
   if (!existsSync(join(dir, 'node_modules', 'lighthouse'))) {
     console.log(`Installerer ${LIGHTHOUSE} i ${dir} …`);
     run(`npm install --prefix "${dir}" --no-save --no-audit --no-fund ${LIGHTHOUSE}`);

@@ -81,7 +81,7 @@ export async function buildImagePdf(opts: ImagePdfOptions): Promise<Uint8Array> 
     '\nendstream',
   ]);
   obj(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
-  obj(`<< /Title ${pdfString(title)} /Producer (NoCloudKit) >>`);
+  obj(`<< /Title ${pdfString(title)} /Producer (Offsky) >>`);
 
   const xrefStart = length;
   const size = offsets.length + 1;

@@ -9,9 +9,9 @@ import { DevWorker, Superseded } from '../../lib/devkit/worker-client';
 
 type Strings = Record<string, string> & { errors: Record<string, string>; cleared: string; clearedClipboard: string };
 
-const SETTINGS_KEY = 'nocloudkit:devkit-base64';
+const SETTINGS_KEY = 'offsky:devkit-base64';
 const LIVE_LIMIT = 1_000_000;
-const EXAMPLE: Record<string, string> = { da: 'Hej fra NoCloudKit – æøå og 🙂', en: 'Hello from NoCloudKit – café and 🙂' };
+const EXAMPLE: Record<string, string> = { da: 'Hej fra Offsky – æøå og 🙂', en: 'Hello from Offsky – café and 🙂' };
 
 export function initBase64Tool(root: HTMLElement) {
   const lang = root.dataset.lang ?? 'da';

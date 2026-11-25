@@ -2,8 +2,10 @@
 // ord-bingo (kind: 'list') i samme lager og backup. Gemmes kun efter
 // aktivt valg ("Gem som klasse") i localStorage på enheden og sendes aldrig nogen steder hen. Backup er én JSON-fil.
 
-export const CLASSES_KEY = 'nocloudkit:classes';
-export const BACKUP_FORMAT = 'nocloudkit-classes';
+export const CLASSES_KEY = 'offsky:classes';
+export const BACKUP_FORMAT = 'offsky-classes';
+/** Formatnavnet fra før navneskiftet; import tager stadig imod det, så backups lavet under test kan læses. */
+export const LEGACY_BACKUP_FORMAT = 'nocloudkit-classes';
 /** Højeste antal navne i én klasse (samme loft som navnehjulet). */
 export const MAX_NAMES = 500;
 const MAX_NAME_LENGTH = 100;
@@ -136,7 +138,7 @@ export function mergeBackup(store: ClassStore, text: string): { store: ClassStor
     throw new BackupError('not-json');
   }
   const d = data as { format?: unknown; classes?: unknown };
-  if (!d || d.format !== BACKUP_FORMAT || !Array.isArray(d.classes)) throw new BackupError('wrong-format');
+  if (!d || (d.format !== BACKUP_FORMAT && d.format !== LEGACY_BACKUP_FORMAT) || !Array.isArray(d.classes)) throw new BackupError('wrong-format');
   let next = store;
   let count = 0;
   for (const raw of d.classes) {

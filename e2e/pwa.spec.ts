@@ -30,7 +30,7 @@ test('manifest og ikoner gør appen installérbar', { tag: '@smoke' }, async ({ 
   const href = await page.locator('link[rel="manifest"]').getAttribute('href');
   expect(href).toBeTruthy();
   const manifest = await (await page.request.get(href!)).json();
-  expect(manifest).toMatchObject({ name: 'NoCloudKit', display: 'standalone', start_url: '/' });
+  expect(manifest).toMatchObject({ name: 'Offsky', display: 'standalone', start_url: '/' });
   const sizes = manifest.icons.map((i: { sizes: string; purpose?: string }) => `${i.sizes}${i.purpose ? `:${i.purpose}` : ''}`);
   expect(sizes).toEqual(expect.arrayContaining(['192x192', '512x512', '512x512:maskable']));
   for (const icon of manifest.icons) expect((await page.request.get(icon.src)).status()).toBe(200);
@@ -57,11 +57,11 @@ test('et værktøj, der er åbnet én gang, virker offline – også eksport', {
   await page.reload();
   await expect(page.locator('h1')).toHaveText(da.tools.qr.h1);
   await expect(page.locator('[data-local-badge]')).toHaveText(da.common.offlineBadge);
-  await fillQr(page, 'url', { url: 'https://nocloudkit.example/offline' });
+  await fillQr(page, 'url', { url: 'https://offsky.example/offline' });
   await expectVerified(page);
   // Eksport bruger scan-tjekket i en Web Worker; den skal også ligge i cachen.
   const png = await downloadVia(page, page.getByRole('button', { name: da.tools.qr.ui.exportPng }));
-  expect(decodePng(png)).toBe('https://nocloudkit.example/offline');
+  expect(decodePng(png)).toBe('https://offsky.example/offline');
 
   // Forsiderne er en del af skallen.
   for (const home of ['/da/', '/en/']) expect((await page.goto(home))?.ok()).toBe(true);

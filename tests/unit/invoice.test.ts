@@ -147,14 +147,19 @@ describe('backup', () => {
   it('afviser filer, der ikke er en fakturabackup', () => {
     expect(() => parseBackup('ikke json')).toThrow(BackupError);
     expect(() => parseBackup('{"format":"andet"}')).toThrow(BackupError);
-    expect(() => parseBackup(JSON.stringify({ format: 'nocloudkit-faktura', version: 99 }))).toThrow(BackupError);
-    expect(() => parseBackup(JSON.stringify({ format: 'nocloudkit-faktura', version: 1, customers: [{ name: 'uden id' }] }))).toThrow(BackupError);
+    expect(() => parseBackup(JSON.stringify({ format: 'offsky-faktura', version: 99 }))).toThrow(BackupError);
+    expect(() => parseBackup(JSON.stringify({ format: 'offsky-faktura', version: 1, customers: [{ name: 'uden id' }] }))).toThrow(BackupError);
   });
   it('ældre backup uden nye indstillinger får standardværdier', () => {
-    const d = parseBackup(JSON.stringify({ format: 'nocloudkit-faktura', version: 1, settings: { seller: { name: 'A' } } }));
+    const d = parseBackup(JSON.stringify({ format: 'offsky-faktura', version: 1, settings: { seller: { name: 'A' } } }));
     expect(d.settings.seller.name).toBe('A');
     expect(d.settings.numbering).toEqual(DEFAULT_SETTINGS.numbering);
     expect(d.customers).toEqual([]);
+  });
+  it('tager stadig imod formatnavnet fra før navneskiftet (nocloudkit-faktura)', () => {
+    const d = parseBackup(JSON.stringify({ format: 'nocloudkit-faktura', version: 1, settings: { seller: { name: 'A' } } }));
+    expect(d.settings.seller.name).toBe('A');
+    expect(JSON.parse(buildBackup(d)).format).toBe('offsky-faktura');
   });
 });
 

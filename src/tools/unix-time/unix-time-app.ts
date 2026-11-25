@@ -13,7 +13,7 @@ type Strings = Record<string, string> & {
   clearedClipboard: string;
 };
 
-const SETTINGS_KEY = 'nocloudkit:devkit-unix-time';
+const SETTINGS_KEY = 'offsky:devkit-unix-time';
 const CPH = 'Europe/Copenhagen';
 
 export function initUnixTimeTool(root: HTMLElement) {

@@ -30,7 +30,7 @@ interface Strings {
   title: string;
 }
 
-const DESIGN_STORAGE_KEY = 'nocloudkit:signature-design';
+const DESIGN_STORAGE_KEY = 'offsky:signature-design';
 /** Under denne kontrast mod hvid advares der om accentfarven (WCAG for store tekster og grafik). */
 const MIN_ACCENT_CONTRAST = 3;
 /** Baggrunden i den mørke forhåndsvisning (som Gmails mørke tema). */

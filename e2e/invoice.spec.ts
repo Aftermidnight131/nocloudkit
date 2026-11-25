@@ -5,7 +5,7 @@ import { PATH, completeInvoice, fillCustomer, fillLine, fillSeller, lineAction, 
 
 /** Slår Pro-salget til via testkrogen (kun i testbyggeriet), før siden indlæses; `pro` svarer til en købt licens. */
 const withSale = (page: Page, pro: boolean) =>
-  page.addInitScript((p) => ((window as unknown as { __nocloudkitPro: object }).__nocloudkitPro = { saleActive: true, pro: p }), pro);
+  page.addInitScript((p) => ((window as unknown as { __offskyPro: object }).__offskyPro = { saleActive: true, pro: p }), pro);
 
 test.describe('Faktura og tilbud', () => {
   test.beforeEach(async ({ page }) => {
@@ -217,7 +217,7 @@ test.describe('Faktura og tilbud med aktivt Pro-salg (testbyggeri)', () => {
 
     test('backup med flere kunder end grænsen indlæses fuldt ud', async ({ page }) => {
       const customers = Array.from({ length: 7 }, (_, i) => ({ id: `c${i}`, name: `Pro-kunde ${i}`, address: 'Vej 1', cvr: '', email: '', phone: '' }));
-      const backup = { format: 'nocloudkit-faktura', version: 1, createdAt: new Date().toISOString(), customers, products: [], docs: [], register: [] };
+      const backup = { format: 'offsky-faktura', version: 1, createdAt: new Date().toISOString(), customers, products: [], docs: [], register: [] };
       await page.locator('#inv-backup-file').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
       await expect(page.locator('[data-customer-pick] option')).toHaveCount(8);
       // Ingen nye ud over grænsen, men intet slettes.

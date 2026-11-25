@@ -118,7 +118,7 @@ test.describe('Holdinddeler', () => {
 
   test('en klasse gemt i navnehjulet kan vælges her (samme lager)', async ({ page }) => {
     await page.evaluate(() =>
-      localStorage.setItem('nocloudkit:classes', JSON.stringify({ version: 1, selected: null, classes: [{ id: 'k1', name: '7.A', names: ['Åse', 'Bo', 'Cy', 'Dan'], updatedAt: '2026-10-27T00:00:00Z' }] })),
+      localStorage.setItem('offsky:classes', JSON.stringify({ version: 1, selected: null, classes: [{ id: 'k1', name: '7.A', names: ['Åse', 'Bo', 'Cy', 'Dan'], updatedAt: '2026-10-27T00:00:00Z' }] })),
     );
     await page.reload();
     await ready(page, '[data-teams-tool]');

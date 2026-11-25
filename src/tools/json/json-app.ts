@@ -10,7 +10,7 @@ import { DevWorker, Superseded } from '../../lib/devkit/worker-client';
 
 type Strings = Record<string, string> & { errors: Record<string, string>; cleared: string; clearedClipboard: string };
 
-const SETTINGS_KEY = 'nocloudkit:devkit-json';
+const SETTINGS_KEY = 'offsky:devkit-json';
 /** Live-formatering ved indtastning op til denne størrelse; større kræver Formatér eller Ctrl+Enter. */
 const LIVE_LIMIT = 1_000_000;
 /** Højst så mange børn tegnes ad gangen i trævisningen. */

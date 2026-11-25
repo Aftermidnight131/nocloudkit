@@ -10,8 +10,8 @@ import { DevWorker, Superseded } from '../../lib/devkit/worker-client';
 
 type Strings = Record<string, string> & { algNames: Record<HashAlg, string>; cleared: string; clearedClipboard: string };
 
-const SETTINGS_KEY = 'nocloudkit:devkit-hash';
-const EXAMPLE: Record<string, string> = { da: 'Hej fra NoCloudKit', en: 'Hello from NoCloudKit' };
+const SETTINGS_KEY = 'offsky:devkit-hash';
+const EXAMPLE: Record<string, string> = { da: 'Hej fra Offsky', en: 'Hello from Offsky' };
 
 export function initHashTool(root: HTMLElement) {
   const lang = root.dataset.lang ?? 'da';

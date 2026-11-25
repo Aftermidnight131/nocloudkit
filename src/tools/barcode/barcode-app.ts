@@ -121,7 +121,7 @@ const TEXT_MARGIN = 4;
 /** Opløsning i PDF'en: px pr. modul. Bredden i mm styres af GS1-modulbredden, ikke af px. */
 const PDF_MODULE_PX = 8;
 /** "Husk indstillinger": format, højde, stregbredde, forstørrelse og tekst. Selve indholdet gemmes ikke. */
-const SETTINGS_STORAGE_KEY = 'nocloudkit:barcode-design';
+const SETTINGS_STORAGE_KEY = 'offsky:barcode-design';
 
 interface SavedSettings {
   format: BarcodeFormat;

@@ -32,7 +32,7 @@ Beskeden har to dele: A er navneskiftet i kode, tekster og tests, og B er grenen
    - `docs/STATUS.md`.
    - `docs/BESLUTNINGER.md`: tilføj en ny beslutning om, at navnet er Offsky, at `offsky.app` er primært, at `offsky.dk` viderestilles, og at der udgives fra `live`.
    - `docs/LANCERING.md`:
-     - Alle domæner skal være `offsky.app` og `offsky.dk`.
+     - Alle domæner skal være `offsky.app` og `offsky.dk`. `offsky.app` er en Cloudflare-zone og kobles på Pages. `offsky.dk` bliver hos Simply.com og sendes videre med Simplys URL-viderestilling (301, HTTPS) til `https://offsky.app/da/`. Den bliver ikke en Cloudflare-zone, så afsnittet om Redirect Rules for .dk skal fjernes.
      - Skriv, at Pages udgiver fra `live`.
      - Trin 4 sætter `url` = `https://offsky.app` og `email` = `kontakt@offsky.app`.
 5. Test:

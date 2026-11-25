@@ -2,35 +2,34 @@
 
 Tjekliste til Jakob og Claude Code. Intet her bygges på forhånd; alt i koden er klar, så domænet kun ændrer én fil.
 Sitet kører allerede på `<projekt>.pages.dev`, som altid har `X-Robots-Tag: noindex` (`public/_headers`).
+Pages udgiver fra grenen `live` (produktionsgren), ikke fra `main`. Alt, der lander på `live`, bliver offentligt; se `CLAUDE.md` › "Udgivelse".
 
-## 1. Primært domæne (besluttet 2026-10-26, besked 016)
-- **`https://nocloudkit.com`** er det primære domæne med `/da/` og `/en/`. `nocloudkit.dk` viderestilles permanent dertil (punkt 3).
-- Bekræft købet af begge domæner i en besked til Claude Code; først derefter ændres `SITE.url`.
+## 1. Primært domæne (besluttet 2026-11-25, besked 029)
+- **`https://offsky.app`** er det primære domæne med `/da/` og `/en/`. `offsky.dk` viderestilles permanent dertil (punkt 3).
+- Bekræft købet af `offsky.app` i en besked til Claude Code (`offsky.dk` er købt 2026-11-25); først derefter ændres `SITE.url`.
 
-## 2. Koble domænerne på Cloudflare Pages
-- Domænerne skal ligge i Cloudflare (som DNS-zone). Er de købt et andet sted, flyt navneserverne til Cloudflare først.
-- Pages-projektet › **Custom domains** › **Set up a custom domain**: tilføj det primære domæne. Tilføj også `www.<primært>` og det sekundære domæne, så de har certifikater.
+## 2. Koble offsky.app på Cloudflare Pages
+- `offsky.app` købes hos Cloudflare og er dermed en Cloudflare-zone. `offsky.dk` bliver hos Simply.com og kobles ikke på Pages (punkt 3).
+- Pages-projektet › **Custom domains** › **Set up a custom domain**: tilføj `offsky.app` og `www.offsky.app`, så begge har certifikater.
 - Vent, til status er **Active** (certifikat udstedt).
 
-## 3. Omdirigering fra nocloudkit.dk til nocloudkit.com (stien bevares)
-- Cloudflare › `nocloudkit.dk` (og `www.nocloudkit.dk`, `www.nocloudkit.com`) › **Rules** › **Redirect Rules**, permanent (301), med bevaret query:
-  - `nocloudkit.dk/` (kun forsiden) → `https://nocloudkit.com/da/` (danske besøgende lander på dansk).
-  - `nocloudkit.dk/<sti>` → `https://nocloudkit.com/<sti>`, fx `/da/qr-kode-generator/` → `https://nocloudkit.com/da/qr-kode-generator/`. Stien har allerede sproget, så der må ikke sættes `/da/` foran (ingen `/da/da/`).
-  - `www.nocloudkit.com/<sti>` → `https://nocloudkit.com/<sti>`.
-- Tjek: `curl -sI https://nocloudkit.dk/` → `301`, `location: https://nocloudkit.com/da/`; `curl -sI https://nocloudkit.dk/en/csv-cleaner/` → `location: https://nocloudkit.com/en/csv-cleaner/`.
+## 3. Viderestilling fra offsky.dk (hos Simply.com)
+- `offsky.dk` bliver hos Simply.com og bliver ikke en Cloudflare-zone. Den sendes videre med Simplys URL-viderestilling: Simply-kontrolpanelet › `offsky.dk` › **DNS** › URL-viderestilling, **301** (permanent), mål `https://offsky.app/da/`. HTTPS virker automatisk. Gør det samme for `www.offsky.dk`, hvis Simply viser den for sig.
+- `www.offsky.app` → `https://offsky.app/<sti>`: Cloudflare › `offsky.app` › **Rules** › **Redirect Rules**, permanent (301), med bevaret sti og query.
+- Tjek: `curl -sI https://offsky.dk/` → `301`, `location: https://offsky.app/da/`; `curl -sI https://www.offsky.app/en/csv-cleaner/` → `location: https://offsky.app/en/csv-cleaner/`.
 
 ## 4. Ændring i koden (én commit: "Lancering: domæne")
-- `src/config/site.ts`: `url` = `https://nocloudkit.com` og `email` = `kontakt@nocloudkit.com` (kun disse to linjer).
-- `exampleUrl` følger `url` af sig selv og bliver dermed `https://nocloudkit.com`, når pladsholderen er væk.
+- `src/config/site.ts`: `url` = `https://offsky.app` og `email` = `kontakt@offsky.app` (kun disse to linjer).
+- `exampleUrl` følger `url` af sig selv og bliver dermed `https://offsky.app`, når pladsholderen er væk.
 - Kør `npm test` og `npm run test:e2e`. `e2e/dist.spec.ts` viser, at domænet kun står dér, hvor `SITE.url` bruges.
-- Opret postkassen/viderestillingen til `kontakt@nocloudkit.com`, før siden går live. Brug ikke en privat adresse.
-- Push. Cloudflare bygger automatisk.
+- Opret postkassen/viderestillingen til `kontakt@offsky.app`, før siden går live. Brug ikke en privat adresse.
+- Push til `main`, vent på grøn CI, og udgiv med `git push origin main:live`. Cloudflare bygger automatisk, når `live` ændres.
 
 ## 5. Kontrol af X-Robots-Tag
 - Det rigtige domæne må **ikke** have noindex: `curl -sI https://<primært>/da/` → ingen `x-robots-tag`, status `200`.
 - Testadressen skal fortsat have noindex: `curl -sI https://<projekt>.pages.dev/da/` → `x-robots-tag: noindex`.
 - Også en forhåndsvisning: `curl -sI https://<hash>.<projekt>.pages.dev/da/` → `x-robots-tag: noindex`.
-- 404: `curl -sI https://<primært>/findes-ikke/` → `404` og NoCloudKits egen 404-side.
+- 404: `curl -sI https://<primært>/findes-ikke/` → `404` og Offskys egen 404-side.
 
 ## 6. Cloudflare Web Analytics
 - Cloudflare › **Analytics & Logs** › **Web Analytics** › tilføj sitet, og kopiér tokenet.

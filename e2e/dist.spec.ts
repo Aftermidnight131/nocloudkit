@@ -154,8 +154,23 @@ test.describe('det byggede site', () => {
         .filter((f) => /\.(js|html)$/.test(f))
         .map((f) => readFileSync(f, 'utf8'))
         .join('\n');
-    expect(text('dist')).not.toContain('__nocloudkitPro');
-    expect(text('dist-test')).toContain('__nocloudkitPro');
+    expect(text('dist')).not.toContain('__offskyPro');
+    expect(text('dist-test')).toContain('__offskyPro');
+  });
+
+  test('det gamle navn (nocloudkit) findes ingen steder i dist/ – kun de to gamle backupformater i JS', () => {
+    // Import tager stadig imod backups med de gamle formatnavne (besked 029); ellers må navnet ikke stå nogen steder.
+    const LEGACY = /nocloudkit-(?:faktura|classes)/g;
+    const offenders: string[] = [];
+    for (const file of files('dist')) {
+      const rel = relative('dist', file).replace(/\\/g, '/');
+      if (/nocloudkit/i.test(rel)) offenders.push(`filnavn: ${rel}`);
+      if (/\.(png|ico|jpg|woff2?)$/.test(rel)) continue;
+      let text = readFileSync(file, 'utf8');
+      if (rel.endsWith('.js')) text = text.replace(LEGACY, '');
+      if (/nocloudkit/i.test(text)) offenders.push(rel);
+    }
+    expect(offenders).toEqual([]);
   });
 
   test('robots.txt tillader alt og peger på sitemap.xml', () => {

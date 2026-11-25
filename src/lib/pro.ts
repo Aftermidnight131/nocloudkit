@@ -20,13 +20,13 @@ export interface ProState {
 let override: ProState | null = null;
 
 /**
- * Testkrog: e2e kan sætte `window.__nocloudkitPro = { saleActive, pro }` før siden indlæses. Krogen findes kun i
- * dev- og testbyggerier (`NOCLOUDKIT_TEST_HOOKS=1`, se astro.config.ts); i produktion fjernes koden helt (dist-test).
+ * Testkrog: e2e kan sætte `window.__offskyPro = { saleActive, pro }` før siden indlæses. Krogen findes kun i
+ * dev- og testbyggerier (`OFFSKY_TEST_HOOKS=1`, se astro.config.ts); i produktion fjernes koden helt (dist-test).
  */
 function testHook(): ProState | null {
-  if (!(import.meta.env.DEV || __NOCLOUDKIT_TEST_HOOKS__)) return null;
+  if (!(import.meta.env.DEV || __OFFSKY_TEST_HOOKS__)) return null;
   if (typeof window === 'undefined') return null;
-  const hook = (window as unknown as { __nocloudkitPro?: Partial<ProState> }).__nocloudkitPro;
+  const hook = (window as unknown as { __offskyPro?: Partial<ProState> }).__offskyPro;
   return hook ? { saleActive: !!hook.saleActive, pro: !!hook.pro } : null;
 }
 

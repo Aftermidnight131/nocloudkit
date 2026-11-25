@@ -27,8 +27,8 @@ interface Batch {
   cards: Card[];
 }
 
-const BATCHES_KEY = 'nocloudkit:bingo-batches';
-const ROUND_KEY = 'nocloudkit:bingo-round';
+const BATCHES_KEY = 'offsky:bingo-batches';
+const ROUND_KEY = 'offsky:bingo-round';
 
 export function initBingoTool(root: HTMLElement): void {
   resetFields(root);

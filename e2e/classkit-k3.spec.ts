@@ -201,7 +201,7 @@ test.describe('Ord-bingo', () => {
     await page.getByLabel(lists.className).fill('Dyr');
     await page.getByRole('button', { name: lists.save, exact: true }).click();
     await expect(page.locator('[data-class-note]')).toHaveText(lists.saved.replace('{name}', 'Dyr'));
-    const stored = JSON.parse((await page.evaluate(() => localStorage.getItem('nocloudkit:classes')))!);
+    const stored = JSON.parse((await page.evaluate(() => localStorage.getItem('offsky:classes')))!);
     expect(stored.classes).toEqual([expect.objectContaining({ kind: 'list', name: 'Dyr' })]);
     await page.goto('/da/navnehjul/');
     await ready(page, '[data-wheel-tool]');

@@ -37,8 +37,8 @@ interface Batch {
   cards: WordCard[];
 }
 
-const BATCHES_KEY = 'nocloudkit:word-bingo-batches';
-const ROUND_KEY = 'nocloudkit:word-bingo-round';
+const BATCHES_KEY = 'offsky:word-bingo-batches';
+const ROUND_KEY = 'offsky:word-bingo-round';
 
 /** Antal hele rækker, kolonner og diagonaler med de opråbte ord (den fri midte tæller med). */
 function lines(card: WordCard, called: ReadonlySet<string>): number {

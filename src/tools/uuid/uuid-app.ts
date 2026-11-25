@@ -13,7 +13,7 @@ type Strings = Record<string, string> & {
   clearedClipboard: string;
 };
 
-const SETTINGS_KEY = 'nocloudkit:devkit-uuid';
+const SETTINGS_KEY = 'offsky:devkit-uuid';
 
 export function initUuidTool(root: HTMLElement) {
   const lang = root.dataset.lang ?? 'da';

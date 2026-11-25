@@ -36,7 +36,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const lang of LANGS) {
   const dict = JSON.parse(readFileSync(`src/i18n/${lang}.json`, 'utf8'));
-  const site = 'NoCloudKit';
+  const site = 'Offsky';
   const badge = dict.common.localBadge;
   const cards = [
     { id: 'site', title: dict.home.h1, subtitle: dict.home.lead },

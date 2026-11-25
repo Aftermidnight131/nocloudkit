@@ -34,7 +34,7 @@ describe('payload', () => {
   });
 
   it('tilføjer https:// til adresser uden skema', () => {
-    expect(buildUrl({ url: '  nocloudkit.example/da/ ' })).toBe('https://nocloudkit.example/da/');
+    expect(buildUrl({ url: '  offsky.example/da/ ' })).toBe('https://offsky.example/da/');
     expect(buildUrl({ url: 'http://x.dk' })).toBe('http://x.dk');
     expect(buildUrl({ url: '   ' })).toBeNull();
   });

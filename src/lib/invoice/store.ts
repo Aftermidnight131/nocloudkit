@@ -3,7 +3,7 @@
 import type { InvoiceData } from './backup';
 import { DEFAULT_SETTINGS, withDefaults, type Customer, type Doc, type Product, type RegisterEntry, type Settings } from './model';
 
-export const DB_NAME = 'nocloudkit-faktura';
+export const DB_NAME = 'offsky-faktura';
 const VERSION = 1;
 const STORES = ['kv', 'customers', 'products', 'docs', 'register'] as const;
 type StoreName = (typeof STORES)[number];

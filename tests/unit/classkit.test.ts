@@ -58,7 +58,12 @@ describe('Mine klasser', () => {
 
   it('en fil, der ikke er en klasse-backup, afvises', () => {
     expect(() => mergeBackup(EMPTY_STORE, 'x')).toThrow(BackupError);
-    expect(() => mergeBackup(EMPTY_STORE, '{"format":"nocloudkit-faktura","classes":[]}')).toThrow(BackupError);
+    expect(() => mergeBackup(EMPTY_STORE, '{"format":"offsky-faktura","classes":[]}')).toThrow(BackupError);
+  });
+
+  it('tager stadig imod formatnavnet fra før navneskiftet (nocloudkit-classes)', () => {
+    const old = JSON.stringify({ format: 'nocloudkit-classes', version: 1, classes: [{ name: '7.A', names: ['Alma'] }] });
+    expect(mergeBackup(EMPTY_STORE, old).store.classes.map((c) => c.name)).toEqual(['7.A']);
   });
 });
 

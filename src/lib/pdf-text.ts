@@ -172,7 +172,7 @@ export async function buildTextPdf(pages: PdfPage[], images: PdfImage[], meta: {
   obj(2, `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pages.length} >>`);
   obj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   obj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  obj(5, `<< /Title ${pdfString(meta.title)} /Producer (NoCloudKit) >>`);
+  obj(5, `<< /Title ${pdfString(meta.title)} /Producer (Offsky) >>`);
   for (const [i, img] of images.entries()) {
     const data = await meta.deflate(img.rgb);
     obj(imageIds[i], [data], `<< /Type /XObject /Subtype /Image /Width ${img.width} /Height ${img.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /Length ${data.length} >>`);

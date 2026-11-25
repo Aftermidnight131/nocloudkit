@@ -37,12 +37,12 @@
     "bugLink": "Send an email"
   },
   "root": {
-    "title": "NoCloudKit – choose language",
+    "title": "Offsky – choose language",
     "description": "Free tools that run in your browser. Nothing is uploaded.",
     "choose": "Choose language"
   },
   "home": {
-    "title": "NoCloudKit – free tools that run in your browser",
+    "title": "Offsky – free tools that run in your browser",
     "description": "Free tools for work and the classroom: QR codes, invoices, business cards, a wheel spinner and bingo cards – right in your browser. Nothing uploaded, no account.",
     "h1": "Tools for your files, your business and your classroom – right in your browser",
     "lead": "Nothing is uploaded, no account, no subscription. Everything happens in your browser, so what you make stays on your device.",
@@ -63,21 +63,21 @@
   "suites": {
     "web-biz": {
       "name": "Web & Biz",
-      "title": "Web & Biz – free tools for small businesses | NoCloudKit",
+      "title": "Web & Biz – free tools for small businesses | Offsky",
       "description": "QR codes, business cards, barcodes, favicons, CSV clean-up, email signatures, invoices and quotes. Free and right in your browser – nothing is uploaded.",
       "h1": "Web & Biz",
       "lead": "Tools for your website and day-to-day business: QR codes, business cards, barcodes, favicons, CSV clean-up, email signatures, and invoices and quotes as PDF."
     },
     "classkit": {
       "name": "Classroom tools",
-      "title": "Classroom tools – free tools for teachers | NoCloudKit",
+      "title": "Classroom tools – free tools for teachers | Offsky",
       "description": "Wheel spinner, team generator, timer, dice, random numbers, bingo cards and word bingo. Free and without limits – student names stay on your own computer.",
       "h1": "Tools for the classroom",
       "lead": "For teachers, coaches and anyone standing in front of a group: wheel spinner, team generator, timer, dice, random numbers, bingo cards and word bingo. Free and without limits, with a board mode for the smartboard – and student names stay on your own computer."
     },
     "devkit": {
       "name": "DevKit",
-      "title": "DevKit – developer tools that stay in your browser | NoCloudKit",
+      "title": "DevKit – developer tools that stay in your browser | Offsky",
       "description": "JSON formatter, Base64, JWT decoder, hash generator, UUID and Unix time with no save or share feature. What you paste never leaves your browser and is never stored.",
       "h1": "DevKit – developer tools without a save button",
       "lead": "Format JSON, encode Base64, read JWTs, calculate hashes, generate UUIDs and convert Unix time – right in your browser. There is no save or share feature, and what you paste is sent nowhere – API keys and tokens included."
@@ -87,7 +87,7 @@
     "qr": {
       "name": "Forever QR",
       "short": "QR codes that never expire – with logo, colours and scan check.",
-      "title": "Free QR Code Generator with Logo – Never Expires | NoCloudKit",
+      "title": "Free QR Code Generator with Logo – Never Expires | Offsky",
       "description": "Create QR codes for links, Wi-Fi, text, email, phone and SMS. Add a logo and colours, and download as PNG, SVG or PDF. Free, no account – nothing is uploaded.",
       "h1": "Free QR Code Generator with Logo – Forever QR",
       "lead": "Create QR codes that never expire, with your own colours and logo – right in your browser.",
@@ -227,7 +227,7 @@
     "vcard": {
       "name": "vCard business card with QR",
       "short": "Digital business card as a .vcf file and QR code.",
-      "title": "Free vCard Generator with QR Code – Digital Business Card | NoCloudKit",
+      "title": "Free vCard Generator with QR Code – Digital Business Card | Offsky",
       "description": "Create a digital business card as a .vcf file and a QR code. Phones save the contact with one scan. Free, no account – nothing is uploaded.",
       "h1": "Free vCard Generator – Business Card with QR Code",
       "lead": "Create a digital business card that people can save straight to their phone contacts – as a file or with one scan.",
@@ -332,7 +332,7 @@
     "barcode": {
       "name": "Barcode generator",
       "short": "EAN-13, EAN-8, UPC-A, Code 128 and Code 39 with check digit.",
-      "title": "Free Barcode Generator – EAN-13, Code 128 and More | NoCloudKit",
+      "title": "Free Barcode Generator – EAN-13, Code 128 and More | Offsky",
       "description": "Create EAN-13, EAN-8, UPC-A, Code 128 and Code 39 barcodes. The check digit is calculated and verified automatically. Download as PNG, SVG or a true-to-size PDF – free, no upload.",
       "h1": "Free Barcode Generator – EAN, UPC and Code 128",
       "lead": "Create barcodes for products, stock and labels. The check digit is calculated and verified for you.",
@@ -431,7 +431,7 @@
     "favicon": {
       "name": "Favicon and app icon generator",
       "short": "Every icon size plus manifest in one ZIP file.",
-      "title": "Free Favicon Generator – ICO, PNG and App Icons in One ZIP | NoCloudKit",
+      "title": "Free Favicon Generator – ICO, PNG and App Icons in One ZIP | Offsky",
       "description": "Create favicon.ico, iPhone and Android icons, a maskable icon and a manifest from one image – with live preview. Free, nothing is uploaded.",
       "h1": "Free Favicon Generator – Every Icon in One ZIP",
       "lead": "Create a favicon, app icons and a manifest for your website from one image – and see the result instantly.",
@@ -475,7 +475,7 @@
         "sourceLabel": "Source image",
         "drop": "Drag an image here, or choose a file",
         "dropHint": "PNG, JPG or SVG – ideally square and at least 512 × 512 px",
-        "exampleNote": "Example: the NoCloudKit icon. Choose your own image to create your package.",
+        "exampleNote": "Example: the Offsky icon. Choose your own image to create your package.",
         "nameLabel": "Website name",
         "shortNameLabel": "Short name (under the app icon)",
         "themeColor": "Theme colour",
@@ -512,7 +512,7 @@
     "csv": {
       "name": "CSV cleaner",
       "short": "Tidy up lists: duplicates, phone numbers and emails.",
-      "title": "Free CSV Cleaner – Duplicates, Phone Numbers and Emails | NoCloudKit",
+      "title": "Free CSV Cleaner – Duplicates, Phone Numbers and Emails | Offsky",
       "description": "Clean up CSV files from Excel: remove duplicates and empty rows, normalise Danish phone numbers to +45, and check emails and CVR numbers. Free – your file never leaves your computer.",
       "h1": "Free CSV Cleaner – Tidy Up Lists from Excel",
       "lead": "Remove duplicates, fix phone numbers and find invalid emails – and download a file that opens correctly in Excel.",
@@ -623,7 +623,7 @@
     "signature": {
       "name": "Email signature builder",
       "short": "Clean signatures for Gmail, Outlook and Apple Mail.",
-      "title": "Free email signature generator for Gmail, Outlook and Apple Mail | NoCloudKit",
+      "title": "Free email signature generator for Gmail, Outlook and Apple Mail | Offsky",
       "description": "Create a clean email signature with logo, phone and social links, and paste it straight into Gmail, Outlook or Apple Mail. Free, no account – nothing is uploaded.",
       "h1": "Free email signature generator for Gmail, Outlook and Apple Mail",
       "lead": "Fill in your details, pick a template and paste the signature straight into your email app.",
@@ -851,7 +851,7 @@
     "invoice": {
       "name": "Invoices and quotes",
       "short": "Invoices and quotes as PDF – your data stays on your device.",
-      "title": "Free Invoice Generator – Invoices and Quotes as PDF | NoCloudKit",
+      "title": "Free Invoice Generator – Invoices and Quotes as PDF | Offsky",
       "description": "Create invoices and quotes with VAT, discounts, your logo and sequential numbers, and download them as PDF. Free, no account – your data stays in your browser.",
       "h1": "Free Invoice and Quote Generator",
       "lead": "Create an invoice or a quote with VAT, discounts and your own logo, and download it as PDF. Customers, products and numbers are remembered in your browser.",
@@ -1088,7 +1088,7 @@
     "wheel": {
       "name": "Wheel spinner",
       "short": "Spin the wheel to pick a random student – with or without repeats.",
-      "title": "Wheel spinner – free random name picker for the classroom | NoCloudKit",
+      "title": "Wheel spinner – free random name picker for the classroom | Offsky",
       "description": "Type the names, spin the wheel and pick a random student. Remove the winner so everyone gets a turn, save the class and show the wheel full screen on the board. Free, and names stay on your computer.",
       "h1": "Wheel spinner – pick a random student",
       "lead": "Type or paste the names and spin the wheel. The winner is picked completely at random, and the names never leave your computer.",
@@ -1163,7 +1163,7 @@
     "random-number": {
       "name": "Random number generator",
       "short": "Draw one or more numbers in a range – with or without repeats.",
-      "title": "Random number generator – free for the classroom | NoCloudKit",
+      "title": "Random number generator – free for the classroom | Offsky",
       "description": "Draw random numbers between two limits, one or up to 1,000 at a time, with or without repeats. Show the numbers large on the board. Free and right in your browser.",
       "h1": "Random number generator – draw numbers in a range",
       "lead": "Choose from and to, and draw one or more numbers. Without repeats, sorted or as they come.",
@@ -1227,7 +1227,7 @@
     "teams": {
       "name": "Team generator",
       "short": "Split the class into teams – with rules for who must or must not be together.",
-      "title": "Team generator – split the class into random teams | NoCloudKit",
+      "title": "Team generator – split the class into random teams | Offsky",
       "description": "Split the class into random teams in seconds – with rules for who must or must not be together. Copy, print or show the teams on the board. Free, and names stay on your computer.",
       "h1": "Team generator – split the class into random teams",
       "lead": "Choose the number of teams or people per team, and split. Set rules for who must or must not be together.",
@@ -1342,7 +1342,7 @@
     "timer": {
       "name": "Timer and stopwatch",
       "short": "Countdown and stopwatch in large text for the board.",
-      "title": "Classroom timer and stopwatch – large countdown for the board | NoCloudKit",
+      "title": "Classroom timer and stopwatch – large countdown for the board | Offsky",
       "description": "Countdown with alarm and stopwatch with laps in large type for the board. Accurate even in a background tab, and the screen stays on. Free and right in your browser.",
       "h1": "Classroom timer and stopwatch",
       "lead": "Set a countdown for group work, or time it with the stopwatch. Large and clear on the board.",
@@ -1404,7 +1404,7 @@
     "dice": {
       "name": "Dice and coin",
       "short": "Roll 1–10 dice or flip a coin.",
-      "title": "Dice roller and coin flip – online dice for the classroom | NoCloudKit",
+      "title": "Dice roller and coin flip – online dice for the classroom | Offsky",
       "description": "Roll 1–10 dice (d4, d6, d8, d10, d12 or d20) and see the total, or flip heads or tails. Truly random and large on the board. Free and right in your browser.",
       "h1": "Dice roller – and heads or tails",
       "lead": "Roll up to 10 dice and see the total straight away, or flip a coin.",
@@ -1453,7 +1453,7 @@
     "bingo": {
       "name": "Bingo cards",
       "short": "Danish 90-ball and 75-ball bingo cards with a caller and card check.",
-      "title": "Bingo card generator – Danish 90-ball and 75-ball bingo | NoCloudKit",
+      "title": "Bingo card generator – Danish 90-ball and 75-ball bingo | Offsky",
       "description": "Make up to 500 Danish/British 90-ball cards or 75-ball bingo cards as PDF, with a heading and a number on every card. With a caller and card check. Free and no upload.",
       "h1": "Bingo card generator – with caller and card check",
       "lead": "Make classic 90-ball cards (as played in Denmark and Britain) or 75-ball bingo. Print them, and use the caller and card check when you play.",
@@ -1531,7 +1531,7 @@
     "word-bingo": {
       "name": "Word bingo",
       "short": "Bingo cards with your own words, vocabulary or sums.",
-      "title": "Word bingo generator – bingo cards with your own words | NoCloudKit",
+      "title": "Word bingo generator – bingo cards with your own words | Offsky",
       "description": "Make bingo cards with your own words, vocabulary, terms or sums – 3×3, 4×4 or 5×5 – as PDF with a caller list. Free, for the whole class and no upload.",
       "h1": "Word bingo with your own words",
       "lead": "Type the words, vocabulary or sums, choose a size and print a card for every student. The caller picks the words for you.",
@@ -1643,7 +1643,7 @@
     "json": {
       "name": "JSON formatter and validator",
       "short": "JSON formatter",
-      "title": "JSON formatter and validator – no save button | NoCloudKit",
+      "title": "JSON formatter and validator – no save button | Offsky",
       "description": "Format, minify, sort and validate JSON in your browser. Errors with line and column, tree view, and big numbers kept exact. Nothing is sent or stored.",
       "h1": "JSON formatter and validator",
       "lead": "Paste JSON and have it formatted, minified or validated instantly. Errors show line, column and a plain explanation – and what you paste stays in your browser.",
@@ -1743,7 +1743,7 @@
     "base64": {
       "name": "Base64 encoder and decoder",
       "short": "Base64",
-      "title": "Base64 encode and decode – text, files and Base64URL | NoCloudKit",
+      "title": "Base64 encode and decode – text, files and Base64URL | Offsky",
       "description": "Encode and decode Base64 and Base64URL with correct UTF-8 (accents and emoji). Files to Base64 and data URI and back. Nothing is uploaded or stored.",
       "h1": "Base64 – encode and decode",
       "lead": "Encode text or files to Base64, or decode Base64 to text or a file. The tool guesses the direction and file type itself, handles accents and emoji correctly – and nothing leaves your browser.",
@@ -1810,7 +1810,7 @@
     "jwt": {
       "name": "JWT decoder",
       "short": "JWT decoder",
-      "title": "JWT decoder – read and verify tokens locally | NoCloudKit",
+      "title": "JWT decoder – read and verify tokens locally | Offsky",
       "description": "Decode the JWT header and payload, see exp, iat and nbf in local time and UTC, and verify the signature locally with WebCrypto. The token is never sent anywhere.",
       "h1": "JWT decoder",
       "lead": "Paste a JWT and see the header, payload and expiry. Verify the signature with a secret or a public key – everything happens in your browser, and the token is sent nowhere.",
@@ -1933,7 +1933,7 @@
     "hash": {
       "name": "Hash generator",
       "short": "Hash generator",
-      "title": "Hash generator – SHA-256, MD5, HMAC and checksum check | NoCloudKit",
+      "title": "Hash generator – SHA-256, MD5, HMAC and checksum check | Offsky",
       "description": "Calculate SHA-256, SHA-512, SHA-1 and MD5 of text and files – HMAC too – and check a download against the expected checksum. Files are hashed in chunks in your browser.",
       "h1": "Hash generator and checksum check",
       "lead": "Calculate SHA-256, SHA-384, SHA-512, SHA-1 and MD5 of text or files, with or without an HMAC key, and check a download against the checksum the publisher provides. The file never leaves your computer.",
@@ -2001,7 +2001,7 @@
     "uuid": {
       "name": "UUID and ULID generator",
       "short": "UUID generator",
-      "title": "UUID generator – v4, v7 and ULID, up to 10,000 at once | NoCloudKit",
+      "title": "UUID generator – v4, v7 and ULID, up to 10,000 at once | Offsky",
       "description": "Generate UUID v4, time-ordered UUID v7 and ULIDs – up to 10,000 at once – and inspect the version, variant and timestamp of a UUID or ULID.",
       "h1": "UUID and ULID generator",
       "lead": "Generate UUID v4, time-ordered UUID v7 or ULIDs – one or 10,000 at once – with or without hyphens. And paste a UUID or ULID to see its version, variant and when it was created.",
@@ -2080,7 +2080,7 @@
     "unix-time": {
       "name": "Unix timestamp converter",
       "short": "Unix timestamp",
-      "title": "Unix timestamp to date – and back – in any time zone | NoCloudKit",
+      "title": "Unix timestamp to date – and back – in any time zone | Offsky",
       "description": "Convert Unix timestamps (seconds, milliseconds, microseconds) to dates in UTC, Danish time or any time zone and back. Guesses the unit and handles daylight saving time.",
       "h1": "Unix timestamp ↔ date",
       "lead": "Paste a timestamp or a date – seconds, milliseconds, microseconds, ISO 8601 or \"23/11/2026 14:30\" – and see it in Danish time, UTC, a time zone of your choice and relative time. The tool guesses the unit itself.",
@@ -2178,7 +2178,7 @@
     "backupSave": "Download backup",
     "backupLoad": "Load backup",
     "backupLoaded": "{n} classes loaded. Classes with the same name were replaced; the others were kept.",
-    "backupError": "The file is not a NoCloudKit class backup.",
+    "backupError": "The file is not a Offsky class backup.",
     "backupFileBase": "classes-backup",
     "deleteAll": "Delete all classes",
     "deleteAllConfirm": "Click again to delete all classes",
@@ -2217,19 +2217,19 @@
       "savedCount": "{n} classes and lists saved on this device.",
       "backupLoaded": "{n} classes and lists loaded. Those with the same name were replaced; the others were kept."
     },
-    "credit": "Made for free with NoCloudKit – no account, no upload",
+    "credit": "Made for free with Offsky – no account, no upload",
     "creditLabel": "Source line at the bottom of the cards"
   },
   "pages": {
     "privacy": {
-      "title": "Privacy policy | NoCloudKit",
-      "description": "NoCloudKit collects no personal data. Everything happens in your browser, and we use no cookies.",
+      "title": "Privacy policy | Offsky",
+      "description": "Offsky collects no personal data. Everything happens in your browser, and we use no cookies.",
       "h1": "Privacy",
       "sections": [
         {
           "heading": "In short",
           "paragraphs": [
-            "NoCloudKit collects no personal data. Everything you type or choose in the tools – text, files and logos – is processed in your own browser and is not sent to us.",
+            "Offsky collects no personal data. Everything you type or choose in the tools – text, files and logos – is processed in your own browser and is not sent to us.",
             "The only exception is a logo in the email signature: your browser loads it from the address you type yourself (see below)."
           ]
         },
@@ -2285,14 +2285,14 @@
       ]
     },
     "about": {
-      "title": "About NoCloudKit",
-      "description": "NoCloudKit is a set of free tools that run entirely in your browser. No account, no upload, no subscription.",
-      "h1": "About NoCloudKit",
+      "title": "About Offsky",
+      "description": "Offsky is a set of free tools that run entirely in your browser. No account, no upload, no subscription.",
+      "h1": "About Offsky",
       "sections": [
         {
           "heading": "Tools without a middleman",
           "paragraphs": [
-            "NoCloudKit is a set of small, fast tools for everyday tasks that run entirely in your browser. No account, no upload and no subscription."
+            "Offsky is a set of small, fast tools for everyday tasks that run entirely in your browser. No account, no upload and no subscription."
           ]
         },
         {
@@ -2310,22 +2310,23 @@
         {
           "heading": "Who is behind it?",
           "paragraphs": [
-            "NoCloudKit is made by Jakob Kristensen, Hobro, Denmark. Run by Nordic Web Sikring, CVR 46400348."
+            "Offsky is made by Jakob Kristensen, Hobro, Denmark. Run by Nordic Web Sikring, CVR 46400348.",
+            "The name: “sky” is Danish for cloud. Offsky is tools that keep your files off the cloud."
           ]
         }
       ],
       "creditsHeading": "Open source components",
-      "creditsIntro": "NoCloudKit is built with these open source projects:"
+      "creditsIntro": "Offsky is built with these open source projects:"
     }
   },
   "notFound": {
-    "title": "Page not found | NoCloudKit",
+    "title": "Page not found | Offsky",
     "h1": "Page not found",
     "text": "We could not find that page. The link may be wrong, or the page may have moved.",
     "back": "Go to the home page"
   },
   "offline": {
-    "title": "You are offline | NoCloudKit",
+    "title": "You are offline | Offsky",
     "h1": "You are offline",
     "text": "This page is not saved on this device, so it needs an internet connection. A tool is saved the first time you open it and then works offline too.",
     "listHeading": "Tools that work offline on this device",

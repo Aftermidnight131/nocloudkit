@@ -1,6 +1,6 @@
 // Samler hele projektets kode og dokumenter i én tekstfil, som kan uploades til Gemini.
 // Kør fra projektmappen:  node scripts/gemini-pakke.mjs
-// Resultat: gemini-pakke/nocloudkit-kode.txt
+// Resultat: gemini-pakke/offsky-kode.txt
 import { readdirSync, readFileSync, statSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
 
@@ -25,7 +25,7 @@ walk(root);
 files.sort();
 
 const rel = (p) => relative(root, p).replace(/\\/g, '/');
-let out = `NoCloudKit – samlet kode til gennemgang\nGenereret: ${new Date().toISOString()}\nAntal filer: ${files.length}\n\nFiler:\n`;
+let out = `Offsky – samlet kode til gennemgang\nGenereret: ${new Date().toISOString()}\nAntal filer: ${files.length}\n\nFiler:\n`;
 out += files.map((f) => `- ${rel(f)}`).join('\n') + '\n\n';
 for (const f of files) {
   out += `\n===== FIL: ${rel(f)} =====\n`;
@@ -35,6 +35,6 @@ for (const f of files) {
 
 const outDir = join(root, 'gemini-pakke');
 if (!existsSync(outDir)) mkdirSync(outDir);
-const target = join(outDir, 'nocloudkit-kode.txt');
+const target = join(outDir, 'offsky-kode.txt');
 writeFileSync(target, out, 'utf8');
 console.log(`Skrev ${files.length} filer (${Math.round(out.length / 1024)} KB) til ${rel(target)}`);

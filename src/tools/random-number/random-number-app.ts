@@ -40,7 +40,7 @@ export function initRandomNumberTool(root: HTMLElement): void {
   let results: number[] = [];
   let shown = 0;
   /** "Træk ét ad gangen": de trukne tal i rækkefølge (gemmes, så en genindlæsning ikke starter forfra). */
-  const STORE = 'nocloudkit:random-number-draws';
+  const STORE = 'offsky:random-number-draws';
   let series: { from: number; to: number; drawn: number[] } | null = null;
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) ?? 'null');

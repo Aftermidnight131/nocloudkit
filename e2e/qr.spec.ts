@@ -87,7 +87,7 @@ test.describe('Evigheds-QR rundtur', () => {
 test.describe('Evigheds-QR eksport og advarsler', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(QR_PATH);
-    await fillQr(page, 'url', { url: 'https://nocloudkit.example/' });
+    await fillQr(page, 'url', { url: 'https://offsky.example/' });
     await expectVerified(page);
   });
 
@@ -106,7 +106,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     for (const size of [512, 1024, 2048]) {
       const png = await downloadPng(page, size);
       expect(png.readUInt32BE(16)).toBe(size);
-      expect(decodePng(png)).toBe('https://nocloudkit.example/');
+      expect(decodePng(png)).toBe('https://offsky.example/');
     }
     const svg = (await downloadVia(page, page.getByRole('button', { name: ui.exportSvg, exact: true }))).toString('utf8');
     expect(svg).toMatch(/^<\?xml[\s\S]*<svg/);
@@ -173,11 +173,11 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
 
   test('klik under scan-tjekket venter på tjekket og henter den nye kode', async ({ page }) => {
     await slowCheck(page);
-    await page.locator('#qr-url').fill('https://nocloudkit.example/ny');
+    await page.locator('#qr-url').fill('https://offsky.example/ny');
     await expect(page.locator('[data-status]')).toHaveAttribute('data-state', 'checking');
     // Knappen bevarer sin tilstand under tjekket, så klikket ikke rammer en knap, der lige er slået fra.
     const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-export="png"]').click()]);
-    expect(decodePng(await readDownload(download))).toBe('https://nocloudkit.example/ny');
+    expect(decodePng(await readDownload(download))).toBe('https://offsky.example/ny');
   });
 
   test('klik under scan-tjekket på en kode, der ikke kan scannes: ingen fil, men en synlig besked', async ({ page }) => {
@@ -195,7 +195,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
 
   test('for langt indhold rydder forhåndsvisningen', async ({ page }) => {
     await expect(page.locator('[data-preview] canvas')).toHaveCount(1);
-    await page.locator('#qr-url').fill(`https://nocloudkit.example/${'æ'.repeat(1500)}`);
+    await page.locator('#qr-url').fill(`https://offsky.example/${'æ'.repeat(1500)}`);
     await expectState(page, 'too-long');
     await expect(page.locator('[data-preview] canvas, [data-preview] svg')).toHaveCount(0);
     await expect(page.getByRole('button', { name: ui.exportPng })).toBeDisabled();
@@ -227,19 +227,19 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     await page.getByRole('button', { name: ui.exportPng }).click();
     // Alle knapper er låst, mens filen laves.
     await expect(page.getByRole('button', { name: ui.exportSvg, exact: true })).toBeDisabled();
-    await afterRecheck(page, () => page.locator('#qr-url').fill('https://nocloudkit.example/ny'));
+    await afterRecheck(page, () => page.locator('#qr-url').fill('https://offsky.example/ny'));
     await expect(page.locator('[data-export-note]')).toHaveText(ui.msg.exportChanged, { timeout: 5_000 });
     await page.waitForTimeout(1000);
     expect(downloads).toBe(0);
     // Næste eksport virker, indeholder den nye kode, og beskeden forsvinder.
-    expect(decodePng(await downloadPng(page, 512))).toBe('https://nocloudkit.example/ny');
+    expect(decodePng(await downloadPng(page, 512))).toBe('https://offsky.example/ny');
     await expect(page.locator('[data-export-note]')).toBeHidden();
   });
 
   test('klik på "Hent PNG" lige efter en ændring giver den nye kode eller en synlig besked – aldrig ingenting', async ({ page }) => {
     // Straks (før pausen på 150 ms) og midt i det nye tjek: i begge tilfælde skal klikket give et resultat.
     for (const [i, wait] of [0, 170, 0, 170].entries()) {
-      const url = `https://nocloudkit.example/straks-${i}`;
+      const url = `https://offsky.example/straks-${i}`;
       await page.locator('#qr-url').fill(url);
       if (wait) await page.waitForTimeout(wait);
       const result = await clickOutcome(page, page.locator('[data-export="png"]'));
@@ -250,10 +250,10 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
   });
 
   test('blur efter skrivning afbryder ikke eksporten', async ({ page }) => {
-    await page.locator('#qr-url').fill('https://nocloudkit.example/blur');
+    await page.locator('#qr-url').fill('https://offsky.example/blur');
     await expectState(page, 'verified');
     // Klik direkte fra feltet: blur udløser "change", men intet er ændret.
-    expect(decodePng(await downloadVia(page, page.getByRole('button', { name: ui.exportPng })))).toBe('https://nocloudkit.example/blur');
+    expect(decodePng(await downloadVia(page, page.getByRole('button', { name: ui.exportPng })))).toBe('https://offsky.example/blur');
   });
 
   test('hex-felt ved farvevælgeren synkroniserer begge veje', async ({ page }) => {
@@ -313,13 +313,13 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     const file = await downloadPng(page, 512);
     const png = PNG.sync.read(file);
     expect(png.data[3]).toBe(0); // øverste venstre pixel (stillezonen) er gennemsigtig
-    expect(decodePng(file)).toBe('https://nocloudkit.example/');
+    expect(decodePng(file)).toBe('https://offsky.example/');
     const svg = (await downloadVia(page, page.getByRole('button', { name: ui.exportSvg, exact: true }))).toString('utf8');
     expect(svg).toContain('transparent');
   });
 
   test('anbefalet trykstørrelse vises under status', async ({ page }) => {
-    const n = minPrintSizeMm(makeQr(toUtf8ByteString('https://nocloudkit.example/'), 'M').getModuleCount());
+    const n = minPrintSizeMm(makeQr(toUtf8ByteString('https://offsky.example/'), 'M').getModuleCount());
     await expect(page.locator('[data-print-size]')).toHaveText(ui.msg.printSize.replaceAll('{n}', String(n)));
   });
 
@@ -350,7 +350,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
       for (const b of bytes) bin += String.fromCharCode(b);
       return btoa(bin);
     });
-    expect(decodePng(Buffer.from(b64, 'base64'))).toBe('https://nocloudkit.example/');
+    expect(decodePng(Buffer.from(b64, 'base64'))).toBe('https://offsky.example/');
   });
 
   test('tomt felt slår eksport fra', async ({ page }) => {
@@ -395,9 +395,9 @@ test.describe('Scan-tjek i Web Worker', () => {
       await page.addInitScript(init);
       await page.goto(QR_PATH);
       await expectVerified(page);
-      await fillQr(page, 'url', { url: 'https://nocloudkit.example/fallback' });
+      await fillQr(page, 'url', { url: 'https://offsky.example/fallback' });
       await expectVerified(page);
-      expect(decodePng(await downloadPng(page, 512))).toBe('https://nocloudkit.example/fallback');
+      expect(decodePng(await downloadPng(page, 512))).toBe('https://offsky.example/fallback');
       // En kode, der ikke kan scannes, fanges også uden worker.
       await openDesign(page);
       await page.locator('#qr-fg-hex').fill('#f4f4f4');
@@ -428,7 +428,7 @@ test.describe('Husk mit design', () => {
     // Fjern fluebenet: de gemte værdier slettes.
     await openDesign(page);
     await page.getByLabel(ui.design.remember).uncheck();
-    expect(await page.evaluate(() => localStorage.getItem('nocloudkit:qr-design'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('offsky:qr-design'))).toBeNull();
     await page.reload();
     // Intet er gemt: alle felter står på standard, også i Firefox, der ellers genskaber formularværdier.
     await openDesign(page);
@@ -450,7 +450,7 @@ test.describe('Husk mit design', () => {
     await expect(page.getByLabel(ui.design.remember)).not.toBeChecked();
     // Med et gemt design vinder det gemte over det genskabte.
     await page.evaluate(() =>
-      localStorage.setItem('nocloudkit:qr-design', JSON.stringify({ fg: '#222222', bg: '#ffffff', dots: 'rounded', corners: 'square', cornerDots: 'square', transparent: false })),
+      localStorage.setItem('offsky:qr-design', JSON.stringify({ fg: '#222222', bg: '#ffffff', dots: 'rounded', corners: 'square', cornerDots: 'square', transparent: false })),
     );
     await page.reload();
     await expectVerified(page);

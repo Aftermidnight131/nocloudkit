@@ -15,7 +15,7 @@ describe('domænet står kun ét sted', () => {
   it('ingen kildefil ud over src/config/site.ts nævner domænet (hverken pladsholder, .dk eller .com)', () => {
     const host = new URL(SITE.url).hostname.replace(/\./g, '\\.');
     // Testdata i e2e/ og tests/ må gerne bruge pladsholderen som indhold i en QR-kode.
-    const pattern = new RegExp(`${host}|nocloudkit\\.(dk|com)`, 'i');
+    const pattern = new RegExp(`${host}|offsky\\.(dk|app|com)`, 'i');
     const sources = [...files('src'), ...files('public'), ...files('scripts'), 'astro.config.ts'].filter(
       (f) => !/\.(png|ico|jpg)$/.test(f) && f.replace(/\\/g, '/') !== 'src/config/site.ts',
     );

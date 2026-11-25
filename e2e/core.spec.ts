@@ -102,7 +102,7 @@ test.describe('fælles sider', () => {
     await page.locator('#qr-url').fill('');
     await expectState(page, 'empty');
     await page.locator('#qr-url').focus();
-    await page.keyboard.type('nocloudkit.example');
+    await page.keyboard.type('offsky.example');
     await expectState(page, 'verified');
     // Typevælgeren er en radiogruppe: pil skifter type.
     await page.getByRole('radio', { name: da.tools.qr.ui.types.url }).focus();
