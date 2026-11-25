@@ -19,10 +19,12 @@
 
 ## CI
 - Forrige kørsel med hele Firefox: #28 tog 48 min fra start til slut (#24–#27: 36–40 min).
-- Denne: se nederst.
+- Med kun @smoke i Firefox: se nederst.
 
 ## Forslag
 - `docs/SUITER.md`/`ROADMAP.md`: ingen ændringer foreslået.
 
 ## CI-resultat
-Afventer.
+- #29 (4e2f3dc) **rød**: 1 fejl – QR "Hent PNG lige efter en ændring" i WebKit desktop: hverken download eller besked inden for 15 s (består 5/5 lokalt). Rettet i 38ae0dd: 30 s i testhjælperen.
+- #30 (38ae0dd) **grøn** og dækker alt i besked 027.
+- **Ny CI-tid:** 24,5 min for selve testkørslen (#29) og 26–30 min fra start til slut, mod 36–48 min med hele suiten i Firefox. 2 × 34 Firefox-tests i stedet for 2 × 384.
