@@ -24,7 +24,8 @@ Sæt det op, når sitet kører på offsky.app (efter trin 6):
 2. Vælg **301** (permanent), og skriv målet `https://offsky.app/da/`. HTTPS virker automatisk.
 3. Gør det samme for `www.offsky.dk`, hvis Simply viser den for sig.
 
-## 4. Hosting (Cloudflare Pages)
+## 4. Hosting (Cloudflare Pages) ✅
+Sat op 2026-11-25 af Claude i Jakobs Chrome. Jakob godkendte GitHub-adgangen kun til repoet `nocloudkit`. Projektet `offsky` → https://offsky.pages.dev. Produktionsgrenen er `live`, byggekommandoen er `npm run build`, output er `dist`, og `docs/*` er undtaget i build watch paths. Første udgivelse fra `bfda8fd` er tjekket: 200, CSP håndhæves, `x-robots-tag: noindex`. Det rigtige domæne sættes på efter besked 030.
 Vent med dette trin, til Claude Code har lavet besked 029. Den opretter grenen `live`, som sitet udgives fra. Følg derefter `docs/vejledning-cloudflare-pages.md`. Sitet kommer først op på `offsky.pages.dev`, som er skjult for Google.
 
 ## 5. E-mail til kontakt@offsky.app (gratis) ✅
