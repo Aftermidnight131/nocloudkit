@@ -1,26 +1,38 @@
-# Lancering – Jakobs tjekliste (denne uge)
+# Lancering – Jakobs tjekliste
 
-Alt i koden gøres af Claude Code. Det her er de trin, kun du kan gøre, fordi de kræver din konto og betaling. Rækkefølgen betyder noget.
+Claude Code laver alt i koden. Denne liste er de trin, kun du kan gøre, fordi de kræver din konto, MitID eller betaling. Gør dem i den rækkefølge, de står.
 
-## Udgifter
-- `nocloudkit.com`: ca. 10–11 USD/år hos Cloudflare (kostpris, samme pris ved fornyelse).
-- `nocloudkit.dk`: Punktum dk's gebyr er 72,50 kr./år inkl. moms + forhandlerens tillæg. Tjek prisen ved fornyelse, ikke kun første år. Køb **kun domænet** – ingen webhotel- eller mailpakke.
-- Cloudflare-konto, Pages (hosting), Web Analytics og e-mailviderestilling: gratis.
+## Status og udgifter
 
-## 1. Cloudflare-konto og nocloudkit.com
-1. Opret en gratis konto på dash.cloudflare.com (hvis du ikke har en).
-2. **Domain Registration → Register Domains** → køb `nocloudkit.com`. Overvej at registrere det på NWS (CVR 46400348).
+| Hvad | Status og pris |
+|---|---|
+| `offsky.dk` | ✅ Købt 2026-11-25 hos Simply.com som DNS Service. Punktum dk opkræver 72,50 kr./år, og Simply lægger sit tillæg oveni. |
+| `offsky.app` | Købes hos Cloudflare. Det koster 8,20 USD det første år og derefter 14,20 USD/år, som er kostpris. |
+| Cloudflare-konto, Pages (hosting), Web Analytics og e-mailviderestilling | Gratis |
 
-## 2. nocloudkit.dk
-1. Køb `nocloudkit.dk` hos en dansk forhandler (liste på punktum.dk). Regn med MitID-bekræftelse.
-2. I Cloudflare: **Add a domain** → `nocloudkit.dk` → Free-planen. Cloudflare viser to navneservere.
-3. Hos forhandleren: skift domænets navneservere til de to fra Cloudflare. Det kan tage op til et døgn.
+## 1. Bekræft offsky.dk hos Punktum dk
+Simply skriver: "Tjek din mail for evt. instruktioner". Punktum dk sender en mail om ID-kontrol, og den skal du bekræfte med MitID. Domænet virker ikke, før du har gjort det.
 
-## 3. Hosting (Cloudflare Pages)
-Følg `docs/vejledning-cloudflare-pages.md` (kobl GitHub-repoet `nocloudkit` til Pages). Sitet kommer først op på `nocloudkit.pages.dev`, som er skjult for Google.
+## 2. Cloudflare-konto og offsky.app
+1. Opret en gratis konto på dash.cloudflare.com, hvis du ikke har en.
+2. Vælg **Domain Registration → Register Domains**, og køb `offsky.app`.
 
-## 4. E-mail til kontakt@nocloudkit.com (gratis)
-Cloudflare → `nocloudkit.com` → **Email → Email Routing** → slå til → tilføj `kontakt@nocloudkit.com` med videresendelse til din egen mail (du skal bekræfte din mail én gang).
+## 3. Flyt offsky.dk's DNS til Cloudflare
+1. I Cloudflare: vælg **Add a domain** → skriv `offsky.dk` → vælg Free-planen. Cloudflare viser derefter to navneservere.
+2. Skift domænets navneservere til de to fra Cloudflare. Hvor du gør det, afhænger af, hvem der administrerer domænet:
+   - **Simply administrerer domænet:** Simply-kontrolpanelet → `offsky.dk` → **DNS** → **Sæt navneservere**.
+   - **Simply viser stadig "Domænet administreres ikke igennem Simply.com":** så administrerer du selv domænet hos Punktum dk, og navneserverne skiftes på selvbetjening.punktum.dk med MitID.
+3. Det kan tage op til et døgn, før skiftet slår igennem. Cloudflare sender en mail, når domænet er aktivt. Bagefter kan du opsige DNS Service hos Simply, hvis den koster noget.
 
-## 5. Sig til Claude (chat)
-Når 1–3 er gjort, skriver du til Claude: "Domænerne er købt, og Pages kører på <adressen>." Så skriver Claude beskeden til Claude Code, der skifter domænet i koden. Derefter kobler du domænerne på i Pages og sætter omdirigeringen op efter `docs/LANCERING.md` (Claude guider dig skridt for skridt), og til sidst Google Search Console.
+## 4. Hosting (Cloudflare Pages)
+Vent med dette trin, til Claude Code har lavet besked 029. Den opretter grenen `live`, som sitet udgives fra. Følg derefter `docs/vejledning-cloudflare-pages.md`. Sitet kommer først op på `offsky.pages.dev`, som er skjult for Google.
+
+## 5. E-mail til kontakt@offsky.app (gratis)
+1. Gå til Cloudflare → `offsky.app` → **Email → Email Routing**, og slå det til.
+2. Tilføj `kontakt@offsky.app`, så mails bliver sendt videre til din egen mail. Du skal bekræfte din egen mail én gang.
+
+## 6. Sig til Claude (chat)
+Skriv til Claude, når du er færdig med trin 2–4: "offsky.app er købt, og Pages kører på <adressen>". Claude skriver så beskeden til Claude Code, der sætter domænet ind i koden. Derefter kobler du domænerne på Pages og sætter viderestillingen fra offsky.dk op efter `docs/LANCERING.md`. Til sidst sætter du Google Search Console op. Claude guider dig gennem hvert trin.
+
+## Sådan bliver sitet opdateret bagefter
+Du skal ikke gøre noget. Claude Code arbejder på `main`. Når Claude (chat) har tjekket rapporten, og CI er grøn, står der "udgiv" i næste besked. Claude Code skubber så til `live`, og Cloudflare lægger sitet op af sig selv. Claude Code får ingen adgang til din Cloudflare-konto.

@@ -1,6 +1,6 @@
 # DevKit – første version (6 værktøjer)
 
-Suite nr. 3 på NoCloudKit. Målgruppe: udviklere, it-driftsfolk, sikkerhedsfolk og studerende. Indtægt: annoncer senere; ingen Pro. Baggrund: `docs/PWA-portefolje-2027.md`, Suite 11, og `docs/SUITER.md`.
+Suite nr. 3 på Offsky. Målgruppe: udviklere, it-driftsfolk, sikkerhedsfolk og studerende. Indtægt: annoncer senere; ingen Pro. Baggrund: `docs/PWA-portefolje-2027.md`, Suite 11, og `docs/SUITER.md`.
 
 Samme regler som de andre suiter: én fase ad gangen, stop ved hvert STOP, rapport i `docs/rapporter/devkit-fase-<N>.md`, STATUS og BESLUTNINGER, kun MIT/Apache-2.0/BSD/ISC, CSP gælder (ret koden, ikke politikken).
 

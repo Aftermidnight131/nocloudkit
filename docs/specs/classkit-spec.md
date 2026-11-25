@@ -1,6 +1,6 @@
 # ClassKit – første version (7 værktøjer)
 
-Suite nr. 2 på NoCloudKit. Målgruppe: lærere, pædagoger, trænere og alle, der står foran en gruppe (også plejehjem og foreninger). Indtægt: annoncer senere; Pro (lærer) og skolelicens senere – se "Pro senere" nederst. Baggrund og den fulde liste på 12 værktøjer: `docs/PWA-portefolje-2027.md`, Suite 6.
+Suite nr. 2 på Offsky. Målgruppe: lærere, pædagoger, trænere og alle, der står foran en gruppe (også plejehjem og foreninger). Indtægt: annoncer senere; Pro (lærer) og skolelicens senere – se "Pro senere" nederst. Baggrund og den fulde liste på 12 værktøjer: `docs/PWA-portefolje-2027.md`, Suite 6.
 
 Samme regler som Web & Biz: én fase ad gangen, stop ved hvert STOP, rapport i `docs/rapporter/classkit-fase-<N>.md`, opdatér STATUS og BESLUTNINGER, kun MIT/Apache-2.0/BSD/ISC, alt kører lokalt, ingen nye tredjepartsscripts. CSP fra besked 016 gælder; ret koden, ikke politikken.
 
@@ -29,7 +29,7 @@ Ingen af disse slugs må kollidere med eksisterende. Brug ikke andre sites' vare
 ## Fælles for suiten
 - **Tavletilstand** i alle værktøjer: én knap ("Fuld skærm", også tasten F) til fuld skærm, hvor menu, tekster, FAQ og footer skjules, så kun hjulet, uret, tallet eller opråberen fylder skærmen, med stor tekst og høj kontrast. `Esc` forlader den. Resultatet er læseligt fra bagerste række på en smartboard.
 - **Tilfældighed:** altid `crypto.getRandomValues` med fordeling uden skævhed (rejection sampling, ikke `% n`). Én fælles funktion i `src/lib/random.ts` med unit-tests: fordeling over mange træk inden for statistiske grænser, grænseværdier, ingen gentagelse, når det er valgt.
-- **Mine klasser:** navnelister med et navn (fx "7.A") bruges af navnehjul og holdinddeler (og senere siddeplan, tilfældig elev m.fl.). Øverst i hvert værktøj, der bruger navne, er der én fælles vælger "Klasse: 7.A ▾", så læreren aldrig skal indsætte listen igen. Sidst valgte klasse huskes. Gemmes kun efter aktivt valg ("Gem som klasse") i `localStorage` (`nocloudkit:classes`). Backup som JSON-fil (eksport/import) og "Slet alle klasser". Elevnavne forlader aldrig enheden; siden siger det tydeligt. Lov intet om databehandleraftaler eller GDPR-godkendelse.
+- **Mine klasser:** navnelister med et navn (fx "7.A") bruges af navnehjul og holdinddeler (og senere siddeplan, tilfældig elev m.fl.). Øverst i hvert værktøj, der bruger navne, er der én fælles vælger "Klasse: 7.A ▾", så læreren aldrig skal indsætte listen igen. Sidst valgte klasse huskes. Gemmes kun efter aktivt valg ("Gem som klasse") i `localStorage` (`offsky:classes`). Backup som JSON-fil (eksport/import) og "Slet alle klasser". Elevnavne forlader aldrig enheden; siden siger det tydeligt. Lov intet om databehandleraftaler eller GDPR-godkendelse.
 - **Lyd:** genereres med Web Audio (ingen lydfiler, ingen tredjepart): tik-tik på hjulet, kort signal ved resultat, alarm på timeren. Til som standard i hjul, timer og opråber (lyd starter kun efter lærerens klik), med én tydelig lydknap; valget huskes i `localStorage`.
 - **Bevægelse:** respektér `prefers-reduced-motion` (ingen snurre-/rulleanimation, kun resultat).
 - **Tilgængelighed:** resultater annonceres i `aria-live`, alt kan betjenes med tastatur (mellemrum/Enter starter), fokus bevares i tavletilstand.

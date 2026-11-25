@@ -1,4 +1,4 @@
-# Roadmap – NoCloudKit
+# Roadmap – Offsky
 
 Én PWA, ét domæne, mange suiter. Målet er indtjening: hver suite lanceres i en lille første version (5–6 værktøjer), måles i Google Search Console og Cloudflare Analytics i 4–8 uger, og de suiter, der får trafik, udbygges først.
 
@@ -8,7 +8,7 @@ Detaljerede værktøjslister, forbedringer og licenser: porteføljedokumentet "P
 
 | Prioritet | Suite | Målgruppe | Indtægt | Status |
 | --- | --- | --- | --- | --- |
-| 0 | **Lancering** af de 20 færdige værktøjer på nocloudkit.com (+ .dk) | – | – | I gang: besked 027 + `docs/lancering-jakobs-tjekliste.md` |
+| 0 | **Lancering** af de 20 færdige værktøjer på offsky.app (+ offsky.dk) | – | – | I gang: 027–028 udført; navneskift (besked 029); offsky.dk købt, offsky.app + Pages: `docs/lancering-jakobs-tjekliste.md` |
 | 1 | Web & Biz | Små virksomheder | Pro | Første version færdig (7 inkl. faktura). Senere: kreditnota, timeseddel/kørsel → faktura, moms/avance |
 | 2 | Undervisning (ClassKit) | Lærere, foreninger, plejehjem | Evt. forenings-/eventpakke | Første version færdig (7) – julebanko er sæson nu |
 | 3 | DevKit | Udviklere | Trafik og tillid | Første version færdig (6) |

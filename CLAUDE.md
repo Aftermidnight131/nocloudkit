@@ -1,6 +1,6 @@
-# NoCloudKit
+# Offsky
 
-Én stor PWA med lokale værktøjer, opdelt i suiter: alt kører i brugerens browser, intet uploades. Ét domæne for alle suiter. Målet er indtjening, og hver suite skal være den bedste i sin kategori. Første suite er **Web & Biz** (v1 færdig); de næste er ClassKit, DevKit, Beregner Norden og CareerKit på samme kerne. Overblik over alle suiter: `docs/SUITER.md`. Rækkefølge: `docs/ROADMAP.md`.
+Én stor PWA med lokale værktøjer, opdelt i suiter: alt kører i brugerens browser, intet uploades. Ét domæne for alle suiter. Målet er indtjening, og hver suite skal være den bedste i sin kategori. Web & Biz, Undervisning (ClassKit) og DevKit er bygget; efter lanceringen kommer Fil & Privatliv og derefter CareerKit på samme kerne (Beregner Norden m.fl. er parkeret). Overblik over alle suiter: `docs/SUITER.md`. Rækkefølge: `docs/ROADMAP.md`.
 
 ## Arbejdsgang
 
@@ -27,10 +27,17 @@
 - Starter et push med kodeændringer ingen kørsel inden for 10 min (GitHub kan tabe hændelsen), så start den selv med `gh workflow run test.yml --ref main`, find den med `gh run list --branch main --limit 3`, og vent på den som normalt. Skriv i rapporten, at kørslen blev startet manuelt. Starter den heller ikke, eller nævner fejlen billing/minutes/spending limit, så STOP og skriv det til Jakob.
 - Ud over det bruges `gh` kun til at læse kørsler, vente på dem og hente artefakter. Ændr aldrig noget på GitHub med `gh` (ingen indstillinger, secrets, releases, issues, PR'er, sletning af kørsler, synlighed af repoet). Almindelig `git push` til `main` som hidtil.
 
+## Udgivelse (Cloudflare Pages udgiver fra grenen `live`)
+- `main` er arbejdsgrenen. `live` er det, der står på offsky.app: Pages bygger og udgiver automatisk, når `live` ændres.
+- Push kun til `live`, når en besked fra Claude (chat) siger, at der skal udgives, og CI er grøn for præcis den commit: `git push origin main:live`. Altid fremad – aldrig `--force`, aldrig en commit, CI ikke har godkendt.
+- Skriv i rapporten, hvilken commit der ligger på `live`.
+- Går noget galt efter en udgivelse: ret eller `git revert` på `main`, vent på grøn CI, og udgiv igen efter besked. I en nødsituation kan Jakob selv rulle tilbage i Cloudflare (Deployments › Rollback).
+- Du har ingen Cloudflare-adgang og skal ikke have det; udgivelse sker kun via `live`.
+
 ## Faste beslutninger
 
-- Navn: **NoCloudKit** (skiftet fra LokalKit 2026-10-25 pga. lokalkit.com). Domæner: `nocloudkit.dk` og `nocloudkit.com`. Indtil fase 5 bruges `https://nocloudkit.example` som pladsholder i `src/config/site.ts`; `exampleUrl` er `https://nocloudkit.dk`.
-- Projektmappen på disken hedder stadig `LokalKit` – det er kun mappenavnet.
+- Navn: **Offsky** (besluttet 2026-11-25; før det NoCloudKit og LokalKit). Skrives altid "Offsky" – aldrig "OffSky". "Sky" betyder cloud på dansk: væk fra skyen. Domæner: `offsky.app` (primært, `/da/` og `/en/`) og `offsky.dk` (købt 2026-11-25, viderestilles). Indtil domænebeskeden bruges `https://offsky.example` som pladsholder i `src/config/site.ts`; `exampleUrl` er `https://offsky.dk`.
+- Projektmappen på disken hedder stadig `LokalKit`, og GitHub-repoet hedder stadig `nocloudkit` – det er kun interne navne.
 - Hosting: Cloudflare Pages (statisk). Analyse: Cloudflare Web Analytics. Ingen cookies, ingen andre tredjepartsscripts.
 - Sprog: dansk og engelsk fra start, `/da/…` og `/en/…`.
 - URL'er: værktøjer ligger direkte under sproget (`/da/qr-kode-generator/`). Hver suite har en oversigtsside (`/da/web-biz/`, `/en/web-biz/`). Byg kernen, så nye suiter kan tilføjes uden at ændre eksisterende URL'er.

@@ -1,13 +1,13 @@
 # Beregner Norden – første version (7 beregnere, Danmark)
 
-Suite nr. 4 på NoCloudKit. Målgruppe: almindelige danskere, lønmodtagere, små virksomheder og butikker. Indtægt: annoncer senere; ingen Pro i første version. Baggrund: `docs/PWA-portefolje-2027.md`, Suite 9, og `docs/SUITER.md`. Første version er kun dansk (dansk og engelsk side); norske og svenske regler kommer senere som egne faser.
+Suite nr. 4 på Offsky. Målgruppe: almindelige danskere, lønmodtagere, små virksomheder og butikker. Indtægt: annoncer senere; ingen Pro i første version. Baggrund: `docs/PWA-portefolje-2027.md`, Suite 9, og `docs/SUITER.md`. Første version er kun dansk (dansk og engelsk side); norske og svenske regler kommer senere som egne faser.
 
 Samme regler som de andre suiter: én fase ad gangen, rapport i `docs/rapporter/beregner-fase-<N>.md`, STATUS og BESLUTNINGER, CSP gælder, ingen nye tredjepartsscripts, CI med `gh` efter push. Forbrug: berørte tests undervejs, hele suiten én gang før STOP.
 
 ## Konkurrenter og vores vinkel (undersøgt 2026-11-24)
 - **Nettoløn er ikke et tomt marked:** financer.dk og loen.dk har lønberegnere for 2026 med alle 98 kommuner, mellem-, top- og toptopskat, pension og ATP; nettocalc.com og Teamz Lab regner endda lokalt i browseren. Vi vinder ikke på "lokalt" alene her.
 - **Moms- og procentberegnere** findes på mange små, annoncetunge sider uden forklaring.
-- **Vores vinkel:** (1) **viser regnestykket** trin for trin med formel og kilde for hver sats ("Kilde: Skatteministeriet, gældende pr. 1.1.2026"), (2) **flere år side om side** – 2026 og 2027, så man kan se næste års løn (efterspurgt i december/januar), (3) ingen annoncestøj i selve beregneren, virker offline, (4) beregnerne hænger sammen med resten af NoCloudKit (avance → faktura, procent → CSV osv.), (5) dansk, der lyder dansk.
+- **Vores vinkel:** (1) **viser regnestykket** trin for trin med formel og kilde for hver sats ("Kilde: Skatteministeriet, gældende pr. 1.1.2026"), (2) **flere år side om side** – 2026 og 2027, så man kan se næste års løn (efterspurgt i december/januar), (3) ingen annoncestøj i selve beregneren, virker offline, (4) beregnerne hænger sammen med resten af Offsky (avance → faktura, procent → CSV osv.), (5) dansk, der lyder dansk.
 - **Ærlig grænse:** løn og skat er vejledende. Vi regner ikke forskudsopgørelse, fradrag for befordring/renter/fagforening m.m. i første version og siger det tydeligt.
 
 ## Navn og URL'er

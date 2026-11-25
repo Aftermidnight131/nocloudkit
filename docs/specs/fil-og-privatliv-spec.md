@@ -1,6 +1,6 @@
 # Fil & Privatliv – første version (6 værktøjer)
 
-Suite nr. 4 på NoCloudKit og næste suite efter lanceringen (kursskifte 2026-11-24). Målgruppe: alle, der arbejder med dokumenter, billeder og persondata – privatpersoner, små kontorer, rådgivere, lejere og jobsøgere. Indtægt: Pro senere (ingen låse før salget er åbent). Baggrund: `docs/reviews/gemini-2026-11-25.md`, `docs/reviews/claude-vurdering-af-gemini-2026-11-25.md` og `docs/SUITER.md`.
+Suite nr. 4 på Offsky og næste suite efter lanceringen (kursskifte 2026-11-24). Målgruppe: alle, der arbejder med dokumenter, billeder og persondata – privatpersoner, små kontorer, rådgivere, lejere og jobsøgere. Indtægt: Pro senere (ingen låse før salget er åbent). Baggrund: `docs/reviews/gemini-2026-11-25.md`, `docs/reviews/claude-vurdering-af-gemini-2026-11-25.md` og `docs/SUITER.md`.
 
 **Bygges først, når sitet er live** (kodefrys på nye suiter indtil lanceringen). Samme regler som de andre suiter: én fase ad gangen, rapport i `docs/rapporter/fil-fase-<N>.md`, STATUS og BESLUTNINGER, kun MIT/Apache-2.0/BSD/ISC, CSP gælder (ret koden, ikke politikken), CI med `gh`, forbrugsreglerne i `CLAUDE.md`.
 
@@ -27,7 +27,7 @@ Ingen kollision med eksisterende slugs.
 
 ## Fælles for suiten
 - **Filer læses kun i browseren.** Ingen netværkskald under brug (samme test som DevKit: testen fejler ved enhver forespørgsel), intet gemt uden aktivt valg. "Ryd alt" og rydning ved `pagehide` som i DevKit.
-- **Versioneret JSON-skema for brugerens egne indstillinger** fra start (B2B-forberedelse, `docs/reviews/gemini-2026-11-25-tillaeg-b2b.md`): egne ordlister til anonymisøren, standard-vandmærketekst, farver. Format `nocloudkit-profil` med `version`, eksport/import som fil, ingen indhold fra dokumenter. Ingen firmaprofil-funktion i første version – kun et skema, der kan bære den senere.
+- **Versioneret JSON-skema for brugerens egne indstillinger** fra start (B2B-forberedelse, `docs/reviews/gemini-2026-11-25-tillaeg-b2b.md`): egne ordlister til anonymisøren, standard-vandmærketekst, farver. Format `offsky-profil` med `version`, eksport/import som fil, ingen indhold fra dokumenter. Ingen firmaprofil-funktion i første version – kun et skema, der kan bære den senere.
 - **Biblioteker:** `pdfjs-dist` (Apache-2.0) til visning og tekstudtræk – med `isEvalSupported: false`, så CSP ikke skal åbnes for eval; Web Worker fra egen oprindelse. `pdf-lib` (MIT) til ændring af PDF'er – men den officielle pakke vedligeholdes ikke længere aktivt; vurdér en vedligeholdt fork (fx `@cantoo/pdf-lib`), citér `license`-feltet i rapporten og vælg. Ingen andre nye afhængigheder uden licenstjek.
 - **Store filer:** tunge opgaver i Web Worker med fremskridt og Annullér (mønstret fra DevKit). Grænse og forventet tid skrives på siden.
 - **Kædede handlinger forberedes:** resultatet kan sendes videre til et andet værktøj i suiten i samme fane (sessionStorage/IndexedDB som signatur → vCard), fx Slør billede → Saml PDF. Kun hvor det er enkelt i første version.

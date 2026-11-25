@@ -4,10 +4,13 @@
 
 **Opdateret:** 2026-11-25
 
+## Navn 2026-11-25: Offsky
+- Produktet hedder **Offsky** (før NoCloudKit, før det LokalKit). "Sky" betyder cloud på dansk, så navnet siger "væk fra skyen" på dansk og er kort og fængende på engelsk. Ét navn til begge sprog. Domæner: `offsky.app` (primært, generisk topdomæne, så de engelske sider ikke bindes til Danmark hos Google) og `offsky.dk` (viderestilles). Forkastet: Skyfri (norsk softwarefirma med navnet og skyfri.com), Hjælperen.dk (forveksles med Hjælperne.dk ApS og hjemmehjælp).
+
 ## Kursskifte 2026-11-24 (Jakob, efter Geminis gennemgang)
 - **Lancering først:** de 20 færdige værktøjer går live, før der bygges nyt (kodefrys på nye suiter).
 - **Fokus på 5 suiter:** Web & Biz, Undervisning (ClassKit), DevKit, **Fil & Privatliv** (næste) og CareerKit. De øvrige er **parkeret** (ikke slettet) og genoptages kun, hvis data viser det.
-- **Ingen annoncenetværk.** Indtægt: Pro som engangskøb (evt. én samlet "NoCloudKit Pro – livstid"), cookiefri sponsorbokse og mærkede danske anbefalinger.
+- **Ingen annoncenetværk.** Indtægt: Pro som engangskøb (evt. én samlet "Offsky Pro – livstid"), cookiefri sponsorbokse og mærkede danske anbefalinger.
 - Grundlag: `docs/reviews/` (Gemini 24. og 25. nov. + Claudes vurderinger).
 - **Faseplan:** Fase 0 lancering (kodefrys) → Fase 1 distribution + Fil & Privatliv v1 + CareerKit v1 + kreditnota → Fase 2 Pro-salg, vane-motor i Web & Biz (timeseddel/kørsel/bilag → faktura), PWA-niveau 2 → Fase 3 kandidat: Privatøkonomi & Udlæg. Se `docs/ROADMAP.md`.
 - **Indtægtsmål (Jakob, 2026-11-25):** mindst 15.000 kr./md. Ved Pro som engangskøb til ca. 150–200 kr. svarer det til ca. 75–100 salg hver måned, så suiterne skal løse reelle, tilbagevendende problemer – og kontorlicensen (B2B) kan blive nødvendig for at nå målet.
@@ -23,7 +26,7 @@ Hver suite skal være **den bedste i sin kategori** – ikke "endnu et godt grat
 - **Bredde før dybde gælder stadig:** ambitionen hæver kvaliteten af hver første version, men gør dem ikke dobbelt så store. Ekstra funktioner, der ikke hjælper på placering eller indtægt i første version, skrives under "Senere".
 
 ## Det fælles løfte (gælder alle suiter)
-Det er NoCloudKits forskel fra de store gratis værktøjssider. Skal holdes i hver suite:
+Det er Offskys forskel fra de store gratis værktøjssider. Skal holdes i hver suite:
 1. **Intet uploades.** Alt kører i brugerens browser; filer, navne og tal forlader ikke enheden. Undtagelser siges åbent (fx signaturens logo-URL).
 2. **Ingen abonnementsfælder.** Gratisversionen giver et rigtigt resultat uden vandmærke. Betaling er et engangskøb, og prisen vises, før brugeren går i gang.
 3. **Ingen udløb.** Det, man laver, virker for altid (statiske QR-koder, filer man selv ejer).
