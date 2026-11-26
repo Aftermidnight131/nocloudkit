@@ -14,7 +14,7 @@ const CSP_CONSOLE = /Content[ -]Security[ -]Policy|Refused to (load|execute|appl
 
 /** De eneste eksterne værter, sitet må kontakte: Cloudflare Web Analytics (script og beacon), og kun når et token er sat. */
 export const ANALYTICS_HOSTS = ['static.cloudflareinsights.com', 'cloudflareinsights.com'];
-export const isAnalyticsRequest = (url: string) => SITE.analyticsToken !== '' && ANALYTICS_HOSTS.includes(new URL(url).hostname);
+export const isAnalyticsRequest = (url: string) => Boolean(SITE.analyticsToken) && ANALYTICS_HOSTS.includes(new URL(url).hostname);
 
 /**
  * e2e sender aldrig noget til Cloudflare: beaconen erstattes af en stub, der kun prøver at sende til beacon-værten (så
