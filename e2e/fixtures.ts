@@ -17,10 +17,11 @@ export const ANALYTICS_HOSTS = ['static.cloudflareinsights.com', 'cloudflareinsi
 export const isAnalyticsRequest = (url: string) => Boolean(SITE.analyticsToken) && ANALYTICS_HOSTS.includes(new URL(url).hostname);
 
 /**
- * e2e sender aldrig noget til Cloudflare: beaconen erstattes af en stub, der kun prøver at sende til beacon-værten (så
- * CSP's connect-src også prøves af cspGuard), og den forespørgsel besvares her med 204.
+ * e2e sender aldrig noget til Cloudflare: beaconen erstattes af en tom stub, og beacon-værten svarer her med 204.
+ * Stubben sender selv intet: en forespørgsel, der afbrydes af en navigation, melder WebKit som sidefejl. CSP's
+ * connect-src til beacon-værten prøves i stedet i e2e/analytics.spec.ts.
  */
-const BEACON_STUB = "fetch('https://cloudflareinsights.com/cdn-cgi/rum', { method: 'POST', body: '{}' }).catch(() => {});";
+const BEACON_STUB = '';
 
 export const test = base.extend<{ cspGuard: void; noAnalytics: void }, TestOptions>({
   mobile: [false, { option: true, scope: 'worker' }],

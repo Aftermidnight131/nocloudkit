@@ -31,9 +31,18 @@ test.describe('besøgsstatistik', () => {
     }
     await page.waitForLoadState('networkidle');
     const foreign = urls.filter((u) => /^https?:/.test(u)).map((u) => new URL(u).host).filter((h) => h !== own);
-    expect([...new Set(foreign)].sort()).toEqual([...ANALYTICS_HOSTS].sort());
+    const hosts = [...new Set(foreign)];
+    expect(hosts.filter((h) => !ANALYTICS_HOSTS.includes(h))).toEqual([]);
+    expect(hosts).toContain('static.cloudflareinsights.com');
     // Ingen forespørgsel til Cloudflare indeholder andet end stien (stubben sender en tom POST).
     for (const u of urls.filter((u) => ANALYTICS_HOSTS.includes(new URL(u).hostname))) expect(new URL(u).search, u).toBe('');
+  });
+
+  test('CSP tillader beaconens forespørgsel til cloudflareinsights.com (connect-src)', async ({ page }) => {
+    await page.goto('/da/');
+    // Besvares af stubben i fixtures.ts; cspGuard fejler testen ved en overtrædelse.
+    const status = await page.evaluate(() => fetch('https://cloudflareinsights.com/cdn-cgi/rum', { method: 'POST', body: '{}' }).then((r) => r.status));
+    expect(status).toBe(204);
   });
 
   for (const suffix of ['?utm_source=test', '#noget']) {
