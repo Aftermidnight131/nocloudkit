@@ -17,6 +17,24 @@ function record(context: BrowserContext) {
 }
 
 test.describe('besøgsstatistik', () => {
+  test('automatiserede browsere (navigator.webdriver) tælles ikke: beaconen indlæses ikke', async ({ page, context }) => {
+    const urls = record(context);
+    await page.goto('/da/');
+    await expect(page.locator('script[src="/analytics.js"]')).toHaveCount(1);
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('script[data-cf-beacon]')).toHaveCount(0);
+    expect(urls.filter((u) => /cloudflareinsights/.test(u))).toEqual([]);
+  });
+});
+
+// Resten af testene opfører sig som en almindelig browser. Kun Chromium: i WebKit og Firefox går sidens forespørgsler
+// gennem service workeren, og dem kan Playwright ikke erstatte med stubben – så ville den rigtige beacon blive hentet.
+test.describe('besøgsstatistik i en almindelig browser', () => {
+  test.beforeEach(async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Stubben for beaconen virker kun pålideligt i Chromium (service worker)');
+    await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
+  });
+
   test('alle sider kontakter kun sitet selv og Cloudflare Insights – og indlæser beaconen med vores token', async ({ page, context, baseURL }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium-desktop', 'Går alle sider igennem; ét projekt er nok');
     test.setTimeout(120_000);
