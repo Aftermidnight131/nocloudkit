@@ -204,6 +204,8 @@ describe('CSV: rensning', () => {
       invalidPhones: 1,
       invalidCvr: 1,
       unknownPostal: 1,
+      // Samme nummer i flere rækker markeres, men fjernes ikke (besked 032): Bo Kjær ×2 og Åse/Jens (31223344).
+      possibleDuplicates: 4,
     });
     expect(r.rows.map((x) => x[0])).toEqual([
       'Mette Sørensen',
@@ -239,7 +241,7 @@ describe('CSV: rensning', () => {
     ]);
     expect(r.rows[0][1]).toBe('mette@eksempel.dk');
     expect(r.rows[0][3]).toBe('12345678');
-    expect(r.issues[2].sort()).toEqual(['cvr', 'email']);
+    expect(r.issues[2].sort()).toEqual(['cvr', 'email', 'possibleDuplicate']);
     expect(r.issues[3]).toEqual(['postal']);
     expect(r.issues[5]).toEqual(['phone']);
   });

@@ -311,7 +311,9 @@ describe('linjer: standardværdier og indsætning fra regneark', () => {
   it('ny linje: antal 1, enhed og moms som forrige, ellers stk./pcs og 25 %', () => {
     expect(nextLine(undefined, 'da')).toMatchObject({ quantity: 1, unit: 'stk.', vatRate: 25, description: '', unitPrice: 0 });
     expect(nextLine(undefined, 'en').unit).toBe('pcs');
-    expect(nextLine(line({ unit: 'palle', vatRate: 0 }), 'da')).toMatchObject({ unit: 'palle', vatRate: 0, quantity: 1 });
+    // Enheden arves ikke, momsen gør (besked 032).
+    expect(nextLine(line({ unit: 'timer', vatRate: 0 }), 'da')).toMatchObject({ unit: 'stk.', vatRate: 0, quantity: 1 });
+    expect(nextLine(line({ unit: 'hours' }), 'en').unit).toBe('pcs');
     expect(nextLine(line({ unit: ' ' }), 'da').unit).toBe('stk.');
   });
 

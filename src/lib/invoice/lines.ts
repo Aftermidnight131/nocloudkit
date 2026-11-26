@@ -9,9 +9,12 @@ export const UNITS: Record<DocLang, string[]> = {
 
 export const DEFAULT_UNIT: Record<DocLang, string> = { da: 'stk.', en: 'pcs' };
 
-/** Ny linje: antal 1, enhed og moms som den forrige linje (ellers "stk." og 25 %). */
+/**
+ * Ny linje: antal 1, standardenheden ("stk.") og momsen fra den forrige linje (ellers 25 %). Enheden arves ikke: et
+ * årsabonnement under en linje med "timer" skal ikke stå i timer (besked 032).
+ */
 export function nextLine(prev: Line | undefined, lang: DocLang): Line {
-  return { ...emptyLine(), unit: prev?.unit.trim() ? prev.unit : DEFAULT_UNIT[lang], vatRate: prev ? prev.vatRate : 25 };
+  return { ...emptyLine(), unit: DEFAULT_UNIT[lang], vatRate: prev ? prev.vatRate : 25 };
 }
 
 /** En linje er tom, når den hverken har tekst eller pris (den kommer ikke med på dokumentet). */

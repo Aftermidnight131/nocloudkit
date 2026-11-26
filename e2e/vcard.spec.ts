@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 import { EMPTY_VCARD, buildVCard, type VCardInput } from '../src/lib/vcard';
 import da from '../src/i18n/da.json' with { type: 'json' };
 import en from '../src/i18n/en.json' with { type: 'json' };
-import { afterRecheck, clickOutcome, decodePng, downloadPng, downloadVia, expectState, expectVerified, openDesign, readDownload, settled } from './helpers';
+import { afterRecheck, clickOutcome, decodePng, downloadPng, downloadVia, expectState, expectVerified, makeLogoPng, openDesign, readDownload, settled } from './helpers';
 
 const PATH = { da: '/da/vcard-visitkort/', en: '/en/vcard-business-card/' } as const;
 const ui = da.tools.vcard.ui;
@@ -193,5 +193,50 @@ test.describe('vCard: modtageren og deling (besked 020)', () => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true }));
     await page.goto('/da/vcard-visitkort/');
     await expect(page.locator('[data-share]')).toBeHidden();
+  });
+});
+
+test.describe('vCard: profil og læsbarhedsadvarsel (besked 032)', () => {
+  for (const [lang, dict, profile] of [
+    ['da', da, 'https://www.linkedin.com/in/aase-oedegaard'],
+    ['en', en, 'https://www.linkedin.com/in/jane-smith'],
+  ] as const) {
+    test(`${lang}: profilen kommer med i .vcf og den fulde QR-kode, men ikke i den kompakte`, async ({ page }) => {
+      test.setTimeout(60_000);
+      const vui = dict.tools.vcard.ui;
+      await page.goto(PATH[lang]);
+      await settled(page);
+      await expect(page.getByLabel(vui.fields.profile)).toHaveAttribute('type', 'url');
+      const input: VCardInput = { ...EMPTY_VCARD, firstName: 'Åse', lastName: 'Ødegård', email: 'aase@eksempel.dk', profile };
+      await afterRecheck(page, async () => {
+        for (const key of ['firstName', 'lastName', 'email', 'profile'] as const) await field(page, key).fill(input[key]);
+      });
+      const full = buildVCard(input)!;
+      expect(full).toContain(`item1.URL:${profile}\r\nitem1.X-ABLabel:LinkedIn\r\n`);
+      expect(decodePng(await downloadPng(page, 1024))).toBe(full);
+      const vcf = new TextDecoder().decode(await downloadVia(page, page.getByRole('button', { name: vui.downloadVcf })));
+      expect(vcf).toContain(`item1.URL:${profile}\r\n`);
+      await afterRecheck(page, () => page.getByLabel(vui.compactQr).check());
+      const compact = decodePng(await downloadPng(page, 1024));
+      expect(compact).toBe(buildVCard(input, { compact: true }));
+      expect(compact).not.toContain('linkedin');
+    });
+  }
+
+  test('advarslen uden logo nævner de mange oplysninger og "Kompakt QR-kode"; med logo nævner den logoet', async ({ page }) => {
+    const msg = { ...da.tools.qr.ui.msg, ...ui.msg };
+    await page.goto(PATH.da);
+    await expectVerified(page, msg.verified);
+    // Lys kode på mørk baggrund er altid højst gul ("fragile").
+    await openDesign(page);
+    await page.locator('#qr-fg').fill('#ffffff');
+    await page.locator('#qr-bg').fill('#000000');
+    await expectState(page, 'fragile');
+    await expect(page.locator('[data-status]')).toHaveText(msg.fragileNoLogo);
+    expect(msg.fragileNoLogo).toContain(ui.compactQr.split(' (')[0]);
+    expect(msg.fragileNoLogo).not.toContain('logo');
+    await page.locator('#qr-logo').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: makeLogoPng() });
+    await expectState(page, /^(fragile|unscannable)$/);
+    await expect(page.locator('[data-status]')).toContainText('logo');
   });
 });

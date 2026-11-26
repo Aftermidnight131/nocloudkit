@@ -51,9 +51,9 @@ test.describe('Faktura: linjer', () => {
     expect(await lineCount(page)).toBe(11);
     await expect(page.locator('#inv-line-9-description')).toHaveValue('Vare 10');
     await expect(page.locator('#inv-line-9-unit')).toHaveValue('m');
-    // Ny linje: antal 1, enhed og moms som den forrige.
+    // Ny linje: antal 1 og standardenheden – enheden arves ikke fra linjen ovenover (besked 032).
     await expect(page.locator('#inv-line-10-quantity')).toHaveValue('1');
-    await expect(page.locator('#inv-line-10-unit')).toHaveValue('m');
+    await expect(page.locator('#inv-line-10-unit')).toHaveValue('stk.');
     await expect(total(page, 'net')).toHaveText('577,50 DKK');
     await expect(total(page, 'vat')).toHaveText('144,38 DKK');
     await expect(total(page, 'total')).toHaveText('721,88 DKK');

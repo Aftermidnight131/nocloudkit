@@ -28,6 +28,10 @@ export type QrMessages = {
   copyError: string;
   printSize: string;
   printSizeLarger: string;
+  /** Uden logo må teksterne ikke sige "gør logoet mindre" (besked 032). */
+  fragileNoLogo?: string;
+  unscannableNoLogo?: string;
+  exportUnscannableNoLogo?: string;
 };
 
 /** pending: tjekket kører. fail: koden kunne ikke læses i fuld størrelse. */
@@ -119,6 +123,8 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
   const percent = new Intl.NumberFormat(lang, { style: 'percent' });
 
   let logo: string | null = null;
+  /** Teksten, der passer til situationen: med logo nævnes logoet, uden logo bruges `…NoLogo`, hvis den findes. */
+  const text = (key: 'fragile' | 'unscannable' | 'exportUnscannable') => (!logo && msg[`${key}NoLogo`]) || msg[key];
   let current: Spec | null = null;
   let seq = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -314,8 +320,8 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
       printSizeEl.textContent =
         fmt(msg.printSize, { n: minPrintSizeMm(spec.moduleCount) }) + (spec.level === 'fragile' ? ` ${msg.printSizeLarger}` : '');
       if (spec.level === 'verified') setStatus('ok', msg.verified, 'verified');
-      else if (spec.level === 'fragile') setStatus('warn', msg.fragile, 'fragile');
-      else setStatus('danger', msg.unscannable, 'unscannable');
+      else if (spec.level === 'fragile') setStatus('warn', text('fragile'), 'fragile');
+      else setStatus('danger', text('unscannable'), 'unscannable');
     } catch (err) {
       if (id !== seq) return;
       console.error(err);
@@ -417,7 +423,7 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
       }
 
       if ((await decodeQrAsync(image)) !== spec.payload && !spec.override) {
-        setStatus('danger', msg.exportUnscannable, 'export-unscannable');
+        setStatus('danger', text('exportUnscannable'), 'export-unscannable');
         return;
       }
 
@@ -484,7 +490,7 @@ export function createQrStudio(root: HTMLElement, opts: QrStudioOptions): QrStud
         );
         if (reason === 'blocked') return;
         if (reason === 'stale') showChanged();
-        else if (reason === 'unscannable') setStatus('danger', msg.exportUnscannable, 'export-unscannable');
+        else if (reason === 'unscannable') setStatus('danger', text('exportUnscannable'), 'export-unscannable');
         else {
           console.error(err);
           setStatus('danger', msg.copyError, 'copy-error');

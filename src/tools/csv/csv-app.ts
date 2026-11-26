@@ -6,6 +6,9 @@ import { attachDropzone, download, resetFields } from '../../lib/browser';
 import { fmt } from '../../i18n/format';
 import type { WorkerRequest, WorkerResponse } from './csv-worker';
 
+/** Tegnsættene skrives som i listen (ikke WINDOWS-1252). */
+const ENCODING_NAMES: Record<CsvEncoding, string> = { 'utf-8': 'UTF-8', 'windows-1252': 'Windows-1252' };
+
 type Strings = {
   msg: Record<'empty' | 'working' | 'ready' | 'readError' | 'noRows' | 'exportError', string>;
   exampleNote: string;
@@ -177,7 +180,7 @@ export function initCsvTool(root: HTMLElement): void {
         const dd = root.querySelector<HTMLElement>(`[data-stat="${key}"]`);
         if (!dd) continue;
         dd.textContent = value.toLocaleString(root.dataset.lang);
-        const isIssue = ['invalidEmails', 'invalidPhones', 'invalidCvr', 'unknownPostal'].includes(key);
+        const isIssue = ['invalidEmails', 'invalidPhones', 'invalidCvr', 'unknownPostal', 'possibleDuplicates'].includes(key);
         dd.parentElement!.classList.toggle('has-issues', isIssue && value > 0);
       }
       tables.hidden = false;
@@ -228,7 +231,7 @@ export function initCsvTool(root: HTMLElement): void {
       });
       const loaded = fmt(t.fileLoaded, { name: fileName, rows: r.rowCount.toLocaleString(root.dataset.lang) });
       fileInfo.textContent = isExample ? `${t.exampleNote} (${loaded})` : loaded;
-      detectedEl.textContent = fmt(t.detected, { value: `${r.encoding.toUpperCase()}, ${t.sepNames[r.delimiter]}` });
+      detectedEl.textContent = fmt(t.detected, { value: `${ENCODING_NAMES[r.encoding]}, ${t.sepNames[r.delimiter]}` });
       populateColumns(r.header, r.roles);
       await clean();
     } catch (err) {

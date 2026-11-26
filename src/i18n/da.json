@@ -211,6 +211,9 @@
           "exportError": "Filen kunne ikke laves. Prøv igen.",
           "fragile": "Kan scannes, men kan være svær at læse i små tryk eller på afstand – gør logoet mindre eller øg kontrasten.",
           "exportUnscannable": "Den færdige fil kunne ikke scannes, så den er ikke hentet. Gør logoet mindre eller øg kontrasten.",
+          "fragileNoLogo": "Kan scannes, men kan være svær at læse i små tryk eller på afstand – tryk koden større eller øg kontrasten.",
+          "unscannableNoLogo": "Koden kan ikke scannes – brug mere kontrast",
+          "exportUnscannableNoLogo": "Den færdige fil kunne ikke scannes, så den er ikke hentet. Øg kontrasten.",
           "exportChanged": "Koden blev ændret, mens filen blev lavet, så intet er hentet. Klik igen.",
           "copied": "Kopieret!",
           "copyError": "Billedet kunne ikke kopieres. Brug \"Hent PNG\" i stedet.",
@@ -276,6 +279,7 @@
         "mobile": "+45 20 12 34 56",
         "email": "mette@eksempel.dk",
         "url": "https://eksempel.dk",
+        "profile": "",
         "street": "Nørregade 12",
         "postalCode": "8000",
         "city": "Aarhus C",
@@ -295,12 +299,14 @@
           "mobile": "Mobil",
           "email": "E-mail",
           "url": "Hjemmeside",
+          "profile": "Profil (fx LinkedIn)",
           "street": "Gade og nummer",
           "postalCode": "Postnr.",
           "city": "By",
           "country": "Land",
           "note": "Note"
         },
+        "profilePlaceholder": "https://www.linkedin.com/in/dit-navn",
         "downloadVcf": "Hent kontaktkort (.vcf)",
         "share": "Del kortet",
         "shareFailed": "Kortet kunne ikke deles. Hent filen og send den som vedhæftning.",
@@ -318,7 +324,10 @@
         "qrHeading": "QR-kode til visitkortet",
         "msg": {
           "empty": "Skriv mindst et navn eller et firma for at lave visitkortet.",
-          "tooLong": "Der er for meget tekst til én QR-kode. Forkort noten eller adressen."
+          "tooLong": "Der er for meget tekst til én QR-kode. Forkort noten eller adressen.",
+          "fragileNoLogo": "Kan scannes, men kortet har mange oplysninger, så koden er tæt og kan være svær at læse. Vælg \"Kompakt QR-kode\", eller tryk koden i mindst 30 × 30 mm.",
+          "unscannableNoLogo": "Koden kan ikke scannes – kortet har mange oplysninger. Vælg \"Kompakt QR-kode\" eller mere kontrast",
+          "exportUnscannableNoLogo": "Den færdige fil kunne ikke scannes, så den er ikke hentet. Vælg \"Kompakt QR-kode\" eller øg kontrasten."
         },
         "exampleCleared": "Eksemplet er ryddet",
         "clearAll": "Ryd alle felter",
@@ -528,15 +537,15 @@
       "faq": [
         {
           "q": "Hvorfor ser æ, ø og å forkerte ud, når jeg åbner min CSV i Excel?",
-          "a": "Dansk Excel gætter ofte forkert på tegnsættet. Filen fra \"Hent til dansk Excel\" har en UTF-8-markering (BOM) og semikolon som separator, så Excel læser den rigtigt."
+          "a": "Dansk Excel gætter ofte forkert på tegnsættet. Filen fra \"Hent til dansk Excel\" har en UTF-8-markering (BOM) og semikolon som separator, så Excel læser den rigtigt. Celler, der begynder med =, +, - eller @, skrives som tekst, så Excel aldrig udfører dem som formler; \"Hent som standard-CSV\" er til import i andre systemer og gemmer værdierne uændret."
         },
         {
           "q": "Hvordan finder værktøjet dubletter?",
-          "a": "To rækker er dubletter, hvis de valgte kolonner er ens – uden forskel på store og små bogstaver og på mellemrum før og efter værdien. Den første række beholdes. Rækker uden værdi i kolonnerne regnes ikke som dubletter."
+          "a": "To rækker er dubletter, hvis de valgte kolonner er ens – uden forskel på store og små bogstaver og på mellemrum før og efter værdien. Den første række beholdes. Rækker uden værdi i kolonnerne regnes ikke som dubletter. Rækker med samme telefonnummer, men ellers forskellige, markeres som mulige dubletter og fjernes ikke."
         },
         {
           "q": "Hvad sker der med telefonnumrene?",
-          "a": "Danske numre skrives som +45 efterfulgt af 8 cifre. Udenlandske numre med + beholdes. Numre, der ikke kan læses, bliver stående og markeres."
+          "a": "Danske numre skrives som +45 efterfulgt af 8 cifre – i filen til dansk Excel med mellemrum (+45 20 12 34 56), så de er lette at læse. Udenlandske numre med + beholdes. Numre, der ikke kan læses, bliver stående og markeres."
         },
         {
           "q": "Tjekkes CVR-numre mod CVR-registret?",
@@ -592,13 +601,15 @@
           "phonesNormalized": "Telefonnumre rettet",
           "invalidPhones": "Telefonnumre, der ikke kunne læses",
           "invalidCvr": "CVR-fejl",
-          "unknownPostal": "Ukendte postnumre"
+          "unknownPostal": "Ukendte postnumre",
+          "possibleDuplicates": "Mulige dubletter (samme telefon)"
         },
         "issues": {
           "email": "Ugyldig e-mail",
           "phone": "Ulæseligt telefonnummer",
           "cvr": "CVR ikke 8 cifre",
-          "postal": "Ukendt postnummer"
+          "postal": "Ukendt postnummer",
+          "possibleDuplicate": "Mulig dublet (samme telefon)"
         },
         "exportHeading": "Hent den rensede fil",
         "downloadExcel": "Hent til dansk Excel",
@@ -2260,7 +2271,7 @@
         {
           "heading": "Besøgsstatistik",
           "paragraphs": [
-            "Vi tæller besøg med Cloudflare Web Analytics. Den bruger ingen cookies og gemmer intet, der kan identificere dig; vi ser kun samlede tal, fx hvor mange der besøger en side.",
+            "Vi tæller besøg med Cloudflare Web Analytics. Den bruger ingen cookies, og ifølge Cloudflare gemmer den intet, der kan identificere dig; vi ser kun samlede tal, fx hvor mange der besøger en side.",
             "Ved hver sidevisning henter din browser et lille script fra Cloudflare. Det sender sidens adresse uden alt efter ? og # (fx /da/qr-kode-generator/), adressen på den side, du kom fra (også uden ? og #), hvor hurtigt siden blev indlæst, og hvilken browser og hvilket styresystem du bruger. Står der ? eller # i adressen, indlæses scriptet slet ikke.",
             "Indholdet af dine filer og det, du skriver i værktøjerne, sendes aldrig."
           ]

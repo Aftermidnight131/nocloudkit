@@ -9,6 +9,8 @@ export interface VCardInput {
   mobile: string;
   email: string;
   url: string;
+  /** Profil-URL, fx LinkedIn (besked 032). */
+  profile: string;
   street: string;
   postalCode: string;
   city: string;
@@ -25,6 +27,7 @@ export const EMPTY_VCARD: VCardInput = {
   mobile: '',
   email: '',
   url: '',
+  profile: '',
   street: '',
   postalCode: '',
   city: '',
@@ -74,6 +77,17 @@ function normalizeUrl(url: string): string {
   return /^[a-z][a-z\d+.-]*:/i.test(v) ? v : `https://${v}`;
 }
 
+/** Etiketten til profil-linket: "LinkedIn" for linkedin.com, ellers værtsnavnet uden www (fx github.com). */
+export function profileLabel(url: string): string {
+  let host = '';
+  try {
+    host = new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return 'Profil';
+  }
+  return /(^|\.)linkedin\.com$/.test(host) ? 'LinkedIn' : host || 'Profil';
+}
+
 /**
  * Bygger et vCard. Returnerer null, hvis der hverken er navn eller firma.
  * `fold: true` folder lange linjer (til .vcf-filen); QR-koden bruger ufoldede linjer for at spare plads.
@@ -97,6 +111,12 @@ export function buildVCard(input: VCardInput, { fold = false, compact = false } 
     return lines.join('\r\n') + '\r\n';
   }
   if (v.url) lines.push(`URL:${normalizeUrl(v.url)}`);
+  if (v.profile) {
+    // Én ekstra URL med etiket (Apples gruppe-syntaks): iPhone viser den som "LinkedIn", Google Kontakter som et websted.
+    // X-SOCIALPROFILE kendes ikke af Google Kontakter, og sammen med en URL ville iPhone vise linket to gange.
+    const url = normalizeUrl(v.profile);
+    lines.push(`item1.URL:${url}`, `item1.X-ABLabel:${escapeVCard(profileLabel(url))}`);
+  }
   if (v.street || v.postalCode || v.city || v.country) {
     // ADR: postboks;udvidet adresse;gade;by;region;postnummer;land
     const adr = ['', '', v.street, v.city, '', v.postalCode, v.country].map(escapeVCard).join(';');

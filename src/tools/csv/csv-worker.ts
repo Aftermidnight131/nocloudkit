@@ -3,6 +3,7 @@ import { decodeCsv, detectEncoding, type CsvEncoding } from '../../lib/csv/encod
 import { parseCsv, toCsv, type Delimiter } from '../../lib/csv/io';
 import { cleanTable, detectRoles, type CleanOptions, type CleanResult, type IssueKind } from '../../lib/csv/clean';
 import { POSTNUMRE } from '../../data/postnumre';
+import { formatPhoneDisplay } from '../../lib/phone';
 
 export type WorkerRequest =
   | { id: number; type: 'load'; bytes: ArrayBuffer; encoding: CsvEncoding | 'auto'; delimiter: Delimiter | 'auto'; hasHeader: boolean }
@@ -39,6 +40,8 @@ export type WorkerResponse =
 
 let table: { header: string[]; rows: string[][] } | null = null;
 let cleaned: CleanResult | null = null;
+/** Telefonkolonnen i den seneste rensning (kun når numrene ensrettes), til visningsformatet i Excel-filen. */
+let phoneCol: number | null = null;
 const postalCodes = new Set(POSTNUMRE);
 
 const reply = (msg: WorkerResponse) => (self as unknown as Worker).postMessage(msg);
@@ -64,6 +67,7 @@ self.onmessage = (e: MessageEvent<WorkerRequest>) => {
     } else if (m.type === 'clean') {
       if (!table) throw new Error('Ingen fil indlæst');
       cleaned = cleanTable(table.header, table.rows, { ...m.options, postalCodes });
+      phoneCol = m.options.normalizePhone ? m.options.roles.phone : null;
       const flagged: { row: string[]; issues: IssueKind[] }[] = [];
       let flaggedTotal = 0;
       cleaned.issues.forEach((issues, i) => {
@@ -88,7 +92,9 @@ self.onmessage = (e: MessageEvent<WorkerRequest>) => {
         ? cleaned.rows.map((r, i) => [...r, cleaned!.issues[i].map((k) => m.issueLabels[k]).join('; ')])
         : cleaned.rows;
       const excel = m.variant === 'excel';
-      const text = toCsv(header, rows, { delimiter: excel ? ';' : ',', bom: excel, excelText: excel });
+      // Dansk Excel: danske numre som +45 20 12 34 56, så de er lette at læse. Standard-CSV beholder +4520123456.
+      const out = excel && phoneCol !== null ? rows.map((r) => r.map((v, c) => (c === phoneCol && /^\+45\d{8}$/.test(v) ? formatPhoneDisplay(v) : v))) : rows;
+      const text = toCsv(header, out, { delimiter: excel ? ';' : ',', bom: excel, excelText: excel });
       reply({ id: m.id, type: 'exported', text });
     }
   } catch (err) {

@@ -2,6 +2,7 @@ import { type Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import da from '../src/i18n/da.json' with { type: 'json' };
 import { downloadVia } from './helpers';
+import { parseCsv } from '../src/lib/csv/io';
 
 const PATH = '/da/csv-renser/';
 const ui = da.tools.csv.ui;
@@ -49,7 +50,7 @@ test.describe('CSV-renser', () => {
     expect([...excel.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
     const text = excel.toString('utf8').slice(1);
     expect(text.split('\r\n')[0]).toBe('Navn;Firma;E-mail;Telefon;CVR;Postnr;By;Fejl');
-    expect(text).toContain('Mette Sørensen;Sørensens Blomster ApS;mette@eksempel.dk;"=""+4520123456""";12345678;8000;Aarhus C;');
+    expect(text).toContain('Mette Sørensen;Sørensens Blomster ApS;mette@eksempel.dk;"=""+45 20 12 34 56""";12345678;8000;Aarhus C;');
     expect(text).toContain(ui.issues.email);
     const standard = await downloadVia(page, page.getByRole('button', { name: ui.downloadStandard }));
     expect(standard[0]).not.toBe(0xef);
@@ -63,7 +64,7 @@ test.describe('CSV-renser', () => {
     await page.locator('#csv-file').setInputFiles({ name: 'kunder.csv', mimeType: 'text/csv', buffer: file });
     await expect(page.locator('[data-file-info]')).toHaveText(ui.fileLoaded.replace('{name}', 'kunder.csv').replace('{rows}', '2'));
     await ready(page);
-    await expect(page.locator('[data-detected]')).toContainText('WINDOWS-1252');
+    await expect(page.locator('[data-detected]')).toContainText('Windows-1252,');
     await expect(page.locator('[data-preview-table]')).toContainText('Søren Ærø');
     await expect(page.locator('[data-preview-table]')).toContainText('Ølstykke');
     const out = (await downloadVia(page, page.getByRole('button', { name: ui.downloadExcel }))).toString('utf8');
@@ -95,9 +96,11 @@ test.describe('CSV-renser', () => {
     await page.goto(PATH);
     await ready(page);
     const toggle = page.locator('[data-toggle-flagged]');
-    await expect(toggle).toHaveText(ui.showFlagged.replace('{n}', '2'));
+    // Åse (ugyldig e-mail og CVR) og Peter (ulæseligt nummer) – og Jens, der har samme telefonnummer som Åse (besked 032).
+    await expect(toggle).toHaveText(ui.showFlagged.replace('{n}', '3'));
     await toggle.click();
     await expect(page.locator('[data-flagged-table]')).toContainText(ui.issues.email);
+    await expect(page.locator('[data-flagged-table]')).toContainText(ui.issues.possibleDuplicate);
     await expect(page.locator('[data-flagged-table]')).toContainText(ui.issues.cvr);
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   });
@@ -144,5 +147,46 @@ test.describe('CSV-renser', () => {
     expect(frames).toBeGreaterThan(0);
     expect(longestGap).toBeLessThan(Math.max(250, elapsed / 2));
     await expect(stat(page, 'duplicatesRemoved')).toHaveText((10_000).toLocaleString('da'));
+  });
+
+  test('Excel-filen indeholder ingen formler (CSV-injektion); standard-CSV forbliver rå', async ({ page }) => {
+    await page.goto(PATH);
+    await ready(page);
+    const dangerous = ['=1+1', '+45 61 23 45 6', '@SUM(A1)', '=HYPERLINK("http://x","klik")'];
+    const q = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const lines = ['Navn;Firma;Telefon;Beløb', ...dangerous.map((v, i) => `${q(v)};${q(v)};${q(v)};${['-1.250,00', '+12', '12.500,00', '3'][i]}`)];
+    await page.locator('#csv-file').setInputFiles({ name: 'farlig.csv', mimeType: 'text/csv', buffer: Buffer.from(lines.join('\r\n') + '\r\n') });
+    await ready(page);
+    const excel = (await downloadVia(page, page.getByRole('button', { name: ui.downloadExcel }))).toString('utf8').slice(1);
+    const { header, rows } = parseCsv(excel, ';');
+    expect(header.slice(0, 4)).toEqual(['Navn', 'Firma', 'Telefon', 'Beløb']);
+    rows.forEach((row, i) => {
+      // Navn, firma og telefon: ren tekst-formel, der viser præcis det indtastede.
+      for (const cell of row.slice(0, 3)) expect(cell).toBe(`="${dangerous[i].replace(/"/g, '""')}"`);
+      // Danske tal forbliver tal.
+      expect(row[3]).toBe(['-1.250,00', '+12', '12.500,00', '3'][i]);
+    });
+    // Ingen celle starter med et formeltegn, medmindre den er en ren tekst-formel eller et dansk tal.
+    for (const cell of [...header, ...rows.flat()]) {
+      if (/^[=+\-@\t\r]/.test(cell)) expect(cell).toMatch(/^(="(?:[^"]|"")*"|[+-]?[\d.]+(,\d+)?)$/);
+    }
+    const standard = (await downloadVia(page, page.getByRole('button', { name: ui.downloadStandard }))).toString('utf8');
+    expect(standard).toContain('=1+1,=1+1,=1+1');
+  });
+
+  test('samme telefon, forskellig e-mail: markeres som mulig dublet og beholdes', async ({ page }) => {
+    await page.goto(PATH);
+    await ready(page);
+    const file = 'Navn;E-mail;Telefon\r\nAnne Kjær;anne@eksempel.dk;22 33 44 55\r\nBo;bo@eksempel.dk;11223344\r\n  Anne Kjær  ;anne.kjaer@eksempel.dk;+4522334455\r\n';
+    await page.locator('#csv-file').setInputFiles({ name: 'anne.csv', mimeType: 'text/csv', buffer: Buffer.from(file) });
+    await ready(page);
+    await expect(stat(page, 'rowsOut')).toHaveText('3');
+    await expect(stat(page, 'possibleDuplicates')).toHaveText('2');
+    await page.locator('[data-toggle-flagged]').click();
+    await expect(page.locator('[data-flagged-table]')).toContainText(ui.issues.possibleDuplicate);
+    const excel = (await downloadVia(page, page.getByRole('button', { name: ui.downloadExcel }))).toString('utf8');
+    expect(excel).toContain(`Anne Kjær;anne@eksempel.dk;"=""+45 22 33 44 55""";${ui.issues.possibleDuplicate}`);
+    const standard = (await downloadVia(page, page.getByRole('button', { name: ui.downloadStandard }))).toString('utf8');
+    expect(standard).toContain('Anne Kjær,anne@eksempel.dk,+4522334455');
   });
 });

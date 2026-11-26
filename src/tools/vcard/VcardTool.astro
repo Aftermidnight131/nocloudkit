@@ -85,6 +85,10 @@ const msg = { ...dict.tools.qr.ui.msg, ...ui.msg };
             <label for="vc-url">{f.url}</label>
             <input id="vc-url" name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" value={ex.url} />
           </div>
+          <div class="field">
+            <label for="vc-profile">{f.profile}</label>
+            <input id="vc-profile" name="profile" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder={ui.profilePlaceholder} value={ex.profile} />
+          </div>
         </div>
       </div>
     </fieldset>

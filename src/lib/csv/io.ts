@@ -61,18 +61,46 @@ export interface ExportOptions {
   /** UTF-8-BOM, så dansk Excel genkender tegnsættet. */
   bom: boolean;
   /**
-   * Kun til Excel: tal med "+" eller foranstillet 0 skrives som ="..." for at bevare dem som tekst.
-   * Ellers laver Excel +4512345678 om til 4512345678 og 0800 til 800.
+   * Kun til Excel: celler, som Excel ellers ville fortolke, skrives som tekst med ="…" (se `excelCell`).
+   * Gælder også overskrifterne.
    */
   excelText: boolean;
 }
 
-const EXCEL_NUMBER_LIKE = /^(\+\d+|0\d+)$/;
+/** Excel læser en celle, der starter med et af disse tegn, som en formel (OWASP: CSV Injection). */
+const FORMULA_START = /^[=+\-@\t\r]/;
+/** Et helt tal i dansk format, fx `12`, `-1.250,00`, `+12` eller `0,5`. Det må gerne forblive et tal. */
+const DANISH_NUMBER = /^[+-]?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?$/;
+/** Cifre, Excel ellers ville ændre: foranstillet 0 (`0800`) og telefonnumre med + (`+4512345678`). */
+const KEEP_AS_TEXT = /^(?:0\d+|\+\d{8,})$/;
+/** Excel tillader højst 255 tegn i en tekst inde i en formel; længere tekst deles op og sættes sammen med &. */
+const FORMULA_TEXT_MAX = 250;
+/** Over denne længde bliver formlen for lang til Excel (grænse 8.192 tegn); så bruges OWASP's '-præfiks i stedet. */
+const FORMULA_TOTAL_MAX = 6000;
+
+/** Tekst som en Excel-formel, der kun giver teksten tilbage: ="…" med fordoblede anførselstegn. */
+function excelTextFormula(v: string): string {
+  if (v.length > FORMULA_TOTAL_MAX) return `'${v}`;
+  const parts: string[] = [];
+  for (let i = 0; i < v.length; i += FORMULA_TEXT_MAX) parts.push(`"${v.slice(i, i + FORMULA_TEXT_MAX).replace(/"/g, '""')}"`);
+  return `=${parts.join('&') || '""'}`;
+}
+
+/**
+ * Én celle til dansk Excel. Celler, der starter med =, +, -, @, tab eller CR, neutraliseres, så Excel aldrig udfører
+ * dem som formler (CSV-injektion) – undtagen hele tal i dansk format, som forbliver tal. Foranstillet 0 og +-numre
+ * bevares som tekst.
+ */
+export function excelCell(v: string): string {
+  if (KEEP_AS_TEXT.test(v)) return excelTextFormula(v);
+  if (DANISH_NUMBER.test(v)) return v;
+  if (FORMULA_START.test(v)) return excelTextFormula(v);
+  return v;
+}
 
 export function toCsv(header: string[], rows: string[][], o: ExportOptions): string {
-  const data = o.excelText
-    ? rows.map((r) => r.map((v) => (EXCEL_NUMBER_LIKE.test(v) ? `="${v}"` : v)))
-    : rows;
-  const text = Papa.unparse({ fields: header, data }, { delimiter: o.delimiter, newline: '\r\n' });
+  const fields = o.excelText ? header.map(excelCell) : header;
+  const data = o.excelText ? rows.map((r) => r.map(excelCell)) : rows;
+  const text = Papa.unparse({ fields, data }, { delimiter: o.delimiter, newline: '\r\n' });
   return `${o.bom ? '﻿' : ''}${text}\r\n`;
 }

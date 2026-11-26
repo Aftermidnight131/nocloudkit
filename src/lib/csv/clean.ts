@@ -1,7 +1,8 @@
 // Rensning af en tabel: trim, tomme rækker, dubletter, e-mail, telefon (+45), CVR og postnumre. Ren logik uden DOM.
 import { normalizePhoneDK } from '../phone';
 
-export type IssueKind = 'email' | 'phone' | 'cvr' | 'postal';
+/** `possibleDuplicate`: samme telefonnummer som en anden række, men ikke en sikker dublet. Markeres, fjernes aldrig. */
+export type IssueKind = 'email' | 'phone' | 'cvr' | 'postal' | 'possibleDuplicate';
 
 export interface ColumnRoles {
   email: number | null;
@@ -34,6 +35,8 @@ export interface CleanStats {
   invalidPhones: number;
   invalidCvr: number;
   unknownPostal: number;
+  /** Rækker med samme telefonnummer som en anden række (markeret, ikke fjernet). */
+  possibleDuplicates: number;
 }
 
 export interface CleanResult {
@@ -111,6 +114,7 @@ export function cleanTable(headerIn: string[], rowsIn: string[][], o: CleanOptio
     invalidPhones: 0,
     invalidCvr: 0,
     unknownPostal: 0,
+    possibleDuplicates: 0,
   };
   const rows: string[][] = [];
   const issues: IssueKind[][] = [];
@@ -187,6 +191,32 @@ export function cleanTable(headerIn: string[], rowsIn: string[][], o: CleanOptio
     rows.push(row);
     issues.push(rowIssues);
   }
+  markSamePhone(rows, issues, o, stats);
   stats.rowsOut = rows.length;
   return { header, rows, issues, stats };
+}
+
+/**
+ * Rækker, der står tilbage med samme gyldige telefonnummer (fx samme person med to e-mails), markeres som mulige
+ * dubletter i alle de berørte rækker. De fjernes ikke: brugeren afgør det selv.
+ */
+function markSamePhone(rows: string[][], issues: IssueKind[][], o: CleanOptions, stats: CleanStats) {
+  const col = o.roles.phone;
+  if (col === null) return;
+  const byPhone = new Map<string, number[]>();
+  rows.forEach((row, i) => {
+    if (issues[i].includes('phone')) return;
+    const p = normalizePhoneDK(row[col] ?? '');
+    if (!p.ok || !p.value) return;
+    const list = byPhone.get(p.value);
+    if (list) list.push(i);
+    else byPhone.set(p.value, [i]);
+  });
+  for (const list of byPhone.values()) {
+    if (list.length < 2) continue;
+    for (const i of list) {
+      issues[i].push('possibleDuplicate');
+      stats.possibleDuplicates++;
+    }
+  }
 }

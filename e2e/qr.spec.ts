@@ -120,7 +120,7 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     await page.locator('#qr-fg').fill('#f4f4f4');
     await expect(page.locator('[data-warning="contrast"]')).toBeVisible();
     await expectState(page, 'unscannable');
-    await expect(page.locator('[data-status]')).toHaveText(ui.msg.unscannable);
+    await expect(page.locator('[data-status]')).toHaveText(ui.msg.unscannableNoLogo);
   });
 
   test('kode der ikke kan scannes: eksport er spærret, indtil brugeren vælger "Hent alligevel"', async ({ page }) => {
@@ -208,7 +208,8 @@ test.describe('Evigheds-QR eksport og advarsler', () => {
     await expect(page.locator('[data-warning="inverted"]')).toBeVisible();
     // jsQR kan læse den inverterede kode, men mange telefonscannere kan ikke: aldrig grønt flueben.
     await expectState(page, 'fragile');
-    await expect(page.locator('[data-status]')).toHaveText(ui.msg.fragile);
+    // Uden logo nævner teksten ikke logoet (besked 032).
+    await expect(page.locator('[data-status]')).toHaveText(ui.msg.fragileNoLogo);
     await expect(page.getByRole('button', { name: ui.exportPng })).toBeEnabled();
   });
 

@@ -285,12 +285,12 @@ export function initInvoiceTool(root: HTMLElement): void {
       const fresh = nextLine(line, doc.lang);
       doc.lines.push(fresh);
       linesEl.append(lineRow(fresh, i + 1));
-    } else if (i === doc.lines.length - 2 && (k === 'unit' || k === 'vatRate')) syncBlankDefaults(i);
+    } else if (i === doc.lines.length - 2 && k === 'vatRate') syncBlankDefaults(i);
     refresh();
     scheduleSave();
   }
 
-  /** Den tomme linje under linje i får dens enhed og moms (standardværdierne for en ny linje). */
+  /** Den tomme linje under linje i får dens moms (standardværdierne for en ny linje; enheden er altid standardenheden). */
   function syncBlankDefaults(i: number) {
     const blank = doc.lines[i + 1];
     const row = linesEl.children[i + 1];

@@ -211,6 +211,9 @@
           "exportError": "The file could not be created. Please try again.",
           "fragile": "Scannable, but may be hard to read in small print or from a distance – make the logo smaller or increase the contrast.",
           "exportUnscannable": "The finished file could not be scanned, so it was not downloaded. Make the logo smaller or increase the contrast.",
+          "fragileNoLogo": "Scannable, but may be hard to read in small print or from a distance – print the code larger or increase the contrast.",
+          "unscannableNoLogo": "The code cannot be scanned – use more contrast",
+          "exportUnscannableNoLogo": "The finished file could not be scanned, so it was not downloaded. Increase the contrast.",
           "exportChanged": "The code changed while the file was being made, so nothing was downloaded. Click again.",
           "copied": "Copied!",
           "copyError": "The image could not be copied. Use \"Download PNG\" instead.",
@@ -276,6 +279,7 @@
         "mobile": "+44 7700 900123",
         "email": "jane@example.com",
         "url": "https://example.com",
+        "profile": "",
         "street": "",
         "postalCode": "",
         "city": "",
@@ -295,12 +299,14 @@
           "mobile": "Mobile",
           "email": "Email",
           "url": "Website",
+          "profile": "Profile (e.g. LinkedIn)",
           "street": "Street address",
           "postalCode": "Postcode",
           "city": "City",
           "country": "Country",
           "note": "Note"
         },
+        "profilePlaceholder": "https://www.linkedin.com/in/your-name",
         "downloadVcf": "Download contact card (.vcf)",
         "share": "Share the card",
         "shareFailed": "The card could not be shared. Download the file and send it as an attachment.",
@@ -318,7 +324,10 @@
         "qrHeading": "QR code for the card",
         "msg": {
           "empty": "Enter at least a name or a company to create the card.",
-          "tooLong": "Too much text for one QR code. Shorten the note or the address."
+          "tooLong": "Too much text for one QR code. Shorten the note or the address.",
+          "fragileNoLogo": "Scannable, but the card has a lot of details, so the code is dense and may be hard to read. Choose \"Compact QR code\", or print the code at least 30 × 30 mm.",
+          "unscannableNoLogo": "The code cannot be scanned – the card has a lot of details. Choose \"Compact QR code\" or more contrast",
+          "exportUnscannableNoLogo": "The finished file could not be scanned, so it was not downloaded. Choose \"Compact QR code\" or increase the contrast."
         },
         "exampleCleared": "Example cleared",
         "clearAll": "Clear all fields",
@@ -528,15 +537,15 @@
       "faq": [
         {
           "q": "Why do special characters look wrong when I open my CSV in Excel?",
-          "a": "Excel often guesses the encoding wrong. The file from \"Download for Excel\" has a UTF-8 marker (BOM) and semicolons, which Danish and many other European Excel versions read correctly."
+          "a": "Excel often guesses the encoding wrong. The file from \"Download for Excel\" has a UTF-8 marker (BOM) and semicolons, which Danish and many other European Excel versions read correctly. Cells starting with =, +, - or @ are written as text, so Excel never runs them as formulas; \"Download as standard CSV\" is for importing into other systems and keeps the values unchanged."
         },
         {
           "q": "How are duplicates found?",
-          "a": "Two rows are duplicates if the chosen columns are equal – ignoring upper and lower case and spaces before and after the value. The first row is kept. Rows without a value in those columns are not treated as duplicates."
+          "a": "Two rows are duplicates if the chosen columns are equal – ignoring upper and lower case and spaces before and after the value. The first row is kept. Rows without a value in those columns are not treated as duplicates. Rows with the same phone number but otherwise different are flagged as possible duplicates and never removed."
         },
         {
           "q": "What happens to phone numbers?",
-          "a": "Danish numbers are written as +45 followed by 8 digits. Foreign numbers with + are kept. Numbers that cannot be read are left as they are and flagged."
+          "a": "Danish numbers are written as +45 followed by 8 digits – in the file for Danish Excel with spaces (+45 20 12 34 56), so they are easy to read. Foreign numbers with + are kept. Numbers that cannot be read are left as they are and flagged."
         },
         {
           "q": "Are CVR numbers checked against the Danish business register?",
@@ -592,13 +601,15 @@
           "phonesNormalized": "Phone numbers fixed",
           "invalidPhones": "Phone numbers that could not be read",
           "invalidCvr": "CVR errors",
-          "unknownPostal": "Unknown postcodes"
+          "unknownPostal": "Unknown postcodes",
+          "possibleDuplicates": "Possible duplicates (same phone)"
         },
         "issues": {
           "email": "Invalid email",
           "phone": "Unreadable phone number",
           "cvr": "CVR not 8 digits",
-          "postal": "Unknown postcode"
+          "postal": "Unknown postcode",
+          "possibleDuplicate": "Possible duplicate (same phone)"
         },
         "exportHeading": "Download the cleaned file",
         "downloadExcel": "Download for Excel",
@@ -2260,7 +2271,7 @@
         {
           "heading": "Visitor statistics",
           "paragraphs": [
-            "We count visits with Cloudflare Web Analytics. It uses no cookies and stores nothing that can identify you; we only see totals, such as how many people visit a page.",
+            "We count visits with Cloudflare Web Analytics. It uses no cookies, and according to Cloudflare it stores nothing that can identify you; we only see totals, such as how many people visit a page.",
             "On each page view, your browser loads a small script from Cloudflare. It sends the page address without anything after ? and # (e.g. /en/qr-code-generator/), the address of the page you came from (also without ? and #), how fast the page loaded, and which browser and operating system you use. If the address contains ? or #, the script is not loaded at all.",
             "The contents of your files and what you type into the tools are never sent."
           ]

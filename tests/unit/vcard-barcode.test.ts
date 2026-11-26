@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 // jsbarcodes indkodere er ren JS uden DOM, så de kan testes direkte.
 import { CODE128, CODE39, EAN13, EAN8, UPC } from 'jsbarcode/bin/barcodes/index.js';
-import { EMPTY_VCARD, buildVCard, escapeVCard, foldLine, vcardFileName, type VCardInput } from '../../src/lib/vcard';
+import { EMPTY_VCARD, buildVCard, escapeVCard, foldLine, profileLabel, vcardFileName, type VCardInput } from '../../src/lib/vcard';
 import { GTIN_BAR_HEIGHT_MODULES, QUIET_ZONE_MODULES, barcodeWidthMm, gtinCheckDigit, prepareBarcode } from '../../src/lib/barcode';
 import { toUtf8ByteString } from '../../src/lib/qr/payload';
 import { makeQr } from '../../src/lib/qr/matrix';
@@ -163,6 +163,29 @@ describe('stregkoder', () => {
     expect(prepareBarcode('CODE39', 'abc')).toEqual({ ok: true, value: 'ABC', uppercased: true });
     expect(prepareBarcode('CODE39', 'Ærø')).toEqual({ ok: false, reason: 'chars', chars: ['Æ', 'Ø'] });
     expect(prepareBarcode('CODE128', 'Blåbær')).toEqual({ ok: false, reason: 'chars', chars: ['å', 'æ'] });
+  });
+});
+
+describe('vCard: profil (fx LinkedIn), besked 032', () => {
+  it('profilen bliver én ekstra URL med etiket lige efter hjemmesiden', () => {
+    const v = buildVCard(card({ firstName: 'Anna', url: 'firma.dk', profile: 'linkedin.com/in/anna-oersted' }))!.split('\r\n');
+    const i = v.indexOf('URL:https://firma.dk');
+    expect(v.slice(i, i + 3)).toEqual(['URL:https://firma.dk', 'item1.URL:https://linkedin.com/in/anna-oersted', 'item1.X-ABLabel:LinkedIn']);
+    // Ingen X-SOCIALPROFILE: så ville iPhone vise linket to gange.
+    expect(v.some((l) => l.startsWith('X-SOCIALPROFILE'))).toBe(false);
+  });
+
+  it('etiketten er LinkedIn eller værtsnavnet', () => {
+    expect(profileLabel('https://www.linkedin.com/in/x')).toBe('LinkedIn');
+    expect(profileLabel('https://dk.linkedin.com/in/x')).toBe('LinkedIn');
+    expect(profileLabel('https://www.github.com/x')).toBe('github.com');
+    expect(profileLabel('https://notlinkedin.com/x')).toBe('notlinkedin.com');
+  });
+
+  it('profilen kommer ikke med i den kompakte QR-kode', () => {
+    const full = card({ firstName: 'Anna', email: 'anna@firma.dk', profile: 'https://www.linkedin.com/in/anna' });
+    expect(buildVCard(full, { compact: true })).not.toContain('linkedin');
+    expect(buildVCard(full)).toContain('item1.URL:https://www.linkedin.com/in/anna');
   });
 });
 
