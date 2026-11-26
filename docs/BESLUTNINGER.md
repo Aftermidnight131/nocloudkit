@@ -197,3 +197,8 @@
 | 2026-11-25 | Navnet forklares kun ét sted: på Om-siden under "Hvem står bag?", på begge sprog | Besked 029 |
 | 2026-11-25 | `SITE.url` = `https://offsky.app`, `SITE.email` = `kontakt@offsky.app`. `exampleUrl` følger `url`, og dist-testen tillader den som forudfyldt eksempel i QR-feltet (`#qr-url`) | Besked 030 |
 | 2026-11-26 | Web Analytics indlæses af `public/analytics.js` (ekstern loader, intet nyt inline-hash) kun i produktionsbyggeriet og kun når `location.search` og `location.hash` er tomme. Beaconen (2026.10.1) fjerner selv query og hash, men hentes live og kan ændre sig. e2e stubber beaconen; lokal Lighthouse blokerer den; `LIGHTHOUSE_BASE` måler det udgivne site | Besked 031 |
+| 2026-11-26 | Beaconen indlæses ikke, når `navigator.webdriver` er sand (testkørsler og bots tælles ikke). I WebKit kan Playwright ikke erstatte forespørgsler, der går gennem service workeren, så uden dette hentede CI den rigtige beacon | Besked 031, CI #37 |
+| 2026-11-26 | Excel-eksport: alle celler og overskrifter, der starter med =, +, -, @, tab eller CR, skrives som `="…"` (bidder ≤ 250 tegn, over 6.000 tegn `'`-præfiks); hele danske tal forbliver tal; standard-CSV er rå | Besked 032 (OWASP CSV Injection) |
+| 2026-11-26 | Samme gyldige telefonnummer i flere rækker markeres som "Mulig dublet (samme telefon)" og fjernes aldrig | Besked 032 |
+| 2026-11-26 | vCard-profil som `item1.URL` + `item1.X-ABLabel` (LinkedIn/værtsnavn), ikke `X-SOCIALPROFILE`; ikke i den kompakte QR | Besked 032 |
+| 2026-11-26 | Nye fakturalinjer starter altid med standardenheden (stk./pcs), også ved Enter og indsættelse; momsen arves stadig | Besked 032 |

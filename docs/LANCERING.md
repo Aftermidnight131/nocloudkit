@@ -32,9 +32,9 @@ Pages udgiver fra grenen `live` (produktionsgren), ikke fra `main`. Alt, der lan
 - 404: `curl -sI https://<primært>/findes-ikke/` → `404` og Offskys egen 404-side.
 - Resultat 2026-11-26 (`live` = `0434f34`): `https://offsky.app/da/` → 200, CSP håndhæves, ingen `x-robots-tag`; `/findes-ikke/` → 404 med vores egen side; `www.offsky.app` → 301 til `offsky.app` med bevaret sti og query; sitemap og robots.txt bruger `offsky.app`; `offsky.pages.dev` har stadig `noindex`; `http://offsky.dk` → 301 til `https://offsky.app/da/` (hos Simply; HTTPS på .dk afventer Simplys certifikat).
 
-## 6. Cloudflare Web Analytics – kode klar 2026-11-26 (besked 031), venter på udgivelse
+## 6. Cloudflare Web Analytics – ✅ udgivet 2026-11-26 (besked 031, `live` = `fc4027e`)
 - Sitet er oprettet med "Enable with JS Snippet installation", så Cloudflare indsætter intet selv.
-- Tokenet står i `SITE.analyticsToken`. `public/analytics.js` indlæser beaconen (`type="module"`) kun i produktionsbyggeriet og kun, når adressen hverken har query eller hash. Testbyggeriet (`dist-test`) har ingen statistik, og e2e erstatter beaconen med en stub.
+- Tokenet står i `SITE.analyticsToken`. `public/analytics.js` indlæser beaconen (`type="module"`) kun i produktionsbyggeriet, kun når adressen hverken har query eller hash, og ikke i automatiserede browsere (`navigator.webdriver`). Testbyggeriet (`dist-test`) har ingen statistik, og e2e erstatter beaconen med en stub.
 - Privatlivssiden ("Besøgsstatistik") er opdateret i samme commit og skal udgives sammen med scriptet.
 - CSP tillader `static.cloudflareinsights.com` (script) og `cloudflareinsights.com` (connect) – og ingen andre eksterne værter.
 
