@@ -43,7 +43,7 @@ export const test = base.extend<{ cspGuard: void; noAnalytics: void }, TestOptio
   noAnalytics: [
     async ({ context }, use) => {
       await context.route(/^https:\/\/static\.cloudflareinsights\.com\//, (r) => r.fulfill({ contentType: 'text/javascript', body: BEACON_STUB }));
-      await context.route(/^https:\/\/cloudflareinsights\.com\//, (r) => r.fulfill({ status: 204 }));
+      await context.route(/^https:\/\/cloudflareinsights\.com\//, (r) => r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } }));
       await use();
     },
     { auto: true },

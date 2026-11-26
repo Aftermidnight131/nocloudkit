@@ -19,6 +19,7 @@ function record(context: BrowserContext) {
 test.describe('besøgsstatistik', () => {
   test('alle sider kontakter kun sitet selv og Cloudflare Insights – og indlæser beaconen med vores token', async ({ page, context, baseURL }, testInfo) => {
     test.skip(testInfo.project.name !== 'chromium-desktop', 'Går alle sider igennem; ét projekt er nok');
+    test.setTimeout(120_000);
     expect(SITE.analyticsToken).toMatch(/^[0-9a-f]{32}$/);
     const own = new URL(baseURL!).host;
     const urls = record(context);
