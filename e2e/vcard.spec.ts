@@ -212,10 +212,15 @@ test.describe('vCard: profil og læsbarhedsadvarsel (besked 032)', () => {
         for (const key of ['firstName', 'lastName', 'email', 'profile'] as const) await field(page, key).fill(input[key]);
       });
       const full = buildVCard(input)!;
-      expect(full).toContain(`item1.URL:${profile}\r\nitem1.X-ABLabel:LinkedIn\r\n`);
-      expect(decodePng(await downloadPng(page, 1024))).toBe(full);
+      expect(full).toContain(`URL;TYPE=linkedin:${profile}\r\n`);
+      const scanned = decodePng(await downloadPng(page, 1024)) ?? '';
+      expect(scanned).toBe(full);
+      // Som en ZXing-baseret scanner: linjer, der begynder med URL (besked 033). Ingen Apple-grupper.
+      expect(scanned.split('\r\n').filter((l) => /^URL(;[^:]*)?:/.test(l))).toEqual([`URL;TYPE=linkedin:${profile}`]);
+      expect(scanned).not.toMatch(/^item|X-ABLabel/m);
       const vcf = new TextDecoder().decode(await downloadVia(page, page.getByRole('button', { name: vui.downloadVcf })));
-      expect(vcf).toContain(`item1.URL:${profile}\r\n`);
+      expect(vcf).toContain(`URL;TYPE=linkedin:${profile}\r\n`);
+      expect(vcf).not.toMatch(/^item|X-ABLabel/m);
       await afterRecheck(page, () => page.getByLabel(vui.compactQr).check());
       const compact = decodePng(await downloadPng(page, 1024));
       expect(compact).toBe(buildVCard(input, { compact: true }));

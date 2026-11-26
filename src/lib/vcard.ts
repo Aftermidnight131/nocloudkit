@@ -112,10 +112,12 @@ export function buildVCard(input: VCardInput, { fold = false, compact = false } 
   }
   if (v.url) lines.push(`URL:${normalizeUrl(v.url)}`);
   if (v.profile) {
-    // Én ekstra URL med etiket (Apples gruppe-syntaks): iPhone viser den som "LinkedIn", Google Kontakter som et websted.
-    // X-SOCIALPROFILE kendes ikke af Google Kontakter, og sammen med en URL ville iPhone vise linket to gange.
+    // En almindelig ekstra URL-linje uden gruppe (besked 033): mange QR-scannere (ZXing og apps bygget på den) læser kun
+    // linjer, der begynder med "URL", og sprang Apples `item1.URL` over. Ingen X-ABLabel og ingen X-SOCIALPROFILE.
+    // Etiketten står som TYPE, fx TYPE=linkedin; iPhone viser den formentlig som en ekstra URL uden etiketten "LinkedIn".
     const url = normalizeUrl(v.profile);
-    lines.push(`item1.URL:${url}`, `item1.X-ABLabel:${escapeVCard(profileLabel(url))}`);
+    const type = profileLabel(url).toLowerCase().replace(/[^a-z0-9.-]/g, '');
+    lines.push(`URL;TYPE=${type || 'profile'}:${url}`);
   }
   if (v.street || v.postalCode || v.city || v.country) {
     // ADR: postboks;udvidet adresse;gade;by;region;postnummer;land

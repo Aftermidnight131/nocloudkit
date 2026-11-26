@@ -166,13 +166,37 @@ describe('stregkoder', () => {
   });
 });
 
-describe('vCard: profil (fx LinkedIn), besked 032', () => {
-  it('profilen bliver én ekstra URL med etiket lige efter hjemmesiden', () => {
-    const v = buildVCard(card({ firstName: 'Anna', url: 'firma.dk', profile: 'linkedin.com/in/anna-oersted' }))!.split('\r\n');
-    const i = v.indexOf('URL:https://firma.dk');
-    expect(v.slice(i, i + 3)).toEqual(['URL:https://firma.dk', 'item1.URL:https://linkedin.com/in/anna-oersted', 'item1.X-ABLabel:LinkedIn']);
-    // Ingen X-SOCIALPROFILE: så ville iPhone vise linket to gange.
-    expect(v.some((l) => l.startsWith('X-SOCIALPROFILE'))).toBe(false);
+describe('vCard: profil (fx LinkedIn), besked 032 og 033', () => {
+  const withProfile = () => buildVCard(card({ firstName: 'Anna', url: 'firma.dk', profile: 'linkedin.com/in/anna-oersted' }))!;
+
+  it('profilen bliver en almindelig ekstra URL-linje med TYPE lige efter hjemmesiden, som forbliver den første', () => {
+    const v = withProfile().split('\r\n');
+    const urls = v.filter((l) => l.startsWith('URL'));
+    expect(urls).toEqual(['URL:https://firma.dk', 'URL;TYPE=linkedin:https://linkedin.com/in/anna-oersted']);
+    expect(v.indexOf(urls[1])).toBe(v.indexOf(urls[0]) + 1);
+  });
+
+  it('ingen linje begynder med item eller indeholder X-ABLabel eller X-SOCIALPROFILE', () => {
+    for (const line of withProfile().split('\r\n')) {
+      expect(line).not.toMatch(/^item/i);
+      expect(line).not.toContain('X-ABLabel');
+      expect(line).not.toContain('X-SOCIALPROFILE');
+    }
+  });
+
+  it('en ZXing-lignende læser (alle linjer, der begynder med URL, uanset parametre) finder begge URL\'er', () => {
+    // ZXings VCardResultParser matcher linjer, der begynder med "URL" (med eller uden ;parametre), og tager værdien efter ":".
+    const zxingUrls = (text: string) =>
+      text
+        .split(/\r?\n/)
+        .filter((l) => /^URL(;[^:]*)?:/i.test(l))
+        .map((l) => l.slice(l.indexOf(':') + 1));
+    expect(zxingUrls(withProfile())).toEqual(['https://firma.dk', 'https://linkedin.com/in/anna-oersted']);
+  });
+
+  it('TYPE er etiketten i små bogstaver uden mellemrum', () => {
+    const v = buildVCard(card({ firstName: 'Anna', profile: 'https://www.github.com/anna' }))!;
+    expect(v).toContain('URL;TYPE=github.com:https://www.github.com/anna\r\n');
   });
 
   it('etiketten er LinkedIn eller værtsnavnet', () => {
@@ -185,7 +209,7 @@ describe('vCard: profil (fx LinkedIn), besked 032', () => {
   it('profilen kommer ikke med i den kompakte QR-kode', () => {
     const full = card({ firstName: 'Anna', email: 'anna@firma.dk', profile: 'https://www.linkedin.com/in/anna' });
     expect(buildVCard(full, { compact: true })).not.toContain('linkedin');
-    expect(buildVCard(full)).toContain('item1.URL:https://www.linkedin.com/in/anna');
+    expect(buildVCard(full)).toContain('URL;TYPE=linkedin:https://www.linkedin.com/in/anna');
   });
 });
 
