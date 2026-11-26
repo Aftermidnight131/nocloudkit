@@ -8,7 +8,7 @@ Detaljerede værktøjslister, forbedringer og licenser: porteføljedokumentet "P
 
 | Prioritet | Suite | Målgruppe | Indtægt | Status |
 | --- | --- | --- | --- | --- |
-| 0 | **Lancering** af de 20 færdige værktøjer på offsky.app (+ offsky.dk) | – | – | I gang: 027–028 udført; navneskift (besked 029); offsky.dk købt, offsky.app + Pages: `docs/lancering-jakobs-tjekliste.md` |
+| 0 | **Lancering** af de 20 færdige værktøjer på offsky.app (+ offsky.dk) | – | – | **Live på offsky.app 2026-11-26.** Mangler: offsky.dk-viderestilling (Simply), Web Analytics, Search Console (besked 031) |
 | 1 | Web & Biz | Små virksomheder | Pro | Første version færdig (7 inkl. faktura). Senere: kreditnota, timeseddel/kørsel → faktura, moms/avance |
 | 2 | Undervisning (ClassKit) | Lærere, foreninger, plejehjem | Evt. forenings-/eventpakke | Første version færdig (7) – julebanko er sæson nu |
 | 3 | DevKit | Udviklere | Trafik og tillid | Første version færdig (6) |
