@@ -202,3 +202,4 @@
 | 2026-11-26 | Samme gyldige telefonnummer i flere rækker markeres som "Mulig dublet (samme telefon)" og fjernes aldrig | Besked 032 |
 | 2026-11-26 | vCard-profil som `item1.URL` + `item1.X-ABLabel` (LinkedIn/værtsnavn), ikke `X-SOCIALPROFILE`; ikke i den kompakte QR | Besked 032 |
 | 2026-11-26 | Nye fakturalinjer starter altid med standardenheden (stk./pcs), også ved Enter og indsættelse; momsen arves stadig | Besked 032 |
+| 2026-11-26 | vCard-profilen skrives som almindelig `URL;TYPE=<etiket>:<url>` (fx `TYPE=linkedin`) efter hjemmesiden – ikke `item1.URL`/`X-ABLabel` (afløser beslutningen fra besked 032). ZXing-baserede scannere læser kun linjer, der begynder med `URL`; iPhone viser profilen som en ekstra URL uden etiketten "LinkedIn" | Besked 033 (Jakobs scanning på Android) |
