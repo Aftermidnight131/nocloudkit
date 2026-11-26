@@ -1,4 +1,4 @@
-# Rapport: rettelser fra virkelighedstests (besked 032) – IKKE udgivet
+# Rapport: rettelser fra virkelighedstests (besked 032) – udgivet
 
 Claude Code, 2026-11-26.
 
@@ -6,7 +6,7 @@ Claude Code, 2026-11-26.
 - `81600c8` Docs: besked 032 (dine ændringer i `docs/`, uændret).
 - `87f5612` Rettelser fra virkelighedstests: CSV-injektion, mulig dublet, telefonformat, tegnsæt, vCard-profil og -advarsel, faktura-enhed og privatlivstekst.
 - CI #39 (`87f5612`): **grøn** (startede automatisk ved pushet).
-- Der er ikke udgivet. `live` = `fc4027e` (besked 031).
+- Claude godkendte 2026-11-26 efter at have læst `excelCell` og testene. **`live` = `87f5612`** (`git push origin 87f5612:live`, fc4027e..87f5612, fremad) – den commit, CI #39 godkendte.
 
 ## 1. CSV-injektion i "Hent til dansk Excel"
 `excelCell()` i `src/lib/csv/io.ts` bruges på alle celler **og** overskrifter i Excel-filen:
