@@ -3,7 +3,7 @@ import { createHash, generateKeyPairSync, createHmac, sign as nodeSign } from 'n
 import { writeFileSync } from 'node:fs';
 import { type Page } from '@playwright/test';
 import da from '../src/i18n/da.json' with { type: 'json' };
-import { expect, test } from './fixtures';
+import { expect, isAnalyticsRequest, test } from './fixtures';
 import { downloadVia } from './helpers';
 
 const fill = (t: string, vars: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k) => String(vars[k]));
@@ -44,7 +44,8 @@ function recordRequests(page: Page) {
   const urls: string[] = [];
   page.on('request', (r) => {
     const own = r.method() === 'GET' && new URL(r.url()).pathname.startsWith('/_astro/') && !r.url().includes('?') && !r.postData();
-    if (!own) urls.push(`${r.method()} ${r.url()} ${r.postData() ?? ''}`);
+    // Besøgsstatistikken (kun med token) sender ikke det indtastede; det tjekkes i e2e/analytics.spec.ts.
+    if (!own && !isAnalyticsRequest(r.url())) urls.push(`${r.method()} ${r.url()} ${r.postData() ?? ''}`);
   });
   return urls;
 }

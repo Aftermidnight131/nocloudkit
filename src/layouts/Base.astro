@@ -23,6 +23,8 @@ interface Props {
 
 const { lang, title, description, alternates, noindex = false, jsonLd, xDefault } = Astro.props;
 const dict = getDict(lang);
+// Web Analytics kun i produktionsbyggeriet: testbyggeriet (dist-test) sender intet til Cloudflare.
+const analyticsToken = __OFFSKY_TEST_HOOKS__ ? '' : SITE.analyticsToken;
 const ogImage = Astro.props.ogImage ?? { path: `/og/site-${lang}.png`, alt: dict.home.h1 };
 const canonical = alternates ? new URL(alternates[lang], SITE.url).href : undefined;
 
@@ -64,16 +66,7 @@ const brandCss =
     {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
     <style is:inline set:html={brandCss} />
     {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
-    {
-      SITE.analyticsToken && (
-        <script
-          is:inline
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={JSON.stringify({ token: SITE.analyticsToken })}
-        />
-      )
-    }
+    {analyticsToken && <script is:inline defer src="/analytics.js" data-token={analyticsToken} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{dict.common.skipToContent}</a>

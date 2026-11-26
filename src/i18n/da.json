@@ -2236,7 +2236,7 @@
         {
           "heading": "Ingen cookies",
           "paragraphs": [
-            "Vi bruger ingen cookies, ingen sporing på tværs af sider og ingen annoncenetværk (som fx Google AdSense). Siden indlæser ingen scripts fra andre end os selv."
+            "Vi bruger ingen cookies, ingen sporing på tværs af sider og ingen annoncenetværk (som fx Google AdSense). Ud over Cloudflares statistikscript (se Besøgsstatistik) indlæser siden ingen scripts fra andre end os selv."
           ]
         },
         {
@@ -2254,14 +2254,15 @@
         {
           "heading": "Logo i e-mailsignaturen",
           "paragraphs": [
-            "Skriver du adressen på et logo, henter din browser billedet fra den adresse for at vise det og tjekke, at det kan indlæses – præcis som når du åbner et billede i en fane. Den server, der har billedet, kan derfor se din IP-adresse. Det er den eneste netværkstrafik i værktøjerne, og intet uploades eller sendes til os."
+            "Skriver du adressen på et logo, henter din browser billedet fra den adresse for at vise det og tjekke, at det kan indlæses – præcis som når du åbner et billede i en fane. Den server, der har billedet, kan derfor se din IP-adresse. Det er den eneste netværkstrafik, værktøjerne selv laver, og intet uploades eller sendes til os."
           ]
         },
         {
           "heading": "Besøgsstatistik",
           "paragraphs": [
-            "Vi planlægger at tælle besøg med Cloudflare Web Analytics. Den bruger ikke cookies og gemmer ikke oplysninger, der kan identificere dig; vi ser kun samlede tal, fx hvor mange der besøger en side. Den indlæser et lille script fra Cloudflare.",
-            "Statistikken er ikke slået til endnu. Denne side bliver opdateret, før det sker."
+            "Vi tæller besøg med Cloudflare Web Analytics. Den bruger ingen cookies og gemmer intet, der kan identificere dig; vi ser kun samlede tal, fx hvor mange der besøger en side.",
+            "Ved hver sidevisning henter din browser et lille script fra Cloudflare. Det sender sidens adresse uden alt efter ? og # (fx /da/qr-kode-generator/), adressen på den side, du kom fra (også uden ? og #), hvor hurtigt siden blev indlæst, og hvilken browser og hvilket styresystem du bruger. Står der ? eller # i adressen, indlæses scriptet slet ikke.",
+            "Indholdet af dine filer og det, du skriver i værktøjerne, sendes aldrig."
           ]
         },
         {

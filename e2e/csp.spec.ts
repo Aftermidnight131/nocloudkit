@@ -70,10 +70,10 @@ test.describe('CSP og sikkerhedsheadere', () => {
     await expect(page.locator('[data-copied]')).toHaveAttribute('data-state', 'ok');
   });
 
-  test('politikken tillader Web Analytics, som slås til ved lanceringen', async ({ page }) => {
+  test('politikken tillader Web Analytics (script og beacon), som er slået til', async ({ page }) => {
     const csp = (await page.goto('/da/'))!.headers()['content-security-policy'];
     expect(csp).toContain('https://static.cloudflareinsights.com');
     expect(csp).toContain('https://cloudflareinsights.com');
-    expect(SITE.analyticsToken).toBe('');
+    expect(SITE.analyticsToken).toMatch(/^[0-9a-f]{32}$/);
   });
 });

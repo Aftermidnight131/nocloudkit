@@ -2236,7 +2236,7 @@
         {
           "heading": "No cookies",
           "paragraphs": [
-            "We use no cookies, no cross-site tracking and no ad networks (such as Google AdSense). The site loads no scripts from anyone but ourselves."
+            "We use no cookies, no cross-site tracking and no ad networks (such as Google AdSense). Apart from Cloudflare's statistics script (see Visitor statistics), the site loads no scripts from anyone but ourselves."
           ]
         },
         {
@@ -2254,14 +2254,15 @@
         {
           "heading": "Logo in the email signature",
           "paragraphs": [
-            "If you enter the address of a logo, your browser loads the image from that address to show it and check that it loads – just like opening an image in a tab. The server hosting the image can therefore see your IP address. This is the only network traffic in the tools, and nothing is uploaded or sent to us."
+            "If you enter the address of a logo, your browser loads the image from that address to show it and check that it loads – just like opening an image in a tab. The server hosting the image can therefore see your IP address. This is the only network traffic the tools themselves create, and nothing is uploaded or sent to us."
           ]
         },
         {
           "heading": "Visitor statistics",
           "paragraphs": [
-            "We plan to count visits with Cloudflare Web Analytics. It uses no cookies and stores nothing that can identify you; we only see totals, such as how many people visit a page. It loads a small script from Cloudflare.",
-            "Statistics are not switched on yet. This page will be updated before that happens."
+            "We count visits with Cloudflare Web Analytics. It uses no cookies and stores nothing that can identify you; we only see totals, such as how many people visit a page.",
+            "On each page view, your browser loads a small script from Cloudflare. It sends the page address without anything after ? and # (e.g. /en/qr-code-generator/), the address of the page you came from (also without ? and #), how fast the page loaded, and which browser and operating system you use. If the address contains ? or #, the script is not loaded at all.",
+            "The contents of your files and what you type into the tools are never sent."
           ]
         },
         {

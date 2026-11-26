@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** Cloudflare Web Analytics (slås til i 5B); står i politikken nu, så den ikke skal ændres ved lanceringen. */
+/** Cloudflare Web Analytics (slået til i besked 031, indlæses af public/analytics.js): kun disse to eksterne værter. */
 const ANALYTICS_SCRIPT = 'https://static.cloudflareinsights.com';
 const ANALYTICS_BEACON = 'https://cloudflareinsights.com';
 

@@ -1,5 +1,5 @@
 // Lighthouse på alle værktøjssider (da og en, mobil og desktop) mod `astro preview`. Fejler, hvis en kategori er under 90.
-// Kør lokalt: npm run lighthouse. Køres ikke i CI (tallene svinger på delte runnere og koster minutter).
+// Kør lokalt: npm run lighthouse (eller LIGHTHOUSE_BASE=https://<domæne> for det udgivne site). Køres ikke i CI (tallene svinger på delte runnere og koster minutter).
 //
 // Lighthouse er IKKE en afhængighed i package.json: den henter axe-core (MPL-2.0), som ligger uden for de tilladte
 // licenser. Den installeres i en mappe uden for repoet (operativsystemets temp-mappe) første gang og ender aldrig i
@@ -76,17 +76,23 @@ function stop(child) {
 }
 
 const { lighthouse, desktop } = await loadLighthouse();
-console.log('Bygger …');
-run('npx astro build');
-const preview = spawn(`npx astro preview --port ${PREVIEW_PORT}`, { stdio: 'ignore', shell: true });
-const base = `http://localhost:${PREVIEW_PORT}`;
+/** Valgfrit: mål et udgivet site i stedet for en lokal preview, fx `LIGHTHOUSE_BASE=https://<domæne>` (intet bygges). */
+const REMOTE = process.env.LIGHTHOUSE_BASE?.replace(/\/$/, '');
+let preview = null;
+if (!REMOTE) {
+  console.log('Bygger …');
+  run('npx astro build');
+  preview = spawn(`npx astro preview --port ${PREVIEW_PORT}`, { stdio: 'ignore', shell: true });
+}
+const base = REMOTE ?? `http://localhost:${PREVIEW_PORT}`;
 const browser = await chromium.launch({ args: [`--remote-debugging-port=${DEBUG_PORT}`] });
 const rows = [];
 try {
   await waitFor(`${base}/da/`);
   for (const formFactor of ['mobile', 'desktop']) {
     for (const path of ONLY.length ? ONLY : PAGES) {
-      const flags = { port: DEBUG_PORT, logLevel: 'error', onlyCategories: CATEGORIES };
+      // Lokalt blokeres Web Analytics, så målinger fra localhost aldrig sendes til Cloudflare.
+      const flags = { port: DEBUG_PORT, logLevel: 'error', onlyCategories: CATEGORIES, ...(REMOTE ? {} : { blockedUrlPatterns: ['*cloudflareinsights.com*'] }) };
       const { lhr } = await lighthouse(`${base}${path}`, flags, formFactor === 'desktop' ? desktop : undefined);
       const scores = Object.fromEntries(CATEGORIES.map((c) => [c, Math.round(lhr.categories[c].score * 100)]));
       const tbt = lhr.audits['total-blocking-time']?.displayValue ?? '';
@@ -98,7 +104,7 @@ try {
   }
 } finally {
   await browser.close();
-  stop(preview);
+  if (preview) stop(preview);
 }
 
 const failing = rows.filter((r) => CATEGORIES.some((c) => r[c] < MIN));

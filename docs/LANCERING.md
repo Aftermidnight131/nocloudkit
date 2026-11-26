@@ -25,17 +25,18 @@ Pages udgiver fra grenen `live` (produktionsgren), ikke fra `main`. Alt, der lan
 - Opret postkassen/viderestillingen til `kontakt@offsky.app`, før siden går live. Brug ikke en privat adresse.
 - Push til `main`, vent på grøn CI, og udgiv med `git push origin main:live`. Cloudflare bygger automatisk, når `live` ændres.
 
-## 5. Kontrol af X-Robots-Tag
+## 5. Kontrol af X-Robots-Tag – ✅ tjekket 2026-11-26 af Claude (chat), besked 031
 - Det rigtige domæne må **ikke** have noindex: `curl -sI https://<primært>/da/` → ingen `x-robots-tag`, status `200`.
 - Testadressen skal fortsat have noindex: `curl -sI https://<projekt>.pages.dev/da/` → `x-robots-tag: noindex`.
 - Også en forhåndsvisning: `curl -sI https://<hash>.<projekt>.pages.dev/da/` → `x-robots-tag: noindex`.
 - 404: `curl -sI https://<primært>/findes-ikke/` → `404` og Offskys egen 404-side.
+- Resultat 2026-11-26 (`live` = `0434f34`): `https://offsky.app/da/` → 200, CSP håndhæves, ingen `x-robots-tag`; `/findes-ikke/` → 404 med vores egen side; `www.offsky.app` → 301 til `offsky.app` med bevaret sti og query; sitemap og robots.txt bruger `offsky.app`; `offsky.pages.dev` har stadig `noindex`; `http://offsky.dk` → 301 til `https://offsky.app/da/` (hos Simply; HTTPS på .dk afventer Simplys certifikat).
 
-## 6. Cloudflare Web Analytics
-- Cloudflare › **Analytics & Logs** › **Web Analytics** › tilføj sitet, og kopiér tokenet.
-- Indsæt tokenet i `SITE.analyticsToken` i `src/config/site.ts`. Scriptet kommer kun med, når tokenet er udfyldt.
-- Opdatér privatlivssiden ("Besøgsstatistik": fra planlagt til slået til) i samme commit.
-- Slås en Content-Security-Policy til (forslag i `docs/rapporter/fase-5a.md`), skal den tillade `static.cloudflareinsights.com` og `cloudflareinsights.com`.
+## 6. Cloudflare Web Analytics – kode klar 2026-11-26 (besked 031), venter på udgivelse
+- Sitet er oprettet med "Enable with JS Snippet installation", så Cloudflare indsætter intet selv.
+- Tokenet står i `SITE.analyticsToken`. `public/analytics.js` indlæser beaconen (`type="module"`) kun i produktionsbyggeriet og kun, når adressen hverken har query eller hash. Testbyggeriet (`dist-test`) har ingen statistik, og e2e erstatter beaconen med en stub.
+- Privatlivssiden ("Besøgsstatistik") er opdateret i samme commit og skal udgives sammen med scriptet.
+- CSP tillader `static.cloudflareinsights.com` (script) og `cloudflareinsights.com` (connect) – og ingen andre eksterne værter.
 
 ## 7. Google Search Console (og evt. Bing Webmaster Tools)
 - Tilføj en **domæne-ejendom** for det primære domæne, og bekræft med den TXT-post, Google giver, i Cloudflares DNS.
