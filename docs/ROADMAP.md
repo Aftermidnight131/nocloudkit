@@ -8,7 +8,7 @@ Detaljerede værktøjslister, forbedringer og licenser: porteføljedokumentet "P
 
 | Prioritet | Suite | Målgruppe | Indtægt | Status |
 | --- | --- | --- | --- | --- |
-| 0 | **Lancering** af de 20 færdige værktøjer på offsky.app (+ offsky.dk) | – | – | **Live på offsky.app 2026-11-26.** offsky.dk viderestilles og Search Console er klar. Mangler: Web Analytics + privatlivstekst (besked 031) og de 4 virkelighedstests |
+| 0 | **Lancering** af de 20 færdige værktøjer på offsky.app (+ offsky.dk) | – | – | **Live på offsky.app 2026-11-26.** offsky.dk viderestilles, Search Console er klar, Web Analytics er live (031), og rettelserne er live (032, `live` = `87f5612`). Mangler: print af bankoplade og vCard-profil på telefon |
 | 1 | Web & Biz | Små virksomheder | Pro | Første version færdig (7 inkl. faktura). Senere: kreditnota, timeseddel/kørsel → faktura, moms/avance |
 | 2 | Undervisning (ClassKit) | Lærere, foreninger, plejehjem | Evt. forenings-/eventpakke | Første version færdig (7) – julebanko er sæson nu |
 | 3 | DevKit | Udviklere | Trafik og tillid | Første version færdig (6) |
@@ -47,6 +47,17 @@ Mål: Brugeren skal kunne se, hvad hvert værktøj laver, og hvad det kan bruges
   - Telefonnumre og postnummeret 0800 er beskyttet som `="…"`.
   - **Fejl (vigtig):** Et ulæseligt telefonnummer bliver skrevet råt i Excel-filen (`+45 61 23 45 6`). Excel læser en værdi, der starter med `+`, som en formel og viser en fejl. Det åbner også for formel-injektion (CSV injection): En celle, der starter med `=`, `+`, `-` eller `@` i fx navn eller firma, går lige igennem til Excel. Alle sådanne værdier skal neutraliseres i Excel-eksporten.
   - **Forbedring:** Samme telefonnummer med forskellig e-mail (Anne Kjær) markeres ikke som "mulig dublet". Dansk Excel-eksport kunne vise numre som `+45 20 12 34 56`, mens standard-CSV beholder `+4520123456`. Teksten "Fundet: WINDOWS-1252" bør skrives "Windows-1252" som i listen.
+- **Faktura-PDF (testet i Claude-appens browser, så Jakobs nummerserie i Chrome er urørt):** Testen dækkede 3 linjer med 10 % rabat og en momsfri linje. Resultatet er rigtigt:
+  - Beløb: 5.224,96 + moms 1.274,99 (25 % af 5.099,96) = 6.499,95, og "Heraf rabat 399,99" står der.
+  - PDF'en er gyldig (qpdf), A4 og 1 side, og teksten kan kopieres.
+  - æøå, "–" og kontonummeret `0001234567` er bevaret.
+  - Felterne fra § 58 er med.
+  - Lille fund: En ny linje arvede enheden fra linjen ovenover.
+- **QR og vCard på telefon:** Jakob har scannet QR-koden, og den virker (2026-11-26).
+- **Alt ovenfor er rettet i besked 032, udgivet 2026-11-26 (`live` = `87f5612`):** CSV-injektion, mulig dublet, telefonformat, "Windows-1252", vCard-advarsel og profilfelt, standardenhed på nye fakturalinjer og "ifølge Cloudflare" i privatlivsteksten. Advarslen uden logo er set live hos Jakob.
+- **Mangler at blive testet på telefon:** vCard-profilfeltet (`item1.URL` + `X-ABLabel:LinkedIn`). Tjek, at LinkedIn vises med egen etiket på iPhone og som websted i Google Kontakter.
+- **Mangler:** Print af bankoplade (Jakob).
+- **Idé (Claude Code):** E-mailsignaturens LinkedIn-felt kan overføres til vCard-profilen, når man går fra signatur til vCard.
 
 ## DevKit – foreløbig værktøjsliste
 JSON-formatering og validering · JSON ↔ CSV/YAML · Base64 (tekst og fil) · JWT-dekoder (kun dekodning, intet sendes) · regex-tester · tekst-sammenligner · hash (SHA-256 m.fl. via WebCrypto) · UUID/ULID · URL-kodning og query-parser · Unix-tidsstempel · cron-forklarer · farvekonverter (HEX/RGB/HSL) · SQL-formatering · password- og passphrase-generator · certifikat-læser (PEM).
