@@ -38,6 +38,17 @@ Mål: Brugeren skal kunne se, hvad hvert værktøj laver, og hvad det kan bruges
 ## Fund fra virkelighedstests (2026-11-26)
 - **vCard:** Advarslen under QR-koden siger "gør logoet mindre", selv når der ikke er noget logo. Teksten skal passe til situationen (tæthed eller kontrast).
 - **vCard:** Der mangler et felt til LinkedIn eller en anden profil-URL (vCard `URL`/`X-SOCIALPROFILE`).
+- **CSV-renser (testfil `docs/testdata/kundeliste-excel-utf8.csv`, facit i `kundeliste-facit.md`):** Resultatet passer med facit: 26 rækker ind, 20 ud, 2 tomme og 4 dubletter fjernet, 4 ugyldige e-mails og 2 ulæselige numre markeret. Det svenske nummer er bevaret, og fejlkolonnen er med. "Hent til dansk Excel" giver UTF-8 med BOM, semikolon og CRLF, og felter med semikolon, linjeskift og anførselstegn er korrekt citeret. Telefonnumre og postnummeret 0800 er beskyttet som `="…"`.
+  - **Fejl (vigtig):** Et ulæseligt telefonnummer bliver skrevet råt i Excel-filen (`+45 61 23 45 6`). Excel læser en værdi, der starter med `+`, som en formel og viser en fejl. Det åbner også for formel-injektion (CSV injection): En celle, der starter med `=`, `+`, `-` eller `@` i fx navn eller firma, går lige igennem til Excel. Alle sådanne værdier skal neutraliseres i Excel-eksporten. Det passer til en sikkerhedsprofil som NWS.
+  - **Forbedring:** Samme telefonnummer med forskellig e-mail (Anne Kjær) markeres ikke som "mulig dublet". Dansk Excel-eksport kunne også vise numre som `+45 20 12 34 56` i stedet for `+4520123456`, mens standard-CSV beholder `+4520123456`.
+- **Faktura-PDF (testet i Claude-appens browser, så Jakobs nummerserie i Chrome er urørt):** Testen dækkede 3 linjer med 10 % rabat og en momsfri linje. Resultatet er rigtigt:
+  - Beløb: 5.224,96 + moms 1.274,99 (25 % af 5.099,96) = 6.499,95, og "Heraf rabat 399,99" står der.
+  - PDF'en er gyldig (qpdf), A4 og 1 side, og teksten kan kopieres.
+  - æøå, "–" og kontonummeret med foranstillede nuller (`0001234567`) er bevaret.
+  - Felterne fra momsbekendtgørelsens § 58 er med, og layoutet er pænt.
+  - **Lille fund:** En ny linje arver enheden fra linjen ovenover, så et årsabonnement fik enheden "timer". En ny linje bør starte med standardenheden.
+- **QR og vCard på telefon:** Jakob har scannet QR-koden med sin telefon, og den virker (2026-11-26).
+  - ANSI-filen (Windows-1252) er endnu ikke testet.
 
 ## DevKit – foreløbig værktøjsliste
 JSON-formatering og validering · JSON ↔ CSV/YAML · Base64 (tekst og fil) · JWT-dekoder (kun dekodning, intet sendes) · regex-tester · tekst-sammenligner · hash (SHA-256 m.fl. via WebCrypto) · UUID/ULID · URL-kodning og query-parser · Unix-tidsstempel · cron-forklarer · farvekonverter (HEX/RGB/HSL) · SQL-formatering · password- og passphrase-generator · certifikat-læser (PEM).
