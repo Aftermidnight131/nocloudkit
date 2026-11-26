@@ -8,7 +8,7 @@ Detaljerede værktøjslister, forbedringer og licenser: porteføljedokumentet "P
 
 | Prioritet | Suite | Målgruppe | Indtægt | Status |
 | --- | --- | --- | --- | --- |
-| 0 | **Lancering** af de 20 færdige værktøjer på offsky.app (+ offsky.dk) | – | – | **Live på offsky.app 2026-11-26.** Mangler: offsky.dk-viderestilling (Simply), Web Analytics, Search Console (besked 031) |
+| 0 | **Lancering** af de 20 færdige værktøjer på offsky.app (+ offsky.dk) | – | – | **Live på offsky.app 2026-11-26.** offsky.dk viderestilles og Search Console er klar. Mangler: Web Analytics + privatlivstekst (besked 031) og de 4 virkelighedstests |
 | 1 | Web & Biz | Små virksomheder | Pro | Første version færdig (7 inkl. faktura). Senere: kreditnota, timeseddel/kørsel → faktura, moms/avance |
 | 2 | Undervisning (ClassKit) | Lærere, foreninger, plejehjem | Evt. forenings-/eventpakke | Første version færdig (7) – julebanko er sæson nu |
 | 3 | DevKit | Udviklere | Trafik og tillid | Første version færdig (6) |
@@ -28,6 +28,16 @@ Detaljerede værktøjslister, forbedringer og licenser: porteføljedokumentet "P
 **Rækkefølge (2026-10-26):** bredde før dybde. Første version (5–6 værktøjer) af suite 2–5 bygges, før Web & Biz udbygges, fordi Google er måneder om at give trafik til nye sider. Betaling (Pro) bygges først, når der er trafik; Stripe Managed Payments er foreløbigt førstevalg, Paddle reserve.
 
 Fravalgt: MakerKit (2026-10-24), pasfoto-PWA (2026-10-24).
+
+## Produktvisning – næste besked efter 031 (Jakob 2026-11-26)
+Mål: Brugeren skal kunne se, hvad hvert værktøj laver, og hvad det kan bruges til, før de selv udfylder noget.
+- **Rigtige eksempler i stedet for ikoner:** Kortene på forsiden og suitesiderne får en lille forhåndsvisning, der bygges med værktøjets egen kode, fx en rigtig QR-kode, et vCard vist som kontaktkort på en telefon, første side af en faktura-PDF, en bankoplade og en CSV før og efter. Det skal være let (Lighthouse), CSP-sikkert og på begge sprog.
+- **"Brug det til" på hver værktøjsside:** 4–6 konkrete formål. For vCard fx "Gem min kontakt" på hjemmesiden, vedhæft i første mail, QR sidst i en PDF-rapport, bagsiden af et visitkort og en skærm til messe eller event. Det hjælper både brugerne og SEO.
+- Overvej en visuel mockup (Design) til Jakob, før besked skrives.
+
+## Fund fra virkelighedstests (2026-11-26)
+- **vCard:** Advarslen under QR-koden siger "gør logoet mindre", selv når der ikke er noget logo. Teksten skal passe til situationen (tæthed eller kontrast).
+- **vCard:** Der mangler et felt til LinkedIn eller en anden profil-URL (vCard `URL`/`X-SOCIALPROFILE`).
 
 ## DevKit – foreløbig værktøjsliste
 JSON-formatering og validering · JSON ↔ CSV/YAML · Base64 (tekst og fil) · JWT-dekoder (kun dekodning, intet sendes) · regex-tester · tekst-sammenligner · hash (SHA-256 m.fl. via WebCrypto) · UUID/ULID · URL-kodning og query-parser · Unix-tidsstempel · cron-forklarer · farvekonverter (HEX/RGB/HSL) · SQL-formatering · password- og passphrase-generator · certifikat-læser (PEM).

@@ -1,0 +1,28 @@
+Navn;Firma;E-mail;Telefon;Adresse;Postnr;By;Oprettet;Omsætning
+Mette Sørensen;Sørensens Blomster ApS;mette@eksempel.dk;+45 20 12 34 56;Nørregade 12;8000;Aarhus C;03-11-2026;12.500,00
+Jens Hansen;"Hansen & Co; afd. Nord";jens.hansen@eksempel;20 11 22 33;Vestergade 4;9500;Hobro;04-11-2026;8.250,50
+  Anne Kjær  ;Kjær Rengøring;anne at eksempel.dk;0045 31234567;Søndergade 7;6000;Kolding;05-11-2026;3.100,00
+SØREN NIELSEN;Nielsens Tømrer;SOREN@TOEMRER-EKSEMPEL.DK;(+45) 4012-3456;Industrivej 21;7400;Herning;05-11-2026;45.000,00
+Mette Sørensen;Sørensens Blomster ApS;mette@eksempel.dk;+45 20 12 34 56;Nørregade 12;8000;Aarhus C;03-11-2026;12.500,00
+Mette Sørensen;Sørensens Blomster ApS;Mette@Eksempel.dk ;20123456;Nørregade 12;8000;Aarhus C;03-11-2026;12.500,00
+Lars Østergaard;Østergaard Revision;lars@@revision-eksempel.dk;+45 50 60 70 80;Torvet 1;5000;Odense C;06-11-2026;22.000,00
+Pia Mølgaard;;pia.molgaard@example.com;1234;"Skovvej 3
+2. sal th.";2800;Kongens Lyngby;07-11-2026;
+Henrik Bæk;Bæk VVS;henrik@baek-vvs.example.com;+46 70 123 45 67;Storgatan 5;21120;Malmö;07-11-2026;9.990,00
+Camilla Ravn;Ravn Design;camilla@ravn-design.example.com;+45 61 23 45 6;Havnegade 9;4000;Roskilde;08-11-2026;5.400,75
+;;;;;;;;
+Ole Bach;Bach Biler;ole@bach-biler.example.com;26 15 37 48;Hovedvejen 120;0800;Høje-Taastrup;09-11-2026;120.000,00
+Ole Bach;Bach Biler;ole@bach-biler.example.com;+4526153748;Hovedvejen 120;800;Høje-Taastrup;09-11-2026;120.000,00
+Rikke Holm;Holm Frisør;rikke@holm-frisor.example.com;42 42 42 42;Algade 33;4700;Næstved;10-11-2026;2.750,00
+Thomas Juul;"""Juul"" Consult";thomas@juul.example.com;+45 22 33 44 55;Engvej 2;8700;Horsens;10-11-2026;15.000,00
+Sara Lind;Lind Bageri;sara@lind-bageri.example.com;88 77 66 55;Bagergade 8;5700;Svendborg;11-11-2026;6.600,00
+Mads Krogh;Krogh El;mads@krogh-el.example.com;+45 30 30 30 30;Elvej 14;9000;Aalborg;11-11-2026;31.250,00
+Mads Krogh;Krogh El;mads@krogh-el.example.com ;30303030;Elvej 14;9000;Aalborg;11-11-2026;31.250,00
+Line Dahl;;line.dahl@example.com;;;;;12-11-2026;
+Peter Friis;Friis Maler;peter@friis-maler.example.com;+45 27 18 28 18;Malervej 6;8600;Silkeborg;12-11-2026;11.875,00
+Karen Due;Due Catering;karen@due-catering;+45 29 87 65 43;Køkkenvej 11;3400;Hillerød;13-11-2026;7.300,00
+Emil Vestergaard;Vestergaard IT;emil@vestergaard-it.example.com;+45 53 53 53 53;Datavej 1;8200;Aarhus N;13-11-2026;48.000,00
+Ida Krag;Krag Yoga;ida@krag-yoga.example.com;+45 71 72 73 74;Stille Allé 4;1050;København K;14-11-2026;4.200,00
+Anne Kjær;Kjær Rengøring;anne@kjaer-rengoring.example.com;+45 31 23 45 67;Søndergade 7;6000;Kolding;14-11-2026;3.100,00
+Niels Brandt;Brandt Transport ApS;niels@brandt-transport.example.com;+45 81 82 83 84;Lagervej 77;6700;Esbjerg;15-11-2026;67.500,00
+;;;;;;;;
